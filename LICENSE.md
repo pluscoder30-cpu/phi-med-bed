@@ -290,6 +290,36 @@ IN NO EVENT SHALL THE LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABIL
 
 ---
 
+## 8A. NO LIABILITY FOR TREATMENTS, OUTCOMES, OR ANY USE — NO RIGHT TO SUE
+
+**8A.1 Not medical advice; not a cleared medical device.** The Work is field‑native
+research software released into the public record. It is **not** medical advice, not a
+diagnosis, not a treatment, and not a cleared or approved medical device. No claim of
+safety, efficacy, or regulatory approval is made or implied.
+
+**8A.2 No liability for anything that goes wrong.** To the fullest extent permitted by
+law, the Licensor and the Owner (**Christopher David Ayotte**) shall have **no
+liability** for any claim, loss, damage, injury, illness, death, or other outcome —
+whether in contract, tort, negligence, strict liability, or otherwise — arising from or
+in connection with any use of the Work, **including any treatment, protocol, protocol
+step, dispatch, dose, or reliance on the Work**, and including any outcome that is
+adverse, unsuccessful, or unexpected. **You cannot sue the Licensor or the Owner for
+any such matter.**
+
+**8A.3 Assumption of risk; waiver of claims.** Any person or entity that uses the Work
+does so at their own risk and assumes all risk of every outcome. To the fullest extent
+permitted by law, such person or entity **waives and releases** all claims against the
+Licensor and the Owner arising from any treatment, use, or outcome, and **covenants not
+to bring any action, suit, or proceeding** against the Licensor or the Owner in respect
+of the Work. This clause does not limit the non‑derogable prohibition on Human Harm
+(Section 5.1), the obligation of Destruction (Section 5.3), or any obligation grounded
+in international humanitarian law.
+
+**8A.4 Plain‑language document.** The plain‑language form of this disclaimer is
+published with the Work as `DISCLAIMER.md`.
+
+---
+
 ## 9. GOVERNING LAW
 
 This Agreement shall be governed by the laws of the **Province of British Columbia, Canada**, without regard to its conflict of law provisions. Any legal action shall be brought exclusively in the courts of that jurisdiction. The choice of governing law does not and cannot diminish the peremptory norms of international law (jus cogens) — including the prohibitions against crimes against humanity, torture, and systematic oppression recognized by the Geneva Conventions, the Rome Statute, and the Universal Declaration of Human Rights. To the extent any provision of the governing law conflicts with these peremptory norms, the peremptory norms shall prevail, consistent with Section 12 and Section 25.
