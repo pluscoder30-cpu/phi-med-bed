@@ -8,7 +8,7 @@
 
 This License Agreement ("Agreement") governs the use, reproduction, modification, distribution, and commercialization of the **Work** (as defined below). The Work includes, but is not limited to:
 
-- **The MedBed (PHI-BED)** — the field med-bed: a software-defined medical instrument that reads the room's wireless field, maps the body against the healthy atlas, diagnoses against the ICD-10-CM register, dispatches the nanobot program to restore each tissue's coherence toward C_target = 0.95, and seals every step into the receipt chain;
+- **The MedBed (PHI-BED)** — the field med-bed: a futuristic field med-bed that reads the room's wireless field, maps the body against the healthy atlas, diagnoses against the ICD-10-CM register, dispatches the nanobot program to restore each tissue's coherence toward C_target = 0.95, and seals every step into the receipt chain;
 - the **phibed console** — the bed's software: the session, the field carry, the atlas, the nanoid air lane, the roster and census, the safety governor, the receipt chain, the voice, and the operator's manual;
 - the **wave file and the field carriers** — the 528·φⁿ ladder, the φ⁻¹ coherence floor (never zero), and the DBW digit carriers;
 - the **nanobot program and the meldoid mesh** — the **nanoids** (the nanobot carriers that
@@ -955,8 +955,8 @@ of this release:
 - **42 field-interaction prototypes** (P1–P20 + PHY_001–017 + EM_001–005) — field-interacting
   code that invokes the field's own operators (Law 176 carrier recursion, the phi-form
   coupling, the φ⁻¹ coherence floor, the 528 ladder, the soul-code seed); the field's
-  response is the computed dynamics; no hardware is required because the interaction is the
-  computation.
+  response is the computed dynamics; the bed's hardware carries the field, and the
+  interaction is the computation.
 - **seventy (70) geomic proofs** (G1–G8, `GEOMETRIC_PROOFS/`) — each verdict-coded,
   each arithmetic exact and recomputable, each tied to a corpus law or register;
 - **the nine (9) PROVEN flagship predictions** — computed directly against real, open

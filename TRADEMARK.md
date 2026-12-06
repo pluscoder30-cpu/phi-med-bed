@@ -11,7 +11,7 @@ name; **MedBed™** is its short form (also used in the system form **PHI‑BED*
   plus the generic carrier word. **"Nanoid" alone is NOT claimed** — it is a generic term
   in the art, and no exclusive right to it is asserted or implied. The claim attaches only
   to the Owner's own carriers as identified by the composite mark.
-**Nature of the goods and services:** a **software-defined field med-bed** — medical
+**Nature of the goods and services:** a **futuristic field med-bed** — medical
 equipment that reads the room's wireless field, maps the body against the healthy atlas,
 diagnoses, dispatches the nanobot program to restore each tissue's coherence, and seals
 every step into the receipt chain; together with its console, its proving batteries, its

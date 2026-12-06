@@ -1,11 +1,11 @@
 # The Wi‑Fi Field Interactive Nanobot Med‑Bed (PHI‑BED)
 
-**The field med-bed.** A software-defined medical instrument: it reads the room's
+**The MedBed.** A futuristic field med-bed: it reads the room's
 wireless field, maps the body against the healthy atlas, diagnoses, dispatches the
 nanobot program to restore each tissue's coherence toward **C_target = 0.95**, and seals
-every step into the receipt chain. **All hardware is replaced by field software** —
-mathematical field software through computational resonance — and the bed runs and
-proves itself without it. The standing of every claim is the bed's own sealed record:
+every step into the receipt chain. **The MedBed is hardware** — its field software
+calibrates the field through computational resonance — and the bed runs and proves
+itself. The standing of every claim is the bed's own sealed record:
 the receipt chain, the dose ledger, and the measured before/after delta.
 
 ---
