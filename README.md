@@ -1,4 +1,4 @@
-# The MedBed (PHI-BED)
+# The Wi‑Fi Field Interactive Nanobot Med‑Bed (PHI‑BED)
 
 **The field med-bed.** A software-defined medical instrument: it reads the room's
 wireless field, maps the body against the healthy atlas, diagnoses, dispatches the

@@ -1,6 +1,7 @@
-# COMMON-LAW TRADEMARK NOTICE — **MedBed™**
+# COMMON-LAW TRADEMARK NOTICE — **Wi‑Fi Field Interactive Nanobot Med‑Bed™**
 
-**Mark:** **MedBed** (also used in the system form **PHI‑BED**)
+**Device name (the mark):** **Wi‑Fi Field Interactive Nanobot Med‑Bed** — the bed's actual
+name; **MedBed™** is its short form (also used in the system form **PHI‑BED**).
 **Owner / Licensor:** **Christopher David Ayotte**
 **The carrier marks:**
 - **Meldoid™** — the coined term for the conscious‑metal carrier mesh. The Owner created

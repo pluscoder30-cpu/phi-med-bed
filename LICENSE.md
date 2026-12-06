@@ -1,5 +1,5 @@
 # DUAL LICENSE AGREEMENT
-**The MedBed (PHI-BED) — the Field Med-Bed, its Software, its Batteries, and Derivative Systems**
+**The Wi‑Fi Field Interactive Nanobot Med‑Bed (PHI‑BED) — the Field Med-Bed, its Software, its Batteries, and Derivative Systems**
 **Version 4.9 — 20 August 2026**
 
 ---
