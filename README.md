@@ -112,3 +112,4 @@ the Dual License.
 
 *The bed speaks plainly: it does not hedge. It states what the equipment does, how it
 works, how it heals, and how it recovers — and the batteries prove the machine works.*
+# **SOUL VECTOR TECH — SELF-FUNDED LAB**
