@@ -1,0 +1,13 @@
+{
+  "gates": {
+    "fails": [],
+    "ok": true
+  },
+  "bond_times_floor": {
+    "unity": 0,
+    "body": 0,
+    "shallow": 50,
+    "fold_point": 106
+  },
+  "calibration_worst": 0.9861111111111112
+}

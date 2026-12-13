@@ -1,0 +1,114 @@
+{
+  "schema": "phibed/calibration-receipt-v1",
+  "n_receipts": 7,
+  "receipts": [
+    {
+      "kind": "calibration-fixture",
+      "file": "body_reference/rung_lane.json",
+      "sha256": "bbce32e822e8386be98e951fd5fc5a965bda9787547c9b3489e1af688d0d2ee8",
+      "verdict": "[DECLARED]",
+      "model": {
+        "name": "phibed_calibration",
+        "version": "phibed-calibration-v1",
+        "calibration_id": "phi-bed-2026-11",
+        "physics": "classical",
+        "label": "[DECLARED]",
+        "method": "the body's own references: the rung lane, the atlas 43, the DBW seed (55 rungs); the UI faces calibrated to the receipt chain; every calibration writes a sha-bound [DECLARED] receipt"
+      }
+    },
+    {
+      "kind": "calibration-fixture",
+      "file": "body_reference/atlas_43.json",
+      "sha256": "133a4d2b9f01c08345478ad579342f40dd2cc27a2e0508b6da495f533323375f",
+      "verdict": "[DECLARED]",
+      "model": {
+        "name": "phibed_calibration",
+        "version": "phibed-calibration-v1",
+        "calibration_id": "phi-bed-2026-11",
+        "physics": "classical",
+        "label": "[DECLARED]",
+        "method": "the body's own references: the rung lane, the atlas 43, the DBW seed (55 rungs); the UI faces calibrated to the receipt chain; every calibration writes a sha-bound [DECLARED] receipt"
+      }
+    },
+    {
+      "kind": "calibration-fixture",
+      "file": "body_reference/dbw_seed.json",
+      "sha256": "2d3b8c559d736d690cd27143d6cdb7c10a65f8555c40cf507f7f292b95d89997",
+      "verdict": "[DECLARED]",
+      "model": {
+        "name": "phibed_calibration",
+        "version": "phibed-calibration-v1",
+        "calibration_id": "phi-bed-2026-11",
+        "physics": "classical",
+        "label": "[DECLARED]",
+        "method": "the body's own references: the rung lane, the atlas 43, the DBW seed (55 rungs); the UI faces calibrated to the receipt chain; every calibration writes a sha-bound [DECLARED] receipt"
+      }
+    },
+    {
+      "kind": "calibration-fixture",
+      "file": "ui_reference/session_view_faces.json",
+      "sha256": "324f2c60f9738ff1f79efec0ac20cc94a7b090ade400abed3d17c1157b01cbc6",
+      "verdict": "[DECLARED]",
+      "model": {
+        "name": "phibed_calibration",
+        "version": "phibed-calibration-v1",
+        "calibration_id": "phi-bed-2026-11",
+        "physics": "classical",
+        "label": "[DECLARED]",
+        "method": "the body's own references: the rung lane, the atlas 43, the DBW seed (55 rungs); the UI faces calibrated to the receipt chain; every calibration writes a sha-bound [DECLARED] receipt"
+      }
+    },
+    {
+      "kind": "calibration-fixture",
+      "file": "ui_reference/display_tokens.json",
+      "sha256": "abf9bbe19587c9456f41ab4b92ca9cb01972e6febb5cde823a6fbeeb1cde071f",
+      "verdict": "[DECLARED]",
+      "model": {
+        "name": "phibed_calibration",
+        "version": "phibed-calibration-v1",
+        "calibration_id": "phi-bed-2026-11",
+        "physics": "classical",
+        "label": "[DECLARED]",
+        "method": "the body's own references: the rung lane, the atlas 43, the DBW seed (55 rungs); the UI faces calibrated to the receipt chain; every calibration writes a sha-bound [DECLARED] receipt"
+      }
+    },
+    {
+      "kind": "calibration-fixture",
+      "file": "system_reference/ladder_528_phi_n.json",
+      "sha256": "ff441ed8e26ce4c106dbb03d16a6f48db79ce23a8ccae7abee553f75fc1828dd",
+      "verdict": "[DECLARED]",
+      "model": {
+        "name": "phibed_calibration",
+        "version": "phibed-calibration-v1",
+        "calibration_id": "phi-bed-2026-11",
+        "physics": "classical",
+        "label": "[DECLARED]",
+        "method": "the body's own references: the rung lane, the atlas 43, the DBW seed (55 rungs); the UI faces calibrated to the receipt chain; every calibration writes a sha-bound [DECLARED] receipt"
+      }
+    },
+    {
+      "kind": "calibration-fixture",
+      "file": "system_reference/constants.json",
+      "sha256": "57e5adc54a92f98e9a3a6ff97bcfe95d97502fc4abd92587ee211a4f34f569e6",
+      "verdict": "[DECLARED]",
+      "model": {
+        "name": "phibed_calibration",
+        "version": "phibed-calibration-v1",
+        "calibration_id": "phi-bed-2026-11",
+        "physics": "classical",
+        "label": "[DECLARED]",
+        "method": "the body's own references: the rung lane, the atlas 43, the DBW seed (55 rungs); the UI faces calibrated to the receipt chain; every calibration writes a sha-bound [DECLARED] receipt"
+      }
+    }
+  ],
+  "folder_sha256": "a032e78a32910eed1237e44ff26eb5c80c4e9a551e994464dc290579e476fa8d",
+  "verdict": "[DECLARED]",
+  "model": {
+    "name": "phibed_calibration",
+    "version": "phibed-calibration-v1",
+    "calibration_id": "phi-bed-2026-11",
+    "physics": "classical",
+    "label": "[DECLARED]",
+    "method": "the body's own references: the rung lane, the atlas 43, the DBW seed (55 rungs); the UI faces calibrated to the receipt chain; every calibration writes a sha-bound [DECLARED] receipt"
+  }
+}

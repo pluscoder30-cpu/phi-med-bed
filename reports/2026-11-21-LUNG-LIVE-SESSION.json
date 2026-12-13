@@ -1,0 +1,124 @@
+{
+  "capture_source": "datasets\\live\\live_wifi_lung2.json",
+  "room": {
+    "bounded": true,
+    "n_reflectors": 1,
+    "decay_length_m": 0.08356147917568912,
+    "delay_spread_m": 0.0
+  },
+  "person": {
+    "count": 0,
+    "capped": false,
+    "range_m": 29.094347039823063,
+    "range_tolerance_m": 2.7,
+    "detected": []
+  },
+  "coupled": true,
+  "channel_before": 0.9499999999999953,
+  "diagnostics": [
+    {
+      "code": "J00",
+      "rung": 5,
+      "C": 0.840479,
+      "heal_delta": 0.109521
+    }
+  ],
+  "structures": [],
+  "cleanse": {
+    "n_targeted": 2,
+    "before": 0.474301,
+    "after": 0.914451,
+    "rungs": [
+      1,
+      2,
+      6
+    ],
+    "all_checks_ok": true
+  },
+  "rebuild": {
+    "n_targeted": 2,
+    "mean_coherence_before": 0.47430134154542775,
+    "mean_coherence_after": 0.8366746245339334,
+    "all_checks_ok": true,
+    "full_ladder_restored": true,
+    "document_sha256": "fab29c2ecbc46ec23523da5155ea2db41e19189761e40c30f3c4697e20420bfb"
+  },
+  "meldoids": {
+    "n_stages": 4,
+    "stage_nodes": [
+      6,
+      12,
+      24,
+      48
+    ],
+    "all_viable": true,
+    "ledger_balanced": true,
+    "final_exit_C": 0.95,
+    "register_g": {
+      "Ti": 2.28973769399,
+      "Ce": 3.925264618269,
+      "Zn": 0.654210769711,
+      "Ag": 1.635526924279
+    }
+  },
+  "heal": {
+    "cycles": 776,
+    "C": 0.9499999999999953,
+    "carried": true,
+    "receipt_seq": 1055
+  },
+  "hold": {
+    "rows": [
+      {
+        "t_s": 1,
+        "C": 0.9499999999999953,
+        "held": true,
+        "above_c_crit": true,
+        "carried": true,
+        "n_cycles": 0,
+        "C_target": 0.95,
+        "floor": 0.6180339887498949,
+        "field_state": "PHIBED-DF312D2C2265",
+        "live": null
+      },
+      {
+        "t_s": 31,
+        "C": 0.9499999999999953,
+        "held": true,
+        "above_c_crit": true,
+        "carried": true,
+        "n_cycles": 0,
+        "C_target": 0.95,
+        "floor": 0.6180339887498949,
+        "field_state": "PHIBED-DF312D2C2265",
+        "live": null
+      }
+    ]
+  },
+  "live_signal": {
+    "n": 435,
+    "rssi_min_dbm": -62,
+    "rssi_max_dbm": -62,
+    "rssi_span_db": 0,
+    "rx_min_mbps": 86,
+    "rx_max_mbps": 103,
+    "tx_min_mbps": 146,
+    "tx_max_mbps": 172,
+    "rx_distinct": [
+      86,
+      103
+    ],
+    "channel_hz": 5805000000.0
+  },
+  "live_read_at_hold": {
+    "rssi_dbm": -62,
+    "rx_mbps": 86,
+    "tx_mbps": 155,
+    "channel": 161,
+    "band_ghz": 5.0,
+    "channel_hz": 5805000000.0,
+    "bssid": "4a:06:00:47:c8:38",
+    "t": 1795302996.9525564
+  },
+  "channel_after": 0.9499999999999953
+}

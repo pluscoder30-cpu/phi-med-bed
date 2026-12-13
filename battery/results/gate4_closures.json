@@ -1,0 +1,60 @@
+{
+  "id": "gate4_closures",
+  "title": "the four gate-4 holes, closed",
+  "closures": {
+    "a_register_content": {
+      "pass": true,
+      "n_pass": 6,
+      "n_assertions": 6
+    },
+    "b_input_hash_binding": {
+      "pass": true,
+      "n_pass": 15,
+      "n_assertions": 15
+    },
+    "c_manifest_sha": {
+      "pass": true,
+      "n_pass": 3,
+      "n_assertions": 3
+    },
+    "d_field_carried": {
+      "pass": true,
+      "n_pass": 9,
+      "n_assertions": 9
+    }
+  },
+  "assertions": [
+    {
+      "name": "(a)_register_content_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "(b)_input_hash_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "(c)_manifest_sha_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "(d)_field_carried_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "n_assertions": 4,
+  "n_pass": 4,
+  "n_fail": 0,
+  "pass": true
+}

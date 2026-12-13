@@ -1,0 +1,66 @@
+{
+  "schema": "phibed/atlas-address-book-v1",
+  "archive_dir": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\datasets\\bodyparts3d",
+  "source_paths": {
+    "isa_zip": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\datasets\\bodyparts3d\\isa_BP3D_4.0_obj_99.zip",
+    "partof_zip": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\datasets\\bodyparts3d\\partof_BP3D_4.0_obj_99.zip",
+    "isa__parts_list": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\datasets\\bodyparts3d\\isa_parts_list_e.txt",
+    "isa__element_parts": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\datasets\\bodyparts3d\\isa_element_parts.txt",
+    "isa__inclusion_relation": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\datasets\\bodyparts3d\\isa_inclusion_relation_list.txt",
+    "partof__parts_list": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\datasets\\bodyparts3d\\partof_parts_list_e.txt",
+    "partof__element_parts": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\datasets\\bodyparts3d\\partof_element_parts.txt",
+    "partof__inclusion_relation": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\datasets\\bodyparts3d\\partof_inclusion_relation_list.txt"
+  },
+  "bytes": {
+    "isa_zip": 142903898,
+    "partof_zip": 64888505
+  },
+  "isa": {
+    "zip_entries": 2234,
+    "zip_concepts": 1658,
+    "zip_unassigned_meshes": 17,
+    "parts_concepts": 2905,
+    "parts_rows": 2905,
+    "element_rows": 29549,
+    "inclusion_rows": 2904,
+    "distinct_fj": 2234
+  },
+  "partof": {
+    "zip_entries": 1258,
+    "zip_concepts": 838,
+    "zip_unassigned_meshes": 2,
+    "parts_concepts": 1368,
+    "parts_rows": 1368,
+    "element_rows": 17943,
+    "inclusion_rows": 1367,
+    "distinct_fj": 1258
+  },
+  "union": {
+    "distinct_fj": 2234,
+    "isa_only_fj": 976,
+    "partof_only_fj": 0,
+    "partof_subset_of_isa": true,
+    "distinct_concepts": 3432
+  },
+  "curated": {
+    "n_rows": 32,
+    "n_validated": 32,
+    "by_rung": {
+      "0": 1,
+      "1": 9,
+      "2": 1,
+      "3": 6,
+      "4": 5,
+      "5": 4,
+      "6": 3,
+      "7": 3,
+      "8": 0,
+      "9": 0
+    }
+  },
+  "ok": true,
+  "problems": [],
+  "note": "the design's §2.1 quotes 1,659 / 839 unique Concept IDs for the two ZIPs; the STRICT non-empty count is 1,658 / 838 — the 17 / 2 meshes whose OBJ headers carry an EMPTY Concept ID are reported as zip_unassigned_meshes (the §2.1 figure counts the empty header as one id). The parts lists carry MORE concepts (2,905 / 1,368) because they include the compound concepts that have no mesh.",
+  "grade": "[VALIDATED]",
+  "law": "the archive's counts are READ from the bytes on disk (the ZIP central directories + the OBJ headers + the metadata tables); the curated mapping is [DECLARED] (the design's §3.4); Law 171 (the never-zero floor)"
+}

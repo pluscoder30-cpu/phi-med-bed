@@ -1,0 +1,10 @@
+{
+ "source": "mitdb",
+ "metric": "rmssd_ms",
+ "cohort_mean": 142.5906058964581,
+ "n": 48,
+ "value": 74.2125029279361,
+ "value_id": "100",
+ "sources_stamp": "ab690434308c486a",
+ "spoken": "the ECG RMSSD cohort computed from the built mitdb records' first 30-s windows (features.ecg_features)"
+}

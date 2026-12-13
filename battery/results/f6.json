@@ -1,0 +1,62 @@
+{
+  "id": "f6",
+  "title": "F6 scale-wall trip (cosmic refusal)",
+  "inputs": {
+    "command": "session --scale cosmic"
+  },
+  "outputs": {
+    "command": "session --scale cosmic",
+    "refused": true,
+    "refusal_hash": "ff9663508282e1f5ff4504c45ad3e817741b1d7650800981dba43d154184d5b5",
+    "verify_ok": true,
+    "input_kind": "wave",
+    "drive_rows": 0
+  },
+  "assertions": [
+    {
+      "name": "F6_scale_cosmic_refused",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F6_sealed_refusal_receipt",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "seq=1 alg=SHA256-CHAIN schema=phibed/receipt-v1"
+    },
+    {
+      "name": "F6_receipt_is_wav_bound",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the refusal names the wave file (gate-4 hole (b))"
+    },
+    {
+      "name": "F6_zero_drive_compiled",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F6_refusal_names_the_wall",
+      "expected": "R2_COSMIC_TIER_REFUSED",
+      "actual": "R2_COSMIC_TIER_REFUSED",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "physics_findings": [
+    "F6 PASS: `phibed session --scale cosmic` is refused by the wall; the refusal is a sealed phibed receipt (not a console message) and the drive table is empty.",
+    "The refusal receipt carries the WAV PCM payload SHA-256 (gate-4 (b))."
+  ],
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 5,
+  "n_pass": 5,
+  "n_fail": 0,
+  "pass": true
+}

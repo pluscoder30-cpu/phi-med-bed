@@ -1,0 +1,462 @@
+{
+ "date": "2026-10-25",
+ "mechanism_registry": {
+  "mTOR_protein_synthesis": {
+   "AKT1": {
+    "stable_rung": 1,
+    "n_locks": 0,
+    "of": 0,
+    "hz": 854.32,
+    "quasi": true,
+    "strongest_contrast": "GSE42507|non->xtr",
+    "delta": -0.3904
+   },
+   "MTOR": {
+    "stable_rung": 1,
+    "n_locks": 1,
+    "of": 1,
+    "hz": 854.32,
+    "dir_majority": "up"
+   },
+   "RPS6KB1": {
+    "stable_rung": 1,
+    "n_locks": 1,
+    "of": 1,
+    "hz": 854.32,
+    "dir_majority": "down"
+   },
+   "EIF4EBP1": {
+    "stable_rung": 5,
+    "n_locks": 1,
+    "of": 1,
+    "hz": 5855.61,
+    "dir_majority": "down"
+   },
+   "RPTOR": {
+    "stable_rung": 1,
+    "n_locks": 0,
+    "of": 0,
+    "hz": 854.32,
+    "quasi": true,
+    "strongest_contrast": "GSE174260|DPSC->neural",
+    "delta": 0.4167
+   }
+  },
+  "androgen_axis": {
+   "AR": {
+    "stable_rung": 1,
+    "n_locks": 1,
+    "of": 2,
+    "hz": 854.32,
+    "dir_majority": "down"
+   },
+   "SRD5A2": {
+    "stable_rung": 1,
+    "n_locks": 1,
+    "of": 1,
+    "hz": 854.32,
+    "dir_majority": "up"
+   },
+   "SHBG": {
+    "stable_rung": 1,
+    "n_locks": 0,
+    "of": 0,
+    "hz": 854.32,
+    "quasi": true,
+    "strongest_contrast": "GSE50639|pulp->pdl",
+    "delta": 0.5026
+   }
+  },
+  "GH_IGF1_axis": {
+   "IGF1": {
+    "stable_rung": 2,
+    "n_locks": 0,
+    "of": 0,
+    "hz": 1382.32,
+    "quasi": true,
+    "strongest_contrast": "GSE50639|pulp->pdl",
+    "delta": 1.6022
+   },
+   "IGF1R": {
+    "stable_rung": 2,
+    "n_locks": 1,
+    "of": 3,
+    "hz": 1382.32,
+    "dir_majority": "down"
+   },
+   "GHR": {
+    "stable_rung": 1,
+    "n_locks": 3,
+    "of": 4,
+    "hz": 854.32,
+    "dir_majority": "down"
+   },
+   "IGFBP3": {
+    "stable_rung": 1,
+    "n_locks": 3,
+    "of": 5,
+    "hz": 854.32,
+    "dir_majority": "down"
+   }
+  },
+  "myostatin_brake": {
+   "MSTN": {
+    "stable_rung": 1,
+    "n_locks": 2,
+    "of": 4,
+    "hz": 854.32,
+    "dir_majority": "down"
+   },
+   "FST": {
+    "stable_rung": 1,
+    "n_locks": 2,
+    "of": 4,
+    "hz": 854.32,
+    "dir_majority": "down"
+   },
+   "ACVR2B": {
+    "stable_rung": 1,
+    "n_locks": 1,
+    "of": 1,
+    "hz": 854.32,
+    "dir_majority": "down"
+   },
+   "SMAD2": {
+    "stable_rung": 1,
+    "n_locks": 1,
+    "of": 1,
+    "hz": 854.32,
+    "dir_majority": "down"
+   },
+   "SMAD3": {
+    "stable_rung": 3,
+    "n_locks": 0,
+    "of": 0,
+    "hz": 2236.64,
+    "quasi": true,
+    "strongest_contrast": "GSE168399|DPSC->neural_lineage",
+    "delta": -1.7913
+   }
+  },
+  "myogenic_dosage": {
+   "MYOD1": {
+    "stable_rung": 1,
+    "n_locks": 1,
+    "of": 1,
+    "hz": 854.32,
+    "dir_majority": "up"
+   },
+   "PAX7": {
+    "stable_rung": 1,
+    "n_locks": 1,
+    "of": 1,
+    "hz": 854.32,
+    "dir_majority": "down"
+   },
+   "MYF5": {
+    "stable_rung": 1,
+    "n_locks": 0,
+    "of": 0,
+    "hz": 854.32,
+    "quasi": true,
+    "strongest_contrast": "GSE63289|odontoblast->secretory_ameloblast",
+    "delta": 0.5112
+   },
+   "MYF6": {
+    "stable_rung": 1,
+    "n_locks": 0,
+    "of": 0,
+    "hz": 854.32,
+    "quasi": true,
+    "strongest_contrast": "GSE42507|non->xtr",
+    "delta": -0.3652
+   },
+   "MEF2C": {
+    "stable_rung": 1,
+    "n_locks": 1,
+    "of": 2,
+    "hz": 854.32,
+    "dir_majority": "up"
+   }
+  },
+  "beta2_adrenergic": {
+   "ADRB2": {
+    "stable_rung": 1,
+    "n_locks": 1,
+    "of": 2,
+    "hz": 854.32,
+    "dir_majority": "down"
+   },
+   "CREB1": {
+    "stable_rung": 1,
+    "n_locks": 1,
+    "of": 1,
+    "hz": 854.32,
+    "dir_majority": "up"
+   }
+  },
+  "ppar_delta_endurance": {
+   "PPARD": {
+    "stable_rung": 2,
+    "n_locks": 1,
+    "of": 1,
+    "hz": 1382.32,
+    "dir_majority": "down"
+   },
+   "PPARGC1A": {
+    "stable_rung": 5,
+    "n_locks": 1,
+    "of": 2,
+    "hz": 5855.61,
+    "dir_majority": "up"
+   },
+   "PRKAA1": {
+    "stable_rung": 3,
+    "n_locks": 0,
+    "of": 0,
+    "hz": 2236.64,
+    "quasi": true,
+    "strongest_contrast": "GSE168399|DPSC->neural_lineage",
+    "delta": -1.8646
+   }
+  },
+  "atrophy_suppression": {
+   "FBXO32": {
+    "stable_rung": 2,
+    "n_locks": 1,
+    "of": 2,
+    "hz": 1382.32,
+    "dir_majority": "down"
+   },
+   "TRIM63": {
+    "stable_rung": 1,
+    "n_locks": 1,
+    "of": 1,
+    "hz": 854.32,
+    "dir_majority": "up"
+   },
+   "FOXO3": {
+    "stable_rung": 2,
+    "n_locks": 1,
+    "of": 2,
+    "hz": 1382.32,
+    "dir_majority": "down"
+   }
+  },
+  "fiber_type": {
+   "MYH7": {
+    "stable_rung": 1,
+    "n_locks": 1,
+    "of": 1,
+    "hz": 854.32,
+    "dir_majority": "up"
+   },
+   "MYH2": {
+    "stable_rung": 1,
+    "n_locks": 1,
+    "of": 1,
+    "hz": 854.32,
+    "dir_majority": "up"
+   },
+   "MYH1": {
+    "stable_rung": 1,
+    "n_locks": 0,
+    "of": 0,
+    "hz": 854.32,
+    "quasi": true,
+    "strongest_contrast": "GSE42507|non->xtr",
+    "delta": 0.9182
+   },
+   "MYH8": {
+    "stable_rung": 1,
+    "n_locks": 1,
+    "of": 2,
+    "hz": 854.32,
+    "dir_majority": "up"
+   },
+   "ACTN3": {
+    "stable_rung": 2,
+    "n_locks": 0,
+    "of": 0,
+    "hz": 1382.32,
+    "quasi": true,
+    "strongest_contrast": "GSE42507|young->old",
+    "delta": -1.2035
+   }
+  },
+  "energy_charge": {
+   "CKB": {
+    "stable_rung": 4,
+    "n_locks": 1,
+    "of": 2,
+    "hz": 3618.97,
+    "dir_majority": "up"
+   },
+   "CPT1B": {
+    "stable_rung": 1,
+    "n_locks": 0,
+    "of": 0,
+    "hz": 854.32,
+    "quasi": true,
+    "strongest_contrast": "GSE168399|DPSC->neural_lineage",
+    "delta": 0.871
+   },
+   "SLC2A4": {
+    "stable_rung": 1,
+    "n_locks": 2,
+    "of": 2,
+    "hz": 854.32,
+    "dir_majority": "up"
+   }
+  },
+  "angiogenesis_hif": {
+   "VEGFA": {
+    "stable_rung": 2,
+    "n_locks": 2,
+    "of": 3,
+    "hz": 1382.32,
+    "dir_majority": "down"
+   },
+   "HIF1A": {
+    "stable_rung": 1,
+    "n_locks": 0,
+    "of": 0,
+    "hz": 854.32,
+    "quasi": true,
+    "strongest_contrast": "GSE168399|DPSC->neural_lineage",
+    "delta": -0.504
+   }
+  },
+  "connective_tissue": {
+   "COL1A1": {
+    "stable_rung": 1,
+    "n_locks": 1,
+    "of": 1,
+    "hz": 854.32,
+    "dir_majority": "down"
+   },
+   "COL3A1": {
+    "stable_rung": 2,
+    "n_locks": 1,
+    "of": 3,
+    "hz": 1382.32,
+    "dir_majority": "up"
+   }
+  }
+ },
+ "dose_response": {
+  "MYOGENIC": {
+   "non": 0.0,
+   "mod": 0.0326,
+   "xtr": 0.099
+  },
+  "MTOR": {
+   "non": 0.0,
+   "mod": -0.0415,
+   "xtr": -0.0932
+  },
+  "MSTN": {
+   "non": 0.0,
+   "mod": 0.6943,
+   "xtr": 1.4647
+  },
+  "IGF1": {
+   "non": 0.0,
+   "mod": -0.2283,
+   "xtr": -0.4068
+  },
+  "PPARGC1A": {
+   "non": 0.0,
+   "mod": -0.2366,
+   "xtr": -0.092
+  },
+  "ATROPHY": {
+   "non": 0.0,
+   "mod": 0.2759,
+   "xtr": 0.0945
+  }
+ },
+ "R2_myogenic_monotone": true,
+ "literature_potentials_uncapped": {
+  "testosterone_600mg_bhasin": {
+   "lean_gain_kg": 6.1,
+   "weeks": 10,
+   "pct": 8.0,
+   "ref": "Bhasin 1996 NEJM: TRT+exercise vs exercise-only"
+  },
+  "myostatin_null_mouse": {
+   "pct": 200.0,
+   "ref": "McPherron 1997: MSTN knockout ~2x muscle mass"
+  },
+  "ACE031_human": {
+   "pct": 2.9,
+   "weeks": 3,
+   "ref": "Lach-Trifilieff 2014: anti-actRII mAb, thigh volume"
+  },
+  "resistance_training_novice": {
+   "pct": 10.0,
+   "weeks": 16,
+   "ref": "typical 16wk novice hypertrophy"
+  },
+  "clenbuterol_animal": {
+   "pct": 15.0,
+   "ref": "beta2-agonist hypertrophy, animal models"
+  },
+  "target_band": {
+   "pct_min": 50,
+   "pct_max": 200,
+   "ref": "commissioned target: 50-200% amplified growth"
+  }
+ },
+ "model": {
+  "channels": [
+   {
+    "name": "mTOR",
+    "hz": 528.0,
+    "w": 1.0,
+    "R_phi": 0.994
+   },
+   {
+    "name": "myogenic",
+    "hz": 854.32,
+    "w": 1.25,
+    "R_phi": 0.994
+   },
+   {
+    "name": "antibrake_MSTN",
+    "hz": 854.32,
+    "w": 1.5,
+    "R_phi": 0.994
+   },
+   {
+    "name": "atrophy_off",
+    "hz": 854.32,
+    "w": 0.75,
+    "R_phi": 0.994
+   },
+   {
+    "name": "GH_IGF1",
+    "hz": 1382.32,
+    "w": 0.8,
+    "R_phi": 0.994
+   },
+   {
+    "name": "androgen",
+    "hz": 854.32,
+    "w": 0.8,
+    "R_phi": 0.994
+   },
+   {
+    "name": "ppar_endurance",
+    "hz": 854.32,
+    "w": 0.5,
+    "R_phi": 0.994
+   }
+  ],
+  "M_protocol_16wk": 0.2456,
+  "M_nofield_16wk": 0.0025,
+  "amplification_pct_vs_nofield": 9874.5,
+  "tier": "SIMULATED \u2014 model bookkeeping, uncapped; the % claim is gated by the living run (hypertrophy measurement + biopsy MPS)"
+ },
+ "tier_stamps": "R1/R2 = MEASURED on public transcriptomes; model = SIMULATED"
+}

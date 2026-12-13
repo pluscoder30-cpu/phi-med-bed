@@ -1,0 +1,500 @@
+{
+  "id": "prove_task5",
+  "title": "Task 5 (PT5) proving test — the drive + rung law",
+  "registered_falsifiers": {
+    "s8_caps_guard": {
+      "stdout": "[s8] PASS  (8/8 assertions)  caps_guard: q-guard + exposure cap + D-cap + duty compiler",
+      "stderr": "",
+      "returncode": 0
+    },
+    "f3_biocouple_echo": {
+      "pass": true,
+      "n_pass": 10,
+      "n_assertions": 10
+    },
+    "a7": {
+      "pass": true,
+      "n_pass": 6,
+      "n_assertions": 6
+    },
+    "a5": {
+      "pass": true,
+      "n_pass": 8,
+      "n_assertions": 8
+    },
+    "a19": {
+      "pass": true,
+      "n_pass": 3,
+      "n_assertions": 3
+    }
+  },
+  "named_step": {
+    "rung_hz": 2236.643892119889,
+    "target_hz": 2236.643892119889,
+    "band": "comb",
+    "ladder_hz": [
+      528.0,
+      854.3219460599445,
+      1382.3219460599446,
+      2236.643892119889,
+      3618.965838179834,
+      5855.609730299723,
+      9474.575568479559,
+      15330.18529877928,
+      24804.76086725884,
+      40134.94616603813
+    ],
+    "tolerance_hz": 111.83219460599446,
+    "fano_fraction": 0.05,
+    "dev_hz": 0.0,
+    "beat_s": 0.6180339887498949,
+    "step": "nearest_ladder(7.83*phi^n or 528*phi^k, tolerance=Fano-BW(gen))"
+  },
+  "compiler_cases": [
+    {
+      "case": "serve",
+      "verdict": "SERVE",
+      "failing_gate": null,
+      "expected": "SERVE",
+      "expected_gate": null,
+      "pass": true
+    },
+    {
+      "case": "q_equal_phi_inv",
+      "verdict": "REFUSE",
+      "failing_gate": "q_guard",
+      "expected": "REFUSE",
+      "expected_gate": "q_guard",
+      "pass": true
+    },
+    {
+      "case": "q_above",
+      "verdict": "REFUSE",
+      "failing_gate": "q_guard",
+      "expected": "REFUSE",
+      "expected_gate": "q_guard",
+      "pass": true
+    },
+    {
+      "case": "cap_default",
+      "verdict": "REFUSE",
+      "failing_gate": "cap",
+      "expected": "REFUSE",
+      "expected_gate": "cap",
+      "pass": true
+    },
+    {
+      "case": "cap_supervised_ok",
+      "verdict": "SERVE",
+      "failing_gate": null,
+      "expected": "SERVE",
+      "expected_gate": null,
+      "pass": true
+    },
+    {
+      "case": "d_cap",
+      "verdict": "REFUSE",
+      "failing_gate": "D_cap",
+      "expected": "REFUSE",
+      "expected_gate": "D_cap",
+      "pass": true
+    },
+    {
+      "case": "duty",
+      "verdict": "REFUSE",
+      "failing_gate": "duty",
+      "expected": "REFUSE",
+      "expected_gate": "duty",
+      "pass": true
+    }
+  ],
+  "exposure_cap_summary": {
+    "default": 190.0,
+    "supervised": 250.0,
+    "ripple_50hz": 100.0
+  },
+  "f3_model": {
+    "model": "saturating: C_echo = C_sent + gamma*(C_target - C_sent)",
+    "C_target": 0.95,
+    "n_cycles": 100,
+    "max_abs_dev": 0.00391719893275122,
+    "max_rel_dev": 0.006338161013886179,
+    "c_range": [
+      0.6219511876826461,
+      0.8487072001866294
+    ],
+    "multiplicative_final": 1.9974681677979587,
+    "additive_max_rel_dev": 0.019092801067248866
+  },
+  "assertions": [
+    {
+      "name": "S8_caps_guard_registered_falsifier_8/8",
+      "expected": "8/8 PASS",
+      "actual": "[s8] PASS  (8/8 assertions)  caps_guard: q-guard + exposure cap + D-cap + duty compiler",
+      "pass": true,
+      "detail": "[s8] PASS  (8/8 assertions)  caps_guard: q-guard + exposure cap + D-cap + duty compiler"
+    },
+    {
+      "name": "F3_biocouple_echo_registered_falsifier_10/10",
+      "expected": "10/10 PASS",
+      "actual": "10/10",
+      "pass": true,
+      "detail": "the battery's bounded saturating F3 (10 assertions)"
+    },
+    {
+      "name": "A7_q_guard_corporate_row",
+      "expected": "PASS",
+      "actual": "6/6",
+      "pass": true,
+      "detail": "q < phi^-1 on every burst"
+    },
+    {
+      "name": "A5_exposure_corporate_row",
+      "expected": "PASS",
+      "actual": "8/8",
+      "pass": true,
+      "detail": "190/250 = 76 %; the playback-gain envelope"
+    },
+    {
+      "name": "A19_ripple_corporate_row",
+      "expected": "PASS",
+      "actual": "3/3",
+      "pass": true,
+      "detail": "the playback chain's 50 Hz emission"
+    },
+    {
+      "name": "PT5_named_step_nearest_ladder_exact_comb_rung",
+      "expected": {
+        "rung_hz": 2236.643892119889,
+        "dev_hz": 0.0,
+        "tolerance_hz": 111.83219460599446
+      },
+      "actual": {
+        "rung_hz": 2236.643892119889,
+        "dev_hz": 0.0,
+        "tolerance_hz": 111.83219460599446
+      },
+      "pass": true,
+      "detail": "rung = nearest_ladder(528*phi^k, tolerance=Fano-BW(gen))"
+    },
+    {
+      "name": "PT5_named_step_no_rung_outside_tolerance",
+      "expected": null,
+      "actual": null,
+      "pass": true,
+      "detail": "target 2460.308 Hz is 10 % off the rung (dev 223.664 Hz > tolerance 111.832 Hz); no rung is invented"
+    },
+    {
+      "name": "PT5_fano_bw_tolerance_is_a_parameter",
+      "expected": {
+        "default_5pct": 111.83219460599446,
+        "explicit_10pct": 223.66438921198892
+      },
+      "actual": {
+        "default_5pct": 111.83219460599446,
+        "explicit_10pct": 223.66438921198892
+      },
+      "pass": true,
+      "detail": "the default fraction is 0.05 of the gene target (RESEARCH O1)"
+    },
+    {
+      "name": "PT5_gene_pairs_are_the_528_shift_law",
+      "expected": [
+        [
+          528.0,
+          594.0
+        ],
+        [
+          528.0,
+          702.0
+        ],
+        [
+          528.0,
+          888.0
+        ],
+        [
+          528.0,
+          943.0
+        ],
+        [
+          528.0,
+          1056.0
+        ]
+      ],
+      "actual": [
+        [
+          528.0,
+          594.0
+        ],
+        [
+          528.0,
+          702.0
+        ],
+        [
+          528.0,
+          888.0
+        ],
+        [
+          528.0,
+          943.0
+        ],
+        [
+          528.0,
+          1056.0
+        ]
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "gene": 66,
+          "pair": [
+            528.0,
+            594.0
+          ],
+          "beat_hz": 66.0,
+          "pass": true
+        },
+        {
+          "gene": 174,
+          "pair": [
+            528.0,
+            702.0
+          ],
+          "beat_hz": 174.0,
+          "pass": true
+        },
+        {
+          "gene": 360,
+          "pair": [
+            528.0,
+            888.0
+          ],
+          "beat_hz": 360.0,
+          "pass": true
+        },
+        {
+          "gene": 415,
+          "pair": [
+            528.0,
+            943.0
+          ],
+          "beat_hz": 415.0,
+          "pass": true
+        },
+        {
+          "gene": 528,
+          "pair": [
+            528.0,
+            1056.0
+          ],
+          "beat_hz": 528.0,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "PT5_schumann_pair_is_carrier_plus_rung",
+      "expected": [
+        7.83,
+        20.499206131911677
+      ],
+      "actual": [
+        7.83,
+        20.499206131911677
+      ],
+      "pass": true,
+      "detail": "pair = (c, c + rung) for a Schumann-band envelope"
+    },
+    {
+      "name": "PT5_compiler_gate_orderCases",
+      "expected": 7,
+      "actual": 7,
+      "pass": true,
+      "detail": [
+        {
+          "case": "serve",
+          "verdict": "SERVE",
+          "failing_gate": null,
+          "expected": "SERVE",
+          "expected_gate": null,
+          "pass": true
+        },
+        {
+          "case": "q_equal_phi_inv",
+          "verdict": "REFUSE",
+          "failing_gate": "q_guard",
+          "expected": "REFUSE",
+          "expected_gate": "q_guard",
+          "pass": true
+        },
+        {
+          "case": "q_above",
+          "verdict": "REFUSE",
+          "failing_gate": "q_guard",
+          "expected": "REFUSE",
+          "expected_gate": "q_guard",
+          "pass": true
+        },
+        {
+          "case": "cap_default",
+          "verdict": "REFUSE",
+          "failing_gate": "cap",
+          "expected": "REFUSE",
+          "expected_gate": "cap",
+          "pass": true
+        },
+        {
+          "case": "cap_supervised_ok",
+          "verdict": "SERVE",
+          "failing_gate": null,
+          "expected": "SERVE",
+          "expected_gate": null,
+          "pass": true
+        },
+        {
+          "case": "d_cap",
+          "verdict": "REFUSE",
+          "failing_gate": "D_cap",
+          "expected": "REFUSE",
+          "expected_gate": "D_cap",
+          "pass": true
+        },
+        {
+          "case": "duty",
+          "verdict": "REFUSE",
+          "failing_gate": "duty",
+          "expected": "REFUSE",
+          "expected_gate": "duty",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "PT5_compiler_gate_order_pinned",
+      "expected": [
+        "q_guard",
+        "cap",
+        "D_cap",
+        "duty",
+        "serve"
+      ],
+      "actual": [
+        "q_guard",
+        "cap",
+        "D_cap",
+        "duty",
+        "serve"
+      ],
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PT5_compiler_first_failing_gate_is_q_guard",
+      "expected": "q_guard",
+      "actual": "q_guard",
+      "pass": true,
+      "detail": "q-guard -> cap -> D-cap -> duty -> serve (04:152-161)"
+    },
+    {
+      "name": "PT5_every_burst_prechecked_q_lt_phi_inv",
+      "expected": 0.6180339887498949,
+      "actual": 0.5,
+      "pass": true,
+      "detail": "every served burst has q < phi^-1 (Law 242)"
+    },
+    {
+      "name": "PT5_compile_drive_table_serves_and_refuses",
+      "expected": {
+        "n_served": 1,
+        "n_refused": 1
+      },
+      "actual": {
+        "n_served": 1,
+        "n_refused": 1
+      },
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PT5_exposure_cap_table_190_250",
+      "expected": {
+        "default": 190.0,
+        "supervised": 250.0
+      },
+      "actual": {
+        "default": 190.0,
+        "supervised": 250.0
+      },
+      "pass": true,
+      "detail": "the ONE canonical module (MAP.md §6 R11)"
+    },
+    {
+      "name": "PT5_exposure_cap_50hz_ripple_row",
+      "expected": 100.0,
+      "actual": 100.0,
+      "pass": true,
+      "detail": "IEC 62233 consumer EMF, 100 uT @ 50 Hz @ 30 cm (02:37)"
+    },
+    {
+      "name": "PT5_exposure_cap_ratio_190_250_is_76pct",
+      "expected": 76.0,
+      "actual": 76.0,
+      "pass": true,
+      "detail": "the corrected arithmetic (PLAN.md:177)"
+    },
+    {
+      "name": "PT5_F3_saturating_both_bounds_per_cycle_100",
+      "expected": [],
+      "actual": [],
+      "pass": true,
+      "detail": "max() abs dev 0.003917199, max() rel dev 0.006338161, C range (0.621951188, 0.848707200]"
+    },
+    {
+      "name": "PT5_F3_multiplicative_refused_unbounded",
+      "expected": "> 1.0",
+      "actual": 1.9974681677979587,
+      "pass": true,
+      "detail": "the unbounded model is refused (C > 1 after ~43 cycles)"
+    },
+    {
+      "name": "PT5_F3_additive_refused_relative_bound",
+      "expected": "<= 0.0118",
+      "actual": 0.019092801067248866,
+      "pass": true,
+      "detail": "the additive model violates the relative bound (gamma/C_sent > gamma when C_sent < 1)"
+    },
+    {
+      "name": "PT5_chapter_map_validates_against_the_manifest",
+      "expected": [],
+      "actual": [],
+      "pass": true,
+      "detail": "5 chapters parsed from PHI_ONE_MANIFEST.json"
+    },
+    {
+      "name": "PT5_play_scheduler_places_rows_in_ch3",
+      "expected": true,
+      "actual": {
+        "n_placed": 1,
+        "n_unplaced": 0
+      },
+      "pass": true,
+      "detail": "ch3 = 9.6214-19.2429 min carries the micro-band bursts + silence windows"
+    },
+    {
+      "name": "PT5_999_gated_beat_sample",
+      "expected": {
+        "beat_hz": 66.0,
+        "n_samples": 9600
+      },
+      "actual": {
+        "beat_hz": 66.0,
+        "n_samples": 9600
+      },
+      "pass": true,
+      "detail": "the pair summed, 100 ms burst, |f1-f2| = the rung"
+    }
+  ],
+  "n_assertions": 24,
+  "n_pass": 24,
+  "pass": true
+}

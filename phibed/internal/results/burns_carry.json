@@ -1,0 +1,25 @@
+{
+  "schema": "phibed/internal-carry-v1",
+  "lane": "burns",
+  "person_id": "PHIBED-BURNS",
+  "mean_coherence": 0.9206681745375178,
+  "healed_digits": [
+    9,
+    9,
+    9
+  ],
+  "rebuilt_digits": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+  ],
+  "rebuild_delta": 0.44666541010762384,
+  "floor": 0.6180339887498949,
+  "law": "Law 195 (life = coherence maintenance) / Law 171 (the floor)"
+}

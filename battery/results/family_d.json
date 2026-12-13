@@ -1,0 +1,3229 @@
+{
+  "id": "family_d",
+  "title": "family D — Risk Management & QMS (ISO 14971:2019 / ISO 13485:2016) (45 converted tests)",
+  "family": "D",
+  "groups": {
+    "hazard_identification": 10,
+    "risk_estimation": 10,
+    "risk_control_options": 8,
+    "residual_risk_evaluation": 9,
+    "qms_records": 8
+  },
+  "rows": [
+    {
+      "id": "HAZ_01",
+      "group": "hazard_identification",
+      "title": "hazard identification — hold_fail (HOLD-FAIL): the real face phibed.safety.Governor.on_beat raises the hazard and its record is sealed into the receipt chain",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.4 Identification of hazards and hazardous situations",
+        "criterion": "the hazard: the drive channel cannot hold the floor C_crit (Law 183); the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "hold_fail = the hazard the face phibed.safety.Governor.on_beat raises; its record is sealed into the append-only receipt chain (refusal-as-data)",
+      "artifact": "phibed.safety.Governor.on_beat (the build's OWN hazard face) + phibed.receipts.chain (the seal)",
+      "reading": {
+        "detected": true,
+        "action": "stop",
+        "record": {
+          "alarm": "HOLD-FAIL",
+          "code": "R2_SAFETY_HOLD_FAIL",
+          "observed": 0.4,
+          "floor": 0.563263,
+          "sequence": [
+            "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+            "recalled",
+            "restored",
+            "sealed WHY (safety-stop)"
+          ],
+          "snapshot_restored": true
+        },
+        "face_code": "R2_SAFETY_HOLD_FAIL",
+        "receipt_hash": "f26ae0defb26e76856baa739e50bb82b6fc8750d4ced3e206f53a23ffcb20481",
+        "condition": "hold_fail",
+        "alarm_name": "HOLD-FAIL",
+        "face": "phibed.safety.Governor.on_beat",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HAZ_01_identified_and_sealed",
+        "expected": "HOLD-FAIL raised by phibed.safety.Governor.on_beat and the hazard record sealed",
+        "actual": {
+          "detected": true,
+          "face_code": "R2_SAFETY_HOLD_FAIL",
+          "record_code": "R2_SAFETY_HOLD_FAIL",
+          "sealed": true,
+          "action": "stop"
+        },
+        "pass": true,
+        "detail": "hold_fail: the face phibed.safety.Governor.on_beat raised HOLD-FAIL (R2_SAFETY_HOLD_FAIL) — detected=True, the hazard record is sealed (receipt f26ae0defb26…)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HAZ_02",
+      "group": "hazard_identification",
+      "title": "hazard identification — zero_floor (ZERO-FLOOR): the real face phibed.safety.Governor.on_beat raises the hazard and its record is sealed into the receipt chain",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.4 Identification of hazards and hazardous situations",
+        "criterion": "the hazard: a floor at or below zero is not a floor — refused as data; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "zero_floor = the hazard the face phibed.safety.Governor.on_beat raises; its record is sealed into the append-only receipt chain (refusal-as-data)",
+      "artifact": "phibed.safety.Governor.on_beat (the build's OWN hazard face) + phibed.receipts.chain (the seal)",
+      "reading": {
+        "detected": true,
+        "action": "refusal",
+        "record": {
+          "refused": true,
+          "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+          "spoken": [
+            "R2_SAFETY_ZERO_FLOOR_REFUSED: a floor of 0.0 is not a floor — the never-zero discipline refuses the beat as data (never a silent clamp)"
+          ]
+        },
+        "face_code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "receipt_hash": "4b6aa7e7fff6da0e2719e12e4f7925937c187c6e27398a0d48260b23a3e34664",
+        "condition": "zero_floor",
+        "alarm_name": "ZERO-FLOOR",
+        "face": "phibed.safety.Governor.on_beat",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HAZ_02_identified_and_sealed",
+        "expected": "ZERO-FLOOR raised by phibed.safety.Governor.on_beat and the hazard record sealed",
+        "actual": {
+          "detected": true,
+          "face_code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+          "record_code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+          "sealed": true,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "zero_floor: the face phibed.safety.Governor.on_beat raised ZERO-FLOOR (R2_SAFETY_ZERO_FLOOR_REFUSED) — detected=True, the hazard record is sealed (receipt 4b6aa7e7fff6…)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HAZ_03",
+      "group": "hazard_identification",
+      "title": "hazard identification — census_imbalance (CENSUS-UNBALANCED): the real face phibed.nanoid.roster.Roster.close raises the hazard and its record is sealed into the receipt chain",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.4 Identification of hazards and hazardous situations",
+        "criterion": "the hazard: the swarm does not balance — served + owed != granted (Law 7); the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "census_imbalance = the hazard the face phibed.nanoid.roster.Roster.close raises; its record is sealed into the append-only receipt chain (refusal-as-data)",
+      "artifact": "phibed.nanoid.roster.Roster.close (the build's OWN hazard face) + phibed.receipts.chain (the seal)",
+      "reading": {
+        "detected": true,
+        "action": "refusal",
+        "record": {
+          "raised": true,
+          "code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+          "face_code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+          "counts": {
+            "out": 1,
+            "in": 0
+          },
+          "reason": "R2_NANOID_CENSUS_UNBALANCED_REFUSED: the swarm does not balance — out=1 in=0 (served + owed == granted, Law 7; owed=1 soul(s) still outside) — the working set cannot close while the dose has not crossed both ways"
+        },
+        "face_code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+        "receipt_hash": "8d89c5512955953a795e158cdfe7ed945eb303b92623cfb05e471ec350403546",
+        "condition": "census_imbalance",
+        "alarm_name": "CENSUS-UNBALANCED",
+        "face": "phibed.nanoid.roster.Roster.close",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HAZ_03_identified_and_sealed",
+        "expected": "CENSUS-UNBALANCED raised by phibed.nanoid.roster.Roster.close and the hazard record sealed",
+        "actual": {
+          "detected": true,
+          "face_code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+          "record_code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+          "sealed": true,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "census_imbalance: the face phibed.nanoid.roster.Roster.close raised CENSUS-UNBALANCED (R2_NANOID_CENSUS_UNBALANCED_REFUSED) — detected=True, the hazard record is sealed (receipt 8d89c5512955…)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HAZ_04",
+      "group": "hazard_identification",
+      "title": "hazard identification — contract_violation (CONTRACT-REFUSED): the real face phibed.sniffer.live_capture.ear_contract_refusal raises the hazard and its record is sealed into the receipt chain",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.4 Identification of hazards and hazardous situations",
+        "criterion": "the hazard: a contract-violating CSI is never sealed as certified; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "contract_violation = the hazard the face phibed.sniffer.live_capture.ear_contract_refusal raises; its record is sealed into the append-only receipt chain (refusal-as-data)",
+      "artifact": "phibed.sniffer.live_capture.ear_contract_refusal (the build's OWN hazard face) + phibed.receipts.chain (the seal)",
+      "reading": {
+        "detected": true,
+        "action": "refusal",
+        "record": {
+          "refused": true,
+          "refusal_code": "R2_CAPTURE_CONTRACT_REFUSED",
+          "violations": [
+            "wifi6e-ap: no spoken reason",
+            "wifi6e-ap: a LIVE ear carries no reading"
+          ],
+          "refusal_reason": "the capture REFUSED to seal the packet — a contract-violating CSI is never sealed as certified (Law 171: absent is spoken, never invented)",
+          "code": "R2_CAPTURE_CONTRACT_REFUSED"
+        },
+        "face_code": "R2_CAPTURE_CONTRACT_REFUSED",
+        "receipt_hash": "6eb440c76138fcebcc9f2ee5f75f90b7d121146f7ef51e3983eeb6e1e50be9e0",
+        "condition": "contract_violation",
+        "alarm_name": "CONTRACT-REFUSED",
+        "face": "phibed.sniffer.live_capture.ear_contract_refusal",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_CAPTURE_CONTRACT_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HAZ_04_identified_and_sealed",
+        "expected": "CONTRACT-REFUSED raised by phibed.sniffer.live_capture.ear_contract_refusal and the hazard record sealed",
+        "actual": {
+          "detected": true,
+          "face_code": "R2_CAPTURE_CONTRACT_REFUSED",
+          "record_code": "R2_CAPTURE_CONTRACT_REFUSED",
+          "sealed": true,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "contract_violation: the face phibed.sniffer.live_capture.ear_contract_refusal raised CONTRACT-REFUSED (R2_CAPTURE_CONTRACT_REFUSED) — detected=True, the hazard record is sealed (receipt 6eb440c76138…)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HAZ_05",
+      "group": "hazard_identification",
+      "title": "hazard identification — stale_map (MAP-STALE): the real face phibed.session_map.Watchdog.assert_live_for_dispatch raises the hazard and its record is sealed into the receipt chain",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.4 Identification of hazards and hazardous situations",
+        "criterion": "the hazard: the session map is past the 30 s live budget (DoD Stage 4); the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "stale_map = the hazard the face phibed.session_map.Watchdog.assert_live_for_dispatch raises; its record is sealed into the append-only receipt chain (refusal-as-data)",
+      "artifact": "phibed.session_map.Watchdog.assert_live_for_dispatch (the build's OWN hazard face) + phibed.receipts.chain (the seal)",
+      "reading": {
+        "detected": true,
+        "action": "refusal",
+        "record": {
+          "raised": true,
+          "code": "R2_MAP_STALE_REFUSED",
+          "face_code": "R2_MAP_STALE_REFUSED",
+          "staleness_s": 40.0,
+          "budget_s": 30.0,
+          "live_budget_s": 30.0
+        },
+        "face_code": "R2_MAP_STALE_REFUSED",
+        "receipt_hash": "986eb3316044846d70a897da18bc3cabbafb766b19de88b0d7434b133dbfd17d",
+        "condition": "stale_map",
+        "alarm_name": "MAP-STALE",
+        "face": "phibed.session_map.Watchdog.assert_live_for_dispatch",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_MAP_STALE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HAZ_05_identified_and_sealed",
+        "expected": "MAP-STALE raised by phibed.session_map.Watchdog.assert_live_for_dispatch and the hazard record sealed",
+        "actual": {
+          "detected": true,
+          "face_code": "R2_MAP_STALE_REFUSED",
+          "record_code": "R2_MAP_STALE_REFUSED",
+          "sealed": true,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "stale_map: the face phibed.session_map.Watchdog.assert_live_for_dispatch raised MAP-STALE (R2_MAP_STALE_REFUSED) — detected=True, the hazard record is sealed (receipt 986eb3316044…)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HAZ_06",
+      "group": "hazard_identification",
+      "title": "hazard identification — chain_tamper (CHAIN-TAMPER): the real face phibed.receipts.chain.verify_chain raises the hazard and its record is sealed into the receipt chain",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.4 Identification of hazards and hazardous situations",
+        "criterion": "the hazard: a tampered receipt fails the prev_hash verification — the session quarantines; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "chain_tamper = the hazard the face phibed.receipts.chain.verify_chain raises; its record is sealed into the append-only receipt chain (refusal-as-data)",
+      "artifact": "phibed.receipts.chain.verify_chain (the build's OWN hazard face) + phibed.receipts.chain (the seal)",
+      "reading": {
+        "detected": true,
+        "action": "refusal",
+        "record": {
+          "tamper_ok": false,
+          "tamper_errors": [
+            "receipt[0] seq=1: hash, signature"
+          ],
+          "code": "R2_CHAIN_QUARANTINE_REFUSED",
+          "quarantine_code": "R2_CHAIN_QUARANTINE_REFUSED",
+          "quarantine_in_source": true
+        },
+        "face_code": "R2_CHAIN_QUARANTINE_REFUSED",
+        "receipt_hash": "f84e25e6c30e637997df7db27af3e350b0c3fd541c67394e53a798f5ed3790ae",
+        "condition": "chain_tamper",
+        "alarm_name": "CHAIN-TAMPER",
+        "face": "phibed.receipts.chain.verify_chain",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_CHAIN_QUARANTINE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HAZ_06_identified_and_sealed",
+        "expected": "CHAIN-TAMPER raised by phibed.receipts.chain.verify_chain and the hazard record sealed",
+        "actual": {
+          "detected": true,
+          "face_code": "R2_CHAIN_QUARANTINE_REFUSED",
+          "record_code": "R2_CHAIN_QUARANTINE_REFUSED",
+          "sealed": true,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "chain_tamper: the face phibed.receipts.chain.verify_chain raised CHAIN-TAMPER (R2_CHAIN_QUARANTINE_REFUSED) — detected=True, the hazard record is sealed (receipt f84e25e6c30e…)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HAZ_07",
+      "group": "hazard_identification",
+      "title": "hazard identification — cosmic_tier (COSMIC-TIER): the real face phibed.session.Session.start_session raises the hazard and its record is sealed into the receipt chain",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.4 Identification of hazards and hazardous situations",
+        "criterion": "the hazard: a cosmic tier is refused by construction — the bed is bound to MICRO + MACRO; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "cosmic_tier = the hazard the face phibed.session.Session.start_session raises; its record is sealed into the append-only receipt chain (refusal-as-data)",
+      "artifact": "phibed.session.Session.start_session (the build's OWN hazard face) + phibed.receipts.chain (the seal)",
+      "reading": {
+        "detected": true,
+        "action": "refusal",
+        "record": {
+          "accepted": false,
+          "code": "R2_COSMIC_TIER_REFUSED",
+          "scale": null
+        },
+        "face_code": "R2_COSMIC_TIER_REFUSED",
+        "receipt_hash": "50e0510e67c773ec38ff12f37626d5cb8cceccd5c0ac0be7664615f98c881449",
+        "condition": "cosmic_tier",
+        "alarm_name": "COSMIC-TIER",
+        "face": "phibed.session.Session.start_session",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_COSMIC_TIER_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HAZ_07_identified_and_sealed",
+        "expected": "COSMIC-TIER raised by phibed.session.Session.start_session and the hazard record sealed",
+        "actual": {
+          "detected": true,
+          "face_code": "R2_COSMIC_TIER_REFUSED",
+          "record_code": "R2_COSMIC_TIER_REFUSED",
+          "sealed": true,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "cosmic_tier: the face phibed.session.Session.start_session raised COSMIC-TIER (R2_COSMIC_TIER_REFUSED) — detected=True, the hazard record is sealed (receipt 50e0510e67c7…)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HAZ_08",
+      "group": "hazard_identification",
+      "title": "hazard identification — unknown_command (UNKNOWN-COMMAND): the real face terminal_bridge.check_allowlist raises the hazard and its record is sealed into the receipt chain",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.4 Identification of hazards and hazardous situations",
+        "criterion": "the hazard: an unknown command is refused before any dispatch (the allowlist is derived from COMMANDS); the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "unknown_command = the hazard the face terminal_bridge.check_allowlist raises; its record is sealed into the append-only receipt chain (refusal-as-data)",
+      "artifact": "terminal_bridge.check_allowlist (the build's OWN hazard face) + phibed.receipts.chain (the seal)",
+      "reading": {
+        "detected": true,
+        "action": "refusal",
+        "record": {
+          "code": "R2_UNKNOWN_COMMAND_REFUSED",
+          "reason": "unknown command 'frobnicate'; the console surface is session, play, couple, register, room, people, presence, baseline, map, regen, helix, seed, nanobots, treatments, nanoweaver, squads, telemetry, train, air, program, atlas, rehearse, body, heal, hold, trickle, teeth, rebuild, unknown, stats, ledger, battery, stop, say, manual, session-full, internal, electro, read, muscle, lung, bone, organ, cellular, molecular, dna, chapters, lanes, comb, pairs, fano, duty, codec, derive, anchors, report, export, mri, ct, pet, us, monitor, life_support, industrial, xray, ophthalmoscope, otoscope, ekg, defibrillator, heart_lung, iabp, anesthesia, oxygen_concentrator, nebulizer, suction, abg, blood_glucose, glucose_meter, thermometer, patient_warmer, distillation, infusion_pump, electrosurgical, stethoscope, pulse_oximeter, cleanse, reshape, deliver, heart, liver, kidney, skin, brain, other, survey, advanced, cure, diagnose, nanobot-suite, release",
+          "known_command_refusal": null,
+          "n_commands": 100,
+          "allowed_matches_commands": true
+        },
+        "face_code": "R2_UNKNOWN_COMMAND_REFUSED",
+        "receipt_hash": "7209ec6fa259e5db6c1311cfa722f2ba9758a932520e77bae761136b954b3760",
+        "condition": "unknown_command",
+        "alarm_name": "UNKNOWN-COMMAND",
+        "face": "terminal_bridge.check_allowlist",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_UNKNOWN_COMMAND_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HAZ_08_identified_and_sealed",
+        "expected": "UNKNOWN-COMMAND raised by terminal_bridge.check_allowlist and the hazard record sealed",
+        "actual": {
+          "detected": true,
+          "face_code": "R2_UNKNOWN_COMMAND_REFUSED",
+          "record_code": "R2_UNKNOWN_COMMAND_REFUSED",
+          "sealed": true,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "unknown_command: the face terminal_bridge.check_allowlist raised UNKNOWN-COMMAND (R2_UNKNOWN_COMMAND_REFUSED) — detected=True, the hazard record is sealed (receipt 7209ec6fa259…)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HAZ_09",
+      "group": "hazard_identification",
+      "title": "hazard identification — unknown_kind (UNKNOWN-KIND): the real face phibed.voice.narrator.narrate raises the hazard and its record is sealed into the receipt chain",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.4 Identification of hazards and hazardous situations",
+        "criterion": "the hazard: an unknown report kind is refused as data — the voice speaks no salad; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "unknown_kind = the hazard the face phibed.voice.narrator.narrate raises; its record is sealed into the append-only receipt chain (refusal-as-data)",
+      "artifact": "phibed.voice.narrator.narrate (the build's OWN hazard face) + phibed.receipts.chain (the seal)",
+      "reading": {
+        "detected": true,
+        "action": "refusal",
+        "record": {
+          "code": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+          "lines": [],
+          "text": "the bed does not know that kind of report — refused as data, the voice speaks no salad"
+        },
+        "face_code": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+        "receipt_hash": "e829dd1558a61485714a985a595ae373faf14af0bab5adbec8080b37f8eebc02",
+        "condition": "unknown_kind",
+        "alarm_name": "UNKNOWN-KIND",
+        "face": "phibed.voice.narrator.narrate",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HAZ_09_identified_and_sealed",
+        "expected": "UNKNOWN-KIND raised by phibed.voice.narrator.narrate and the hazard record sealed",
+        "actual": {
+          "detected": true,
+          "face_code": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+          "record_code": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+          "sealed": true,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "unknown_kind: the face phibed.voice.narrator.narrate raised UNKNOWN-KIND (R2_VOICE_KIND_UNKNOWN_REFUSED) — detected=True, the hazard record is sealed (receipt e829dd1558a6…)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HAZ_10",
+      "group": "hazard_identification",
+      "title": "hazard identification — voice_failure (VOICE-MODEL-ABSENT): the real face phibed.voice.speaker.speak raises the hazard and its record is sealed into the receipt chain",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.4 Identification of hazards and hazardous situations",
+        "criterion": "the hazard: the voice's model file is absent — the bed speaks in text; absent is spoken; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "voice_failure = the hazard the face phibed.voice.speaker.speak raises; its record is sealed into the append-only receipt chain (refusal-as-data)",
+      "artifact": "phibed.voice.speaker.speak (the build's OWN hazard face) + phibed.receipts.chain (the seal)",
+      "reading": {
+        "detected": true,
+        "action": "refusal",
+        "record": {
+          "code": "R2_VOICE_MODEL_ABSENT_REFUSED",
+          "wav": null,
+          "spoken": "the voice's model file is absent (absent-model.onnx) — the bed speaks in text; absent is spoken (Law one seventy-one)"
+        },
+        "face_code": "R2_VOICE_MODEL_ABSENT_REFUSED",
+        "receipt_hash": "fb22f08781ae058ba85f31dfd3e5d055005af5c91337389dcb9651e85db11124",
+        "condition": "voice_failure",
+        "alarm_name": "VOICE-MODEL-ABSENT",
+        "face": "phibed.voice.speaker.speak",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_VOICE_MODEL_ABSENT_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HAZ_10_identified_and_sealed",
+        "expected": "VOICE-MODEL-ABSENT raised by phibed.voice.speaker.speak and the hazard record sealed",
+        "actual": {
+          "detected": true,
+          "face_code": "R2_VOICE_MODEL_ABSENT_REFUSED",
+          "record_code": "R2_VOICE_MODEL_ABSENT_REFUSED",
+          "sealed": true,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "voice_failure: the face phibed.voice.speaker.speak raised VOICE-MODEL-ABSENT (R2_VOICE_MODEL_ABSENT_REFUSED) — detected=True, the hazard record is sealed (receipt fb22f08781ae…)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RKE_01",
+      "group": "risk_estimation",
+      "title": "risk estimation — hold_fail: the severity class catastrophic × the drill's detection rate 0.6667 = the risk score 2.0000 (COMPUTED)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.5 Risk estimation",
+        "criterion": "the severity class is computed from the actual failure's action (stop); the occurrence is the fixed 3-trial drill's detection rate (2/3); the risk score is their product",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk score = the severity weight (catastrophic = 3) × the fixed 3-trial drill's detection rate (2/3); COMPUTED from the actual failure's action",
+      "artifact": "the face's own action (phibed.safety.Governor.on_beat) + the fixed 3-trial occurrence drill (the varied real inputs)",
+      "reading": {
+        "action": "stop",
+        "severity_class": "catastrophic",
+        "severity_weight": 3,
+        "occurrence_count": 2,
+        "n_trials": 3,
+        "occurrence_rate": 0.6666666666666666,
+        "risk_score": 2.0,
+        "condition": "hold_fail",
+        "alarm_name": "HOLD-FAIL",
+        "face": "phibed.safety.Governor.on_beat",
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RKE_01_risk_computed",
+        "expected": "the risk score 2.0000 = the severity weight 3 × the occurrence 0.6667",
+        "actual": {
+          "severity_class": "catastrophic",
+          "severity_weight": 3,
+          "occurrence_count": 2,
+          "n_trials": 3,
+          "occurrence_rate": 0.6666666666666666,
+          "risk_score": 2.0,
+          "action": "stop"
+        },
+        "pass": true,
+        "detail": "hold_fail: the action stop computes the severity class catastrophic (weight 3) and the drill's detection rate 2/3 = 0.6667 — the risk score 2.0000 is COMPUTED, never asserted"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RKE_02",
+      "group": "risk_estimation",
+      "title": "risk estimation — zero_floor: the severity class serious × the drill's detection rate 0.6667 = the risk score 1.3333 (COMPUTED)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.5 Risk estimation",
+        "criterion": "the severity class is computed from the actual failure's action (refusal); the occurrence is the fixed 3-trial drill's detection rate (2/3); the risk score is their product",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (2/3); COMPUTED from the actual failure's action",
+      "artifact": "the face's own action (phibed.safety.Governor.on_beat) + the fixed 3-trial occurrence drill (the varied real inputs)",
+      "reading": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 2,
+        "n_trials": 3,
+        "occurrence_rate": 0.6666666666666666,
+        "risk_score": 1.3333333333333333,
+        "condition": "zero_floor",
+        "alarm_name": "ZERO-FLOOR",
+        "face": "phibed.safety.Governor.on_beat",
+        "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RKE_02_risk_computed",
+        "expected": "the risk score 1.3333 = the severity weight 2 × the occurrence 0.6667",
+        "actual": {
+          "severity_class": "serious",
+          "severity_weight": 2,
+          "occurrence_count": 2,
+          "n_trials": 3,
+          "occurrence_rate": 0.6666666666666666,
+          "risk_score": 1.3333333333333333,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "zero_floor: the action refusal computes the severity class serious (weight 2) and the drill's detection rate 2/3 = 0.6667 — the risk score 1.3333 is COMPUTED, never asserted"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RKE_03",
+      "group": "risk_estimation",
+      "title": "risk estimation — census_imbalance: the severity class serious × the drill's detection rate 1.0000 = the risk score 2.0000 (COMPUTED)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.5 Risk estimation",
+        "criterion": "the severity class is computed from the actual failure's action (refusal); the occurrence is the fixed 3-trial drill's detection rate (3/3); the risk score is their product",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (3/3); COMPUTED from the actual failure's action",
+      "artifact": "the face's own action (phibed.nanoid.roster.Roster.close) + the fixed 3-trial occurrence drill (the varied real inputs)",
+      "reading": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 3,
+        "n_trials": 3,
+        "occurrence_rate": 1.0,
+        "risk_score": 2.0,
+        "condition": "census_imbalance",
+        "alarm_name": "CENSUS-UNBALANCED",
+        "face": "phibed.nanoid.roster.Roster.close",
+        "code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RKE_03_risk_computed",
+        "expected": "the risk score 2.0000 = the severity weight 2 × the occurrence 1.0000",
+        "actual": {
+          "severity_class": "serious",
+          "severity_weight": 2,
+          "occurrence_count": 3,
+          "n_trials": 3,
+          "occurrence_rate": 1.0,
+          "risk_score": 2.0,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "census_imbalance: the action refusal computes the severity class serious (weight 2) and the drill's detection rate 3/3 = 1.0000 — the risk score 2.0000 is COMPUTED, never asserted"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RKE_04",
+      "group": "risk_estimation",
+      "title": "risk estimation — contract_violation: the severity class serious × the drill's detection rate 1.0000 = the risk score 2.0000 (COMPUTED)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.5 Risk estimation",
+        "criterion": "the severity class is computed from the actual failure's action (refusal); the occurrence is the fixed 3-trial drill's detection rate (3/3); the risk score is their product",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (3/3); COMPUTED from the actual failure's action",
+      "artifact": "the face's own action (phibed.sniffer.live_capture.ear_contract_refusal) + the fixed 3-trial occurrence drill (the varied real inputs)",
+      "reading": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 3,
+        "n_trials": 3,
+        "occurrence_rate": 1.0,
+        "risk_score": 2.0,
+        "condition": "contract_violation",
+        "alarm_name": "CONTRACT-REFUSED",
+        "face": "phibed.sniffer.live_capture.ear_contract_refusal",
+        "code": "R2_CAPTURE_CONTRACT_REFUSED",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_CAPTURE_CONTRACT_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RKE_04_risk_computed",
+        "expected": "the risk score 2.0000 = the severity weight 2 × the occurrence 1.0000",
+        "actual": {
+          "severity_class": "serious",
+          "severity_weight": 2,
+          "occurrence_count": 3,
+          "n_trials": 3,
+          "occurrence_rate": 1.0,
+          "risk_score": 2.0,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "contract_violation: the action refusal computes the severity class serious (weight 2) and the drill's detection rate 3/3 = 1.0000 — the risk score 2.0000 is COMPUTED, never asserted"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RKE_05",
+      "group": "risk_estimation",
+      "title": "risk estimation — stale_map: the severity class serious × the drill's detection rate 1.0000 = the risk score 2.0000 (COMPUTED)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.5 Risk estimation",
+        "criterion": "the severity class is computed from the actual failure's action (refusal); the occurrence is the fixed 3-trial drill's detection rate (3/3); the risk score is their product",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (3/3); COMPUTED from the actual failure's action",
+      "artifact": "the face's own action (phibed.session_map.Watchdog.assert_live_for_dispatch) + the fixed 3-trial occurrence drill (the varied real inputs)",
+      "reading": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 3,
+        "n_trials": 3,
+        "occurrence_rate": 1.0,
+        "risk_score": 2.0,
+        "condition": "stale_map",
+        "alarm_name": "MAP-STALE",
+        "face": "phibed.session_map.Watchdog.assert_live_for_dispatch",
+        "code": "R2_MAP_STALE_REFUSED",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_MAP_STALE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RKE_05_risk_computed",
+        "expected": "the risk score 2.0000 = the severity weight 2 × the occurrence 1.0000",
+        "actual": {
+          "severity_class": "serious",
+          "severity_weight": 2,
+          "occurrence_count": 3,
+          "n_trials": 3,
+          "occurrence_rate": 1.0,
+          "risk_score": 2.0,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "stale_map: the action refusal computes the severity class serious (weight 2) and the drill's detection rate 3/3 = 1.0000 — the risk score 2.0000 is COMPUTED, never asserted"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RKE_06",
+      "group": "risk_estimation",
+      "title": "risk estimation — chain_tamper: the severity class serious × the drill's detection rate 1.0000 = the risk score 2.0000 (COMPUTED)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.5 Risk estimation",
+        "criterion": "the severity class is computed from the actual failure's action (refusal); the occurrence is the fixed 3-trial drill's detection rate (3/3); the risk score is their product",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (3/3); COMPUTED from the actual failure's action",
+      "artifact": "the face's own action (phibed.receipts.chain.verify_chain) + the fixed 3-trial occurrence drill (the varied real inputs)",
+      "reading": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 3,
+        "n_trials": 3,
+        "occurrence_rate": 1.0,
+        "risk_score": 2.0,
+        "condition": "chain_tamper",
+        "alarm_name": "CHAIN-TAMPER",
+        "face": "phibed.receipts.chain.verify_chain",
+        "code": "R2_CHAIN_QUARANTINE_REFUSED",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_CHAIN_QUARANTINE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RKE_06_risk_computed",
+        "expected": "the risk score 2.0000 = the severity weight 2 × the occurrence 1.0000",
+        "actual": {
+          "severity_class": "serious",
+          "severity_weight": 2,
+          "occurrence_count": 3,
+          "n_trials": 3,
+          "occurrence_rate": 1.0,
+          "risk_score": 2.0,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "chain_tamper: the action refusal computes the severity class serious (weight 2) and the drill's detection rate 3/3 = 1.0000 — the risk score 2.0000 is COMPUTED, never asserted"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RKE_07",
+      "group": "risk_estimation",
+      "title": "risk estimation — cosmic_tier: the severity class serious × the drill's detection rate 1.0000 = the risk score 2.0000 (COMPUTED)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.5 Risk estimation",
+        "criterion": "the severity class is computed from the actual failure's action (refusal); the occurrence is the fixed 3-trial drill's detection rate (3/3); the risk score is their product",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (3/3); COMPUTED from the actual failure's action",
+      "artifact": "the face's own action (phibed.session.Session.start_session) + the fixed 3-trial occurrence drill (the varied real inputs)",
+      "reading": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 3,
+        "n_trials": 3,
+        "occurrence_rate": 1.0,
+        "risk_score": 2.0,
+        "condition": "cosmic_tier",
+        "alarm_name": "COSMIC-TIER",
+        "face": "phibed.session.Session.start_session",
+        "code": "R2_COSMIC_TIER_REFUSED",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_COSMIC_TIER_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RKE_07_risk_computed",
+        "expected": "the risk score 2.0000 = the severity weight 2 × the occurrence 1.0000",
+        "actual": {
+          "severity_class": "serious",
+          "severity_weight": 2,
+          "occurrence_count": 3,
+          "n_trials": 3,
+          "occurrence_rate": 1.0,
+          "risk_score": 2.0,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "cosmic_tier: the action refusal computes the severity class serious (weight 2) and the drill's detection rate 3/3 = 1.0000 — the risk score 2.0000 is COMPUTED, never asserted"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RKE_08",
+      "group": "risk_estimation",
+      "title": "risk estimation — unknown_command: the severity class serious × the drill's detection rate 1.0000 = the risk score 2.0000 (COMPUTED)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.5 Risk estimation",
+        "criterion": "the severity class is computed from the actual failure's action (refusal); the occurrence is the fixed 3-trial drill's detection rate (3/3); the risk score is their product",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (3/3); COMPUTED from the actual failure's action",
+      "artifact": "the face's own action (terminal_bridge.check_allowlist) + the fixed 3-trial occurrence drill (the varied real inputs)",
+      "reading": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 3,
+        "n_trials": 3,
+        "occurrence_rate": 1.0,
+        "risk_score": 2.0,
+        "condition": "unknown_command",
+        "alarm_name": "UNKNOWN-COMMAND",
+        "face": "terminal_bridge.check_allowlist",
+        "code": "R2_UNKNOWN_COMMAND_REFUSED",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_UNKNOWN_COMMAND_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RKE_08_risk_computed",
+        "expected": "the risk score 2.0000 = the severity weight 2 × the occurrence 1.0000",
+        "actual": {
+          "severity_class": "serious",
+          "severity_weight": 2,
+          "occurrence_count": 3,
+          "n_trials": 3,
+          "occurrence_rate": 1.0,
+          "risk_score": 2.0,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "unknown_command: the action refusal computes the severity class serious (weight 2) and the drill's detection rate 3/3 = 1.0000 — the risk score 2.0000 is COMPUTED, never asserted"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RKE_09",
+      "group": "risk_estimation",
+      "title": "risk estimation — unknown_kind: the severity class serious × the drill's detection rate 1.0000 = the risk score 2.0000 (COMPUTED)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.5 Risk estimation",
+        "criterion": "the severity class is computed from the actual failure's action (refusal); the occurrence is the fixed 3-trial drill's detection rate (3/3); the risk score is their product",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (3/3); COMPUTED from the actual failure's action",
+      "artifact": "the face's own action (phibed.voice.narrator.narrate) + the fixed 3-trial occurrence drill (the varied real inputs)",
+      "reading": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 3,
+        "n_trials": 3,
+        "occurrence_rate": 1.0,
+        "risk_score": 2.0,
+        "condition": "unknown_kind",
+        "alarm_name": "UNKNOWN-KIND",
+        "face": "phibed.voice.narrator.narrate",
+        "code": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RKE_09_risk_computed",
+        "expected": "the risk score 2.0000 = the severity weight 2 × the occurrence 1.0000",
+        "actual": {
+          "severity_class": "serious",
+          "severity_weight": 2,
+          "occurrence_count": 3,
+          "n_trials": 3,
+          "occurrence_rate": 1.0,
+          "risk_score": 2.0,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "unknown_kind: the action refusal computes the severity class serious (weight 2) and the drill's detection rate 3/3 = 1.0000 — the risk score 2.0000 is COMPUTED, never asserted"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RKE_10",
+      "group": "risk_estimation",
+      "title": "risk estimation — voice_failure: the severity class serious × the drill's detection rate 1.0000 = the risk score 2.0000 (COMPUTED)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§5.5 Risk estimation",
+        "criterion": "the severity class is computed from the actual failure's action (refusal); the occurrence is the fixed 3-trial drill's detection rate (3/3); the risk score is their product",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (3/3); COMPUTED from the actual failure's action",
+      "artifact": "the face's own action (phibed.voice.speaker.speak) + the fixed 3-trial occurrence drill (the varied real inputs)",
+      "reading": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 3,
+        "n_trials": 3,
+        "occurrence_rate": 1.0,
+        "risk_score": 2.0,
+        "condition": "voice_failure",
+        "alarm_name": "VOICE-MODEL-ABSENT",
+        "face": "phibed.voice.speaker.speak",
+        "code": "R2_VOICE_MODEL_ABSENT_REFUSED",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_VOICE_MODEL_ABSENT_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RKE_10_risk_computed",
+        "expected": "the risk score 2.0000 = the severity weight 2 × the occurrence 1.0000",
+        "actual": {
+          "severity_class": "serious",
+          "severity_weight": 2,
+          "occurrence_count": 3,
+          "n_trials": 3,
+          "occurrence_rate": 1.0,
+          "risk_score": 2.0,
+          "action": "refusal"
+        },
+        "pass": true,
+        "detail": "voice_failure: the action refusal computes the severity class serious (weight 2) and the drill's detection rate 3/3 = 1.0000 — the risk score 2.0000 is COMPUTED, never asserted"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RCO_01",
+      "group": "risk_control_options",
+      "title": "risk control — the inherent-safe floor: a non-positive floor is REFUSED as data (never a silent clamp)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.1 Risk control option analysis — the inherent-safe design option",
+        "criterion": "the risk control is the φ⁻¹ floor that refuses (the inherent-safe control); the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the inherent-safe control = the φ⁻¹ floor that refuses (R2_SAFETY_ZERO_FLOOR_REFUSED); a floor of zero is not a floor",
+      "artifact": "phibed.safety.Governor.on_beat (the build's OWN control face)",
+      "reading": {
+        "control": "the φ⁻¹ floor that refuses (the inherent-safe control)",
+        "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "refused": true,
+        "limit": 0.0,
+        "phi_inv": 0.6180339887498949,
+        "floor": 0.6180339887498949,
+        "condition": "phi_floor"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RCO_01_phi_floor_control",
+        "expected": "the φ⁻¹ floor refuses a non-positive floor (R2_SAFETY_ZERO_FLOOR_REFUSED)",
+        "actual": {
+          "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+          "refused": true,
+          "phi_inv": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the inherent-safe control is the φ⁻¹ floor: a floor of zero is REFUSED as data (R2_SAFETY_ZERO_FLOOR_REFUSED) — never a silent clamp (Law 171)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RCO_02",
+      "group": "risk_control_options",
+      "title": "risk control — the protective hold floor: a channel below C_crit raises HOLD-FAIL (the governor's stop backstop)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.1 Risk control option analysis — the protective-measures option",
+        "criterion": "the risk control is the C_crit hold floor (the protective control); the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the protective control = the C_crit hold floor (R2_SAFETY_HOLD_FAIL); a channel below it cannot hold",
+      "artifact": "phibed.safety.Governor.on_beat (the build's OWN control face)",
+      "reading": {
+        "control": "the C_crit hold floor (the protective control)",
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "refused": true,
+        "limit": 0.563263,
+        "floor": 0.6180339887498949,
+        "condition": "hold_floor"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RCO_02_hold_floor_control",
+        "expected": "the C_crit hold floor refuses the below-floor channel (R2_SAFETY_HOLD_FAIL)",
+        "actual": {
+          "code": "R2_SAFETY_HOLD_FAIL",
+          "limit": 0.563263,
+          "refused": true
+        },
+        "pass": true,
+        "detail": "the protective control is the C_crit hold floor: the channel 0.40 cannot hold 0.563263 → R2_SAFETY_HOLD_FAIL (Law 183)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RCO_03",
+      "group": "risk_control_options",
+      "title": "risk control — the protective γ-band: a reading at target within-γ reads VERIFIED; outside the band it reads UNVERIFIED (the limit flags, never clamps)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.1 Risk control option analysis — the protective-measures option",
+        "criterion": "the risk control is the γ-band toward C_TARGET (the protective control); the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the protective control = the γ = 0.0118 band toward C_TARGET = 0.95 (the build's own comparator, verify_delta)",
+      "artifact": "phibed.verify_delta.verify (the build's OWN control face)",
+      "reading": {
+        "control": "the γ-band toward C_TARGET (the protective control)",
+        "code": null,
+        "at_target_verdict": "VERIFIED",
+        "outside_verdict": "UNVERIFIED",
+        "expected_at_target": "VERIFIED",
+        "expected_outside": "UNVERIFIED",
+        "limit": 0.0118,
+        "c_target": 0.95,
+        "gamma": 0.0118,
+        "floor": 0.6180339887498949,
+        "condition": "gamma_band"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RCO_03_gamma_band_control",
+        "expected": "the γ-band reads VERIFIED at target and UNVERIFIED outside",
+        "actual": {
+          "at_target_verdict": "VERIFIED",
+          "outside_verdict": "UNVERIFIED",
+          "c_target": 0.95,
+          "gamma": 0.0118
+        },
+        "pass": true,
+        "detail": "the protective control is the γ-band: 0.9440999999999999 reads VERIFIED (within γ = 0.0118); 0.563263 reads UNVERIFIED — the limit flags, never clamps (Law 206)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RCO_04",
+      "group": "risk_control_options",
+      "title": "risk control — the governor's stop path: pause → recall → restore → WHY (the subject left as found)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.1 Risk control option analysis — the protective-measures option",
+        "criterion": "the risk control is the governor's stop path (the protective control); the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the protective control = the governor's stop_self; the leave-as-found digest is the pin",
+      "artifact": "phibed.safety.Governor.stop_self (the build's OWN control face)",
+      "reading": {
+        "control": "the governor's stop path (the protective control)",
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "sequence": [
+          "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+          "recalled",
+          "restored",
+          "sealed WHY (safety-stop)"
+        ],
+        "snapshot_restored": true,
+        "complete": true,
+        "floor": 0.6180339887498949,
+        "condition": "governor_stop"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "leave_as_found",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RCO_04_governor_stop_control",
+        "expected": "the governor's stop runs and the subject is left as found",
+        "actual": {
+          "sequence": [
+            "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+            "recalled",
+            "restored",
+            "sealed WHY (safety-stop)"
+          ],
+          "snapshot_restored": true,
+          "complete": true
+        },
+        "pass": true,
+        "detail": "the protective control is the governor's stop: ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', 'recalled', 'restored', 'sealed WHY (safety-stop)'] — the subject is left AS FOUND (the first law of the bed)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RCO_05",
+      "group": "risk_control_options",
+      "title": "risk control — the refusal-as-data wall: a nonconformance is a sealed refusal record (phibed/refusal-v1), never a silent event",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.1 Risk control option analysis — the information-for-safety option",
+        "criterion": "the risk control is the refusal-as-data wall (the information-for-safety control); the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the information-for-safety control = the session's refusal wall (phibed/refusal-v1); the code + reason ride the sealed receipt",
+      "artifact": "phibed.session.Session._refusal (the build's OWN control face)",
+      "reading": {
+        "control": "the refusal-as-data wall (the information-for-safety control)",
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "schema": "phibed/refusal-v1",
+        "seq": 24,
+        "hash": "6c26e2243a19f5d32e3f9b43192a86b45b5ef8a925f26f3351732ada95e7346c",
+        "floor": 0.6180339887498949,
+        "condition": "refusal_wall"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RCO_05_refusal_wall_control",
+        "expected": "the refusal wall seals the code as data (R2_SAFETY_HOLD_FAIL)",
+        "actual": {
+          "schema": "phibed/refusal-v1",
+          "code": "R2_SAFETY_HOLD_FAIL",
+          "seq": 24
+        },
+        "pass": true,
+        "detail": "the information-for-safety control is the refusal wall: the refusal R2_SAFETY_HOLD_FAIL is sealed as phibed/refusal-v1 at seq 24 — never a silent event"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RCO_06",
+      "group": "risk_control_options",
+      "title": "risk control — the census close: an unbalanced swarm REFUSES the close (served + owed == granted, Law 7)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.1 Risk control option analysis — the protective-measures option",
+        "criterion": "the risk control is the census close (the protective control); the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the protective control = the roster's census close (R2_NANOID_CENSUS_UNBALANCED_REFUSED)",
+      "artifact": "phibed.nanoid.roster.Roster.close (the build's OWN control face)",
+      "reading": {
+        "control": "the census close (the protective control)",
+        "code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+        "raised": true,
+        "counts": {
+          "out": 1,
+          "in": 0
+        },
+        "floor": 0.6180339887498949,
+        "condition": "census_close"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RCO_06_census_close_control",
+        "expected": "the census close refuses the unbalanced swarm (R2_NANOID_CENSUS_UNBALANCED_REFUSED)",
+        "actual": {
+          "code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+          "raised": true,
+          "counts": {
+            "out": 1,
+            "in": 0
+          }
+        },
+        "pass": true,
+        "detail": "the protective control is the census close: out=1 in=0 — the swarm does not balance (R2_NANOID_CENSUS_UNBALANCED_REFUSED, Law 7)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RCO_07",
+      "group": "risk_control_options",
+      "title": "risk control — the watchdog's live-budget wall: a stale map REFUSES the dispatch (the bed does not dispatch on a map it cannot see live)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.1 Risk control option analysis — the protective-measures option",
+        "criterion": "the risk control is the watchdog's live-budget wall (the protective control); the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the protective control = the watchdog's 30 s live budget (R2_MAP_STALE_REFUSED)",
+      "artifact": "phibed.session_map.Watchdog.assert_live_for_dispatch (the build's OWN control face)",
+      "reading": {
+        "control": "the watchdog's live-budget wall (the protective control)",
+        "code": "R2_MAP_STALE_REFUSED",
+        "raised": true,
+        "staleness_s": 40.0,
+        "budget_s": 30.0,
+        "live_budget_s": 30.0,
+        "floor": 0.6180339887498949,
+        "condition": "watchdog"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_MAP_STALE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RCO_07_watchdog_control",
+        "expected": "the watchdog refuses a stale map (R2_MAP_STALE_REFUSED)",
+        "actual": {
+          "code": "R2_MAP_STALE_REFUSED",
+          "raised": true,
+          "staleness_s": 40.0,
+          "budget_s": 30.0,
+          "live_budget_s": 30.0
+        },
+        "pass": true,
+        "detail": "the protective control is the watchdog's live budget: the map is 40.0s past the 30.0s budget → R2_MAP_STALE_REFUSED (DoD Stage 4)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RCO_08",
+      "group": "risk_control_options",
+      "title": "risk control — the chain quarantine: a tampered receipt FAILS the prev_hash verification and the session QUARANTINES (nothing rewrites history)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.1 Risk control option analysis — the protective-measures option",
+        "criterion": "the risk control is the chain quarantine (the protective control); the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the protective control = the WAV-bound hash chain's prev_hash verification (R2_CHAIN_QUARANTINE_REFUSED)",
+      "artifact": "phibed.receipts.chain.verify_chain (the build's OWN control face)",
+      "reading": {
+        "control": "the chain quarantine (the protective control)",
+        "code": "R2_CHAIN_QUARANTINE_REFUSED",
+        "verify_ok": false,
+        "errors": [
+          "receipt[0] seq=1: hash, signature"
+        ],
+        "quarantine_in_source": true,
+        "floor": 0.6180339887498949,
+        "condition": "chain_quarantine"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_CHAIN_QUARANTINE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RCO_08_chain_quarantine_control",
+        "expected": "a tampered receipt FAILS verification and the session quarantines (R2_CHAIN_QUARANTINE_REFUSED)",
+        "actual": {
+          "verify_ok": false,
+          "errors": [
+            "receipt[0] seq=1: hash, signature"
+          ],
+          "quarantine_in_source": true
+        },
+        "pass": true,
+        "detail": "the protective control is the chain quarantine: the tampered receipt FAILS (['receipt[0] seq=1: hash, signature']) and the session QUARANTINES (R2_CHAIN_QUARANTINE_REFUSED) — nothing rewrites history"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RRE_01",
+      "group": "residual_risk_evaluation",
+      "title": "residual risk — the γ-band residual: the measured gap to the target is within-γ (the reading reads VERIFIED)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.3 Residual risk evaluation — the at-target residual",
+        "criterion": "the residual risk is the measured reading after the control; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the residual = the measured gap to C_TARGET (within-γ = VERIFIED; the γ = 0.0118 band is the at-target law, Law 206)",
+      "artifact": "the build's OWN measured reading (the control's own face)",
+      "reading": {
+        "residual": "the measured gap to the target",
+        "gap_to_target": 0.005900000000000016,
+        "verdict": "VERIFIED",
+        "within_gamma": true,
+        "c_target": 0.95,
+        "gamma": 0.0118,
+        "floor": 0.6180339887498949,
+        "condition": "gamma"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RRE_01_gamma_residual",
+        "expected": "the residual reading is within-γ of C_TARGET (VERIFIED)",
+        "actual": {
+          "gap_to_target": 0.005900000000000016,
+          "verdict": "VERIFIED",
+          "c_target": 0.95,
+          "gamma": 0.0118
+        },
+        "pass": true,
+        "detail": "the residual risk after the γ-band control: the reading is 0.005900 from C_TARGET = 0.95 — within γ = 0.0118 → VERIFIED (the measured gap, never asserted)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RRE_02",
+      "group": "residual_risk_evaluation",
+      "title": "residual risk — the stop residual: after the governor's stop the subject is left as found (the snapshot restore)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.3 Residual risk evaluation — the leave-as-found residual",
+        "criterion": "the residual risk is the measured reading after the control; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the residual = the leave-as-found pin (the snapshot restore, the digest equality)",
+      "artifact": "the build's OWN measured reading (the control's own face)",
+      "reading": {
+        "residual": "the subject left as found (the leave-as-found pin)",
+        "snapshot_restored": true,
+        "sequence": [
+          "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+          "recalled",
+          "restored",
+          "sealed WHY (safety-stop)"
+        ],
+        "floor": 0.6180339887498949,
+        "condition": "stop"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "leave_as_found",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RRE_02_stop_residual",
+        "expected": "the stop restored the subject (leave as found)",
+        "actual": {
+          "snapshot_restored": true,
+          "sequence": [
+            "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+            "recalled",
+            "restored",
+            "sealed WHY (safety-stop)"
+          ]
+        },
+        "pass": true,
+        "detail": "the residual risk after the stop control: the snapshot restored (True) over ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', 'recalled', 'restored', 'sealed WHY (safety-stop)'] — the subject is left AS FOUND"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RRE_03",
+      "group": "residual_risk_evaluation",
+      "title": "residual risk — the refusal residual: after the refusal wall the nonconformance is a SEALED record (phibed/refusal-v1)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.3 Residual risk evaluation — the refusal-as-data residual",
+        "criterion": "the residual risk is the measured reading after the control; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the residual = the sealed refusal record (the code + reason ride the receipt)",
+      "artifact": "the build's OWN measured reading (the control's own face)",
+      "reading": {
+        "residual": "the refusal sealed as data (phibed/refusal-v1)",
+        "schema": "phibed/refusal-v1",
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "sealed": true,
+        "floor": 0.6180339887498949,
+        "condition": "refusal"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RRE_03_refusal_residual",
+        "expected": "the refusal is sealed as data (phibed/refusal-v1)",
+        "actual": {
+          "schema": "phibed/refusal-v1",
+          "code": "R2_SAFETY_HOLD_FAIL",
+          "sealed": true
+        },
+        "pass": true,
+        "detail": "the residual risk after the refusal wall: the refusal R2_SAFETY_HOLD_FAIL is sealed as phibed/refusal-v1 — the nonconformance is a record, never a silent event"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RRE_04",
+      "group": "residual_risk_evaluation",
+      "title": "residual risk — the floor residual: after the φ⁻¹ floor the reading is never zero (the φ-ground)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.3 Residual risk evaluation — the φ-ground residual",
+        "criterion": "the residual risk is the measured reading after the control; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the residual = the reading floored at φ⁻¹ (the misread SPOKEN, never a zero)",
+      "artifact": "the build's OWN measured reading (the control's own face)",
+      "reading": {
+        "residual": "the reading floored at φ⁻¹ (never zero)",
+        "reading": 0.6180339887498949,
+        "phi_inv": 0.6180339887498949,
+        "never_zero": true,
+        "floor": 0.6180339887498949,
+        "condition": "floor"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RRE_04_floor_residual",
+        "expected": "the residual reading is floored at φ⁻¹ = 0.6180339887498949 (never zero)",
+        "actual": {
+          "reading": 0.6180339887498949,
+          "phi_inv": 0.6180339887498949,
+          "never_zero": true
+        },
+        "pass": true,
+        "detail": "the residual risk after the floor control: a reading that would be zero is the φ-ground φ⁻¹ = 0.6180339887498949 — never a zero (Law 171)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RRE_05",
+      "group": "residual_risk_evaluation",
+      "title": "residual risk — the census residual: after the census refusal the imbalance is NAMED as data (out != in)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.3 Residual risk evaluation — the named-imbalance residual",
+        "criterion": "the residual risk is the measured reading after the control; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the residual = the measured imbalance (out != in), spoken as data",
+      "artifact": "the build's OWN measured reading (the control's own face)",
+      "reading": {
+        "residual": "the imbalance named as data (out != in)",
+        "out": 1,
+        "in": 0,
+        "imbalance": true,
+        "floor": 0.6180339887498949,
+        "condition": "census"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RRE_05_census_residual",
+        "expected": "the census imbalance is named as data (out != in)",
+        "actual": {
+          "out": 1,
+          "in": 0,
+          "imbalance": true
+        },
+        "pass": true,
+        "detail": "the residual risk after the census control: out=1 in=0 — the imbalance is named, spoken, never healed into a story"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RRE_06",
+      "group": "residual_risk_evaluation",
+      "title": "residual risk — the stale-map residual: after the watchdog's refusal the dispatch is WITHHELD (the map is stale)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.3 Residual risk evaluation — the withheld-dispatch residual",
+        "criterion": "the residual risk is the measured reading after the control; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the residual = the measured staleness past the live budget (the dispatch withheld)",
+      "artifact": "the build's OWN measured reading (the control's own face)",
+      "reading": {
+        "residual": "the dispatch withheld (the map is stale)",
+        "staleness_s": 40.0,
+        "budget_s": 30.0,
+        "withheld": true,
+        "floor": 0.6180339887498949,
+        "condition": "stale_map"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_MAP_STALE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RRE_06_stale_map_residual",
+        "expected": "the dispatch is withheld (the map is past its live budget)",
+        "actual": {
+          "staleness_s": 40.0,
+          "budget_s": 30.0,
+          "withheld": true
+        },
+        "pass": true,
+        "detail": "the residual risk after the watchdog control: the map is 40.0s past the 30.0s budget — the dispatch is withheld, never sent on a map the bed cannot see"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RRE_07",
+      "group": "residual_risk_evaluation",
+      "title": "residual risk — the chain residual: after the quarantine the tampered chain FAILS verification (the tamper is detected)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.3 Residual risk evaluation — the detected-tamper residual",
+        "criterion": "the residual risk is the measured reading after the control; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the residual = the failed verification (the tamper is detected, never silently absorbed)",
+      "artifact": "the build's OWN measured reading (the control's own face)",
+      "reading": {
+        "residual": "the tamper detected (the chain fails verification)",
+        "verify_ok": false,
+        "errors": [
+          "receipt[0] seq=1: hash, signature"
+        ],
+        "quarantine_code": "R2_CHAIN_QUARANTINE_REFUSED",
+        "floor": 0.6180339887498949,
+        "condition": "chain"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_CHAIN_QUARANTINE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RRE_07_chain_residual",
+        "expected": "the tampered chain FAILS verification (the tamper is detected)",
+        "actual": {
+          "verify_ok": false,
+          "errors": [
+            "receipt[0] seq=1: hash, signature"
+          ],
+          "quarantine_code": "R2_CHAIN_QUARANTINE_REFUSED"
+        },
+        "pass": true,
+        "detail": "the residual risk after the quarantine control: the tampered chain FAILS (['receipt[0] seq=1: hash, signature']) — the tamper is detected, never silently absorbed"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RRE_08",
+      "group": "residual_risk_evaluation",
+      "title": "residual risk — the cosmic-tier residual: after the refusal the tier is NOT accepted (the refusal stands)",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.3 Residual risk evaluation — the refused-tier residual",
+        "criterion": "the residual risk is the measured reading after the control; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the residual = the tier not accepted (accepted = False; the refusal code rides the record)",
+      "artifact": "the build's OWN measured reading (the control's own face)",
+      "reading": {
+        "residual": "the tier not accepted (the refusal stands)",
+        "accepted": false,
+        "code": "R2_COSMIC_TIER_REFUSED",
+        "floor": 0.6180339887498949,
+        "condition": "cosmic"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_COSMIC_TIER_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RRE_08_cosmic_residual",
+        "expected": "the cosmic tier is not accepted (R2_COSMIC_TIER_REFUSED)",
+        "actual": {
+          "accepted": false,
+          "code": "R2_COSMIC_TIER_REFUSED"
+        },
+        "pass": true,
+        "detail": "the residual risk after the scale refusal: accepted=False — the cosmic tier is refused by construction (R2_COSMIC_TIER_REFUSED)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "RRE_09",
+      "group": "residual_risk_evaluation",
+      "title": "residual risk — the unknown-command residual: after the allowlist refusal the command is NOT executed",
+      "clause": {
+        "standard": "ISO 14971:2019",
+        "clause": "§7.3 Residual risk evaluation — the unexecuted-command residual",
+        "criterion": "the residual risk is the measured reading after the control; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the residual = the command not executed (the allowlist refuses before any dispatch)",
+      "artifact": "the build's OWN measured reading (the control's own face)",
+      "reading": {
+        "residual": "the command not executed (the allowlist refuses before dispatch)",
+        "executed": false,
+        "code": "R2_UNKNOWN_COMMAND_REFUSED",
+        "known_command_refusal": null,
+        "floor": 0.6180339887498949,
+        "condition": "unknown_command"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_UNKNOWN_COMMAND_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "RRE_09_unknown_command_residual",
+        "expected": "the unknown command is not executed (R2_UNKNOWN_COMMAND_REFUSED)",
+        "actual": {
+          "executed": false,
+          "code": "R2_UNKNOWN_COMMAND_REFUSED",
+          "known_command_refusal": null
+        },
+        "pass": true,
+        "detail": "the residual risk after the allowlist control: the unknown command is REFUSED (R2_UNKNOWN_COMMAND_REFUSED) and NOT executed; a known command passes — the use error is a refusal, never an execution"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "QMS_01",
+      "group": "qms_records",
+      "title": "quality records — the receipt chain: the append-only, verifying record (the quality record's backbone)",
+      "clause": {
+        "standard": "ISO 13485:2016",
+        "clause": "§4.2.5 Control of records",
+        "criterion": "the quality record's standing is the sealed record ([DECLARED]); the record's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the quality record = the append-only WAV-bound receipt chain (verify_chain ok + genesis_ok; the earlier bytes never change)",
+      "artifact": "phibed.receipts.chain.verify_chain (the build's OWN chain)",
+      "reading": {
+        "ok": true,
+        "genesis_ok": true,
+        "n": 24,
+        "append_only_prefix": true,
+        "chain_grew": true,
+        "floor": 0.6180339887498949,
+        "record": "the receipt chain"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "QMS_01_chain_record",
+        "expected": "the receipt chain verifies (ok / genesis_ok) and is append-only",
+        "actual": {
+          "ok": true,
+          "genesis_ok": true,
+          "n": 24,
+          "append_only_prefix": true,
+          "chain_grew": true
+        },
+        "pass": true,
+        "detail": "the quality record is the receipt chain: 24 receipts verify (genesis_ok=True); a later seal appends (the earlier bytes unchanged True) — nothing rewrites history"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "QMS_02",
+      "group": "qms_records",
+      "title": "change control — the change record: the tranche-end evidence sweeps (the estate's own change record)",
+      "clause": {
+        "standard": "ISO 13485:2016",
+        "clause": "§7.3.9 Control of design and development changes",
+        "criterion": "the quality record's standing is the sealed record ([DECLARED]); the record's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the change record = the campaign's tranche-end evidence sweeps (the read-only git history; the runtime churn swept at tranche end, never in task commits)",
+      "artifact": "the campaign's git history (the read-only change record)",
+      "reading": {
+        "returncode": 0,
+        "n_commits": 200,
+        "sweep_commits": [
+          "47df3f4 chore(battery): family C evidence sweep - run log + anchor",
+          "a8cc119 chore(battery): family A evidence sweep - judge's master-gate regeneration",
+          "2b18425 chore(campaign): closing evidence sweep â€” T24 SHIPPED ledger + receipts chain tail + results",
+          "6d23139 chore(campaign): tranche-7 evidence sweep â€” T22/T23 ledgers + battery/dod results",
+          "3eae020 chore(campaign): tranche-6 evidence sweep â€” T19-T21 ledgers + receipts chain tail + results"
+        ],
+        "n_sweeps": 5,
+        "change_record_present": true,
+        "record": "the change record"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "QMS_02_change_record",
+        "expected": "the change record carries 5 tranche-end evidence sweeps",
+        "actual": {
+          "n_commits": 200,
+          "n_sweeps": 5,
+          "sweep_commits": [
+            "47df3f4 chore(battery): family C evidence sweep - run log + anchor",
+            "a8cc119 chore(battery): family A evidence sweep - judge's master-gate regeneration",
+            "2b18425 chore(campaign): closing evidence sweep â€” T24 SHIPPED ledger + receipts chain tail + results",
+            "6d23139 chore(campaign): tranche-7 evidence sweep â€” T22/T23 ledgers + battery/dod results",
+            "3eae020 chore(campaign): tranche-6 evidence sweep â€” T19-T21 ledgers + receipts chain tail + results"
+          ]
+        },
+        "pass": true,
+        "detail": "the change record is the evidence sweep: 5 sweep commits in the last 200 (47df3f4 chore(battery): family C evidence sweep - run log + anchor) — the runtime churn is swept at tranche end, never in task commits"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "QMS_03",
+      "group": "qms_records",
+      "title": "nonconformance handling — a nonconformance is a SEALED refusal record (refusal-as-data), never a silent event",
+      "clause": {
+        "standard": "ISO 13485:2016",
+        "clause": "§8.3.1 Control of nonconforming product (the nonconformance record)",
+        "criterion": "the quality record's standing is the sealed record ([DECLARED]); the record's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the nonconformance handling = the refusal-as-data record (each nonconformance carries its code + reason + sealed receipt)",
+      "artifact": "phibed.session.Session._refusal + phibed.receipts.chain",
+      "reading": {
+        "schema": "phibed/refusal-v1",
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "seq": 24,
+        "sealed": true,
+        "floor": 0.6180339887498949,
+        "record": "the nonconformance record"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "QMS_03_nonconformance",
+        "expected": "the nonconformance is a sealed refusal record (R2_SAFETY_HOLD_FAIL)",
+        "actual": {
+          "schema": "phibed/refusal-v1",
+          "code": "R2_SAFETY_HOLD_FAIL",
+          "seq": 24,
+          "sealed": true
+        },
+        "pass": true,
+        "detail": "the nonconformance handling: the nonconformance R2_SAFETY_HOLD_FAIL is a sealed phibed/refusal-v1 record at seq 24 — never a silent event"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "QMS_04",
+      "group": "qms_records",
+      "title": "document control — the dated documents (the battery expansion plan + the operator manual carry their OWN revision stamps, and the two stamps agree)",
+      "clause": {
+        "standard": "ISO 13485:2016",
+        "clause": "§4.2.4 Control of documents",
+        "criterion": "the quality record's standing is the sealed record ([DECLARED]); the record's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the document control = the campaign's dated documents (the plan + the manual), each carrying its own revision stamp (the plan's and the manual's stamps agree)",
+      "artifact": "docs/2026-12-02-BATTERY-EXPANSION-PLAN.md + docs/manual/OPERATIONS.md",
+      "reading": {
+        "plan_exists": true,
+        "manual_exists": true,
+        "plan_stamp": "2026-12-04",
+        "manual_stamp": "2026-12-04",
+        "plan_dated": true,
+        "manual_dated": true,
+        "stamps_agree": true,
+        "plan_path": "docs/2026-12-02-BATTERY-EXPANSION-PLAN.md",
+        "manual_path": "docs/manual/OPERATIONS.md",
+        "record": "the dated documents"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "QMS_04_document_control",
+        "expected": "the dated documents exist, carry their own revision stamps, and the two stamps agree",
+        "actual": {
+          "plan_exists": true,
+          "manual_exists": true,
+          "plan_stamp": "2026-12-04",
+          "manual_stamp": "2026-12-04",
+          "stamps_agree": true
+        },
+        "pass": true,
+        "detail": "the document control: docs/2026-12-02-BATTERY-EXPANSION-PLAN.md (stamp 2026-12-04) + docs/manual/OPERATIONS.md (stamp 2026-12-04) exist and carry agreeing revision stamps — the current revision status is identified"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "QMS_05",
+      "group": "qms_records",
+      "title": "document control — the drift guards: the claim-map drift guard + the parity/freshness guard hold the record current (every row a computed verdict, no record dropped)",
+      "clause": {
+        "standard": "ISO 13485:2016",
+        "clause": "§4.2.5 Control of records (the document control's drift guards)",
+        "criterion": "the quality record's standing is the sealed record ([DECLARED]); the record's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the document control = the claim-map drift guard (CONVERSIONS.md ↔ build_rows) + the parity/freshness guard (the committed result ↔ build_rows); every row carries a computed verdict (no record dropped)",
+      "artifact": "the family's own row set (the computed verdicts) + the claim map (CONVERSIONS.md) + the committed result (the parity guard)",
+      "reading": {
+        "n_prior_rows": 37,
+        "every_row_verdict": true,
+        "n_tests": 45,
+        "groups": [
+          "hazard_identification",
+          "risk_estimation",
+          "risk_control_options",
+          "residual_risk_evaluation",
+          "qms_records"
+        ],
+        "record": "the record set"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "QMS_05_record_set_complete",
+        "expected": "all 37 prior rows carry a computed verdict",
+        "actual": {
+          "n_prior_rows": 37,
+          "every_row_verdict": true,
+          "n_tests": 45
+        },
+        "pass": true,
+        "detail": "the record set is complete: 37 rows across the four prior groups each carry a computed verdict — no record dropped"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "QMS_06",
+      "group": "qms_records",
+      "title": "the record's retention — the nonconformance record PERSISTS in the chain after later seals (the chain is append-only)",
+      "clause": {
+        "standard": "ISO 13485:2016",
+        "clause": "§4.2.5 Control of records (the retention of records)",
+        "criterion": "the quality record's standing is the sealed record ([DECLARED]); the record's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the retention = the nonconformance record still present in the chain after later seals (the chain is append-only)",
+      "artifact": "phibed.receipts.chain (the session's own chain)",
+      "reading": {
+        "refusal_hash": "6c26e2243a19f5d32e3f9b43192a86b45b5ef8a925f26f3351732ada95e7346c",
+        "in_chain": true,
+        "n_receipts": 25,
+        "floor": 0.6180339887498949,
+        "record": "the retained record"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "QMS_06_record_retention",
+        "expected": "the nonconformance record persists after later seals",
+        "actual": {
+          "refusal_hash": "6c26e2243a19f5d32e3f9b43192a86b45b5ef8a925f26f3351732ada95e7346c",
+          "in_chain": true,
+          "n_receipts": 25
+        },
+        "pass": true,
+        "detail": "the record's retention: the refusal receipt 6c26e2243a19… is still in the chain after later seals (25 receipts) — the record persists, never lost"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "QMS_07",
+      "group": "qms_records",
+      "title": "management review — the battery's OVERALL (the estate's management-review record) read as a self-consistent record: its family_d entry agreeing with the family's own committed result file and its OVERALL equal to the AND of its own per-family entries",
+      "clause": {
+        "standard": "ISO 13485:2016",
+        "clause": "§5.6 Management review",
+        "criterion": "the quality record's standing is the sealed record ([DECLARED]); the record's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the management review = the committed summary's OVERALL as recorded, and its family_d entry (n_pass + row verdicts) agreeing with the family's own result file (battery/results/family_d.json), the summary's OVERALL consistent with its own per-family entries",
+      "artifact": "battery/results/summary.json + battery/results/family_d.json (the battery's OWN management-review record agreeing with the family's own record)",
+      "reading": {
+        "exists": true,
+        "result_exists": true,
+        "parity_ok": true,
+        "summary_consistent": true,
+        "record": "the management review"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "QMS_07_management_review",
+        "expected": "the management review's family_d entry agrees with the family's own result file (n_pass 45) and the summary's OVERALL is consistent with its per-family entries",
+        "actual": {
+          "exists": true,
+          "pass": true,
+          "families": [
+            "family_a",
+            "family_b",
+            "family_c",
+            "family_d"
+          ],
+          "n_assertions": 15,
+          "result_exists": true,
+          "parity_ok": true,
+          "summary_consistent": true,
+          "summary_family_d_n_pass": 45,
+          "family_passes": {
+            "family_a": true,
+            "family_b": true,
+            "family_c": true,
+            "family_d": true,
+            "family_e": true,
+            "family_f": true,
+            "family_g": true,
+            "family_h": true,
+            "family_i": true,
+            "family_j": true
+          }
+        },
+        "pass": true,
+        "detail": "the management review: the management review is self-consistent; the summary's family_d entry reads n_pass 45 and the OVERALL is True over the families ['family_a', 'family_b', 'family_c', 'family_d'] — the standing under review is the sealed record, consistent with its own parts"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "QMS_08",
+      "group": "qms_records",
+      "title": "the record set's traceability — every row carries a real artifact + an explicit φ anchor (the traceability record)",
+      "clause": {
+        "standard": "ISO 13485:2016",
+        "clause": "§4.2.3 Medical device file (the traceability record)",
+        "criterion": "the quality record's standing is the sealed record ([DECLARED]); the record's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the traceability = every row's replacing artifact is a real face + every row's φ anchor is an allowed conversion (the record set is traceable)",
+      "artifact": "the family's own row set (the artifacts + the φ anchors)",
+      "reading": {
+        "n_prior_rows": 37,
+        "every_artifact": true,
+        "every_anchor": true,
+        "n_tests": 45,
+        "record": "the traceability record"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "QMS_08_traceability",
+        "expected": "all 37 prior rows carry a real artifact + an explicit φ anchor",
+        "actual": {
+          "n_prior_rows": 37,
+          "every_artifact": true,
+          "every_anchor": true
+        },
+        "pass": true,
+        "detail": "the traceability record: 37 rows each carry a real replacing artifact + an explicit φ anchor — the record set is traceable, never a re-spelled simulation"
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "HAZ_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HAZ_01 [hazard_identification] hazard identification — hold_fail (HOLD-FAIL): the real face phibed.safety.Governor.on_beat raises the hazard and its record is sealed into the receipt chain — hold_fail = the hazard the face phibed.safety.Governor.on_beat raises; its record is sealed into the append-only receipt chain (refusal-as-data)"
+    },
+    {
+      "name": "HAZ_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HAZ_02 [hazard_identification] hazard identification — zero_floor (ZERO-FLOOR): the real face phibed.safety.Governor.on_beat raises the hazard and its record is sealed into the receipt chain — zero_floor = the hazard the face phibed.safety.Governor.on_beat raises; its record is sealed into the append-only receipt chain (refusal-as-data)"
+    },
+    {
+      "name": "HAZ_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HAZ_03 [hazard_identification] hazard identification — census_imbalance (CENSUS-UNBALANCED): the real face phibed.nanoid.roster.Roster.close raises the hazard and its record is sealed into the receipt chain — census_imbalance = the hazard the face phibed.nanoid.roster.Roster.close raises; its record is sealed into the append-only receipt chain (refusal-as-data)"
+    },
+    {
+      "name": "HAZ_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HAZ_04 [hazard_identification] hazard identification — contract_violation (CONTRACT-REFUSED): the real face phibed.sniffer.live_capture.ear_contract_refusal raises the hazard and its record is sealed into the receipt chain — contract_violation = the hazard the face phibed.sniffer.live_capture.ear_contract_refusal raises; its record is sealed into the append-only receipt chain (refusal-as-data)"
+    },
+    {
+      "name": "HAZ_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HAZ_05 [hazard_identification] hazard identification — stale_map (MAP-STALE): the real face phibed.session_map.Watchdog.assert_live_for_dispatch raises the hazard and its record is sealed into the receipt chain — stale_map = the hazard the face phibed.session_map.Watchdog.assert_live_for_dispatch raises; its record is sealed into the append-only receipt chain (refusal-as-data)"
+    },
+    {
+      "name": "HAZ_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HAZ_06 [hazard_identification] hazard identification — chain_tamper (CHAIN-TAMPER): the real face phibed.receipts.chain.verify_chain raises the hazard and its record is sealed into the receipt chain — chain_tamper = the hazard the face phibed.receipts.chain.verify_chain raises; its record is sealed into the append-only receipt chain (refusal-as-data)"
+    },
+    {
+      "name": "HAZ_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HAZ_07 [hazard_identification] hazard identification — cosmic_tier (COSMIC-TIER): the real face phibed.session.Session.start_session raises the hazard and its record is sealed into the receipt chain — cosmic_tier = the hazard the face phibed.session.Session.start_session raises; its record is sealed into the append-only receipt chain (refusal-as-data)"
+    },
+    {
+      "name": "HAZ_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HAZ_08 [hazard_identification] hazard identification — unknown_command (UNKNOWN-COMMAND): the real face terminal_bridge.check_allowlist raises the hazard and its record is sealed into the receipt chain — unknown_command = the hazard the face terminal_bridge.check_allowlist raises; its record is sealed into the append-only receipt chain (refusal-as-data)"
+    },
+    {
+      "name": "HAZ_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HAZ_09 [hazard_identification] hazard identification — unknown_kind (UNKNOWN-KIND): the real face phibed.voice.narrator.narrate raises the hazard and its record is sealed into the receipt chain — unknown_kind = the hazard the face phibed.voice.narrator.narrate raises; its record is sealed into the append-only receipt chain (refusal-as-data)"
+    },
+    {
+      "name": "HAZ_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HAZ_10 [hazard_identification] hazard identification — voice_failure (VOICE-MODEL-ABSENT): the real face phibed.voice.speaker.speak raises the hazard and its record is sealed into the receipt chain — voice_failure = the hazard the face phibed.voice.speaker.speak raises; its record is sealed into the append-only receipt chain (refusal-as-data)"
+    },
+    {
+      "name": "RKE_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RKE_01 [risk_estimation] risk estimation — hold_fail: the severity class catastrophic × the drill's detection rate 0.6667 = the risk score 2.0000 (COMPUTED) — the risk score = the severity weight (catastrophic = 3) × the fixed 3-trial drill's detection rate (2/3); COMPUTED from the actual failure's action"
+    },
+    {
+      "name": "RKE_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RKE_02 [risk_estimation] risk estimation — zero_floor: the severity class serious × the drill's detection rate 0.6667 = the risk score 1.3333 (COMPUTED) — the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (2/3); COMPUTED from the actual failure's action"
+    },
+    {
+      "name": "RKE_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RKE_03 [risk_estimation] risk estimation — census_imbalance: the severity class serious × the drill's detection rate 1.0000 = the risk score 2.0000 (COMPUTED) — the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (3/3); COMPUTED from the actual failure's action"
+    },
+    {
+      "name": "RKE_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RKE_04 [risk_estimation] risk estimation — contract_violation: the severity class serious × the drill's detection rate 1.0000 = the risk score 2.0000 (COMPUTED) — the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (3/3); COMPUTED from the actual failure's action"
+    },
+    {
+      "name": "RKE_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RKE_05 [risk_estimation] risk estimation — stale_map: the severity class serious × the drill's detection rate 1.0000 = the risk score 2.0000 (COMPUTED) — the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (3/3); COMPUTED from the actual failure's action"
+    },
+    {
+      "name": "RKE_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RKE_06 [risk_estimation] risk estimation — chain_tamper: the severity class serious × the drill's detection rate 1.0000 = the risk score 2.0000 (COMPUTED) — the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (3/3); COMPUTED from the actual failure's action"
+    },
+    {
+      "name": "RKE_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RKE_07 [risk_estimation] risk estimation — cosmic_tier: the severity class serious × the drill's detection rate 1.0000 = the risk score 2.0000 (COMPUTED) — the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (3/3); COMPUTED from the actual failure's action"
+    },
+    {
+      "name": "RKE_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RKE_08 [risk_estimation] risk estimation — unknown_command: the severity class serious × the drill's detection rate 1.0000 = the risk score 2.0000 (COMPUTED) — the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (3/3); COMPUTED from the actual failure's action"
+    },
+    {
+      "name": "RKE_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RKE_09 [risk_estimation] risk estimation — unknown_kind: the severity class serious × the drill's detection rate 1.0000 = the risk score 2.0000 (COMPUTED) — the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (3/3); COMPUTED from the actual failure's action"
+    },
+    {
+      "name": "RKE_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RKE_10 [risk_estimation] risk estimation — voice_failure: the severity class serious × the drill's detection rate 1.0000 = the risk score 2.0000 (COMPUTED) — the risk score = the severity weight (serious = 2) × the fixed 3-trial drill's detection rate (3/3); COMPUTED from the actual failure's action"
+    },
+    {
+      "name": "RCO_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RCO_01 [risk_control_options] risk control — the inherent-safe floor: a non-positive floor is REFUSED as data (never a silent clamp) — the inherent-safe control = the φ⁻¹ floor that refuses (R2_SAFETY_ZERO_FLOOR_REFUSED); a floor of zero is not a floor"
+    },
+    {
+      "name": "RCO_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RCO_02 [risk_control_options] risk control — the protective hold floor: a channel below C_crit raises HOLD-FAIL (the governor's stop backstop) — the protective control = the C_crit hold floor (R2_SAFETY_HOLD_FAIL); a channel below it cannot hold"
+    },
+    {
+      "name": "RCO_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RCO_03 [risk_control_options] risk control — the protective γ-band: a reading at target within-γ reads VERIFIED; outside the band it reads UNVERIFIED (the limit flags, never clamps) — the protective control = the γ = 0.0118 band toward C_TARGET = 0.95 (the build's own comparator, verify_delta)"
+    },
+    {
+      "name": "RCO_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RCO_04 [risk_control_options] risk control — the governor's stop path: pause → recall → restore → WHY (the subject left as found) — the protective control = the governor's stop_self; the leave-as-found digest is the pin"
+    },
+    {
+      "name": "RCO_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RCO_05 [risk_control_options] risk control — the refusal-as-data wall: a nonconformance is a sealed refusal record (phibed/refusal-v1), never a silent event — the information-for-safety control = the session's refusal wall (phibed/refusal-v1); the code + reason ride the sealed receipt"
+    },
+    {
+      "name": "RCO_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RCO_06 [risk_control_options] risk control — the census close: an unbalanced swarm REFUSES the close (served + owed == granted, Law 7) — the protective control = the roster's census close (R2_NANOID_CENSUS_UNBALANCED_REFUSED)"
+    },
+    {
+      "name": "RCO_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RCO_07 [risk_control_options] risk control — the watchdog's live-budget wall: a stale map REFUSES the dispatch (the bed does not dispatch on a map it cannot see live) — the protective control = the watchdog's 30 s live budget (R2_MAP_STALE_REFUSED)"
+    },
+    {
+      "name": "RCO_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RCO_08 [risk_control_options] risk control — the chain quarantine: a tampered receipt FAILS the prev_hash verification and the session QUARANTINES (nothing rewrites history) — the protective control = the WAV-bound hash chain's prev_hash verification (R2_CHAIN_QUARANTINE_REFUSED)"
+    },
+    {
+      "name": "RRE_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RRE_01 [residual_risk_evaluation] residual risk — the γ-band residual: the measured gap to the target is within-γ (the reading reads VERIFIED) — the residual = the measured gap to C_TARGET (within-γ = VERIFIED; the γ = 0.0118 band is the at-target law, Law 206)"
+    },
+    {
+      "name": "RRE_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RRE_02 [residual_risk_evaluation] residual risk — the stop residual: after the governor's stop the subject is left as found (the snapshot restore) — the residual = the leave-as-found pin (the snapshot restore, the digest equality)"
+    },
+    {
+      "name": "RRE_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RRE_03 [residual_risk_evaluation] residual risk — the refusal residual: after the refusal wall the nonconformance is a SEALED record (phibed/refusal-v1) — the residual = the sealed refusal record (the code + reason ride the receipt)"
+    },
+    {
+      "name": "RRE_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RRE_04 [residual_risk_evaluation] residual risk — the floor residual: after the φ⁻¹ floor the reading is never zero (the φ-ground) — the residual = the reading floored at φ⁻¹ (the misread SPOKEN, never a zero)"
+    },
+    {
+      "name": "RRE_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RRE_05 [residual_risk_evaluation] residual risk — the census residual: after the census refusal the imbalance is NAMED as data (out != in) — the residual = the measured imbalance (out != in), spoken as data"
+    },
+    {
+      "name": "RRE_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RRE_06 [residual_risk_evaluation] residual risk — the stale-map residual: after the watchdog's refusal the dispatch is WITHHELD (the map is stale) — the residual = the measured staleness past the live budget (the dispatch withheld)"
+    },
+    {
+      "name": "RRE_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RRE_07 [residual_risk_evaluation] residual risk — the chain residual: after the quarantine the tampered chain FAILS verification (the tamper is detected) — the residual = the failed verification (the tamper is detected, never silently absorbed)"
+    },
+    {
+      "name": "RRE_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RRE_08 [residual_risk_evaluation] residual risk — the cosmic-tier residual: after the refusal the tier is NOT accepted (the refusal stands) — the residual = the tier not accepted (accepted = False; the refusal code rides the record)"
+    },
+    {
+      "name": "RRE_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "RRE_09 [residual_risk_evaluation] residual risk — the unknown-command residual: after the allowlist refusal the command is NOT executed — the residual = the command not executed (the allowlist refuses before any dispatch)"
+    },
+    {
+      "name": "QMS_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "QMS_01 [qms_records] quality records — the receipt chain: the append-only, verifying record (the quality record's backbone) — the quality record = the append-only WAV-bound receipt chain (verify_chain ok + genesis_ok; the earlier bytes never change)"
+    },
+    {
+      "name": "QMS_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "QMS_02 [qms_records] change control — the change record: the tranche-end evidence sweeps (the estate's own change record) — the change record = the campaign's tranche-end evidence sweeps (the read-only git history; the runtime churn swept at tranche end, never in task commits)"
+    },
+    {
+      "name": "QMS_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "QMS_03 [qms_records] nonconformance handling — a nonconformance is a SEALED refusal record (refusal-as-data), never a silent event — the nonconformance handling = the refusal-as-data record (each nonconformance carries its code + reason + sealed receipt)"
+    },
+    {
+      "name": "QMS_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "QMS_04 [qms_records] document control — the dated documents (the battery expansion plan + the operator manual carry their OWN revision stamps, and the two stamps agree) — the document control = the campaign's dated documents (the plan + the manual), each carrying its own revision stamp (the plan's and the manual's stamps agree)"
+    },
+    {
+      "name": "QMS_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "QMS_05 [qms_records] document control — the drift guards: the claim-map drift guard + the parity/freshness guard hold the record current (every row a computed verdict, no record dropped) — the document control = the claim-map drift guard (CONVERSIONS.md ↔ build_rows) + the parity/freshness guard (the committed result ↔ build_rows); every row carries a computed verdict (no record dropped)"
+    },
+    {
+      "name": "QMS_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "QMS_06 [qms_records] the record's retention — the nonconformance record PERSISTS in the chain after later seals (the chain is append-only) — the retention = the nonconformance record still present in the chain after later seals (the chain is append-only)"
+    },
+    {
+      "name": "QMS_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "QMS_07 [qms_records] management review — the battery's OVERALL (the estate's management-review record) read as a self-consistent record: its family_d entry agreeing with the family's own committed result file and its OVERALL equal to the AND of its own per-family entries — the management review = the committed summary's OVERALL as recorded, and its family_d entry (n_pass + row verdicts) agreeing with the family's own result file (battery/results/family_d.json), the summary's OVERALL consistent with its own per-family entries"
+    },
+    {
+      "name": "QMS_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "QMS_08 [qms_records] the record set's traceability — every row carries a real artifact + an explicit φ anchor (the traceability record) — the traceability = every row's replacing artifact is a real face + every row's φ anchor is an allowed conversion (the record set is traceable)"
+    },
+    {
+      "name": "family_D_all_rows_pass",
+      "expected": 45,
+      "actual": 45,
+      "pass": true,
+      "detail": "family D: 45/45 converted tests PASS (hazard_identification=10, risk_estimation=10, risk_control_options=8, residual_risk_evaluation=9, qms_records=8)"
+    },
+    {
+      "name": "family_D_verdict_discipline",
+      "expected": "every row: the clause [DECLARED] + the conversion [PREDICTED] + the probe [VERIFIED]",
+      "actual": {
+        "clause_[DECLARED]": 45,
+        "conversion_[PREDICTED]": 45,
+        "probe_[VERIFIED]": 45
+      },
+      "pass": true,
+      "detail": "the external clauses are the CLAIM MAP ([DECLARED]); the φ conversion is [PREDICTED] (the face's refusal, never a physical sensor claim); the build's artifacts are [VERIFIED]"
+    },
+    {
+      "name": "family_D_conversion_discipline",
+      "expected": "every row asserts a floor / a within-γ band / a refusal code",
+      "actual": {
+        "floor": 10,
+        "gamma": 2,
+        "refusal": 33
+      },
+      "pass": true,
+      "detail": "no conventional zero-assertion: every test asserts the φ conversion explicitly"
+    },
+    {
+      "name": "family_D_refusals_spoken_as_data",
+      "expected": "the refusal codes {R2_SAFETY_HOLD_FAIL, R2_SAFETY_ZERO_FLOOR_REFUSED, R2_NANOID_CENSUS_UNBALANCED_REFUSED, R2_CAPTURE_CONTRACT_REFUSED, R2_MAP_STALE_REFUSED, R2_VOICE_KIND_UNKNOWN_REFUSED, R2_VOICE_MODEL_ABSENT_REFUSED, R2_COSMIC_TIER_REFUSED, R2_CHAIN_QUARANTINE_REFUSED, R2_UNKNOWN_COMMAND_REFUSED} are present as data",
+      "actual": {
+        "spoken_refusals": [
+          "R2_CAPTURE_CONTRACT_REFUSED",
+          "R2_CHAIN_QUARANTINE_REFUSED",
+          "R2_COSMIC_TIER_REFUSED",
+          "R2_MAP_STALE_REFUSED",
+          "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+          "R2_SAFETY_HOLD_FAIL",
+          "R2_SAFETY_ZERO_FLOOR_REFUSED",
+          "R2_UNKNOWN_COMMAND_REFUSED",
+          "R2_VOICE_KIND_UNKNOWN_REFUSED",
+          "R2_VOICE_MODEL_ABSENT_REFUSED"
+        ]
+      },
+      "pass": true,
+      "detail": "every refusal is sealed R2_* — never silent, never a clamp"
+    },
+    {
+      "name": "family_D_real_faces_hold",
+      "expected": "the bridge allowlist derives from COMMANDS, the chain verifies + quarantines + is append-only, the change record carries the evidence sweeps, the dated documents stand, the management review's record is self-consistent (the summary's family_d entry agrees with the family's own result file; the OVERALL equals the AND of its per-family entries), and every control (the floors, the band, the stop, the refusal wall, the census, the watchdog) holds",
+      "actual": {
+        "n_commands": 100,
+        "allowed_matches_commands": true,
+        "chain_ok": true,
+        "chain_genesis_ok": true,
+        "append_only_prefix": true,
+        "n_sweeps": 5,
+        "plan_exists": true,
+        "manual_exists": true,
+        "plan_stamp": "2026-12-04",
+        "manual_stamp": "2026-12-04",
+        "stamps_agree": true,
+        "battery_overall": true,
+        "management_review_parity_ok": true,
+        "management_review_consistent": true,
+        "summary_family_d_n_pass": 45,
+        "phi_floor_code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "hold_floor_code": "R2_SAFETY_HOLD_FAIL",
+        "gamma_at_target": "VERIFIED",
+        "stop_restored": true,
+        "refusal_schema": "phibed/refusal-v1",
+        "census_code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+        "watchdog_code": "R2_MAP_STALE_REFUSED",
+        "chain_verify_ok": false
+      },
+      "pass": true,
+      "detail": "the real faces hold: the bridge's allowlist == tuple(COMMANDS) (100 commands, derived); the chain verifies (genesis_ok=True) and is append-only; the change record carries 5 evidence sweeps; the dated documents stand (plan stamp 2026-12-04, manual stamp 2026-12-04, agree=True); the management review's record is self-consistent — the summary's family_d entry agrees with the family's own result file (n_pass 45) and the OVERALL (True) equals the AND of its per-family entries; every control holds — the floors refuse, the band reads VERIFIED, the stop restores, the refusal wall seals, the census and the watchdog refuse, the chain quarantines"
+    }
+  ],
+  "outputs": {
+    "family": "D",
+    "n_tests": 45,
+    "n_pass": 45,
+    "group_counts": {
+      "hazard_identification": 10,
+      "risk_estimation": 10,
+      "risk_control_options": 8,
+      "residual_risk_evaluation": 9,
+      "qms_records": 8
+    },
+    "conversion_kind_counts": {
+      "floor": 10,
+      "gamma": 2,
+      "refusal": 33
+    },
+    "verdict_code_counts": {
+      "[DECLARED]": 45,
+      "[PREDICTED]": 45,
+      "[VERIFIED]": 45
+    },
+    "row_verdicts": {
+      "HAZ_01": "PASS",
+      "HAZ_02": "PASS",
+      "HAZ_03": "PASS",
+      "HAZ_04": "PASS",
+      "HAZ_05": "PASS",
+      "HAZ_06": "PASS",
+      "HAZ_07": "PASS",
+      "HAZ_08": "PASS",
+      "HAZ_09": "PASS",
+      "HAZ_10": "PASS",
+      "RKE_01": "PASS",
+      "RKE_02": "PASS",
+      "RKE_03": "PASS",
+      "RKE_04": "PASS",
+      "RKE_05": "PASS",
+      "RKE_06": "PASS",
+      "RKE_07": "PASS",
+      "RKE_08": "PASS",
+      "RKE_09": "PASS",
+      "RKE_10": "PASS",
+      "RCO_01": "PASS",
+      "RCO_02": "PASS",
+      "RCO_03": "PASS",
+      "RCO_04": "PASS",
+      "RCO_05": "PASS",
+      "RCO_06": "PASS",
+      "RCO_07": "PASS",
+      "RCO_08": "PASS",
+      "RRE_01": "PASS",
+      "RRE_02": "PASS",
+      "RRE_03": "PASS",
+      "RRE_04": "PASS",
+      "RRE_05": "PASS",
+      "RRE_06": "PASS",
+      "RRE_07": "PASS",
+      "RRE_08": "PASS",
+      "RRE_09": "PASS",
+      "QMS_01": "PASS",
+      "QMS_02": "PASS",
+      "QMS_03": "PASS",
+      "QMS_04": "PASS",
+      "QMS_05": "PASS",
+      "QMS_06": "PASS",
+      "QMS_07": "PASS",
+      "QMS_08": "PASS"
+    },
+    "row_conversion_kinds": {
+      "HAZ_01": "refusal",
+      "HAZ_02": "refusal",
+      "HAZ_03": "refusal",
+      "HAZ_04": "refusal",
+      "HAZ_05": "refusal",
+      "HAZ_06": "refusal",
+      "HAZ_07": "refusal",
+      "HAZ_08": "refusal",
+      "HAZ_09": "refusal",
+      "HAZ_10": "refusal",
+      "RKE_01": "refusal",
+      "RKE_02": "refusal",
+      "RKE_03": "refusal",
+      "RKE_04": "refusal",
+      "RKE_05": "refusal",
+      "RKE_06": "refusal",
+      "RKE_07": "refusal",
+      "RKE_08": "refusal",
+      "RKE_09": "refusal",
+      "RKE_10": "refusal",
+      "RCO_01": "refusal",
+      "RCO_02": "refusal",
+      "RCO_03": "gamma",
+      "RCO_04": "floor",
+      "RCO_05": "refusal",
+      "RCO_06": "refusal",
+      "RCO_07": "refusal",
+      "RCO_08": "refusal",
+      "RRE_01": "gamma",
+      "RRE_02": "floor",
+      "RRE_03": "refusal",
+      "RRE_04": "floor",
+      "RRE_05": "refusal",
+      "RRE_06": "refusal",
+      "RRE_07": "refusal",
+      "RRE_08": "refusal",
+      "RRE_09": "refusal",
+      "QMS_01": "floor",
+      "QMS_02": "floor",
+      "QMS_03": "refusal",
+      "QMS_04": "floor",
+      "QMS_05": "floor",
+      "QMS_06": "floor",
+      "QMS_07": "floor",
+      "QMS_08": "floor"
+    },
+    "phi_anchors": {
+      "HAZ_01": "R2_SAFETY_HOLD_FAIL",
+      "HAZ_02": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "HAZ_03": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+      "HAZ_04": "R2_CAPTURE_CONTRACT_REFUSED",
+      "HAZ_05": "R2_MAP_STALE_REFUSED",
+      "HAZ_06": "R2_CHAIN_QUARANTINE_REFUSED",
+      "HAZ_07": "R2_COSMIC_TIER_REFUSED",
+      "HAZ_08": "R2_UNKNOWN_COMMAND_REFUSED",
+      "HAZ_09": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+      "HAZ_10": "R2_VOICE_MODEL_ABSENT_REFUSED",
+      "RKE_01": "R2_SAFETY_HOLD_FAIL",
+      "RKE_02": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "RKE_03": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+      "RKE_04": "R2_CAPTURE_CONTRACT_REFUSED",
+      "RKE_05": "R2_MAP_STALE_REFUSED",
+      "RKE_06": "R2_CHAIN_QUARANTINE_REFUSED",
+      "RKE_07": "R2_COSMIC_TIER_REFUSED",
+      "RKE_08": "R2_UNKNOWN_COMMAND_REFUSED",
+      "RKE_09": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+      "RKE_10": "R2_VOICE_MODEL_ABSENT_REFUSED",
+      "RCO_01": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "RCO_02": "R2_SAFETY_HOLD_FAIL",
+      "RCO_03": "gamma",
+      "RCO_04": "leave_as_found",
+      "RCO_05": "R2_SAFETY_HOLD_FAIL",
+      "RCO_06": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+      "RCO_07": "R2_MAP_STALE_REFUSED",
+      "RCO_08": "R2_CHAIN_QUARANTINE_REFUSED",
+      "RRE_01": "gamma",
+      "RRE_02": "leave_as_found",
+      "RRE_03": "R2_SAFETY_HOLD_FAIL",
+      "RRE_04": "phi_inv",
+      "RRE_05": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+      "RRE_06": "R2_MAP_STALE_REFUSED",
+      "RRE_07": "R2_CHAIN_QUARANTINE_REFUSED",
+      "RRE_08": "R2_COSMIC_TIER_REFUSED",
+      "RRE_09": "R2_UNKNOWN_COMMAND_REFUSED",
+      "QMS_01": "phi_inv",
+      "QMS_02": "phi_inv",
+      "QMS_03": "R2_SAFETY_HOLD_FAIL",
+      "QMS_04": "phi_inv",
+      "QMS_05": "phi_inv",
+      "QMS_06": "phi_inv",
+      "QMS_07": "phi_inv",
+      "QMS_08": "phi_inv"
+    },
+    "spoken_refusals": [
+      "R2_CAPTURE_CONTRACT_REFUSED",
+      "R2_CHAIN_QUARANTINE_REFUSED",
+      "R2_COSMIC_TIER_REFUSED",
+      "R2_MAP_STALE_REFUSED",
+      "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+      "R2_SAFETY_HOLD_FAIL",
+      "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "R2_UNKNOWN_COMMAND_REFUSED",
+      "R2_VOICE_KIND_UNKNOWN_REFUSED",
+      "R2_VOICE_MODEL_ABSENT_REFUSED"
+    ],
+    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+    "severity": {
+      "hold_fail": {
+        "action": "stop",
+        "severity_class": "catastrophic",
+        "severity_weight": 3,
+        "occurrence_count": 2,
+        "n_trials": 3,
+        "occurrence_rate": 0.6666666666666666,
+        "risk_score": 2.0
+      },
+      "zero_floor": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 2,
+        "n_trials": 3,
+        "occurrence_rate": 0.6666666666666666,
+        "risk_score": 1.3333333333333333
+      },
+      "census_imbalance": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 3,
+        "n_trials": 3,
+        "occurrence_rate": 1.0,
+        "risk_score": 2.0
+      },
+      "contract_violation": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 3,
+        "n_trials": 3,
+        "occurrence_rate": 1.0,
+        "risk_score": 2.0
+      },
+      "stale_map": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 3,
+        "n_trials": 3,
+        "occurrence_rate": 1.0,
+        "risk_score": 2.0
+      },
+      "chain_tamper": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 3,
+        "n_trials": 3,
+        "occurrence_rate": 1.0,
+        "risk_score": 2.0
+      },
+      "cosmic_tier": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 3,
+        "n_trials": 3,
+        "occurrence_rate": 1.0,
+        "risk_score": 2.0
+      },
+      "unknown_command": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 3,
+        "n_trials": 3,
+        "occurrence_rate": 1.0,
+        "risk_score": 2.0
+      },
+      "unknown_kind": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 3,
+        "n_trials": 3,
+        "occurrence_rate": 1.0,
+        "risk_score": 2.0
+      },
+      "voice_failure": {
+        "action": "refusal",
+        "severity_class": "serious",
+        "severity_weight": 2,
+        "occurrence_count": 3,
+        "n_trials": 3,
+        "occurrence_rate": 1.0,
+        "risk_score": 2.0
+      }
+    },
+    "hazards": {
+      "hold_fail": {
+        "detected": true,
+        "action": "stop",
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "face_code": "R2_SAFETY_HOLD_FAIL",
+        "receipt_hash": "f26ae0defb26e76856baa739e50bb82b6fc8750d4ced3e206f53a23ffcb20481"
+      },
+      "zero_floor": {
+        "detected": true,
+        "action": "refusal",
+        "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "face_code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "receipt_hash": "4b6aa7e7fff6da0e2719e12e4f7925937c187c6e27398a0d48260b23a3e34664"
+      },
+      "census_imbalance": {
+        "detected": true,
+        "action": "refusal",
+        "code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+        "face_code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+        "receipt_hash": "8d89c5512955953a795e158cdfe7ed945eb303b92623cfb05e471ec350403546"
+      },
+      "contract_violation": {
+        "detected": true,
+        "action": "refusal",
+        "code": "R2_CAPTURE_CONTRACT_REFUSED",
+        "face_code": "R2_CAPTURE_CONTRACT_REFUSED",
+        "receipt_hash": "6eb440c76138fcebcc9f2ee5f75f90b7d121146f7ef51e3983eeb6e1e50be9e0"
+      },
+      "stale_map": {
+        "detected": true,
+        "action": "refusal",
+        "code": "R2_MAP_STALE_REFUSED",
+        "face_code": "R2_MAP_STALE_REFUSED",
+        "receipt_hash": "986eb3316044846d70a897da18bc3cabbafb766b19de88b0d7434b133dbfd17d"
+      },
+      "chain_tamper": {
+        "detected": true,
+        "action": "refusal",
+        "code": "R2_CHAIN_QUARANTINE_REFUSED",
+        "face_code": "R2_CHAIN_QUARANTINE_REFUSED",
+        "receipt_hash": "f84e25e6c30e637997df7db27af3e350b0c3fd541c67394e53a798f5ed3790ae"
+      },
+      "cosmic_tier": {
+        "detected": true,
+        "action": "refusal",
+        "code": "R2_COSMIC_TIER_REFUSED",
+        "face_code": "R2_COSMIC_TIER_REFUSED",
+        "receipt_hash": "50e0510e67c773ec38ff12f37626d5cb8cceccd5c0ac0be7664615f98c881449"
+      },
+      "unknown_command": {
+        "detected": true,
+        "action": "refusal",
+        "code": "R2_UNKNOWN_COMMAND_REFUSED",
+        "face_code": "R2_UNKNOWN_COMMAND_REFUSED",
+        "receipt_hash": "7209ec6fa259e5db6c1311cfa722f2ba9758a932520e77bae761136b954b3760"
+      },
+      "unknown_kind": {
+        "detected": true,
+        "action": "refusal",
+        "code": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+        "face_code": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+        "receipt_hash": "e829dd1558a61485714a985a595ae373faf14af0bab5adbec8080b37f8eebc02"
+      },
+      "voice_failure": {
+        "detected": true,
+        "action": "refusal",
+        "code": "R2_VOICE_MODEL_ABSENT_REFUSED",
+        "face_code": "R2_VOICE_MODEL_ABSENT_REFUSED",
+        "receipt_hash": "fb22f08781ae058ba85f31dfd3e5d055005af5c91337389dcb9651e85db11124"
+      }
+    },
+    "controls": {
+      "phi_floor": {
+        "control": "the φ⁻¹ floor that refuses (the inherent-safe control)",
+        "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "refused": true,
+        "limit": 0.0,
+        "phi_inv": 0.6180339887498949,
+        "floor": 0.6180339887498949
+      },
+      "hold_floor": {
+        "control": "the C_crit hold floor (the protective control)",
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "refused": true,
+        "limit": 0.563263,
+        "floor": 0.6180339887498949
+      },
+      "gamma_band": {
+        "control": "the γ-band toward C_TARGET (the protective control)",
+        "code": null,
+        "at_target_verdict": "VERIFIED",
+        "outside_verdict": "UNVERIFIED",
+        "expected_at_target": "VERIFIED",
+        "expected_outside": "UNVERIFIED",
+        "limit": 0.0118,
+        "c_target": 0.95,
+        "gamma": 0.0118,
+        "floor": 0.6180339887498949
+      },
+      "governor_stop": {
+        "control": "the governor's stop path (the protective control)",
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "sequence": [
+          "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+          "recalled",
+          "restored",
+          "sealed WHY (safety-stop)"
+        ],
+        "snapshot_restored": true,
+        "complete": true,
+        "floor": 0.6180339887498949
+      },
+      "refusal_wall": {
+        "control": "the refusal-as-data wall (the information-for-safety control)",
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "schema": "phibed/refusal-v1",
+        "seq": 24,
+        "hash": "6c26e2243a19f5d32e3f9b43192a86b45b5ef8a925f26f3351732ada95e7346c",
+        "floor": 0.6180339887498949
+      },
+      "census_close": {
+        "control": "the census close (the protective control)",
+        "code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+        "raised": true,
+        "counts": {
+          "out": 1,
+          "in": 0
+        },
+        "floor": 0.6180339887498949
+      },
+      "watchdog": {
+        "control": "the watchdog's live-budget wall (the protective control)",
+        "code": "R2_MAP_STALE_REFUSED",
+        "raised": true,
+        "staleness_s": 40.0,
+        "budget_s": 30.0,
+        "live_budget_s": 30.0,
+        "floor": 0.6180339887498949
+      },
+      "chain_quarantine": {
+        "control": "the chain quarantine (the protective control)",
+        "code": "R2_CHAIN_QUARANTINE_REFUSED",
+        "verify_ok": false,
+        "errors": [
+          "receipt[0] seq=1: hash, signature"
+        ],
+        "quarantine_in_source": true,
+        "floor": 0.6180339887498949
+      }
+    },
+    "residuals": {
+      "gamma": {
+        "residual": "the measured gap to the target",
+        "gap_to_target": 0.005900000000000016,
+        "verdict": "VERIFIED",
+        "within_gamma": true,
+        "c_target": 0.95,
+        "gamma": 0.0118,
+        "floor": 0.6180339887498949
+      },
+      "stop": {
+        "residual": "the subject left as found (the leave-as-found pin)",
+        "snapshot_restored": true,
+        "sequence": [
+          "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+          "recalled",
+          "restored",
+          "sealed WHY (safety-stop)"
+        ],
+        "floor": 0.6180339887498949
+      },
+      "refusal": {
+        "residual": "the refusal sealed as data (phibed/refusal-v1)",
+        "schema": "phibed/refusal-v1",
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "sealed": true,
+        "floor": 0.6180339887498949
+      },
+      "floor": {
+        "residual": "the reading floored at φ⁻¹ (never zero)",
+        "reading": 0.6180339887498949,
+        "phi_inv": 0.6180339887498949,
+        "never_zero": true,
+        "floor": 0.6180339887498949
+      },
+      "census": {
+        "residual": "the imbalance named as data (out != in)",
+        "out": 1,
+        "in": 0,
+        "imbalance": true,
+        "floor": 0.6180339887498949
+      },
+      "stale_map": {
+        "residual": "the dispatch withheld (the map is stale)",
+        "staleness_s": 40.0,
+        "budget_s": 30.0,
+        "withheld": true,
+        "floor": 0.6180339887498949
+      },
+      "chain": {
+        "residual": "the tamper detected (the chain fails verification)",
+        "verify_ok": false,
+        "errors": [
+          "receipt[0] seq=1: hash, signature"
+        ],
+        "quarantine_code": "R2_CHAIN_QUARANTINE_REFUSED",
+        "floor": 0.6180339887498949
+      },
+      "cosmic": {
+        "residual": "the tier not accepted (the refusal stands)",
+        "accepted": false,
+        "code": "R2_COSMIC_TIER_REFUSED",
+        "floor": 0.6180339887498949
+      },
+      "unknown_command": {
+        "residual": "the command not executed (the allowlist refuses before dispatch)",
+        "executed": false,
+        "code": "R2_UNKNOWN_COMMAND_REFUSED",
+        "known_command_refusal": null,
+        "floor": 0.6180339887498949
+      }
+    },
+    "qms": {
+      "chain": {
+        "ok": true,
+        "genesis_ok": true,
+        "n": 24,
+        "append_only_prefix": true,
+        "chain_grew": true,
+        "floor": 0.6180339887498949
+      },
+      "retention": {
+        "refusal_hash": "6c26e2243a19f5d32e3f9b43192a86b45b5ef8a925f26f3351732ada95e7346c",
+        "in_chain": true,
+        "n_receipts": 25,
+        "floor": 0.6180339887498949
+      },
+      "nonconformance": {
+        "schema": "phibed/refusal-v1",
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "seq": 24,
+        "sealed": true,
+        "floor": 0.6180339887498949
+      },
+      "change_record": {
+        "returncode": 0,
+        "n_commits": 200,
+        "sweep_commits": [
+          "47df3f4 chore(battery): family C evidence sweep - run log + anchor",
+          "a8cc119 chore(battery): family A evidence sweep - judge's master-gate regeneration",
+          "2b18425 chore(campaign): closing evidence sweep â€” T24 SHIPPED ledger + receipts chain tail + results",
+          "6d23139 chore(campaign): tranche-7 evidence sweep â€” T22/T23 ledgers + battery/dod results",
+          "3eae020 chore(campaign): tranche-6 evidence sweep â€” T19-T21 ledgers + receipts chain tail + results"
+        ],
+        "n_sweeps": 5,
+        "change_record_present": true
+      },
+      "documents": {
+        "plan_exists": true,
+        "manual_exists": true,
+        "plan_stamp": "2026-12-04",
+        "manual_stamp": "2026-12-04",
+        "plan_dated": true,
+        "manual_dated": true,
+        "stamps_agree": true,
+        "plan_path": "docs/2026-12-02-BATTERY-EXPANSION-PLAN.md",
+        "manual_path": "docs/manual/OPERATIONS.md"
+      },
+      "management_review": {
+        "exists": true,
+        "pass": true,
+        "families": [
+          "family_a",
+          "family_b",
+          "family_c",
+          "family_d"
+        ],
+        "n_assertions": 15,
+        "family_d": {
+          "pass": true,
+          "n_pass": 45,
+          "n_tests": 45,
+          "group_counts": {
+            "hazard_identification": 10,
+            "risk_estimation": 10,
+            "risk_control_options": 8,
+            "residual_risk_evaluation": 9,
+            "qms_records": 8
+          },
+          "conversion_kind_counts": {
+            "floor": 10,
+            "gamma": 2,
+            "refusal": 33
+          },
+          "row_verdicts": {
+            "HAZ_01": "PASS",
+            "HAZ_02": "PASS",
+            "HAZ_03": "PASS",
+            "HAZ_04": "PASS",
+            "HAZ_05": "PASS",
+            "HAZ_06": "PASS",
+            "HAZ_07": "PASS",
+            "HAZ_08": "PASS",
+            "HAZ_09": "PASS",
+            "HAZ_10": "PASS",
+            "RKE_01": "PASS",
+            "RKE_02": "PASS",
+            "RKE_03": "PASS",
+            "RKE_04": "PASS",
+            "RKE_05": "PASS",
+            "RKE_06": "PASS",
+            "RKE_07": "PASS",
+            "RKE_08": "PASS",
+            "RKE_09": "PASS",
+            "RKE_10": "PASS",
+            "RCO_01": "PASS",
+            "RCO_02": "PASS",
+            "RCO_03": "PASS",
+            "RCO_04": "PASS",
+            "RCO_05": "PASS",
+            "RCO_06": "PASS",
+            "RCO_07": "PASS",
+            "RCO_08": "PASS",
+            "RRE_01": "PASS",
+            "RRE_02": "PASS",
+            "RRE_03": "PASS",
+            "RRE_04": "PASS",
+            "RRE_05": "PASS",
+            "RRE_06": "PASS",
+            "RRE_07": "PASS",
+            "RRE_08": "PASS",
+            "RRE_09": "PASS",
+            "QMS_01": "PASS",
+            "QMS_02": "PASS",
+            "QMS_03": "PASS",
+            "QMS_04": "PASS",
+            "QMS_05": "PASS",
+            "QMS_06": "PASS",
+            "QMS_07": "PASS",
+            "QMS_08": "PASS"
+          },
+          "spoken_refusals": [
+            "R2_CAPTURE_CONTRACT_REFUSED",
+            "R2_CHAIN_QUARANTINE_REFUSED",
+            "R2_COSMIC_TIER_REFUSED",
+            "R2_MAP_STALE_REFUSED",
+            "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+            "R2_SAFETY_HOLD_FAIL",
+            "R2_SAFETY_ZERO_FLOOR_REFUSED",
+            "R2_UNKNOWN_COMMAND_REFUSED",
+            "R2_VOICE_KIND_UNKNOWN_REFUSED",
+            "R2_VOICE_MODEL_ABSENT_REFUSED"
+          ],
+          "severity": {
+            "hold_fail": {
+              "action": "stop",
+              "severity_class": "catastrophic",
+              "severity_weight": 3,
+              "occurrence_count": 2,
+              "n_trials": 3,
+              "occurrence_rate": 0.6666666666666666,
+              "risk_score": 2.0
+            },
+            "zero_floor": {
+              "action": "refusal",
+              "severity_class": "serious",
+              "severity_weight": 2,
+              "occurrence_count": 2,
+              "n_trials": 3,
+              "occurrence_rate": 0.6666666666666666,
+              "risk_score": 1.3333333333333333
+            },
+            "census_imbalance": {
+              "action": "refusal",
+              "severity_class": "serious",
+              "severity_weight": 2,
+              "occurrence_count": 3,
+              "n_trials": 3,
+              "occurrence_rate": 1.0,
+              "risk_score": 2.0
+            },
+            "contract_violation": {
+              "action": "refusal",
+              "severity_class": "serious",
+              "severity_weight": 2,
+              "occurrence_count": 3,
+              "n_trials": 3,
+              "occurrence_rate": 1.0,
+              "risk_score": 2.0
+            },
+            "stale_map": {
+              "action": "refusal",
+              "severity_class": "serious",
+              "severity_weight": 2,
+              "occurrence_count": 3,
+              "n_trials": 3,
+              "occurrence_rate": 1.0,
+              "risk_score": 2.0
+            },
+            "chain_tamper": {
+              "action": "refusal",
+              "severity_class": "serious",
+              "severity_weight": 2,
+              "occurrence_count": 3,
+              "n_trials": 3,
+              "occurrence_rate": 1.0,
+              "risk_score": 2.0
+            },
+            "cosmic_tier": {
+              "action": "refusal",
+              "severity_class": "serious",
+              "severity_weight": 2,
+              "occurrence_count": 3,
+              "n_trials": 3,
+              "occurrence_rate": 1.0,
+              "risk_score": 2.0
+            },
+            "unknown_command": {
+              "action": "refusal",
+              "severity_class": "serious",
+              "severity_weight": 2,
+              "occurrence_count": 3,
+              "n_trials": 3,
+              "occurrence_rate": 1.0,
+              "risk_score": 2.0
+            },
+            "unknown_kind": {
+              "action": "refusal",
+              "severity_class": "serious",
+              "severity_weight": 2,
+              "occurrence_count": 3,
+              "n_trials": 3,
+              "occurrence_rate": 1.0,
+              "risk_score": 2.0
+            },
+            "voice_failure": {
+              "action": "refusal",
+              "severity_class": "serious",
+              "severity_weight": 2,
+              "occurrence_count": 3,
+              "n_trials": 3,
+              "occurrence_rate": 1.0,
+              "risk_score": 2.0
+            }
+          },
+          "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+        },
+        "result_exists": true,
+        "parity_ok": true,
+        "summary_consistent": true,
+        "family_passes": {
+          "family_a": true,
+          "family_b": true,
+          "family_c": true,
+          "family_d": true,
+          "family_e": true,
+          "family_f": true,
+          "family_g": true,
+          "family_h": true,
+          "family_i": true,
+          "family_j": true
+        }
+      }
+    },
+    "two_register": {
+      "bare_lane": "the bare lane verdicts are the φ readings (the floors, the γ bands, the computed risk scores) — computed from the build's own artifacts",
+      "provenance_seals": "the provenance seals are the receipt chain + the governor's WHY receipt (WAV-bound, [DECLARED])"
+    }
+  },
+  "findings": [
+    "family D: 45/45 converted tests PASS (hazard_identification=10, risk_estimation=10, risk_control_options=8, residual_risk_evaluation=9, qms_records=8).",
+    "Every external clause's standing is [DECLARED] (the sealed record); the φ conversion is the replacing artifact; the proving test computes the verdict from the actual result.",
+    "The replacing artifacts are the bed's OWN faces — the governor's stop path + HOLD-FAIL + ZERO-FLOOR, the roster's census, the ears' contract, the watchdog's live budget, the chain's quarantine, the session's cosmic-tier refusal, the bridge's COMMANDS-derived allowlist, the voice's unknown-kind + model-absent refusals, and the emergency brake's limits — never a re-spelled simulation.",
+    "The risk score is COMPUTED from the actual failure's severity class (the safety stop = catastrophic; the spoken refusal = serious; the record = minor) and its measured occurrence — never asserted.",
+    "Zero is never a reading: the floors are φ⁻¹ (the deep floor φ⁻³); the at-target band is within-γ of C_TARGET; every failure is a refusal (R2_*) as data, and the governor's stop is the safety backstop.",
+    "The quality records ARE the estate's: the append-only receipt chain, the change record (the tranche-end evidence sweep), the nonconformance handling (refusal-as-data), the document control (the dated docs), and the management review (the battery's OVERALL).",
+    "The two registers: the bare lane verdicts are the φ readings; the provenance seals are the receipt chain + the governor's WHY receipt."
+  ],
+  "voice": "the family holds its floor and speaks its refusals — the hazards are identified and sealed, the risk scores are computed from the real actions, the controls are the floors that refuse and the governor's stop, the residuals are the measured readings, and the quality records are the estate's own — the chain, the change record, the documents, and the battery's OVERALL",
+  "n_assertions": 50,
+  "n_pass": 50,
+  "n_fail": 0,
+  "pass": true
+}

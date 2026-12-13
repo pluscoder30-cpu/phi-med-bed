@@ -1,0 +1,45 @@
+{
+  "schema": "phibed/session-anchor-v1",
+  "session_id": "PHIBED-124C54ED4D40",
+  "seed": 18075947772249208650,
+  "n_cycles": 0,
+  "state": "EMIT",
+  "rung": 1,
+  "seq": 0,
+  "gates": {
+    "LOCK": true,
+    "BOX": true,
+    "REGISTER": true,
+    "BIOCOUPLE": true
+  },
+  "C": 0.6180339887498949,
+  "C_start": 0.6180339887498949,
+  "omega_C": 0.0,
+  "omega_C_meaning": "the coherence dose (01_TECH_TO_PHI_CONVERSION: Ω_C = ∫(C(t) − C_crit)⁺ dt): zero at session start by definition; accrues max(C − C_crit, 0) per drive cycle",
+  "input": {
+    "kind": "wave",
+    "sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+  },
+  "drive_table_sha256": "c64fa0959062499ff557086c1aa7b2f9e4eb8db1e6622cab6dc9bc2449a7fa59",
+  "quarantined": false,
+  "chain": null,
+  "clock": "session-logical",
+  "dose_ledger": {
+    "units_per_cycle": 1,
+    "granted": 0,
+    "served": 0,
+    "owed": 0,
+    "cycles": 0,
+    "balanced": true,
+    "law": "served + owed == granted"
+  },
+  "dose_ledger_cross_check": {
+    "ok": true,
+    "omega_C": 0.0,
+    "expected": 0.0,
+    "delta": 0.0,
+    "tolerance": 1e-12,
+    "relationship": "omega_C = sum_n max(C_n - C_crit, 0) (the coherence dose: the corpus's integral of the coherence above the emergence threshold)"
+  },
+  "law": "Law 171: the floor is the phi-ground, never zero; Law 195/206: a carried session resumes from the CARRIED coherence (the field carry), a new person from the ground"
+}

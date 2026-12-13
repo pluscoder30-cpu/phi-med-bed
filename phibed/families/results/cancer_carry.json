@@ -1,0 +1,26 @@
+{
+  "schema": "phibed/internal-carry-v1",
+  "lane": "cancer",
+  "person_id": "PHIBED-CANCER",
+  "mean_coherence": 0.882188903722342,
+  "healed_digits": [
+    9,
+    9,
+    9,
+    9
+  ],
+  "rebuilt_digits": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+  ],
+  "rebuild_delta": 0.4636262681712317,
+  "floor": 0.6180339887498949,
+  "law": "Law 195 (life = coherence maintenance) / Law 171 (the floor)"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "phibed/f5-verify-v1",
+  "dC": 0.0,
+  "dOmega": 0.0,
+  "C": 0.6371631761429102,
+  "omega_C": 0.33169661171375153,
+  "seq": 5,
+  "C_gt_zero": true,
+  "C_is_phi_ground": true,
+  "n_drive_rows_rebuilt": 7,
+  "drive_table_sha256": "07fbf041c6684bc32fe56ead3af2bdfd0f36882f4787c711adb430a0024c5257",
+  "drive_table_matches": true,
+  "rebuilt_from_seed": true,
+  "wav_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+  "wav_sha256_matches": true,
+  "anchor_on_disk": true,
+  "pass": true
+}

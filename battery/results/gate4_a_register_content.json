@@ -1,0 +1,91 @@
+{
+  "assertions": [
+    {
+      "name": "(a)_guard_is_the_shipped_register_guard",
+      "expected": "phibed.register.dna_register.RegisterContentGuard",
+      "actual": "phibed.register.dna_register.RegisterContentGuard",
+      "pass": true,
+      "detail": "the battery imports the shipped guard; it does not re-implement it"
+    },
+    {
+      "name": "(a)_all_sourced_rows_accepted",
+      "expected": 7,
+      "actual": 7,
+      "pass": true,
+      "detail": "the 7 sourced rows pass the content check"
+    },
+    {
+      "name": "(a)_fake_genes_and_fake_source_refused",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "refusal: genes/pathway/condition do not match the sourced row (content check)"
+    },
+    {
+      "name": "(a)_fake_source_refused",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "refusal: source is not a known corpus citation (content check)"
+    },
+    {
+      "name": "(a)_fake_genes_refused",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "refusal: genes/pathway/condition do not match the sourced row (content check)"
+    },
+    {
+      "name": "(a)_refusal_sealed_and_wav_bound",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "seq=1 input.sha256 bound"
+    }
+  ],
+  "outputs": {
+    "n_sourced": 7,
+    "n_refused": 3,
+    "refusals": [
+      {
+        "target_hz": 66.0,
+        "reason": "genes/pathway/condition do not match the sourced row (content check)",
+        "genes": [
+          "FAKE1",
+          "FAKE2"
+        ]
+      },
+      {
+        "target_hz": 66.0,
+        "reason": "source is not a known corpus citation (content check)",
+        "source": "wikipedia.org/wiki/TNF"
+      },
+      {
+        "target_hz": 66.0,
+        "reason": "genes/pathway/condition do not match the sourced row (content check)",
+        "genes": [
+          "NOT_A_GENE"
+        ]
+      }
+    ],
+    "refusal_receipt_hash": "06217b8d9e18b9ee2798fc73b148e5a698fbc7b9d5c54d8661c6f1cb9e4890c7",
+    "guard_provenance": {
+      "guard": "phibed.register.dna_register.RegisterContentGuard",
+      "source": "the SHIPPED register module (BUILD_PLAN Task 2)",
+      "was": "re-implemented in battery/gate4_closures.py (the gate-4 review found the duplicate)",
+      "fix": "imported from the shipped module; the battery exercises it on the S6 SOURCED_ROWS"
+    }
+  },
+  "findings": [
+    "(a) CLOSED: the register content check refuses a crafted row with fake genes + fake source, a valid row with a fake source, and a valid row with fake genes — the S6 target-only guard is replaced.",
+    "(a) PROVENANCE (tranche-1 gate fix 1): the guard is the SHIPPED phibed.register.dna_register.RegisterContentGuard, imported — the battery no longer re-implements it."
+  ],
+  "id": "gate4_a_register_content",
+  "title": "(a) register content check",
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 6,
+  "n_pass": 6,
+  "n_fail": 0,
+  "pass": true
+}

@@ -1,0 +1,472 @@
+{
+  "schema": "phibed/calibration-plugin-tables-v1",
+  "febio": {
+    "material_by_tissue_class": {
+      "mineral": "Mooney-Rivlin",
+      "molecular": "coupled Mooney-Rivlin",
+      "cell": "Mooney-Rivlin",
+      "rhythmic": "active_contraction",
+      "immune": "Mooney-Rivlin",
+      "axonal": "isotropic elastic",
+      "sensory": "Mooney-Rivlin",
+      "regenerative": "isotropic elastic",
+      "fluid": "Carreau-Yasuda viscous solid",
+      "whole": "Mooney-Rivlin"
+    },
+    "material_parameters": {
+      "mineral": {
+        "density": 1.8,
+        "k": 1000.0,
+        "c1": 200.0,
+        "c2": 20.0
+      },
+      "molecular": {
+        "density": 1.1,
+        "k": 500.0,
+        "c1": 50.0,
+        "c2": 5.0
+      },
+      "cell": {
+        "density": 1.05,
+        "k": 100.0,
+        "c1": 10.0,
+        "c2": 1.0
+      },
+      "rhythmic": {
+        "ascl": 1.0,
+        "Tmax": 100.0,
+        "ca0": 0.1,
+        "camax": 1.0,
+        "beta": 1.0,
+        "l0": 1.0,
+        "refl": 1.0
+      },
+      "immune": {
+        "density": 1.05,
+        "k": 100.0,
+        "c1": 10.0,
+        "c2": 1.0
+      },
+      "axonal": {
+        "density": 1.05,
+        "E": 1.0,
+        "v": 0.45
+      },
+      "sensory": {
+        "density": 1.05,
+        "k": 100.0,
+        "c1": 10.0,
+        "c2": 1.0
+      },
+      "regenerative": {
+        "density": 1.05,
+        "E": 1.0,
+        "v": 0.45
+      },
+      "fluid": {
+        "density": 1.0,
+        "mu0": 1.0,
+        "mui": 0.01,
+        "lambda": 1.0,
+        "n": 0.5,
+        "a": 2.0
+      },
+      "whole": {
+        "density": 1.05,
+        "k": 100.0,
+        "c1": 10.0,
+        "c2": 1.0
+      }
+    },
+    "spec_version": "2.5"
+  },
+  "opensim": {
+    "name_by_concept": {
+      "FMA5018": "bone",
+      "FMA5022": "muscle",
+      "FMA7088": "heart",
+      "FMA7309": "right_lung",
+      "FMA7310": "left_lung",
+      "FMA50801": "brain",
+      "FMA7196": "spleen",
+      "FMA7203": "kidney",
+      "FMA7148": "stomach",
+      "FMA7198": "pancreas",
+      "FMA7163": "skin",
+      "FMA9611": "femur",
+      "FMA13303": "humerus",
+      "FMA24476": "tibia",
+      "FMA7574": "rib",
+      "FMA52748": "mandible"
+    },
+    "rows": [
+      {
+        "concept_id": "FMA7088",
+        "bodyparts3d_name": "heart",
+        "opensim_name": "heart",
+        "tissue_class": "rhythmic",
+        "source": "declared override"
+      },
+      {
+        "concept_id": "FMA7309",
+        "bodyparts3d_name": "right lung",
+        "opensim_name": "right_lung",
+        "tissue_class": "immune",
+        "source": "declared override"
+      },
+      {
+        "concept_id": "FMA7310",
+        "bodyparts3d_name": "left lung",
+        "opensim_name": "left_lung",
+        "tissue_class": "immune",
+        "source": "declared override"
+      },
+      {
+        "concept_id": "FMA50801",
+        "bodyparts3d_name": "brain",
+        "opensim_name": "brain",
+        "tissue_class": "axonal",
+        "source": "declared override"
+      },
+      {
+        "concept_id": "FMA67944",
+        "bodyparts3d_name": "cerebellum",
+        "opensim_name": "cerebellum",
+        "tissue_class": "axonal",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA78497",
+        "bodyparts3d_name": "central canal of spinal cord",
+        "opensim_name": "central_canal_of_spinal_cord",
+        "tissue_class": "axonal",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA50863",
+        "bodyparts3d_name": "optic nerve",
+        "opensim_name": "optic_nerve",
+        "tissue_class": "axonal",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA9611",
+        "bodyparts3d_name": "femur",
+        "opensim_name": "femur",
+        "tissue_class": "mineral",
+        "source": "declared override"
+      },
+      {
+        "concept_id": "FMA13303",
+        "bodyparts3d_name": "humerus",
+        "opensim_name": "humerus",
+        "tissue_class": "mineral",
+        "source": "declared override"
+      },
+      {
+        "concept_id": "FMA24476",
+        "bodyparts3d_name": "tibia",
+        "opensim_name": "tibia",
+        "tissue_class": "mineral",
+        "source": "declared override"
+      },
+      {
+        "concept_id": "FMA7574",
+        "bodyparts3d_name": "rib",
+        "opensim_name": "rib",
+        "tissue_class": "mineral",
+        "source": "declared override"
+      },
+      {
+        "concept_id": "FMA52748",
+        "bodyparts3d_name": "mandible",
+        "opensim_name": "mandible",
+        "tissue_class": "mineral",
+        "source": "declared override"
+      },
+      {
+        "concept_id": "FMA5018",
+        "bodyparts3d_name": "bone organ",
+        "opensim_name": "bone",
+        "tissue_class": "mineral",
+        "source": "declared override"
+      },
+      {
+        "concept_id": "FMA7163",
+        "bodyparts3d_name": "skin",
+        "opensim_name": "skin",
+        "tissue_class": "sensory",
+        "source": "declared override"
+      },
+      {
+        "concept_id": "FMA58238",
+        "bodyparts3d_name": "cornea",
+        "opensim_name": "cornea",
+        "tissue_class": "sensory",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA58604",
+        "bodyparts3d_name": "optic part of retina",
+        "opensim_name": "optic_part_of_retina",
+        "tissue_class": "sensory",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA7203",
+        "bodyparts3d_name": "kidney",
+        "opensim_name": "kidney",
+        "tissue_class": "cell",
+        "source": "declared override"
+      },
+      {
+        "concept_id": "FMA7196",
+        "bodyparts3d_name": "spleen",
+        "opensim_name": "spleen",
+        "tissue_class": "immune",
+        "source": "declared override"
+      },
+      {
+        "concept_id": "FMA7148",
+        "bodyparts3d_name": "stomach",
+        "opensim_name": "stomach",
+        "tissue_class": "cell",
+        "source": "declared override"
+      },
+      {
+        "concept_id": "FMA7198",
+        "bodyparts3d_name": "pancreas",
+        "opensim_name": "pancreas",
+        "tissue_class": "cell",
+        "source": "declared override"
+      },
+      {
+        "concept_id": "FMA7394",
+        "bodyparts3d_name": "trachea",
+        "opensim_name": "trachea",
+        "tissue_class": "cell",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA49893",
+        "bodyparts3d_name": "coronary artery",
+        "opensim_name": "coronary_artery",
+        "tissue_class": "rhythmic",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA50720",
+        "bodyparts3d_name": "artery",
+        "opensim_name": "artery",
+        "tissue_class": "rhythmic",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA50723",
+        "bodyparts3d_name": "vein",
+        "opensim_name": "vein",
+        "tissue_class": "rhythmic",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA65132",
+        "bodyparts3d_name": "nerve",
+        "opensim_name": "nerve",
+        "tissue_class": "axonal",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA9721",
+        "bodyparts3d_name": "tendon",
+        "opensim_name": "tendon",
+        "tissue_class": "molecular",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA5022",
+        "bodyparts3d_name": "muscle organ",
+        "opensim_name": "muscle",
+        "tissue_class": "cell",
+        "source": "declared override"
+      },
+      {
+        "concept_id": "FMA13365",
+        "bodyparts3d_name": "caudate lobe of liver",
+        "opensim_name": "caudate_lobe_of_liver",
+        "tissue_class": "cell",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA13295",
+        "bodyparts3d_name": "diaphragm",
+        "opensim_name": "diaphragm",
+        "tissue_class": "cell",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA7131",
+        "bodyparts3d_name": "esophagus",
+        "opensim_name": "esophagus",
+        "tissue_class": "cell",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA54640",
+        "bodyparts3d_name": "tongue",
+        "opensim_name": "tongue",
+        "tissue_class": "cell",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA9600",
+        "bodyparts3d_name": "prostate",
+        "opensim_name": "prostate",
+        "tissue_class": "cell",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA7211",
+        "bodyparts3d_name": "right testis",
+        "opensim_name": "right_testis",
+        "tissue_class": "cell",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA7212",
+        "bodyparts3d_name": "left testis",
+        "opensim_name": "left_testis",
+        "tissue_class": "cell",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA19618",
+        "bodyparts3d_name": "corpus cavernosum of penis",
+        "opensim_name": "corpus_cavernosum_of_penis",
+        "tissue_class": "cell",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA18247",
+        "bodyparts3d_name": "glans penis",
+        "opensim_name": "glans_penis",
+        "tissue_class": "cell",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA18255",
+        "bodyparts3d_name": "epididymis",
+        "opensim_name": "epididymis",
+        "tissue_class": "cell",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA59762",
+        "bodyparts3d_name": "gingiva",
+        "opensim_name": "gingiva",
+        "tissue_class": "cell",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA12823",
+        "bodyparts3d_name": "incisor tooth",
+        "opensim_name": "incisor_tooth",
+        "tissue_class": "mineral",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA55636",
+        "bodyparts3d_name": "canine tooth",
+        "opensim_name": "canine_tooth",
+        "tissue_class": "mineral",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA55637",
+        "bodyparts3d_name": "premolar tooth",
+        "opensim_name": "premolar_tooth",
+        "tissue_class": "mineral",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "FMA55638",
+        "bodyparts3d_name": "molar tooth",
+        "opensim_name": "molar_tooth",
+        "tissue_class": "mineral",
+        "source": "normalised fallback"
+      },
+      {
+        "concept_id": "*",
+        "bodyparts3d_name": "whole body",
+        "opensim_name": "whole_body",
+        "tissue_class": "whole",
+        "source": "normalised fallback"
+      }
+    ],
+    "mapping_csv": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\plugins\\opensim_mapping.csv"
+  },
+  "physicell": {
+    "voxel_size_um": 30.0,
+    "max_boundary_voxels": 6000000
+  },
+  "humangem": {
+    "compartments": {
+      "c": "Cytosol",
+      "e": "Extracellular",
+      "g": "Golgi apparatus",
+      "i": "Inner mitochondria",
+      "l": "Lysosome",
+      "m": "Mitochondria",
+      "n": "Nucleus",
+      "r": "Endoplasmic reticulum",
+      "x": "Peroxisome"
+    },
+    "counts": {
+      "species": 8374,
+      "reactions": 12748,
+      "genes": 2870,
+      "compartments": 9
+    },
+    "settings_by_tissue_class": {
+      "mineral": {
+        "compartment": "c",
+        "gene_set": "genome-scale"
+      },
+      "molecular": {
+        "compartment": "c",
+        "gene_set": "genome-scale"
+      },
+      "cell": {
+        "compartment": "c",
+        "gene_set": "genome-scale"
+      },
+      "rhythmic": {
+        "compartment": "m",
+        "gene_set": "genome-scale"
+      },
+      "immune": {
+        "compartment": "c",
+        "gene_set": "genome-scale"
+      },
+      "axonal": {
+        "compartment": "m",
+        "gene_set": "genome-scale"
+      },
+      "sensory": {
+        "compartment": "e",
+        "gene_set": "genome-scale"
+      },
+      "regenerative": {
+        "compartment": "n",
+        "gene_set": "genome-scale"
+      },
+      "fluid": {
+        "compartment": "e",
+        "gene_set": "genome-scale"
+      },
+      "whole": {
+        "compartment": "c",
+        "gene_set": "genome-scale"
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "law": "Law 184/200/201 (the blueprint remembered) / Law 189 (the bridge law as the imaging kernel) / Law 190 (the register snap as coherence matching) / the fold doctrine (zero = \u03c6; the deep floor \u03c6\u207b\u00b3)",
+  "declaration": "[MEASURED] \u2014 the mechanism's model computed in silico on the \u03c6-arithmetic itself; the live dispatch grammar (ledgers/build compiler/release gate) is the integration surface and is claimed by NO number here",
+  "n_proven": 5,
+  "n_predictions": 5,
+  "all_proven": true,
+  "proofs": [
+    {
+      "id": "P-FOUNDRY-1",
+      "claim": "the intact ring alone re-PHASES the register law (ONE scalar psi per hidden-phase case) and the law repaints the whole interior at correlation >= C_TARGET across seeds \u2014 the surround remembers the phase; the law remembers the form",
+      "method": "phase_cast (declared seat law + one-scalar fit; the cases carry hidden nonzero phases)",
+      "phases_fitted": [
+        2.35,
+        1.39,
+        2.18,
+        2.22,
+        0.55
+      ],
+      "correlations": [
+        1.0,
+        0.99671,
+        0.993755,
+        0.991009,
+        1.0
+      ],
+      "mean_correlation": 0.996295,
+      "c_target": 0.95,
+      "proven": true,
+      "synthetic": true
+    },
+    {
+      "id": "P-FOUNDRY-2",
+      "claim": "register-phase fitting through a noised border recovers the EXACT seats at >= C_TARGET with residual RMS below half a seat spacing \u2014 the law's paint cannot strand the reading off-register",
+      "exact_recovery_frac": 0.99391,
+      "rms_after_paint": 0.023719,
+      "half_spacing": 0.5,
+      "phases_fitted": [
+        2.55,
+        1.68,
+        0.39,
+        0.05,
+        2.55
+      ],
+      "proven": true,
+      "synthetic": true
+    },
+    {
+      "id": "P-FOUNDRY-3",
+      "claim": "the critical intact-arc fraction sits at/below the owner's 30 % directive, and the occlusal pins buy fragment economy (f*_pins < f*): LESS of the body restores the whole when interior references join the vote",
+      "directive_cap": 0.3,
+      "f_star_rings": 0.1759,
+      "f_star_with_pins": 0.0798,
+      "per_seed_rings": [
+        0.1881,
+        0.5209,
+        0.04,
+        0.04,
+        0.0906
+      ],
+      "per_seed_pins": [
+        0.1881,
+        0.04,
+        0.04,
+        0.04,
+        0.0906
+      ],
+      "proven": true,
+      "synthetic": true
+    },
+    {
+      "id": "P-FOUNDRY-4",
+      "claim": "the fold's total mass equals delta\u00b7\u03c6\u00b2 to machine class, radii shrink by exactly \u03c6\u207b\u00b9 per wrap, and the remainder sinks beneath the deep floor \u03c6\u207b\u00b3 at the third wrap \u2014 the seal by construction",
+      "measured": {
+        "delta": 1.0,
+        "wraps": 64,
+        "total": 2.6180339887497848,
+        "invariant": 2.618033988749895,
+        "residual": 1.1013412404281553e-13,
+        "final_remainder": 6.81991032649822e-14,
+        "deep_floor": 0.23606797749978967
+      },
+      "radii_ratio": 0.6180339887498948,
+      "seal_wrap": 3,
+      "proven": true,
+      "synthetic": true
+    },
+    {
+      "id": "P-FOUNDRY-5",
+      "claim": "the garrison jams the colonization pressure by exactly \u03c6\u00b2 (the mean colonization-free interval stretches \u03c6\u00b2-fold) and holds the 200-cycle survivor curve above the \u03c6\u207b\u00b9 floor while the unwatched decays \u2014 the mathematical image of no-comeback",
+      "watch": {
+        "c": 0.00190983,
+        "survival": 0.682518,
+        "mean_free": 523.6068,
+        "first_incident": null
+      },
+      "unwatched": {
+        "c": 0.005,
+        "survival": 0.367879,
+        "mean_free": 200.0,
+        "first_incident": 156
+      },
+      "stretch_factor": 2.618033989,
+      "phi_sq": 2.618033989,
+      "proven": true,
+      "synthetic": true
+    }
+  ]
+}

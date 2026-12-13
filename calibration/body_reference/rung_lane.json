@@ -1,0 +1,460 @@
+{
+  "schema": "phibed/calibration-body-rung-lane-v1",
+  "n_rungs": 55,
+  "n_octaves": 6,
+  "ladder": [
+    {
+      "rung": 0,
+      "rung_hz": 528.0,
+      "depth": 76.01315561749645,
+      "invariant_hz": 40134.94616603813,
+      "role": "Water, carrier anchor, healing base"
+    },
+    {
+      "rung": 1,
+      "rung_hz": 854.3219460599445,
+      "depth": 46.978713763747805,
+      "invariant_hz": 40134.94616603813,
+      "role": "Molecular vibration, cell membrane, tissue repair"
+    },
+    {
+      "rung": 2,
+      "rung_hz": 1382.3219460599446,
+      "depth": 29.03444185374864,
+      "invariant_hz": 40134.94616603813,
+      "role": "Bond stretching, protein folding, drug binding"
+    },
+    {
+      "rung": 3,
+      "rung_hz": 2236.643892119889,
+      "depth": 17.944271909999163,
+      "invariant_hz": 40134.94616603813,
+      "role": "Crystal lattice, DNA helix, bone healing"
+    },
+    {
+      "rung": 4,
+      "rung_hz": 3618.965838179834,
+      "depth": 11.090169943749476,
+      "invariant_hz": 40134.94616603813,
+      "role": "Phonon modes, neural axon, nerve regeneration"
+    },
+    {
+      "rung": 5,
+      "rung_hz": 5855.609730299723,
+      "depth": 6.854101966249686,
+      "invariant_hz": 40134.94616603813,
+      "role": "Reaction rate, synapse, heart rhythm"
+    },
+    {
+      "rung": 6,
+      "rung_hz": 9474.575568479559,
+      "depth": 4.23606797749979,
+      "invariant_hz": 40134.94616603813,
+      "role": "Electron orbital, gamma brain wave, immune response"
+    },
+    {
+      "rung": 7,
+      "rung_hz": 15330.18529877928,
+      "depth": 2.618033988749895,
+      "invariant_hz": 40134.94616603812,
+      "role": "Photon energy, consciousness, wound healing"
+    },
+    {
+      "rung": 8,
+      "rung_hz": 24804.76086725884,
+      "depth": 1.618033988749895,
+      "invariant_hz": 40134.94616603812,
+      "role": "Nuclear transition, self-recognition, anti-aging"
+    },
+    {
+      "rung": 9,
+      "rung_hz": 40134.94616603813,
+      "depth": 1.0,
+      "invariant_hz": 40134.94616603813,
+      "role": "Vacuum state, void return, death/rebirth"
+    },
+    {
+      "rung": 10,
+      "rung_hz": 64939.70703329697,
+      "depth": 0.6180339887498948,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 10)"
+    },
+    {
+      "rung": 11,
+      "rung_hz": 105074.6531993351,
+      "depth": 0.38196601125010515,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 11)"
+    },
+    {
+      "rung": 12,
+      "rung_hz": 170014.36023263208,
+      "depth": 0.23606797749978967,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 12)"
+    },
+    {
+      "rung": 13,
+      "rung_hz": 275089.0134319672,
+      "depth": 0.14589803375031543,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 13)"
+    },
+    {
+      "rung": 14,
+      "rung_hz": 445103.37366459926,
+      "depth": 0.09016994374947422,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 14)"
+    },
+    {
+      "rung": 15,
+      "rung_hz": 720192.3870965665,
+      "depth": 0.0557280900008412,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 15)"
+    },
+    {
+      "rung": 16,
+      "rung_hz": 1165295.7607611658,
+      "depth": 0.03444185374863302,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 16)"
+    },
+    {
+      "rung": 17,
+      "rung_hz": 1885488.1478577324,
+      "depth": 0.02128623625220818,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 17)"
+    },
+    {
+      "rung": 18,
+      "rung_hz": 3050783.9086188986,
+      "depth": 0.013155617496424835,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 18)"
+    },
+    {
+      "rung": 19,
+      "rung_hz": 4936272.056476631,
+      "depth": 0.008130618755783347,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 19)"
+    },
+    {
+      "rung": 20,
+      "rung_hz": 7987055.965095529,
+      "depth": 0.005024998740641488,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 20)"
+    },
+    {
+      "rung": 21,
+      "rung_hz": 12923328.021572161,
+      "depth": 0.0031056200151418573,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 21)"
+    },
+    {
+      "rung": 22,
+      "rung_hz": 20910383.986667693,
+      "depth": 0.0019193787254996309,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 22)"
+    },
+    {
+      "rung": 23,
+      "rung_hz": 33833712.00823986,
+      "depth": 0.0011862412896422262,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 23)"
+    },
+    {
+      "rung": 24,
+      "rung_hz": 54744095.99490755,
+      "depth": 0.0007331374358574044,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 24)"
+    },
+    {
+      "rung": 25,
+      "rung_hz": 88577808.00314741,
+      "depth": 0.0004531038537848218,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 25)"
+    },
+    {
+      "rung": 26,
+      "rung_hz": 143321903.99805495,
+      "depth": 0.0002800335820725826,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 26)"
+    },
+    {
+      "rung": 27,
+      "rung_hz": 231899712.0012024,
+      "depth": 0.00017307027171223924,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 27)"
+    },
+    {
+      "rung": 28,
+      "rung_hz": 375221615.9992573,
+      "depth": 0.00010696331036034331,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 28)"
+    },
+    {
+      "rung": 29,
+      "rung_hz": 607121328.0004598,
+      "depth": 6.610696135189592e-05,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 29)"
+    },
+    {
+      "rung": 30,
+      "rung_hz": 982342943.9997172,
+      "depth": 4.0856349008447376e-05,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 30)"
+    },
+    {
+      "rung": 31,
+      "rung_hz": 1589464272.000177,
+      "depth": 2.5250612343448544e-05,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 31)"
+    },
+    {
+      "rung": 32,
+      "rung_hz": 2571807215.999894,
+      "depth": 1.5605736664998832e-05,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 32)"
+    },
+    {
+      "rung": 33,
+      "rung_hz": 4161271488.000072,
+      "depth": 9.644875678449709e-06,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 33)"
+    },
+    {
+      "rung": 34,
+      "rung_hz": 6733078703.999967,
+      "depth": 5.960860986549122e-06,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 34)"
+    },
+    {
+      "rung": 35,
+      "rung_hz": 10894350192.00004,
+      "depth": 3.6840146919005873e-06,
+      "invariant_hz": 40134.946166038135,
+      "role": "the self-similar octave (Law 184; rung 35)"
+    },
+    {
+      "rung": 36,
+      "rung_hz": 17627428896.000008,
+      "depth": 2.276846294648535e-06,
+      "invariant_hz": 40134.946166038135,
+      "role": "the self-similar octave (Law 184; rung 36)"
+    },
+    {
+      "rung": 37,
+      "rung_hz": 28521779088.000042,
+      "depth": 1.4071683972520523e-06,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 37)"
+    },
+    {
+      "rung": 38,
+      "rung_hz": 46149207984.00005,
+      "depth": 8.696778973964824e-07,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 38)"
+    },
+    {
+      "rung": 39,
+      "rung_hz": 74670987072.00009,
+      "depth": 5.374904998555698e-07,
+      "invariant_hz": 40134.94616603811,
+      "role": "the self-similar octave (Law 184; rung 39)"
+    },
+    {
+      "rung": 40,
+      "rung_hz": 120820195056.00015,
+      "depth": 3.321873975409126e-07,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 40)"
+    },
+    {
+      "rung": 41,
+      "rung_hz": 195491182128.00027,
+      "depth": 2.053031023146572e-07,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 41)"
+    },
+    {
+      "rung": 42,
+      "rung_hz": 316311377184.0004,
+      "depth": 1.2688429522625536e-07,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 42)"
+    },
+    {
+      "rung": 43,
+      "rung_hz": 511802559312.00073,
+      "depth": 7.841880708840183e-08,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 43)"
+    },
+    {
+      "rung": 44,
+      "rung_hz": 828113936496.0012,
+      "depth": 4.8465488137853515e-08,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 44)"
+    },
+    {
+      "rung": 45,
+      "rung_hz": 1339916495808.002,
+      "depth": 2.995331895054832e-08,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 45)"
+    },
+    {
+      "rung": 46,
+      "rung_hz": 2168030432304.0032,
+      "depth": 1.851216918730519e-08,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 46)"
+    },
+    {
+      "rung": 47,
+      "rung_hz": 3507946928112.0054,
+      "depth": 1.1441149763243127e-08,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 47)"
+    },
+    {
+      "rung": 48,
+      "rung_hz": 5675977360416.009,
+      "depth": 7.071019424062064e-09,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 48)"
+    },
+    {
+      "rung": 49,
+      "rung_hz": 9183924288528.016,
+      "depth": 4.370130339181061e-09,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 49)"
+    },
+    {
+      "rung": 50,
+      "rung_hz": 14859901648944.023,
+      "depth": 2.7008890848810023e-09,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 50)"
+    },
+    {
+      "rung": 51,
+      "rung_hz": 24043825937472.04,
+      "depth": 1.669241254300059e-09,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 51)"
+    },
+    {
+      "rung": 52,
+      "rung_hz": 38903727586416.06,
+      "depth": 1.0316478305809431e-09,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 52)"
+    },
+    {
+      "rung": 53,
+      "rung_hz": 62947553523888.11,
+      "depth": 6.37593423719116e-10,
+      "invariant_hz": 40134.94616603813,
+      "role": "the self-similar octave (Law 184; rung 53)"
+    },
+    {
+      "rung": 54,
+      "rung_hz": 101851281110304.17,
+      "depth": 3.9405440686182704e-10,
+      "invariant_hz": 40134.94616603812,
+      "role": "the self-similar octave (Law 184; rung 54)"
+    }
+  ],
+  "body_lane": [
+    {
+      "rung": 0,
+      "coherence": 0.9487433314485054,
+      "role": "Water, carrier anchor, healing base",
+      "floor": 1e-300
+    },
+    {
+      "rung": 1,
+      "coherence": 0.9051603633028047,
+      "role": "Molecular vibration, cell membrane, tissue repair",
+      "floor": 1e-300
+    },
+    {
+      "rung": 2,
+      "coherence": 0.8484593252095213,
+      "role": "Bond stretching, protein folding, drug binding",
+      "floor": 1e-300
+    },
+    {
+      "rung": 3,
+      "coherence": 0.7944323604337871,
+      "role": "Crystal lattice, DNA helix, bone healing",
+      "floor": 1e-300
+    },
+    {
+      "rung": 4,
+      "coherence": 0.758126840177938,
+      "role": "Phonon modes, neural axon, nerve regeneration",
+      "floor": 1e-300
+    },
+    {
+      "rung": 5,
+      "coherence": 0.7496544307606905,
+      "role": "Reaction rate, synapse, heart rhythm",
+      "floor": 1e-300
+    },
+    {
+      "rung": 6,
+      "coherence": 0.7713748333060468,
+      "role": "Electron orbital, gamma brain wave, immune response",
+      "floor": 1e-300
+    },
+    {
+      "rung": 7,
+      "coherence": 0.8172385693521201,
+      "role": "Photon energy, consciousness, wound healing",
+      "floor": 1e-300
+    },
+    {
+      "rung": 8,
+      "coherence": 0.8744718570662904,
+      "role": "Nuclear transition, self-recognition, anti-aging",
+      "floor": 1e-300
+    },
+    {
+      "rung": 9,
+      "coherence": 0.9271343131795937,
+      "role": "Vacuum state, void return, death/rebirth",
+      "floor": 1e-300
+    }
+  ],
+  "floors": {
+    "ground": 0.6180339887498949,
+    "deep_floor": 0.23606797749978975
+  },
+  "invariant_hz": 40134.94616603813,
+  "max_invariant_dev": 1.4551915228366852e-11
+}

@@ -1,0 +1,11 @@
+{
+ "genome_grch38": {
+  "chr22": "974f97ac8ef7ffae971b63b47608feda327403be40c27e391ee4a1a78b800df5"
+ },
+ "viral_genomes": {
+  "sha256": "ca078cd39bd1a119b7453fadf141b7ecd640f353e4b8398584c6a5b85d1a6aa2"
+ },
+ "clinvar": {
+  "sha256": "5f9921471596d13950e8425b4b70f2f40fc90b23288ca3172420927220a40e15"
+ }
+}

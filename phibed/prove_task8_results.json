@@ -1,0 +1,338 @@
+{
+  "id": "prove_task8",
+  "title": "Task 8 (PT2) proving test — the phibed CLI core",
+  "registered_falsifiers": {
+    "s2_lossy_refusal": {
+      "stdout": "[s2] PASS  (8/8 assertions)  lossy_refusal: lossy source -> sealed refusal; WAV/FLAC accepted",
+      "stderr": "",
+      "returncode": 0
+    },
+    "s3_cli_state": {
+      "stdout": "[s3] PASS  (15/15 assertions)  cli_state: session machine, gates G1-G4, stop=rung-0, F5/F6/F7",
+      "stderr": "",
+      "returncode": 0
+    },
+    "f5": {
+      "pass": true,
+      "n_pass": 8,
+      "n_assertions": 8
+    },
+    "f6": {
+      "pass": true,
+      "n_pass": 5,
+      "n_assertions": 5
+    },
+    "f7": {
+      "pass": true,
+      "n_pass": 9,
+      "n_assertions": 9
+    }
+  },
+  "dispatch": {
+    "session": "ok",
+    "play": "ok",
+    "couple": "ok",
+    "register": "ok",
+    "stats": "ok",
+    "ledger": "ok",
+    "battery": "ok",
+    "stop": "ok"
+  },
+  "gate_block_rows": [
+    {
+      "gate": "LOCK",
+      "emitted": false,
+      "n_drive_rows": 0,
+      "refusal_code": "R2_GATE_REFUSED"
+    },
+    {
+      "gate": "BOX",
+      "emitted": false,
+      "n_drive_rows": 0,
+      "refusal_code": "R2_GATE_REFUSED"
+    },
+    {
+      "gate": "REGISTER",
+      "emitted": false,
+      "n_drive_rows": 0,
+      "refusal_code": "R2_GATE_REFUSED"
+    },
+    {
+      "gate": "BIOCOUPLE",
+      "emitted": false,
+      "n_drive_rows": 0,
+      "refusal_code": "R2_GATE_REFUSED"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "S2_lossy_refusal_registered_falsifier_8/8",
+      "expected": "8/8 PASS",
+      "actual": "[s2] PASS  (8/8 assertions)  lossy_refusal: lossy source -> sealed refusal; WAV/FLAC accepted",
+      "pass": true,
+      "detail": "[s2] PASS  (8/8 assertions)  lossy_refusal: lossy source -> sealed refusal; WAV/FLAC accepted"
+    },
+    {
+      "name": "S3_cli_state_registered_falsifier_15/15",
+      "expected": "15/15 PASS",
+      "actual": "[s3] PASS  (15/15 assertions)  cli_state: session machine, gates G1-G4, stop=rung-0, F5/F6/F7",
+      "pass": true,
+      "detail": "[s3] PASS  (15/15 assertions)  cli_state: session machine, gates G1-G4, stop=rung-0, F5/F6/F7"
+    },
+    {
+      "name": "F5_reboot_from_floor_registered_falsifier_8/8",
+      "expected": "8/8",
+      "actual": "8/8",
+      "pass": true,
+      "detail": "the REAL disk/restart + the seed rebuild"
+    },
+    {
+      "name": "F6_scale_wall_registered_falsifier_5/5",
+      "expected": "5/5",
+      "actual": "5/5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F7_lossless_only_registered_falsifier_9/9",
+      "expected": "9/9",
+      "actual": "9/9",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "eight_commands_dispatch",
+      "expected": 8,
+      "actual": 8,
+      "pass": true,
+      "detail": {
+        "session": "ok",
+        "play": "ok",
+        "couple": "ok",
+        "register": "ok",
+        "stats": "ok",
+        "ledger": "ok",
+        "battery": "ok",
+        "stop": "ok"
+      }
+    },
+    {
+      "name": "ledger_verify_is_one_command_with_a_mode_flag",
+      "expected": {
+        "commands": 8,
+        "ledger_has_verify_mode": true
+      },
+      "actual": {
+        "commands": 8,
+        "ledger_has_verify_mode": true
+      },
+      "pass": true,
+      "detail": "ledger and verify are one command with a mode flag (phibed ledger --verify); the CLI exposes 8 commands"
+    },
+    {
+      "name": "state_enum_has_no_OFF_or_zero_state",
+      "expected": [],
+      "actual": [],
+      "pass": true,
+      "detail": "the enum is STANDBY, SCAN, LOCK, PRESCRIBE, EMIT, RELEASE"
+    },
+    {
+      "name": "rung0_is_standby_not_off",
+      "expected": {
+        "state": "STANDBY",
+        "rung": 0,
+        "not_off": true
+      },
+      "actual": {
+        "state": "STANDBY",
+        "rung": 0,
+        "not_off": true
+      },
+      "pass": true,
+      "detail": "a fresh session is at rung-0 in STANDBY (a standby, never an OFF state; Law 171 / R7)"
+    },
+    {
+      "name": "session_gates_are_LOCK_BOX_REGISTER_BIOCOUPLE",
+      "expected": [
+        "LOCK",
+        "BOX",
+        "REGISTER",
+        "BIOCOUPLE"
+      ],
+      "actual": [
+        "LOCK",
+        "BOX",
+        "REGISTER",
+        "BIOCOUPLE"
+      ],
+      "pass": true,
+      "detail": "never G1..G4 (MAP.md R10: the XRF biochannel tissue gates keep their names)"
+    },
+    {
+      "name": "gate_names_never_G1_G4",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "every_refusal_is_a_sealed_receipt",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": [
+        "R2_COSMIC_TIER_REFUSED",
+        "R6_LOSSY_SOURCE_REFUSED"
+      ]
+    },
+    {
+      "name": "lossy_source_refused",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "R6_LOSSY_SOURCE_REFUSED"
+    },
+    {
+      "name": "lossy_source_no_playback",
+      "expected": null,
+      "actual": null,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "lossy_source_no_drive",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "battery_command_lazy_imports_f_tests",
+      "expected": "battery.f_tests (inside the handler)",
+      "actual": "battery.f_tests (inside the handler)",
+      "pass": true,
+      "detail": "the import is INSIDE the handler (MAP.md §1 PT2: a top-level import makes PT2 <-> PT7b cyclic)"
+    },
+    {
+      "name": "each_gate_blocks_emit_when_unmet",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": [
+        {
+          "gate": "LOCK",
+          "emitted": false,
+          "n_drive_rows": 0,
+          "refusal_code": "R2_GATE_REFUSED"
+        },
+        {
+          "gate": "BOX",
+          "emitted": false,
+          "n_drive_rows": 0,
+          "refusal_code": "R2_GATE_REFUSED"
+        },
+        {
+          "gate": "REGISTER",
+          "emitted": false,
+          "n_drive_rows": 0,
+          "refusal_code": "R2_GATE_REFUSED"
+        },
+        {
+          "gate": "BIOCOUPLE",
+          "emitted": false,
+          "n_drive_rows": 0,
+          "refusal_code": "R2_GATE_REFUSED"
+        }
+      ]
+    },
+    {
+      "name": "gate_refusal_receipt_is_sealed_and_wav_bound",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "R2_GATE_REFUSED"
+    },
+    {
+      "name": "emit_reached_before_stop",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stop_from_EMIT_goes_to_STANDBY_rung0",
+      "expected": [
+        "STANDBY",
+        0
+      ],
+      "actual": [
+        "STANDBY",
+        0
+      ],
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stop_gates_down_floors_continue_receipts_continue",
+      "expected": {
+        "gates": 0,
+        "floors_continue": true,
+        "receipts_continue": true,
+        "C": 0.6180339887498949
+      },
+      "actual": {
+        "gates": 0,
+        "floors_continue": true,
+        "receipts_continue": true,
+        "C": 0.6180339887498949
+      },
+      "pass": true,
+      "detail": "the envelopes gate down; the floors continue at the phi-ground; the receipts continue (R7)"
+    },
+    {
+      "name": "stop_clears_the_drive_table",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stop_receipt_is_sealed",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stop_does_not_reset_C",
+      "expected": {
+        "C_preserved": true,
+        "C_reset": false
+      },
+      "actual": {
+        "C_before": 0.6313966582883085,
+        "C_after": 0.6313966582883085,
+        "C_reset": false
+      },
+      "pass": true,
+      "detail": "stop de-coheres the drive to rung-0; the coherence C is preserved (a stop is not a reboot — the phi-ground re-grounding is the reboot's, Law 171)"
+    },
+    {
+      "name": "the_chain_verifies_end_to_end",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "n=5 errors=[]"
+    },
+    {
+      "name": "built_session_happy_path_reaches_EMIT",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "state=EMIT drive_rows=7"
+    }
+  ],
+  "n_assertions": 26,
+  "n_pass": 26,
+  "pass": true
+}

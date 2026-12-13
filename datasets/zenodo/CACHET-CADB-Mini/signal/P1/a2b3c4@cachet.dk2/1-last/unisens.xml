@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unisens comment="" duration="76929" measurementId="a2b3c4@cachet.dk2" timestampStart="2019-11-24T00:00:00.000" version="2.0">
+   <customAttributes>
+      <customAttribute key="sensorLocation" value="chest" />
+      <customAttribute key="gender" value="M" />
+      <customAttribute key="sensorType" value="EcgMove4" />
+      <customAttribute key="weight" value="86.0" />
+      <customAttribute key="age" value="49.0" />
+      <customAttribute key="height" value="183.0" />
+      <customAttribute key="personId" value="a2b3c4@cachet.dk2" />
+   </customAttributes>
+   <signalEntry adcResolution="16" baseline="2048" contentClass="ecg" dataType="int16" id="ecg.bin" lsbValue="0.0026858184230029595" sampleRate="1024" unit="mV">
+      <binFileFormat endianess="LITTLE" />
+      <channel name="ECG I" />
+   </signalEntry>
+   <signalEntry adcResolution="16" comment="acc" contentClass="acc" dataType="int16" id="acc.bin" lsbValue="0.00048828125" sampleRate="64" unit="g">
+      <binFileFormat endianess="LITTLE" />
+      <channel name="accX" />
+      <channel name="accY" />
+      <channel name="accZ" />
+   </signalEntry>
+   <signalEntry adcResolution="16" comment="angularRate" contentClass="angularRate" dataType="int16" id="angularrate.bin" lsbValue="0.07000000066757203" sampleRate="64" unit="dps">
+      <binFileFormat endianess="LITTLE" />
+      <channel name="angularRateX" />
+      <channel name="angularRateY" />
+      <channel name="angularRateZ" />
+   </signalEntry>
+   <signalEntry adcResolution="32" comment="press" contentClass="press" dataType="int32" id="press.bin" lsbValue="0.125" sampleRate="8" unit="Pa">
+      <binFileFormat endianess="LITTLE" />
+      <channel name="press" />
+   </signalEntry>
+   <signalEntry adcResolution="16" comment="movementAcceleration_live" contentClass="movementAcceleration_live" dataType="int16" id="movementacceleration_live.bin" lsbValue="0.00390625" sampleRate="0.016666666666666666" unit="g">
+      <binFileFormat endianess="LITTLE" />
+      <channel name="movementAcceleration" />
+   </signalEntry>
+   <signalEntry adcResolution="16" comment="hr_live" contentClass="hr_live" dataType="int16" id="hr_live.bin" lsbValue="1" sampleRate="0.016666666666666666" unit="1/min">
+      <binFileFormat endianess="LITTLE" />
+      <channel name="hr" />
+   </signalEntry>
+   <signalEntry adcResolution="16" comment="hrvRmssd_live" contentClass="hrvRmssd_live" dataType="int16" id="hrvrmssd_live.bin" lsbValue="1" sampleRate="0.016666666666666666" unit="ms">
+      <binFileFormat endianess="LITTLE" />
+      <channel name="hrvRmssd" />
+   </signalEntry>
+</unisens>

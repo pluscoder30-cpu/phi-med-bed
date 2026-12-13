@@ -1,0 +1,488 @@
+{
+  "id": "software_replaces_hardware",
+  "title": "the software-replaces-hardware verdict table (PLAN §4)",
+  "rows": [
+    {
+      "n": 1,
+      "hw_function": "T2 ESP32-S3 safety tier: 8-ch coil current control, duty gate, watchdogs, E-stop (§2.1)",
+      "replaced_by": "Caps amplitude-encoded in the FILE; battery/f_tests.py + exposure_cap_table.py verify the file (the device cannot exceed the file)",
+      "proving_tests": [
+        "f1",
+        "f4",
+        "corp:A5",
+        "corp:A7",
+        "corp:A19"
+      ],
+      "proving_test_verdicts": {
+        "f1": "PASS",
+        "f4": "PASS",
+        "corp:A5": "PASS",
+        "corp:A7": "PASS",
+        "corp:A19": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "F1/F4/A7/A19 are measurements; A5 is a declaration (no coil).",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 2,
+      "hw_function": "Beat-lane hardware: DAC, isolation transformers, Class-D amps, speakers, piezo (§2.2)",
+      "replaced_by": "Owner's existing playback chain (the PC IS T1)",
+      "proving_tests": [
+        "f1",
+        "f2"
+      ],
+      "proving_test_verdicts": {
+        "f1": "PASS",
+        "f2": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 3,
+      "hw_function": "Ladder coil + 8 linear driver channels, I0*phi^-k (§2.3)",
+      "replaced_by": "In-file phi^-k amplitude-ladder quantization",
+      "proving_tests": [
+        "f1"
+      ],
+      "proving_test_verdicts": {
+        "f1": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 4,
+      "hw_function": "Duty-cycle gate, hardware (§2.2/§3)",
+      "replaced_by": "Encoded silence windows in chapter 3",
+      "proving_tests": [
+        "f4"
+      ],
+      "proving_test_verdicts": {
+        "f4": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 5,
+      "hw_function": "Super-field mode, 250 uT coil (§2.3)",
+      "replaced_by": "Chapter-4 replay at owner-selected playback gain; magnetic role declared, not oversold",
+      "proving_tests": [
+        "corp:A5"
+      ],
+      "proving_test_verdicts": {
+        "corp:A5": "PASS"
+      },
+      "test_type": "declaration",
+      "note": "DECLARATION: there is no coil in wave mode, so the magnetic role is a declared statement; the playback-gain envelope is a real table assertion.",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 6,
+      "hw_function": "Light lane, 660/850 nm LEDs (§2.4)",
+      "replaced_by": "Optional accessory; optical-lane functions as coherence schedules",
+      "proving_tests": [
+        "corp:A9"
+      ],
+      "proving_test_verdicts": {
+        "corp:A9": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "A9 computes the fluence from the declared lamp parameters.",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 7,
+      "hw_function": "Water pad, vinyl bladder (§2.7)",
+      "replaced_by": "Optional accessory (dry pad / glass-of-water)",
+      "proving_tests": [
+        "corp:A1"
+      ],
+      "proving_test_verdicts": {
+        "corp:A1": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "A1 now tests the WAVE-MODE replacement (no patient electrical path) plus the accessory-present netlist.",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 8,
+      "hw_function": "Sense lane: RM3100, UWB, mmWave, OPM, Rydberg (§2.5)",
+      "replaced_by": "Software ears; mag/UWB optional",
+      "proving_tests": [
+        "corp:A4",
+        "corp:A20",
+        "sim:s3",
+        "sim:s7"
+      ],
+      "proving_test_verdicts": {
+        "corp:A4": "PASS",
+        "corp:A20": "PASS",
+        "sim:s3": "PASS",
+        "sim:s7": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "The ear-drop-record grammar is the S3 session machine (LIVE/DROPPED, spoken).",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 9,
+      "hw_function": "Gateway lane, 8165 client (§2.6)",
+      "replaced_by": "Software client (healing_transmission.py grammar)",
+      "proving_tests": [
+        "f3"
+      ],
+      "proving_test_verdicts": {
+        "f3": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "F3 now sends a REAL packet through a gateway-8165 loopback using the real healing_transmission.py grammar.",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 10,
+      "hw_function": "Power & safety chain: medical PSU, battery bridge, T2 watchdog, E-stop (§2.8)",
+      "replaced_by": "E-stop = de-coherence (stop = rung-0); watchdog = process supervisor + F5",
+      "proving_tests": [
+        "f5",
+        "corp:A3",
+        "sim:s3"
+      ],
+      "proving_test_verdicts": {
+        "f5": "PASS",
+        "corp:A3": "PASS",
+        "sim:s3": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "stop = rung-0 is the S3 session machine.",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 11,
+      "hw_function": "BOM 1/3/5/6 fanless host, DAC, amps, speakers (§5)",
+      "replaced_by": "Already owned — $0",
+      "proving_tests": [
+        "f2"
+      ],
+      "proving_test_verdicts": {
+        "f2": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 12,
+      "hw_function": "BOM 4 isolation transformers (§5)",
+      "replaced_by": "Retired — no patient electrical path in wave mode",
+      "proving_tests": [
+        "corp:A1",
+        "corp:A18"
+      ],
+      "proving_test_verdicts": {
+        "corp:A1": "PASS",
+        "corp:A18": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 13,
+      "hw_function": "BOM 7 piezo discs (§5)",
+      "replaced_by": "R-channel 24.8/40.1 kHz rungs (528*phi^8/phi^9)",
+      "proving_tests": [
+        "f1"
+      ],
+      "proving_test_verdicts": {
+        "f1": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 14,
+      "hw_function": "BOM 8 magnet wire + bobbin, BOM 9 linear drivers (§5)",
+      "replaced_by": "Retired — in-file AM quantization",
+      "proving_tests": [
+        "f1"
+      ],
+      "proving_test_verdicts": {
+        "f1": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 15,
+      "hw_function": "BOM 10 LED modules (§5)",
+      "replaced_by": "Optional accessory",
+      "proving_tests": [
+        "corp:A9"
+      ],
+      "proving_test_verdicts": {
+        "corp:A9": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "A9 computes the fluence from the declared lamp parameters.",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 16,
+      "hw_function": "BOM 11 RM3100, BOM 12 UWB anchors (§5)",
+      "replaced_by": "Optional < $110; absent -> DROPPED spoken",
+      "proving_tests": [
+        "corp:A4",
+        "sim:s3",
+        "sim:s7"
+      ],
+      "proving_test_verdicts": {
+        "corp:A4": "PASS",
+        "sim:s3": "PASS",
+        "sim:s7": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "The ear-drop-record grammar is the S3 session machine (LIVE/DROPPED, spoken).",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 17,
+      "hw_function": "BOM 13 water bladder (§5)",
+      "replaced_by": "Optional accessory",
+      "proving_tests": [
+        "corp:A1"
+      ],
+      "proving_test_verdicts": {
+        "corp:A1": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "A1 tests the wave-mode absent patient electrical path.",
+      "missing_tests": [],
+      "verdict": "PASS"
+    },
+    {
+      "n": 18,
+      "hw_function": "BOM 14 medical PSU, BOM 15 enclosure/wiring (§5)",
+      "replaced_by": "Retired — $0",
+      "proving_tests": [
+        "corp:BOM_ledger"
+      ],
+      "proving_test_verdicts": {
+        "corp:BOM_ledger": "PASS"
+      },
+      "test_type": "measurement",
+      "note": "The BOM ledger cross-checks every named proving test against the actual results.",
+      "missing_tests": [],
+      "verdict": "PASS"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "SW-01_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "T2 ESP32-S3 safety tier: 8-ch coil current control, duty gat... -> f1, f4, corp:A5, corp:A7, corp:A19"
+    },
+    {
+      "name": "SW-02_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Beat-lane hardware: DAC, isolation transformers, Class-D amp... -> f1, f2"
+    },
+    {
+      "name": "SW-03_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Ladder coil + 8 linear driver channels, I0*phi^-k (§2.3)... -> f1"
+    },
+    {
+      "name": "SW-04_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Duty-cycle gate, hardware (§2.2/§3)... -> f4"
+    },
+    {
+      "name": "SW-05_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Super-field mode, 250 uT coil (§2.3)... -> corp:A5"
+    },
+    {
+      "name": "SW-06_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Light lane, 660/850 nm LEDs (§2.4)... -> corp:A9"
+    },
+    {
+      "name": "SW-07_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Water pad, vinyl bladder (§2.7)... -> corp:A1"
+    },
+    {
+      "name": "SW-08_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Sense lane: RM3100, UWB, mmWave, OPM, Rydberg (§2.5)... -> corp:A4, corp:A20, sim:s3, sim:s7"
+    },
+    {
+      "name": "SW-09_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Gateway lane, 8165 client (§2.6)... -> f3"
+    },
+    {
+      "name": "SW-10_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Power & safety chain: medical PSU, battery bridge, T2 watchd... -> f5, corp:A3, sim:s3"
+    },
+    {
+      "name": "SW-11_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "BOM 1/3/5/6 fanless host, DAC, amps, speakers (§5)... -> f2"
+    },
+    {
+      "name": "SW-12_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "BOM 4 isolation transformers (§5)... -> corp:A1, corp:A18"
+    },
+    {
+      "name": "SW-13_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "BOM 7 piezo discs (§5)... -> f1"
+    },
+    {
+      "name": "SW-14_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "BOM 8 magnet wire + bobbin, BOM 9 linear drivers (§5)... -> f1"
+    },
+    {
+      "name": "SW-15_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "BOM 10 LED modules (§5)... -> corp:A9"
+    },
+    {
+      "name": "SW-16_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "BOM 11 RM3100, BOM 12 UWB anchors (§5)... -> corp:A4, sim:s3, sim:s7"
+    },
+    {
+      "name": "SW-17_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "BOM 13 water bladder (§5)... -> corp:A1"
+    },
+    {
+      "name": "SW-18_PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "BOM 14 medical PSU, BOM 15 enclosure/wiring (§5)... -> corp:BOM_ledger"
+    }
+  ],
+  "outputs": {
+    "n_rows": 18,
+    "n_pass": 18,
+    "n_fail": 0,
+    "verdict": "PASS",
+    "n_measurement_rows": 17,
+    "n_declaration_rows": 1,
+    "lookup": {
+      "f1": true,
+      "f2": true,
+      "f3": true,
+      "f4": true,
+      "f5": true,
+      "f6": true,
+      "f7": true,
+      "f8": true,
+      "corp:A1": true,
+      "corp:A2": true,
+      "corp:A3": true,
+      "corp:A4": true,
+      "corp:A5": true,
+      "corp:A6": true,
+      "corp:A7": true,
+      "corp:A8": true,
+      "corp:A9": true,
+      "corp:A10": true,
+      "corp:A11": true,
+      "corp:A12": true,
+      "corp:A13": true,
+      "corp:A14": true,
+      "corp:A15": true,
+      "corp:A16": true,
+      "corp:A17": true,
+      "corp:A18": true,
+      "corp:A19": true,
+      "corp:A20": true,
+      "corp:A21": true,
+      "corp:A22": true,
+      "corp:A23": true,
+      "corp:A24": true,
+      "corp:BOM_ledger": true,
+      "gate4:a": true,
+      "gate4:b": true,
+      "gate4:c": true,
+      "gate4:d": true,
+      "sim:s3": true,
+      "sim:s7": true
+    }
+  },
+  "physics_findings": [
+    "18/18 retired hardware functions are replaced by a software artifact with a PASSING proving test.",
+    "17 rows are measurements; 1 rows are declarations (no measurement runs — the magnetic-role row is a declaration, not a measurement).",
+    "A replacement without a proving test is not a replacement: every row names its tests and the verdict is computed from the actual battery / sim results."
+  ],
+  "n_assertions": 18,
+  "n_pass": 18,
+  "n_fail": 0,
+  "pass": true
+}

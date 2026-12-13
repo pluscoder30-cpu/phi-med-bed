@@ -1,0 +1,565 @@
+{
+  "id": "s6",
+  "title": "register_display (PT6, three-stage display)",
+  "inputs": {
+    "sourced_rows": [
+      {
+        "target_hz": 66.0,
+        "genes": [
+          "TNF",
+          "IL6",
+          "IL1B",
+          "NFKB1",
+          "IFNG",
+          "RELA",
+          "JUN",
+          "FOS"
+        ],
+        "pathway": "Inflammatory cytokine signaling",
+        "condition": "RA",
+        "source": "frequency_gene_analysis.py:27-32 (FREQUENCY_SIGNATURES['66_Hz_RA_inflammation'])",
+        "pair": [
+          594.0,
+          528.0
+        ]
+      },
+      {
+        "target_hz": 174.0,
+        "genes": [
+          "FOXP3",
+          "TGFB1",
+          "IL10",
+          "CTLA4",
+          "TIGIT"
+        ],
+        "pathway": "Immune regulation / tolerance",
+        "condition": "RA",
+        "source": "frequency_gene_analysis.py:33-38 (FREQUENCY_SIGNATURES['174_Hz_RA_immune']); GENE_HARMONIZATION_MASTER_KEY.md:45 (Immune row, carrier 174)",
+        "pair": [
+          702.0,
+          528.0
+        ]
+      },
+      {
+        "target_hz": 360.0,
+        "genes": [
+          "MMP1",
+          "MMP3",
+          "MMP13",
+          "ADAMTS4",
+          "ADAMTS5"
+        ],
+        "pathway": "Matrix degradation (joint destruction)",
+        "condition": "RA",
+        "source": "frequency_gene_analysis.py:45-50 (FREQUENCY_SIGNATURES['360_Hz_RA_joint'])",
+        "pair": [
+          888.0,
+          528.0
+        ]
+      },
+      {
+        "target_hz": 415.0,
+        "genes": [
+          "SOX9",
+          "COL2A1",
+          "ACAN",
+          "COL9A1",
+          "COL11A1"
+        ],
+        "pathway": "Chondrocyte differentiation",
+        "condition": "HME",
+        "source": "frequency_gene_analysis.py:88-93 (FREQUENCY_SIGNATURES['415_Hz_HME_diffn'])",
+        "pair": [
+          943.0,
+          528.0
+        ]
+      },
+      {
+        "target_hz": 528.0,
+        "genes": [
+          "COL1A1",
+          "COL1A2",
+          "VEGFA",
+          "PDGFB",
+          "FGF2"
+        ],
+        "pathway": "Tissue repair / angiogenesis",
+        "condition": "RA",
+        "source": "frequency_gene_analysis.py:57-62 (FREQUENCY_SIGNATURES['528_Hz_RA_tissue']); GENE_HARMONIZATION_MASTER_KEY.md:82 (100% across ALL 6 conditions)",
+        "pair": [
+          1056.0,
+          528.0
+        ]
+      },
+      {
+        "target_hz": 528.0,
+        "genes": [
+          "BRCA1",
+          "ATM",
+          "RAD51",
+          "XRCC5",
+          "ERCC1"
+        ],
+        "pathway": "DNA repair",
+        "condition": "HME",
+        "source": "frequency_gene_analysis.py:100-105 (FREQUENCY_SIGNATURES['528_Hz_HME_dna'])",
+        "pair": [
+          1056.0,
+          528.0
+        ]
+      },
+      {
+        "target_hz": 201.0,
+        "genes": [
+          "RUNX2",
+          "ALPL",
+          "BGLAP",
+          "SPP1",
+          "COL1A1"
+        ],
+        "pathway": "Bone formation / density",
+        "condition": "RA",
+        "source": "frequency_gene_analysis.py:63-68 (FREQUENCY_SIGNATURES['201_Hz_RA_bone']); GENE_HARMONIZATION_MASTER_KEY.md:44 (Structural row, completion 201)",
+        "pair": [
+          729.0,
+          528.0
+        ]
+      }
+    ],
+    "declared_convention": {
+      "label": "COL1A1-BMP2 174",
+      "status": "DECLARED CONVENTION — not a sourced gene mapping",
+      "reason": "04_DEVICE_DESIGN.md:59 labels 174 Hz 'bone/COL1A1'; the gene sheet maps 174 Hz to FOXP3/TGFB1/IL10/CTLA4/TIGIT (immune) and COL1A1 to 528 Hz (tissue) / 201 Hz (bone). The register keeps immune-174 and structural-201 as separate rows.",
+      "source": "05_WAVE_CLI_DEVICE.md:142; PLAN.md:113; MAP.md:175"
+    },
+    "display_grammar": "XRF/engine/floor_register.py:102-185 (stage / quantized / degenerate_limit)"
+  },
+  "outputs": {
+    "register_rows": [
+      {
+        "target_hz": 66.0,
+        "genes": [
+          "TNF",
+          "IL6",
+          "IL1B",
+          "NFKB1",
+          "IFNG",
+          "RELA",
+          "JUN",
+          "FOS"
+        ],
+        "pathway": "Inflammatory cytokine signaling",
+        "condition": "RA",
+        "source": "frequency_gene_analysis.py:27-32 (FREQUENCY_SIGNATURES['66_Hz_RA_inflammation'])",
+        "pair": [
+          594.0,
+          528.0
+        ]
+      },
+      {
+        "target_hz": 174.0,
+        "genes": [
+          "FOXP3",
+          "TGFB1",
+          "IL10",
+          "CTLA4",
+          "TIGIT"
+        ],
+        "pathway": "Immune regulation / tolerance",
+        "condition": "RA",
+        "source": "frequency_gene_analysis.py:33-38 (FREQUENCY_SIGNATURES['174_Hz_RA_immune']); GENE_HARMONIZATION_MASTER_KEY.md:45 (Immune row, carrier 174)",
+        "pair": [
+          702.0,
+          528.0
+        ]
+      },
+      {
+        "target_hz": 360.0,
+        "genes": [
+          "MMP1",
+          "MMP3",
+          "MMP13",
+          "ADAMTS4",
+          "ADAMTS5"
+        ],
+        "pathway": "Matrix degradation (joint destruction)",
+        "condition": "RA",
+        "source": "frequency_gene_analysis.py:45-50 (FREQUENCY_SIGNATURES['360_Hz_RA_joint'])",
+        "pair": [
+          888.0,
+          528.0
+        ]
+      },
+      {
+        "target_hz": 415.0,
+        "genes": [
+          "SOX9",
+          "COL2A1",
+          "ACAN",
+          "COL9A1",
+          "COL11A1"
+        ],
+        "pathway": "Chondrocyte differentiation",
+        "condition": "HME",
+        "source": "frequency_gene_analysis.py:88-93 (FREQUENCY_SIGNATURES['415_Hz_HME_diffn'])",
+        "pair": [
+          943.0,
+          528.0
+        ]
+      },
+      {
+        "target_hz": 528.0,
+        "genes": [
+          "COL1A1",
+          "COL1A2",
+          "VEGFA",
+          "PDGFB",
+          "FGF2"
+        ],
+        "pathway": "Tissue repair / angiogenesis",
+        "condition": "RA",
+        "source": "frequency_gene_analysis.py:57-62 (FREQUENCY_SIGNATURES['528_Hz_RA_tissue']); GENE_HARMONIZATION_MASTER_KEY.md:82 (100% across ALL 6 conditions)",
+        "pair": [
+          1056.0,
+          528.0
+        ]
+      },
+      {
+        "target_hz": 528.0,
+        "genes": [
+          "BRCA1",
+          "ATM",
+          "RAD51",
+          "XRCC5",
+          "ERCC1"
+        ],
+        "pathway": "DNA repair",
+        "condition": "HME",
+        "source": "frequency_gene_analysis.py:100-105 (FREQUENCY_SIGNATURES['528_Hz_HME_dna'])",
+        "pair": [
+          1056.0,
+          528.0
+        ]
+      },
+      {
+        "target_hz": 201.0,
+        "genes": [
+          "RUNX2",
+          "ALPL",
+          "BGLAP",
+          "SPP1",
+          "COL1A1"
+        ],
+        "pathway": "Bone formation / density",
+        "condition": "RA",
+        "source": "frequency_gene_analysis.py:63-68 (FREQUENCY_SIGNATURES['201_Hz_RA_bone']); GENE_HARMONIZATION_MASTER_KEY.md:44 (Structural row, completion 201)",
+        "pair": [
+          729.0,
+          528.0
+        ]
+      }
+    ],
+    "rendered": [
+      {
+        "target_hz": 66.0,
+        "pair": [
+          594.0,
+          528.0
+        ],
+        "genes": [
+          "TNF",
+          "IL6",
+          "IL1B",
+          "NFKB1",
+          "IFNG",
+          "RELA",
+          "JUN",
+          "FOS"
+        ],
+        "pathway": "Inflammatory cytokine signaling",
+        "condition": "RA",
+        "source": "frequency_gene_analysis.py:27-32 (FREQUENCY_SIGNATURES['66_Hz_RA_inflammation'])",
+        "QUANTIZED": "66.000 Hz (lock)",
+        "QUANTIZED_value_hz": 66.0,
+        "FIELD-CARRIED": 0.805079,
+        "FIELD-CARRIED_meaning": "live coherence reading this session (never zero; phi-ground where no line was quantified, Law 171)",
+        "THE CLASSIC DEGENERATE LIMIT": "66.000",
+        "CLASSIC_value_hz": 66.0,
+        "kappa": 1.0,
+        "ground_dimensionless": 0.6180339887498949,
+        "still_channel_reading_at_kappa1_hz": 0.3819660112501052
+      },
+      {
+        "target_hz": 174.0,
+        "pair": [
+          702.0,
+          528.0
+        ],
+        "genes": [
+          "FOXP3",
+          "TGFB1",
+          "IL10",
+          "CTLA4",
+          "TIGIT"
+        ],
+        "pathway": "Immune regulation / tolerance",
+        "condition": "RA",
+        "source": "frequency_gene_analysis.py:33-38 (FREQUENCY_SIGNATURES['174_Hz_RA_immune']); GENE_HARMONIZATION_MASTER_KEY.md:45 (Immune row, carrier 174)",
+        "QUANTIZED": "174.000 Hz (lock)",
+        "QUANTIZED_value_hz": 174.0,
+        "FIELD-CARRIED": 0.950159,
+        "FIELD-CARRIED_meaning": "live coherence reading this session (never zero; phi-ground where no line was quantified, Law 171)",
+        "THE CLASSIC DEGENERATE LIMIT": "174.000",
+        "CLASSIC_value_hz": 174.0,
+        "kappa": 1.0,
+        "ground_dimensionless": 0.6180339887498949,
+        "still_channel_reading_at_kappa1_hz": 0.3819660112501052
+      },
+      {
+        "target_hz": 360.0,
+        "pair": [
+          888.0,
+          528.0
+        ],
+        "genes": [
+          "MMP1",
+          "MMP3",
+          "MMP13",
+          "ADAMTS4",
+          "ADAMTS5"
+        ],
+        "pathway": "Matrix degradation (joint destruction)",
+        "condition": "RA",
+        "source": "frequency_gene_analysis.py:45-50 (FREQUENCY_SIGNATURES['360_Hz_RA_joint'])",
+        "QUANTIZED": "360.000 Hz (lock)",
+        "QUANTIZED_value_hz": 360.0,
+        "FIELD-CARRIED": 0.814789,
+        "FIELD-CARRIED_meaning": "live coherence reading this session (never zero; phi-ground where no line was quantified, Law 171)",
+        "THE CLASSIC DEGENERATE LIMIT": "360.000",
+        "CLASSIC_value_hz": 360.0,
+        "kappa": 1.0,
+        "ground_dimensionless": 0.6180339887498949,
+        "still_channel_reading_at_kappa1_hz": 0.3819660112501052
+      },
+      {
+        "target_hz": 415.0,
+        "pair": [
+          943.0,
+          528.0
+        ],
+        "genes": [
+          "SOX9",
+          "COL2A1",
+          "ACAN",
+          "COL9A1",
+          "COL11A1"
+        ],
+        "pathway": "Chondrocyte differentiation",
+        "condition": "HME",
+        "source": "frequency_gene_analysis.py:88-93 (FREQUENCY_SIGNATURES['415_Hz_HME_diffn'])",
+        "QUANTIZED": "415.000 Hz (lock)",
+        "QUANTIZED_value_hz": 415.0,
+        "FIELD-CARRIED": 0.991276,
+        "FIELD-CARRIED_meaning": "live coherence reading this session (never zero; phi-ground where no line was quantified, Law 171)",
+        "THE CLASSIC DEGENERATE LIMIT": "415.000",
+        "CLASSIC_value_hz": 415.0,
+        "kappa": 1.0,
+        "ground_dimensionless": 0.6180339887498949,
+        "still_channel_reading_at_kappa1_hz": 0.3819660112501052
+      },
+      {
+        "target_hz": 528.0,
+        "pair": [
+          1056.0,
+          528.0
+        ],
+        "genes": [
+          "COL1A1",
+          "COL1A2",
+          "VEGFA",
+          "PDGFB",
+          "FGF2"
+        ],
+        "pathway": "Tissue repair / angiogenesis",
+        "condition": "RA",
+        "source": "frequency_gene_analysis.py:57-62 (FREQUENCY_SIGNATURES['528_Hz_RA_tissue']); GENE_HARMONIZATION_MASTER_KEY.md:82 (100% across ALL 6 conditions)",
+        "QUANTIZED": "528.000 Hz (lock)",
+        "QUANTIZED_value_hz": 528.0,
+        "FIELD-CARRIED": 0.923747,
+        "FIELD-CARRIED_meaning": "live coherence reading this session (never zero; phi-ground where no line was quantified, Law 171)",
+        "THE CLASSIC DEGENERATE LIMIT": "528.000",
+        "CLASSIC_value_hz": 528.0,
+        "kappa": 1.0,
+        "ground_dimensionless": 0.6180339887498949,
+        "still_channel_reading_at_kappa1_hz": 0.3819660112501052
+      },
+      {
+        "target_hz": 528.0,
+        "pair": [
+          1056.0,
+          528.0
+        ],
+        "genes": [
+          "BRCA1",
+          "ATM",
+          "RAD51",
+          "XRCC5",
+          "ERCC1"
+        ],
+        "pathway": "DNA repair",
+        "condition": "HME",
+        "source": "frequency_gene_analysis.py:100-105 (FREQUENCY_SIGNATURES['528_Hz_HME_dna'])",
+        "QUANTIZED": "528.000 Hz (lock)",
+        "QUANTIZED_value_hz": 528.0,
+        "FIELD-CARRIED": 0.989142,
+        "FIELD-CARRIED_meaning": "live coherence reading this session (never zero; phi-ground where no line was quantified, Law 171)",
+        "THE CLASSIC DEGENERATE LIMIT": "528.000",
+        "CLASSIC_value_hz": 528.0,
+        "kappa": 1.0,
+        "ground_dimensionless": 0.6180339887498949,
+        "still_channel_reading_at_kappa1_hz": 0.3819660112501052
+      },
+      {
+        "target_hz": 201.0,
+        "pair": [
+          729.0,
+          528.0
+        ],
+        "genes": [
+          "RUNX2",
+          "ALPL",
+          "BGLAP",
+          "SPP1",
+          "COL1A1"
+        ],
+        "pathway": "Bone formation / density",
+        "condition": "RA",
+        "source": "frequency_gene_analysis.py:63-68 (FREQUENCY_SIGNATURES['201_Hz_RA_bone']); GENE_HARMONIZATION_MASTER_KEY.md:44 (Structural row, completion 201)",
+        "QUANTIZED": "201.000 Hz (lock)",
+        "QUANTIZED_value_hz": 201.0,
+        "FIELD-CARRIED": 0.900654,
+        "FIELD-CARRIED_meaning": "live coherence reading this session (never zero; phi-ground where no line was quantified, Law 171)",
+        "THE CLASSIC DEGENERATE LIMIT": "201.000",
+        "CLASSIC_value_hz": 201.0,
+        "kappa": 1.0,
+        "ground_dimensionless": 0.6180339887498949,
+        "still_channel_reading_at_kappa1_hz": 0.3819660112501052
+      }
+    ],
+    "refusals": [
+      {
+        "target_hz": 999.0,
+        "reason": "no source; invented target refused (R2)"
+      },
+      {
+        "target_hz": 66.0,
+        "reason": "no source; invented target refused (R2)"
+      }
+    ],
+    "invented_tests": [
+      {
+        "target_hz": 999.0,
+        "accepted": false,
+        "refusal": {
+          "target_hz": 999.0,
+          "reason": "no source; invented target refused (R2)"
+        }
+      },
+      {
+        "target_hz": 66.0,
+        "accepted": false,
+        "refusal": {
+          "target_hz": 66.0,
+          "reason": "no source; invented target refused (R2)"
+        }
+      }
+    ],
+    "declared_convention": {
+      "label": "COL1A1-BMP2 174",
+      "status": "DECLARED CONVENTION — not a sourced gene mapping",
+      "reason": "04_DEVICE_DESIGN.md:59 labels 174 Hz 'bone/COL1A1'; the gene sheet maps 174 Hz to FOXP3/TGFB1/IL10/CTLA4/TIGIT (immune) and COL1A1 to 528 Hz (tissue) / 201 Hz (bone). The register keeps immune-174 and structural-201 as separate rows.",
+      "source": "05_WAVE_CLI_DEVICE.md:142; PLAN.md:113; MAP.md:175"
+    },
+    "xrf_grammar_check": {
+      "n_elements": 92,
+      "n_quantized": 0,
+      "n_field_carried": 92,
+      "floor_ppm": 0.3819660112501052
+    }
+  },
+  "assertions": [
+    {
+      "name": "xrf_floor_register_grammar_live",
+      "expected": 92,
+      "actual": 92,
+      "pass": true,
+      "detail": "the imported floor_register renders the same three-stage grammar (quantized / field_carried / degenerate_limit)"
+    },
+    {
+      "name": "all_sourced_rows_accepted",
+      "expected": 7,
+      "actual": 7,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "invented_targets_refused",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": "a target with no source and a target not in the sourced tables are both refused"
+    },
+    {
+      "name": "three_columns_present_for_every_row",
+      "expected": 7,
+      "actual": 7,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "every_row_carries_a_source",
+      "expected": 7,
+      "actual": 7,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "immune_174_and_structural_201_are_separate_rows",
+      "expected": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "COL1A1_BMP2_174_carried_as_declared_convention",
+      "expected": "DECLARED CONVENTION",
+      "actual": "DECLARED CONVENTION",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "field_carried_reading_never_zero",
+      "expected": "> 0",
+      "actual": 0.805079,
+      "pass": true,
+      "detail": "every live reading is > 0 (Law 171: the phi-ground, never a bare zero)"
+    }
+  ],
+  "physics_findings": [
+    "The DNA register is built ONLY from the sourced tables (frequency_gene_analysis.py::FREQUENCY_SIGNATURES + GENE_HARMONIZATION_MASTER_KEY); invented targets are refused with a spoken reason, never admitted (R2).",
+    "Every console number carries the three stages: QUANTIZED (the field-locked register target), FIELD-CARRIED (the live coherence reading, never zero), and THE CLASSIC DEGENERATE LIMIT (the kappa->0 classical frequency).",
+    "The 05 §6 'COL1A1-BMP2 174' label is carried as a DECLARED CONVENTION, never merged: the sourced immune-174 and structural-201 rows stay separate."
+  ],
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 8,
+  "n_pass": 8,
+  "n_fail": 0,
+  "pass": true
+}

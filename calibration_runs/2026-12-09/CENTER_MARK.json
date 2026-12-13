@@ -1,0 +1,183 @@
+{
+ "method": "aggregate A-minus-B over 5 pairs (Law 092/189; agreement is the cross-pair consistency)",
+ "n_pairs": 5,
+ "rows": {
+  "4a:06:00:47:c5:70": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 2,
+   "moves": 0
+  },
+  "4a:06:00:47:c8:38": {
+   "mean": 0.013333333333332576,
+   "n_pairs": 5,
+   "moves": 5,
+   "min": -0.6666666666666714,
+   "max": 0.8333333333333286,
+   "spread": 1.5
+  },
+  "4a:06:10:47:c5:1c": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 1,
+   "moves": 0
+  },
+  "4a:06:10:47:c5:70": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 2,
+   "moves": 0
+  },
+  "4a:06:10:47:c8:38": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 2,
+   "moves": 0
+  },
+  "4e:06:10:47:c5:70": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 2,
+   "moves": 0
+  },
+  "d0:15:a6:a8:26:f0": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 1,
+   "moves": 0
+  },
+  "f4:2e:7f:c7:01:f0": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 2,
+   "moves": 0
+  },
+  "f4:2e:7f:c7:01:f2": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 2,
+   "moves": 0
+  },
+  "42:32:9d:17:55:7c": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 1,
+   "moves": 0
+  },
+  "4a:06:10:47:c5:78": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 1,
+   "moves": 0
+  },
+  "4e:06:00:47:c5:70": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 1,
+   "moves": 0
+  },
+  "4e:06:00:47:c8:38": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 1,
+   "moves": 0
+  },
+  "4e:06:10:47:c5:1c": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 1,
+   "moves": 0
+  },
+  "4e:06:10:47:c5:78": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 1,
+   "moves": 0
+  },
+  "4e:06:10:47:c8:38": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 1,
+   "moves": 0
+  },
+  "5c:e9:31:00:56:44": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 1,
+   "moves": 0
+  },
+  "5c:e9:31:00:56:45": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 1,
+   "moves": 0
+  },
+  "7a:80:38:de:b1:18": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 1,
+   "moves": 0
+  },
+  "d0:15:a6:53:2d:42": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 1,
+   "moves": 0
+  },
+  "d0:15:a6:53:2d:52": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 1,
+   "moves": 0
+  },
+  "d6:e2:2f:d2:06:01": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 1,
+   "moves": 0
+  },
+  "f4:2e:7f:c7:01:e2": {
+   "mean": null,
+   "mean_state": "NO-MOVE across 5 pairs (zero deltas spoken, Law 171)",
+   "n_pairs": 1,
+   "moves": 0
+  }
+ },
+ "ranked": [
+  [
+   "4a:06:00:47:c8:38",
+   0.013333333333332576
+  ]
+ ],
+ "top_path": "4a:06:00:47:c8:38",
+ "agreement": "5/5",
+ "confidence": 0.00013333333333332575,
+ "confidence_state": "computed from the aggregate top path",
+ "label": "[COMPUTED]",
+ "pair_runs": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "max_delta_path": "4a:06:00:47:c8:38",
+ "declared_center_cell": [
+  20,
+  15
+ ],
+ "centroid_metres": [
+  2.002626459143969,
+  1.506128404669261
+ ],
+ "geometric_midpoint": [
+  20,
+  15
+ ],
+ "geometric_midpoint_metres": [
+  2.0500000000000003,
+  1.55
+ ],
+ "center_state": "COINCIDE - the centroid and the geometric midpoint are the same cell (20, 15) [DECLARED: computed on the declared ground_truth() map]",
+ "center_note": null
+}

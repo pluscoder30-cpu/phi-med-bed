@@ -1,0 +1,86 @@
+{
+  "schema": "phibed/calibration-receipt-v1",
+  "n_receipts": 5,
+  "receipts": [
+    {
+      "kind": "calibration-reference",
+      "file": "mesh_reference.json",
+      "sha256": "95908dfea469452d00f0eca8d673b8058cb42fa55b621299f88300f1231ea92a",
+      "verdict": "[DECLARED]",
+      "model": {
+        "name": "phibed_calibration",
+        "version": "phibed-atlas-calibration-v1",
+        "calibration_id": "phi-bed-2026-12",
+        "physics": "classical",
+        "label": "[DECLARED]",
+        "method": "the body's own references: the BodyParts3D mesh + the atlas 43 + the rung lanes + the DBW seed; the four plugins' declared tables; every plugin output is bound to them; a drift is [ABSENT]-spoken, never a silent clamp"
+      }
+    },
+    {
+      "kind": "calibration-reference",
+      "file": "atlas_reference.json",
+      "sha256": "1e83c83fa922f530e62bb1a58701a850f472968675f1cb224f0bf8e1274b436a",
+      "verdict": "[DECLARED]",
+      "model": {
+        "name": "phibed_calibration",
+        "version": "phibed-atlas-calibration-v1",
+        "calibration_id": "phi-bed-2026-12",
+        "physics": "classical",
+        "label": "[DECLARED]",
+        "method": "the body's own references: the BodyParts3D mesh + the atlas 43 + the rung lanes + the DBW seed; the four plugins' declared tables; every plugin output is bound to them; a drift is [ABSENT]-spoken, never a silent clamp"
+      }
+    },
+    {
+      "kind": "calibration-reference",
+      "file": "rung_lane_reference.json",
+      "sha256": "23c6df8f58371a640212f85947943ba636d7aa9860c368f5173ad2b810c5d7f5",
+      "verdict": "[DECLARED]",
+      "model": {
+        "name": "phibed_calibration",
+        "version": "phibed-atlas-calibration-v1",
+        "calibration_id": "phi-bed-2026-12",
+        "physics": "classical",
+        "label": "[DECLARED]",
+        "method": "the body's own references: the BodyParts3D mesh + the atlas 43 + the rung lanes + the DBW seed; the four plugins' declared tables; every plugin output is bound to them; a drift is [ABSENT]-spoken, never a silent clamp"
+      }
+    },
+    {
+      "kind": "calibration-reference",
+      "file": "dbw_seed_reference.json",
+      "sha256": "0554a1e7aa07c6da784a10f5934bcc39de30634d6d66082a1c673a44a91911f6",
+      "verdict": "[DECLARED]",
+      "model": {
+        "name": "phibed_calibration",
+        "version": "phibed-atlas-calibration-v1",
+        "calibration_id": "phi-bed-2026-12",
+        "physics": "classical",
+        "label": "[DECLARED]",
+        "method": "the body's own references: the BodyParts3D mesh + the atlas 43 + the rung lanes + the DBW seed; the four plugins' declared tables; every plugin output is bound to them; a drift is [ABSENT]-spoken, never a silent clamp"
+      }
+    },
+    {
+      "kind": "calibration-reference",
+      "file": "plugin_tables.json",
+      "sha256": "0f6f2781f0cedddb20765d46a598df806cd529c996ef5fb027b133e620c645e3",
+      "verdict": "[DECLARED]",
+      "model": {
+        "name": "phibed_calibration",
+        "version": "phibed-atlas-calibration-v1",
+        "calibration_id": "phi-bed-2026-12",
+        "physics": "classical",
+        "label": "[DECLARED]",
+        "method": "the body's own references: the BodyParts3D mesh + the atlas 43 + the rung lanes + the DBW seed; the four plugins' declared tables; every plugin output is bound to them; a drift is [ABSENT]-spoken, never a silent clamp"
+      }
+    }
+  ],
+  "folder_sha256": "9e72ced3c364ab7df8047b030e95eed09118a53ce83d735e4c614d6cf05a83f5",
+  "verdict": "[DECLARED]",
+  "model": {
+    "name": "phibed_calibration",
+    "version": "phibed-atlas-calibration-v1",
+    "calibration_id": "phi-bed-2026-12",
+    "physics": "classical",
+    "label": "[DECLARED]",
+    "method": "the body's own references: the BodyParts3D mesh + the atlas 43 + the rung lanes + the DBW seed; the four plugins' declared tables; every plugin output is bound to them; a drift is [ABSENT]-spoken, never a silent clamp"
+  }
+}

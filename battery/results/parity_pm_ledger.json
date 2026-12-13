@@ -1,0 +1,143 @@
+{
+  "id": "parity_pm_ledger",
+  "title": "row 67 — JCI PM ledger: the A18 recurring self-test as the PM record",
+  "assertions": [
+    {
+      "name": "PARITY_pm_completion_rate_is_100pct",
+      "expected": "a18_receipt_verifies == True and pe_ohm <= 0.2 and patient_leakage_uA <= 1.0 and the receipt carries the measured pe_ohm (not the limit)",
+      "actual": {
+        "a18_receipt_verifies": true,
+        "pe_ohm": 0.033600000000000005,
+        "patient_leakage_uA": 0.1252448271231131,
+        "receipt_pe_ohm": 0.033600000000000005
+      },
+      "pass": true,
+      "detail": "the A18 PM receipt verifies; PE = 0.0336 Ω <= 0.2 Ω; patient leakage = 0.1252 µA <= 1 µA; the sealed receipt carries the measured PE 0.0336 Ω, not the 0.2 Ω limit"
+    },
+    {
+      "name": "PARITY_a18_receipt_carries_measured_pe_not_limit",
+      "expected": "receipt.selftest.pe_ohm == measured pe_ohm and != 0.2 ohm limit",
+      "actual": {
+        "receipt_pe_ohm": 0.033600000000000005,
+        "measured_pe_ohm": 0.033600000000000005,
+        "limit_ohm": 0.2
+      },
+      "pass": true,
+      "detail": "the sealed selftest receipt records the MEASURED PE continuity 0.0336 Ω, not the IEC 62353 limit 0.2 Ω — the limit is the acceptance threshold, not the instrument reading"
+    },
+    {
+      "name": "PARITY_a18_receipt_verifies",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "seq=1 alg=ES256 input.sha256 bound to the WAV; errors=[]"
+    },
+    {
+      "name": "PARITY_a18_receipt_hash_matches_run_a18",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the re-derived receipt's body hash 0e346710a360d78d... equals run_a18()'s recorded 0e346710a360d78d..."
+    },
+    {
+      "name": "PARITY_a18_pe_continuity_within_0p2_ohm",
+      "expected": 0.2,
+      "actual": 0.033600000000000005,
+      "pass": true,
+      "detail": "a 2.5 mm^2 copper PE conductor of 5 m is 0.0336 Ω at 1 A (the protective-earth path is intact in wave mode)"
+    },
+    {
+      "name": "PARITY_a18_patient_leakage_within_1uA",
+      "expected": 1.0,
+      "actual": 0.1252448271231131,
+      "pass": true,
+      "detail": "I_leak = 0.1252 µA at 230 V / 50 Hz through C_pad=13.0 pF + C_amp_iso=2.0 pF"
+    },
+    {
+      "name": "PARITY_pm_completion_rate_value",
+      "expected": 1.0,
+      "actual": 1.0,
+      "pass": true,
+      "detail": "the A18 PM record is present and verifies -> 1/1 = 100 %"
+    },
+    {
+      "name": "PARITY_pm_record_is_the_recurring_selftest",
+      "expected": "A18",
+      "actual": "A18-recurrent-test",
+      "pass": true,
+      "detail": "the build's recurring 62353-style self-test receipt IS the software PM record (JCI EC.02.04.01/.03)"
+    }
+  ],
+  "outputs": {
+    "a18_receipt_verifies": true,
+    "a18_receipt_hash": "0e346710a360d78d96760e8120752ae4b589d3f5bdbb6ca29d23187630723a86",
+    "a18_receipt_seq": 1,
+    "a18_receipt_alg": "ES256",
+    "hash_matches_run_a18": true,
+    "pe_ohm": 0.033600000000000005,
+    "pe_continuity_limit_ohm": 0.2,
+    "receipt_pe_ohm": 0.033600000000000005,
+    "receipt_carries_measured_pe": true,
+    "patient_leakage_uA": 0.1252448271231131,
+    "patient_leakage_bound_uA": 1.0,
+    "pm_completion_rate": 1.0,
+    "a18_assertions": [
+      {
+        "name": "A18_PE_continuity <= 0.2 ohm @ 1 A",
+        "expected": 0.2,
+        "actual": 0.033600000000000005,
+        "pass": true,
+        "detail": "a 2.5 mm^2 copper PE conductor of 5 m is 0.0336 ohm; drop 0.0336 V at 1 A (the protective-earth path is intact in wave mode)"
+      },
+      {
+        "name": "A18_recurrent_leakage_within_A1_bound",
+        "expected": 1.0,
+        "actual": 0.1252448271231131,
+        "pass": true,
+        "detail": "the 62353-style self-test repeats the A1 netlist check"
+      },
+      {
+        "name": "A18_selftest_receipt_sealed_and_verifies",
+        "expected": true,
+        "actual": true,
+        "pass": true,
+        "detail": "seq=1 alg=ES256 input.sha256 bound"
+      }
+    ],
+    "a18_outputs": {
+      "leakage": {
+        "c_pad_pf": 13.0,
+        "c_amp_iso_pf": 2.0,
+        "v_mains_v": 230.0,
+        "f_mains_hz": 50.0,
+        "i_leak_a": 1.252448271231131e-07,
+        "i_leak_ua": 0.1252448271231131,
+        "cf_limit_ua": 10.0,
+        "bound_ua": 1.0,
+        "margin_x": 79.84361693573344,
+        "galvanic_path": false,
+        "pass": true
+      },
+      "pe_continuity_ohm": 0.033600000000000005,
+      "pe_continuity_limit_ohm": 0.2,
+      "pe_test_current_a": 1.0,
+      "selftest_receipt_hash": "0e346710a360d78d96760e8120752ae4b589d3f5bdbb6ca29d23187630723a86"
+    }
+  },
+  "findings": [
+    "Row 67 (JCI PM): the A18 recurring self-test receipt is the software PM record; it verifies (seq=1, alg=ES256).",
+    "PE continuity = 0.0336 Ω <= 0.2 Ω; patient leakage = 0.1252 µA <= 1 µA; PM completion rate = 100 %."
+  ],
+  "inputs": {
+    "wav": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\SIMS\\results\\s1_sample.wav",
+    "a18": "battery/corporate/leakage_netlist.py::run_a18"
+  },
+  "n_assertions": 8,
+  "n_pass": 8,
+  "n_fail": 0,
+  "pass": true,
+  "row": "67",
+  "module": "battery/corporate_parity/pm_ledger.py",
+  "function": "run_pm_ledger",
+  "elapsed_s": 0.449
+}

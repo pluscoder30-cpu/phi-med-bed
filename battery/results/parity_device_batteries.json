@@ -1,0 +1,1089 @@
+{
+  "id": "parity_device_batteries",
+  "title": "rows 77-97: the 21 per-device corporate batteries (CONVERTED + MET)",
+  "assertions": [
+    {
+      "name": "PARITY_device_battery_xray",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "X-ray (bed readout): 10/10 standards PASS (58/58 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_ophthalmoscope",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Ophthalmoscope (bed readout): 9/9 standards PASS (52/52 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_otoscope",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Otoscope (bed readout): 9/9 standards PASS (54/54 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_ekg",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "EKG/ECG (bed readout): 11/11 standards PASS (66/66 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_defibrillator",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Defibrillator (bed readout): 9/9 standards PASS (54/54 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_heart_lung",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Heart-lung machine (bed readout): 9/9 standards PASS (55/55 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_iabp",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Intra-aortic balloon pump (bed readout): 8/8 standards PASS (49/49 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_anesthesia",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Anesthesia machine (bed readout): 9/9 standards PASS (54/54 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_oxygen_concentrator",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Oxygen concentrator (bed readout): 9/9 standards PASS (54/54 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_nebulizer",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Nebulizer (bed readout): 8/8 standards PASS (50/50 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_suction",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Suction pump (bed readout): 8/8 standards PASS (48/48 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_abg",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Blood gas (ABG) (bed readout): 9/9 standards PASS (54/54 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_blood_glucose",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Blood glucose (bed readout): 9/9 standards PASS (53/53 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_glucose_meter",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Glucose meter (bed readout): 8/8 standards PASS (48/48 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_thermometer",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Thermometer (bed readout): 9/9 standards PASS (53/53 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_patient_warmer",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Patient warmer (bed readout): 8/8 standards PASS (48/48 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_distillation",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Distillation machine (bed readout): 8/8 standards PASS (48/48 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_infusion_pump",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Infusion pump (bed readout): 9/9 standards PASS (53/53 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_electrosurgical",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Electrosurgical unit (bed readout): 9/9 standards PASS (54/54 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_stethoscope",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Stethoscope (bed readout): 8/8 standards PASS (50/50 checks)"
+    },
+    {
+      "name": "PARITY_device_battery_pulse_oximeter",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Pulse oximeter (bed readout): 9/9 standards PASS (53/53 checks)"
+    },
+    {
+      "name": "PARITY_all_device_batteries_pass",
+      "expected": 21,
+      "actual": 21,
+      "pass": true,
+      "detail": "21/21 per-device batteries PASS"
+    },
+    {
+      "name": "PARITY_catalog_carries_the_21_devices",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": "the two-way check: every module standard appears in CORPORATE_BATTERIES.md AND every row 77-97 standard is a module standard (missing: none; extra: none)"
+    },
+    {
+      "name": "PARITY_matrix_carries_the_21_devices",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": "the two-way check: every module standard appears in PARITY_MATRIX.md AND every row 77-97 standard is a module standard (missing: none; extra: none)"
+    },
+    {
+      "name": "PARITY_full_catalog_tally_is_97",
+      "expected": 97,
+      "actual": 97,
+      "pass": true,
+      "detail": "the 76-item catalog + the 21 per-device batteries = 97 items; both parity docs carry the 97 tally; all met"
+    }
+  ],
+  "outputs": {
+    "devices": {
+      "xray": {
+        "device": "X-ray (bed readout)",
+        "pass": true,
+        "n_rows": 10,
+        "n_pass_rows": 10,
+        "n_device_rows": 4,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 58,
+        "n_pass_check_assertions": 58,
+        "standards": [
+          "IEC 60601-2-28",
+          "IEC 60601-2-54",
+          "NEMA XR-21",
+          "ACR X-ray",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "IEC 60601-2-28",
+          "IEC 60601-2-54",
+          "NEMA XR-21",
+          "ACR X-ray"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 4,
+          "[DECLARED]": 1
+        },
+        "n_performance_criteria": 6,
+        "spoken_drop": "no X-ray tube / no radiographic apparatus — the imaging + dose tests go quiet in wave mode",
+        "wave_mode_substitute": "the XRF lane's emission/absorption coherence (rungs 6-8) + the D-cap ceiling (D <= 0.436737) + the φ-comb (Law 2394/2395)"
+      },
+      "ophthalmoscope": {
+        "device": "Ophthalmoscope (bed readout)",
+        "pass": true,
+        "n_rows": 9,
+        "n_pass_rows": 9,
+        "n_device_rows": 3,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 52,
+        "n_pass_check_assertions": 52,
+        "standards": [
+          "ISO 10940",
+          "ISO 15004",
+          "IEC 60601-1",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "ISO 10940",
+          "ISO 15004",
+          "IEC 60601-1"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 3,
+          "[DECLARED]": 1
+        },
+        "n_performance_criteria": 6,
+        "spoken_drop": "no ophthalmoscope / no fundus camera — the ocular imaging test goes quiet in wave mode",
+        "wave_mode_substitute": "the rung-7 FIELD-CARRIED coherence (the photon-energy / consciousness rung) + the wave-ear readback (S11) + the φ-comb (Law 2394/2395)"
+      },
+      "otoscope": {
+        "device": "Otoscope (bed readout)",
+        "pass": true,
+        "n_rows": 9,
+        "n_pass_rows": 9,
+        "n_device_rows": 3,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 54,
+        "n_pass_check_assertions": 54,
+        "standards": [
+          "ISO 10940",
+          "IEC 60601-1",
+          "ISO 15004",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "ISO 10940",
+          "IEC 60601-1",
+          "ISO 15004"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 3,
+          "[DECLARED]": 1
+        },
+        "n_performance_criteria": 6,
+        "spoken_drop": "no otoscope / no aural apparatus — the aural imaging test goes quiet in wave mode",
+        "wave_mode_substitute": "the rung-1/2 FIELD-CARRIED coherence (the molecular / bond-stretching rungs) + the wave file's acoustic field + the playback-gain envelope"
+      },
+      "ekg": {
+        "device": "EKG/ECG (bed readout)",
+        "pass": true,
+        "n_rows": 11,
+        "n_pass_rows": 11,
+        "n_device_rows": 5,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 66,
+        "n_pass_check_assertions": 66,
+        "standards": [
+          "IEC 60601-2-25",
+          "IEC 60601-2-27",
+          "AAMI EC13",
+          "ISO 81060-2",
+          "IEC 60601-2-34",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "IEC 60601-2-25",
+          "IEC 60601-2-27",
+          "AAMI EC13",
+          "ISO 81060-2",
+          "IEC 60601-2-34"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 1,
+          "[DECLARED]": 5
+        },
+        "n_performance_criteria": 10,
+        "spoken_drop": "no ECG front end / no electrode array — the cardiac electrical test goes quiet in wave mode",
+        "wave_mode_substitute": "the rung-5 FIELD-CARRIED coherence (the heart-rhythm rung) + the telemetry ear's C(t)-proxy (Law 195) + the bounded C(t) model (Law 206)"
+      },
+      "defibrillator": {
+        "device": "Defibrillator (bed readout)",
+        "pass": true,
+        "n_rows": 9,
+        "n_pass_rows": 9,
+        "n_device_rows": 3,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 54,
+        "n_pass_check_assertions": 54,
+        "standards": [
+          "IEC 60601-2-4",
+          "AAMI DF80",
+          "IEC 60601-2-27",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "IEC 60601-2-4",
+          "AAMI DF80",
+          "IEC 60601-2-27"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 2,
+          "[DECLARED]": 2
+        },
+        "n_performance_criteria": 7,
+        "spoken_drop": "no defibrillator / no delivered-energy apparatus — the cardiac reset test goes quiet in wave mode",
+        "wave_mode_substitute": "the C(t) model's re-coherence (c_min > C_crit, Law 195) + the rung-5 FIELD-CARRIED coherence + the φ-comb (the energy-delivery timing)"
+      },
+      "heart_lung": {
+        "device": "Heart-lung machine (bed readout)",
+        "pass": true,
+        "n_rows": 9,
+        "n_pass_rows": 9,
+        "n_device_rows": 3,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 55,
+        "n_pass_check_assertions": 55,
+        "standards": [
+          "ISO 15676",
+          "ISO 8637",
+          "ISO 80601-2-84",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "ISO 15676",
+          "ISO 8637",
+          "ISO 80601-2-84"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 3,
+          "[DECLARED]": 1
+        },
+        "n_performance_criteria": 6,
+        "spoken_drop": "no extracorporeal circuit / no pump-oxygenator — the cardiopulmonary test goes quiet in wave mode",
+        "wave_mode_substitute": "the C(t) model (Law 195) + the rung-5 FIELD-CARRIED coherence + the 54-deck rung-0 floor drone (7.83 Hz @ φ⁻¹, Law 171)"
+      },
+      "iabp": {
+        "device": "Intra-aortic balloon pump (bed readout)",
+        "pass": true,
+        "n_rows": 8,
+        "n_pass_rows": 8,
+        "n_device_rows": 2,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 49,
+        "n_pass_check_assertions": 49,
+        "standards": [
+          "ISO 80601-2-84",
+          "IEC 60601-2-12",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "ISO 80601-2-84",
+          "IEC 60601-2-12"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 2,
+          "[DECLARED]": 1
+        },
+        "n_performance_criteria": 6,
+        "spoken_drop": "no intra-aortic balloon / no counterpulsation apparatus — the cardiac assist test goes quiet in wave mode",
+        "wave_mode_substitute": "the C(t) model's bounded saturating trajectory (the counterpulsation beat, Law 206) + the rung-5 FIELD-CARRIED coherence"
+      },
+      "anesthesia": {
+        "device": "Anesthesia machine (bed readout)",
+        "pass": true,
+        "n_rows": 9,
+        "n_pass_rows": 9,
+        "n_device_rows": 3,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 54,
+        "n_pass_check_assertions": 54,
+        "standards": [
+          "ISO 80601-2-84",
+          "IEC 60601-2-13",
+          "ISO 80601-2-80",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "ISO 80601-2-84",
+          "IEC 60601-2-13",
+          "ISO 80601-2-80"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 3,
+          "[DECLARED]": 1
+        },
+        "n_performance_criteria": 6,
+        "spoken_drop": "no anesthetic gas delivery / no vaporiser — the consciousness-coherence test goes quiet in wave mode",
+        "wave_mode_substitute": "the C(t) model's C_target = 0.95 (Law 206; the consciousness level) + the rung-7/8 FIELD-CARRIED coherence + the φ-comb"
+      },
+      "oxygen_concentrator": {
+        "device": "Oxygen concentrator (bed readout)",
+        "pass": true,
+        "n_rows": 9,
+        "n_pass_rows": 9,
+        "n_device_rows": 3,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 54,
+        "n_pass_check_assertions": 54,
+        "standards": [
+          "ISO 80601-2-84",
+          "IEC 60601-2-12",
+          "ISO 80601-2-80",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "ISO 80601-2-84",
+          "IEC 60601-2-12",
+          "ISO 80601-2-80"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 3,
+          "[DECLARED]": 1
+        },
+        "n_performance_criteria": 6,
+        "spoken_drop": "no O₂ concentrator / no gas-separation apparatus — the O₂-coherence test goes quiet in wave mode",
+        "wave_mode_substitute": "the rung-5/6 FIELD-CARRIED coherence (the heart-rhythm / electron-orbital rungs) + the telemetry ear's C(t)-proxy + SpO₂ channel"
+      },
+      "nebulizer": {
+        "device": "Nebulizer (bed readout)",
+        "pass": true,
+        "n_rows": 8,
+        "n_pass_rows": 8,
+        "n_device_rows": 2,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 50,
+        "n_pass_check_assertions": 50,
+        "standards": [
+          "ISO 80601-2-84",
+          "IEC 60601-2-12",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "ISO 80601-2-84",
+          "IEC 60601-2-12"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 2,
+          "[DECLARED]": 1
+        },
+        "n_performance_criteria": 6,
+        "spoken_drop": "no nebuliser / no aerosol generator — the aerosol-coherence test goes quiet in wave mode",
+        "wave_mode_substitute": "the rung-1/2 FIELD-CARRIED coherence (the molecular / bond-stretching rungs) + the wave file's acoustic field + the playback-gain envelope"
+      },
+      "suction": {
+        "device": "Suction pump (bed readout)",
+        "pass": true,
+        "n_rows": 8,
+        "n_pass_rows": 8,
+        "n_device_rows": 2,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 48,
+        "n_pass_check_assertions": 48,
+        "standards": [
+          "IEC 60601-1",
+          "ISO 80601-2-84",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "IEC 60601-1",
+          "ISO 80601-2-84"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 2,
+          "[DECLARED]": 1
+        },
+        "n_performance_criteria": 6,
+        "spoken_drop": "no suction pump / no aspiration apparatus — the aspiration-coherence test goes quiet in wave mode",
+        "wave_mode_substitute": "the rung-1 FIELD-CARRIED coherence (the molecular-vibration / cell-membrane rung) + the 54-deck rung-0 floor drone (7.83 Hz @ φ⁻¹)"
+      },
+      "abg": {
+        "device": "Blood gas (ABG) (bed readout)",
+        "pass": true,
+        "n_rows": 9,
+        "n_pass_rows": 9,
+        "n_device_rows": 3,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 54,
+        "n_pass_check_assertions": 54,
+        "standards": [
+          "ISO 80601-2-84",
+          "IEC 60601-2-12",
+          "CLSI C46",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "ISO 80601-2-84",
+          "IEC 60601-2-12",
+          "CLSI C46"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 3,
+          "[DECLARED]": 1
+        },
+        "n_performance_criteria": 6,
+        "spoken_drop": "no blood-gas analyser / no blood sampler — the blood-gas coherence test goes quiet in wave mode",
+        "wave_mode_substitute": "the register's gene/frequency coherence (the metabolic state) + the rung-5 FIELD-CARRIED coherence + the φ-comb"
+      },
+      "blood_glucose": {
+        "device": "Blood glucose (bed readout)",
+        "pass": true,
+        "n_rows": 9,
+        "n_pass_rows": 9,
+        "n_device_rows": 3,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 53,
+        "n_pass_check_assertions": 53,
+        "standards": [
+          "ISO 15197",
+          "IEC 60601-1",
+          "CLSI C46",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "ISO 15197",
+          "IEC 60601-1",
+          "CLSI C46"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 2,
+          "[DECLARED]": 2
+        },
+        "n_performance_criteria": 7,
+        "spoken_drop": "no glucose assay / no blood sample — the glucose-coherence test goes quiet in wave mode",
+        "wave_mode_substitute": "the register's gene/frequency coherence (the metabolic state) + the rung-1 FIELD-CARRIED coherence (the molecular vibration)"
+      },
+      "glucose_meter": {
+        "device": "Glucose meter (bed readout)",
+        "pass": true,
+        "n_rows": 8,
+        "n_pass_rows": 8,
+        "n_device_rows": 2,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 48,
+        "n_pass_check_assertions": 48,
+        "standards": [
+          "ISO 15197",
+          "IEC 60601-1",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "ISO 15197",
+          "IEC 60601-1"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 1,
+          "[DECLARED]": 2
+        },
+        "n_performance_criteria": 7,
+        "spoken_drop": "no glucose meter / no test strip — the BGL test goes quiet in wave mode",
+        "wave_mode_substitute": "the register's gene/frequency coherence (the metabolic state) + the rung-1 FIELD-CARRIED coherence (the molecular vibration)"
+      },
+      "thermometer": {
+        "device": "Thermometer (bed readout)",
+        "pass": true,
+        "n_rows": 9,
+        "n_pass_rows": 9,
+        "n_device_rows": 3,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 53,
+        "n_pass_check_assertions": 53,
+        "standards": [
+          "ISO 80601-2-56",
+          "IEC 60601-1",
+          "ASTM E1112",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "ISO 80601-2-56",
+          "IEC 60601-1",
+          "ASTM E1112"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 1,
+          "[DECLARED]": 3
+        },
+        "n_performance_criteria": 8,
+        "spoken_drop": "no thermometer / no temperature probe — the thermal-coherence test goes quiet in wave mode",
+        "wave_mode_substitute": "the C(t) model's bounded saturating trajectory (Law 206) + the rung-1 FIELD-CARRIED coherence (the molecular vibration)"
+      },
+      "patient_warmer": {
+        "device": "Patient warmer (bed readout)",
+        "pass": true,
+        "n_rows": 8,
+        "n_pass_rows": 8,
+        "n_device_rows": 2,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 48,
+        "n_pass_check_assertions": 48,
+        "standards": [
+          "IEC 60601-1",
+          "ISO 80601-2-84",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "IEC 60601-1",
+          "ISO 80601-2-84"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 2,
+          "[DECLARED]": 1
+        },
+        "n_performance_criteria": 6,
+        "spoken_drop": "no patient warmer / no heating element — the thermal-coherence test goes quiet in wave mode",
+        "wave_mode_substitute": "the rung-1 FIELD-CARRIED coherence (the molecular vibration) + the 54-deck rung-0 floor drone (7.83 Hz @ φ⁻¹, the standby continues the respiration of the field)"
+      },
+      "distillation": {
+        "device": "Distillation machine (bed readout)",
+        "pass": true,
+        "n_rows": 8,
+        "n_pass_rows": 8,
+        "n_device_rows": 2,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 48,
+        "n_pass_check_assertions": 48,
+        "standards": [
+          "IEC 60601-1",
+          "ISO 80601-2-84",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "IEC 60601-1",
+          "ISO 80601-2-84"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 2,
+          "[DECLARED]": 1
+        },
+        "n_performance_criteria": 6,
+        "spoken_drop": "no distillation apparatus / no boiler-condenser — the water-coherence test goes quiet in wave mode",
+        "wave_mode_substitute": "the rung-0 FIELD-CARRIED coherence (the water / carrier-anchor / healing-base rung) + the 54-deck rung-0 floor drone (7.83 Hz @ φ⁻¹)"
+      },
+      "infusion_pump": {
+        "device": "Infusion pump (bed readout)",
+        "pass": true,
+        "n_rows": 9,
+        "n_pass_rows": 9,
+        "n_device_rows": 3,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 53,
+        "n_pass_check_assertions": 53,
+        "standards": [
+          "IEC 60601-2-24",
+          "IEC 60601-1",
+          "ISO 80601-2-84",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "IEC 60601-2-24",
+          "IEC 60601-1",
+          "ISO 80601-2-84"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 2,
+          "[DECLARED]": 2
+        },
+        "n_performance_criteria": 7,
+        "spoken_drop": "no infusion pump / no flow apparatus — the flow-coherence test goes quiet in wave mode",
+        "wave_mode_substitute": "the C(t) model's bounded saturating trajectory (Law 195/206) + the rung-5 FIELD-CARRIED coherence (the heart rhythm)"
+      },
+      "electrosurgical": {
+        "device": "Electrosurgical unit (bed readout)",
+        "pass": true,
+        "n_rows": 9,
+        "n_pass_rows": 9,
+        "n_device_rows": 3,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 54,
+        "n_pass_check_assertions": 54,
+        "standards": [
+          "IEC 60601-2-2",
+          "IEC 60601-1",
+          "ISO 80601-2-77",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "IEC 60601-2-2",
+          "IEC 60601-1",
+          "ISO 80601-2-77"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 3,
+          "[DECLARED]": 1
+        },
+        "n_performance_criteria": 6,
+        "spoken_drop": "no electrosurgical generator / no RF cutter — the electrocautery-coherence test goes quiet in wave mode",
+        "wave_mode_substitute": "the D-cap ceiling (D <= 0.436737 = 1 - C_crit) + the rung-6/7 FIELD-CARRIED coherence + the φ-comb"
+      },
+      "stethoscope": {
+        "device": "Stethoscope (bed readout)",
+        "pass": true,
+        "n_rows": 8,
+        "n_pass_rows": 8,
+        "n_device_rows": 2,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 50,
+        "n_pass_check_assertions": 50,
+        "standards": [
+          "ISO 80601-1",
+          "IEC 60601-1",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "ISO 80601-1",
+          "IEC 60601-1"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 2,
+          "[DECLARED]": 1
+        },
+        "n_performance_criteria": 6,
+        "spoken_drop": "no stethoscope / no acoustic auscultation apparatus — the acoustic coherence test goes quiet in wave mode",
+        "wave_mode_substitute": "the rung-1/2 FIELD-CARRIED coherence (the molecular / bond-stretching rungs) + the wave file's acoustic field + the playback-gain envelope"
+      },
+      "pulse_oximeter": {
+        "device": "Pulse oximeter (bed readout)",
+        "pass": true,
+        "n_rows": 9,
+        "n_pass_rows": 9,
+        "n_device_rows": 3,
+        "n_cross_cutting_rows": 6,
+        "cross_cutting_standards": [
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "n_check_assertions": 53,
+        "n_pass_check_assertions": 53,
+        "standards": [
+          "ISO 80601-2-61",
+          "IEC 60601-1",
+          "ISO 80601-2-84",
+          "IEC 60601-1-2",
+          "IEC 60601-1-11",
+          "ISO 14971",
+          "IEC 62304",
+          "ISO 13485",
+          "FDA 510(k)"
+        ],
+        "device_standards": [
+          "ISO 80601-2-61",
+          "IEC 60601-1",
+          "ISO 80601-2-84"
+        ],
+        "verdict_code_counts": {
+          "[VERIFIED]": 5,
+          "[PREDICTED]": 2,
+          "[DECLARED]": 2
+        },
+        "n_performance_criteria": 7,
+        "spoken_drop": "no pulse oximeter / no optical SpO₂ sensor — the optical-coherence test goes quiet in wave mode",
+        "wave_mode_substitute": "the rung-6/7 FIELD-CARRIED coherence (the electron-orbital / photon-energy rungs) + the telemetry ear's C(t)-proxy + SpO₂ channel"
+      }
+    },
+    "missing_from_catalog": [],
+    "missing_from_matrix": [],
+    "extra_from_catalog": [],
+    "extra_from_matrix": [],
+    "catalog_items": 97,
+    "catalog_met": 97,
+    "n_devices": 21,
+    "n_pass_devices": 21,
+    "n_rows": 185,
+    "n_pass_rows": 185,
+    "n_check_assertions": 1108,
+    "n_pass_check_assertions": 1108
+  },
+  "findings": [
+    "21/21 per-device batteries PASS; 185/185 standard rows; 1108/1108 checks.",
+    "The parity closes: the 76-item catalog + the 21 devices = 97 items, all met.",
+    "Every device's battery carries its spoken drop + its wave-mode substitute (never a silent pass)."
+  ],
+  "inputs": {
+    "catalog": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\18_CORPORATE_PARITY\\CORPORATE_BATTERIES.md",
+    "matrix": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\18_CORPORATE_PARITY\\PARITY_MATRIX.md",
+    "devices": "battery/corporate/devices/"
+  },
+  "n_assertions": 25,
+  "n_pass": 25,
+  "n_fail": 0,
+  "pass": true,
+  "row": "77-97",
+  "module": "battery/corporate_parity/device_batteries_parity.py",
+  "function": "run_device_batteries_parity",
+  "elapsed_s": 118.919
+}

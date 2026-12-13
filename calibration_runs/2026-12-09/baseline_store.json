@@ -1,0 +1,23 @@
+{
+  "version": "phibed-baselines-v1",
+  "active": "df5a4dacb71e45cdaee3db1397b37e1d102e685c6b45f50b679c1766727612d2",
+  "baselines": [
+    {
+      "label": "owner-room-2026-12-09",
+      "roster": [
+        "owner"
+      ],
+      "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\calibration_runs\\2026-12-09\\feeds\\baseline_link.json",
+      "sha256": "df5a4dacb71e45cdaee3db1397b37e1d102e685c6b45f50b679c1766727612d2",
+      "n_packets": 300,
+      "fingerprint": {
+        "module": "wifi6e-ap",
+        "channel_hz": null,
+        "bandwidth_hz": null,
+        "bssid": "4a:06:00:47:c8:38"
+      },
+      "registered_t_iso": "2026-12-09T22:48:41+00:00",
+      "active": true
+    }
+  ]
+}

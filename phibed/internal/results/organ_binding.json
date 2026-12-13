@@ -1,0 +1,329 @@
+{
+  "refused": false,
+  "lane": "organ",
+  "dataset": "the ECG lanes (mitdb 48 + brugada_huca 363 + sph_mini 100 + cachet_cadb_mini 2) + the 28 device readouts",
+  "ecg": {
+    "refused": false,
+    "datasets": {
+      "mitdb": {
+        "refused": false,
+        "n": 48,
+        "n_with_qrs": 48,
+        "mean_rmssd_ms": 142.5906058964581,
+        "min_rmssd_ms": 14.788139971634804,
+        "max_rmssd_ms": 844.9139776507603,
+        "coupled_mean": 0.9312344807257136,
+        "cohorts": {
+          "arrhythmia": 48
+        },
+        "preview": [
+          {
+            "id": "100",
+            "cohort": "arrhythmia",
+            "rmssd_ms": 74.2125029279361,
+            "hr_bpm": 73.97260273972603,
+            "n_rr": 36
+          },
+          {
+            "id": "101",
+            "cohort": "arrhythmia",
+            "rmssd_ms": 27.769095865461395,
+            "hr_bpm": 67.5,
+            "n_rr": 33
+          },
+          {
+            "id": "102",
+            "cohort": "arrhythmia",
+            "rmssd_ms": 40.888706841026966,
+            "hr_bpm": 72.97297297297298,
+            "n_rr": 35
+          },
+          {
+            "id": "103",
+            "cohort": "arrhythmia",
+            "rmssd_ms": 60.57115296609723,
+            "hr_bpm": 69.23076923076923,
+            "n_rr": 34
+          },
+          {
+            "id": "104",
+            "cohort": "arrhythmia",
+            "rmssd_ms": 86.1699747607283,
+            "hr_bpm": 74.22680412371133,
+            "n_rr": 36
+          }
+        ]
+      },
+      "brugada_huca": {
+        "refused": false,
+        "n": 363,
+        "n_with_qrs": 363,
+        "mean_rmssd_ms": 52.31152324945783,
+        "min_rmssd_ms": 4.99999999999999,
+        "max_rmssd_ms": 354.803768702806,
+        "coupled_mean": 0.8904753322031194,
+        "cohorts": {
+          "brugada": 76,
+          "healthy_control": 287
+        },
+        "preview": [
+          {
+            "id": "188981",
+            "cohort": "brugada",
+            "rmssd_ms": 24.267032964268324,
+            "hr_bpm": 52.40174672489083,
+            "n_rr": 10
+          },
+          {
+            "id": "251972",
+            "cohort": "healthy_control",
+            "rmssd_ms": 30.600059417648747,
+            "hr_bpm": 64.1711229946524,
+            "n_rr": 12
+          },
+          {
+            "id": "265715",
+            "cohort": "healthy_control",
+            "rmssd_ms": 13.867504905630737,
+            "hr_bpm": 74.53416149068323,
+            "n_rr": 14
+          },
+          {
+            "id": "267628",
+            "cohort": "healthy_control",
+            "rmssd_ms": 17.320508075688785,
+            "hr_bpm": 70.58823529411765,
+            "n_rr": 13
+          },
+          {
+            "id": "267630",
+            "cohort": "brugada",
+            "rmssd_ms": 180.24289167675934,
+            "hr_bpm": 117.6470588235294,
+            "n_rr": 9
+          }
+        ]
+      },
+      "sph_mini": {
+        "refused": false,
+        "n": 100,
+        "n_with_qrs": 100,
+        "mean_rmssd_ms": 69.28240523665158,
+        "min_rmssd_ms": 3.295017884191659,
+        "max_rmssd_ms": 670.348831247997,
+        "coupled_mean": 0.9014553877456255,
+        "cohorts": {
+          "healthy_control": 57,
+          "arrhythmia": 43
+        },
+        "preview": [
+          {
+            "id": "A19800",
+            "cohort": "healthy_control",
+            "rmssd_ms": 109.31910476520865,
+            "hr_bpm": 62.95907660020987,
+            "n_rr": 10
+          },
+          {
+            "id": "A19801",
+            "cohort": "healthy_control",
+            "rmssd_ms": 68.26951935327558,
+            "hr_bpm": 76.72634271099744,
+            "n_rr": 12
+          },
+          {
+            "id": "A19802",
+            "cohort": "arrhythmia",
+            "rmssd_ms": 42.09513035969826,
+            "hr_bpm": 53.57142857142857,
+            "n_rr": 8
+          },
+          {
+            "id": "A19803",
+            "cohort": "arrhythmia",
+            "rmssd_ms": 7.141428428542857,
+            "hr_bpm": 85.71428571428572,
+            "n_rr": 13
+          },
+          {
+            "id": "A19804",
+            "cohort": "arrhythmia",
+            "rmssd_ms": 210.23907959329375,
+            "hr_bpm": 55.504162812210915,
+            "n_rr": 18
+          }
+        ]
+      },
+      "cachet_cadb_mini": {
+        "refused": false,
+        "n": 2,
+        "n_with_qrs": 2,
+        "mean_rmssd_ms": 247.60140778792845,
+        "min_rmssd_ms": 17.69556445348706,
+        "max_rmssd_ms": 477.50725112236984,
+        "coupled_mean": 0.9520086265136437,
+        "cohorts": {
+          "arrhythmia": 2
+        },
+        "preview": [
+          {
+            "id": "0",
+            "cohort": "arrhythmia",
+            "rmssd_ms": 477.50725112236984,
+            "hr_bpm": 97.99043062200957,
+            "n_rr": 8
+          },
+          {
+            "id": "1-last",
+            "cohort": "arrhythmia",
+            "rmssd_ms": 17.69556445348706,
+            "hr_bpm": 67.14754098360656,
+            "n_rr": 33
+          }
+        ]
+      }
+    },
+    "cohort_coupled": {
+      "arrhythmia": 0.8990509967408419,
+      "brugada": 0.8757352431994696,
+      "healthy_control": 0.8822924619015975
+    },
+    "cohort_n": {
+      "arrhythmia": 93,
+      "brugada": 76,
+      "healthy_control": 344
+    },
+    "floor": 0.6180339887498949,
+    "verdict": "[VALIDATED]"
+  },
+  "n_readouts": 28,
+  "readout_keys": [
+    "mri",
+    "ct",
+    "pet",
+    "us",
+    "monitor",
+    "life_support",
+    "industrial",
+    "xray",
+    "ophthalmoscope",
+    "otoscope",
+    "ekg",
+    "defibrillator",
+    "heart_lung",
+    "iabp",
+    "anesthesia",
+    "oxygen_concentrator",
+    "nebulizer",
+    "suction",
+    "abg",
+    "blood_glucose",
+    "glucose_meter",
+    "thermometer",
+    "patient_warmer",
+    "distillation",
+    "infusion_pump",
+    "electrosurgical",
+    "stethoscope",
+    "pulse_oximeter"
+  ],
+  "chapter_calibration": {
+    "1": "viral",
+    "2": null,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null,
+    "7": null,
+    "8": null,
+    "9": "arrhythmia",
+    "10": null,
+    "11": null,
+    "12": null,
+    "13": "fracture",
+    "14": null,
+    "15": null,
+    "16": null,
+    "17": null,
+    "18": null,
+    "19": "fracture",
+    "20": null,
+    "21": "healthy_control",
+    "22": null
+  },
+  "presented_cohort": "arrhythmia",
+  "healthy_cohort": "healthy_control",
+  "cohort_coupled": {
+    "arrhythmia": 0.8990509967408419,
+    "brugada": 0.8757352431994696,
+    "healthy_control": 0.8822924619015975
+  },
+  "separation": 0.016758534839244388,
+  "calibration": {
+    "refused": false,
+    "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\phibed\\datasets\\results\\dataset_calibration.json",
+    "categories": {
+      "healthy_control": {
+        "n": 3710,
+        "coupled_baseline": 0.9081759951486389,
+        "restored_baseline": 0.9499999999999997,
+        "heal_delta": 0.04182400485136084,
+        "separation": 0.0,
+        "restored_separation": 0.0
+      },
+      "arrhythmia": {
+        "n": 93,
+        "coupled_baseline": 0.8990509967408417,
+        "restored_baseline": 0.9500000000000001,
+        "heal_delta": 0.05094900325915841,
+        "separation": -0.009124998407797236,
+        "restored_separation": 3.3306690738754696e-16
+      },
+      "brugada": {
+        "n": 76,
+        "coupled_baseline": 0.8757352431994696,
+        "restored_baseline": 0.9500000000000002,
+        "heal_delta": 0.07426475680053057,
+        "separation": -0.03244075194916929,
+        "restored_separation": 4.440892098500626e-16
+      }
+    },
+    "verdict": "[VALIDATED]"
+  },
+  "separation_note": "the ECG-only measured separation (the arrhythmia cohort vs the ECG healthy cohorts, coupled per sample then pooled) reads +0.016759 — the arrhythmia cohort reads ABOVE the ECG healthy (the brugada/SPH healthy 10-s strips carry a LOWER short-term RMSSD than the mitdb/cachet ambulatory records).  The corpus's full-cohort calibration pools the FracAtlas non-fractured (n=3,366, the bone lane's healthy) into the healthy_control category, which reads 0.908176 > the arrhythmia 0.899051 (separation -0.009125).  Both are carried; the design's sign holds only in the pooled calibration",
+  "field_carried": {
+    "5": 0.8990509967408419,
+    "6": 0.7713748333060468,
+    "7": 0.8172385693521201
+  },
+  "digits": {
+    "5": 4,
+    "6": 6,
+    "7": 7
+  },
+  "features": {
+    "rmssd_ms": 142.5906058964581,
+    "coupled_rung5": 0.8990509967408419,
+    "rung6_reading": 0.7713748333060468,
+    "rung7_reading": 0.8172385693521201
+  },
+  "declared_stand_in": "LiveEarModel: DECLARED STAND-IN — a deterministic function of the wave-ear readback (chapter/lane/frame), not a physical sensor reading (SIMS §6 item 7; BUILD_PLAN B4)",
+  "defect": {
+    "kind": "the arrhythmia (the decohered heart rhythm)",
+    "source": "mitdb (48 arrhythmia records) + the corpus's dataset_calibration.json arrhythmia baseline 0.899051 < the healthy 0.908176",
+    "digits": {
+      "5": 4,
+      "6": 6,
+      "7": 7
+    },
+    "note": "the rung-5 digit 4 = the rhythm decohered (the coherence field*4/9 <= C_crit)"
+  },
+  "totals": {
+    "n_ecg_records": 513,
+    "n_readouts": 28,
+    "new_dataset_bytes": 0
+  },
+  "floor": 0.6180339887498949,
+  "verdict": "[MEASURED]",
+  "law": "Law 195 (life = coherence maintenance) / Law 206 (the constructive progression) / Law 190 (recognition: the reading matched against the organ's template) / Law 171 (the never-zero floor)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "dod_stage_gate",
+  "title": "the DoD stage-gate battery (one test per DoD stage, each asserting that stage's artifact precisely)",
+  "n_stage_pass": 7,
+  "n_stage_tests": 7,
+  "drill_pass": true,
+  "exit_code": 0,
+  "wall_time_s": 29.48442680000153,
+  "failed": [],
+  "stdout": "........                                                                 [100%]\n8 passed in 28.93s\n",
+  "stderr": "",
+  "law": "DoD Stages 1-7 (the Definition-of-Done referee) + the T10 UNVERIFIED drill as the stage-5 negative + the <5-minute pin (the whole battery measured on the wall_time_s figure)",
+  "assertions": [
+    {
+      "name": "the seven DoD stage tests pass",
+      "expected": 7,
+      "actual": 7,
+      "pass": true,
+      "detail": "dod: 7/7"
+    },
+    {
+      "name": "the UNVERIFIED drill (the stage-5 negative) passes",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the five-lamp's honest lamp, spoken — never dressed up as progress"
+    },
+    {
+      "name": "pytest exited clean",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": "exit code 0"
+    }
+  ],
+  "n_assertions": 3,
+  "n_pass": 3,
+  "n_fail": 0,
+  "pass": true
+}

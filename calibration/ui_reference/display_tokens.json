@@ -1,0 +1,39 @@
+{
+  "schema": "phibed/calibration-ui-display-tokens-v1",
+  "mechanism_tokens": [
+    "splice",
+    "digit_splice",
+    "digit edit",
+    "lock_on",
+    "lock-on",
+    "squad",
+    "eigenstate",
+    "field-internet",
+    "x_ground",
+    "κ·φ⁻¹",
+    "kappa ground"
+  ],
+  "n_mechanism_tokens": 11,
+  "display_schema": "phibed/body-display-v1",
+  "paint_schema": "phibed/body-paint-v1",
+  "constants": {
+    "C_CRIT": 0.563263,
+    "C_TARGET": 0.95,
+    "PHI": 1.618033988749895,
+    "PHI_INV": 0.6180339887498949,
+    "VOID_GUARD": 0.23606797749978975,
+    "F_BASE": 528.0,
+    "LADDER_INVARIANT_HZ": 40134.94616603813,
+    "HEALTHY_BASELINE": 0.908176
+  },
+  "mechanism_redacted": true,
+  "overlay_mechanism_redacted": true,
+  "panel_carries_work": true,
+  "overlay_purity": 1.0,
+  "min_coherence": 0.6180339887498949,
+  "distinct_levels": [
+    6,
+    7,
+    8
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "refused": false,
+  "lane": "lung",
+  "dataset": "the viral register (19,625 genomes) + the corpus's φ-lung panel/model",
+  "viral": {
+    "n_genomes": 19625,
+    "n_bases": 583708944,
+    "gc_fraction": 0.4586707909001991,
+    "mean_genome_gc": 0.4568523252249049,
+    "min_genome_gc": 0.17781162862749147,
+    "max_genome_gc": 0.7835078401435611
+  },
+  "panel": {
+    "n_genes": 13,
+    "n_up": 11,
+    "n_down": 2,
+    "mean_up_freq": 48.693636363636365,
+    "mean_down_freq": 48.17,
+    "phi4_catalytic": 6.854101966249686
+  },
+  "ciliary": {
+    "schumann_hz": 7.83,
+    "real_beat_band_hz": [
+      7.0,
+      11.0
+    ],
+    "inside_band": true
+  },
+  "S_eff_arms": {
+    "no protocol": 0.0,
+    "P0 baseline (measured)": 1.488,
+    "P5 PHI-MAX (n=7)": 17.214373876248843,
+    "P7 PHI-LATTICE (n=3)": 22.99863077699873
+  },
+  "lung_run": {
+    "no protocol": {
+      "L_end": 0.618,
+      "L_min": 0.618,
+      "Tar_end": 0.274,
+      "mach_fold": 1.0,
+      "cilia_x": 0.62,
+      "clear_day": null,
+      "eaten_frac": 0.073,
+      "k_clear_per_day": 0.007,
+      "tar_half_life_days": 99.02102579427789
+    },
+    "P0 baseline (measured)": {
+      "L_end": 0.936,
+      "L_min": 0.824,
+      "Tar_end": 0.099,
+      "mach_fold": 1.89,
+      "cilia_x": 1.03,
+      "clear_day": null,
+      "eaten_frac": 0.411,
+      "k_clear_per_day": 0.020663402172969525,
+      "tar_half_life_days": 33.54467840086246
+    },
+    "P5 PHI-MAX (n=7)": {
+      "L_end": 0.999,
+      "L_min": 0.85,
+      "Tar_end": 0.001,
+      "mach_fold": 11.33,
+      "cilia_x": 1.35,
+      "clear_day": 36.9,
+      "eaten_frac": 0.769,
+      "k_clear_per_day": 0.07562558022208715,
+      "tar_half_life_days": 9.16551223176606
+    },
+    "P7 PHI-LATTICE (n=3)": {
+      "L_end": 1.0,
+      "L_min": 0.85,
+      "Tar_end": 0.0,
+      "mach_fold": 14.8,
+      "cilia_x": 1.47,
+      "clear_day": 29.3,
+      "eaten_frac": 0.8,
+      "k_clear_per_day": 0.0958525672803963,
+      "tar_half_life_days": 7.231388790373143
+    }
+  },
+  "field_carried": {
+    "1": 0.915486602783236,
+    "2": 0.9150358104027008,
+    "6": 0.9128294484647216
+  },
+  "digits": {
+    "1": 5,
+    "2": 6,
+    "6": 3
+  },
+  "features": {
+    "mean_up_freq": 48.693636363636365,
+    "mean_down_freq": 48.17,
+    "viral_mean_gc": 0.4568523252249049
+  },
+  "defect": {
+    "kind": "the tar load (the smoke-damaged, decohered lung)",
+    "source": "phi_lung_clearance.py::lung_run (L0 = 0.62 at S=0; the escalator dropped toward the φ-ground)",
+    "digits": {
+      "1": 5,
+      "2": 6,
+      "6": 3
+    },
+    "note": "the rung-6 digit 3 = the immune rung decohered (the tar load); the rung-1 digit 5 = the escalator partially paralyzed; the rung-2 digit 6 = the macrophage/enzymatic axis engaged"
+  },
+  "totals": {
+    "n_viral_genomes": 19625,
+    "n_panel_genes": 13,
+    "new_dataset_bytes": 0
+  },
+  "floor": 0.6180339887498949,
+  "verdict": "[MEASURED]",
+  "law": "Law 195 (life = coherence maintenance: the immune system eating debris IS the field re-cohering itself) / Law 206 (the constructive progression) / Law 196 (the fractal transport — the bronchial tree IS a φ-branching transport lattice) / Law 171 (the never-zero floor)"
+}

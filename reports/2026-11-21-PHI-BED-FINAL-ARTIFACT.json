@@ -1,0 +1,79 @@
+{
+  "artifact": "reports/2026-11-21-PHI-BED-FINAL-ARTIFACT.md",
+  "sha256": "9f9bc3dbe104bd6fbec0b7d980174968f3018155a25bb0e404eb3bf4f7777902",
+  "patient_letter": "reports/2026-11-21-PHI-BED-PATIENT-LETTER.md",
+  "patient_letter_sha256": "7439562870f809a2a55c0c0f231082d075c50322dd993caa67e94a5d85c5b195",
+  "session": "PHIBED-DF312D2C2265",
+  "person": "the owner (live session, 2026-11-21)",
+  "live": {
+    "coupled": true,
+    "chapters_targeted": 22,
+    "chapters_total": 22,
+    "dose_cycles": 3600,
+    "all_above_c_crit": true,
+    "hold": "HELD"
+  },
+  "documents_embedded": [
+    "D8-progress-20261121T182759Z-1002.md",
+    "D9-session-20261121T182759Z-1002.md",
+    "D10-20261121T184900Z-1.md",
+    "D10-20261121T184900Z-2.md",
+    "D10-20261121T184900Z-3.md"
+  ],
+  "chain": {
+    "path": "receipts/PHI_BED_CHAIN.jsonl",
+    "entries": 1006,
+    "tail": [
+      {
+        "seq": 999,
+        "kind": "cure-suite",
+        "law": "Law 206 (the constructive progression) / Law 195 (coherence maintenanc",
+        "hash": "d6252d43f3bdb508"
+      },
+      {
+        "seq": 1000,
+        "kind": null,
+        "law": "",
+        "hash": "54364633205dc0a3"
+      },
+      {
+        "seq": 1001,
+        "kind": null,
+        "law": "",
+        "hash": "98cb545a2a7716f3"
+      },
+      {
+        "seq": 1002,
+        "kind": "session-documents",
+        "law": "Law 171 (the never-zero phi^-1 floor) + Law 201 (memory conservation) ",
+        "hash": "22a6106c1c13ec84"
+      },
+      {
+        "seq": 1003,
+        "kind": null,
+        "law": "",
+        "hash": "991372e81cf31cf9"
+      },
+      {
+        "seq": 1004,
+        "kind": null,
+        "law": "",
+        "hash": "b377bdf7099fdefe"
+      },
+      {
+        "seq": 1005,
+        "kind": null,
+        "law": "",
+        "hash": "163e98a4a4442868"
+      },
+      {
+        "seq": 1006,
+        "kind": null,
+        "law": "",
+        "hash": "5be8972f2531126c"
+      }
+    ],
+    "verify": "ok (ledger --verify, 2026-11-21)"
+  },
+  "d2_rendered": true
+}

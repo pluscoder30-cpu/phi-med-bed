@@ -1,0 +1,26 @@
+{
+  "schema": "phibed/tooth-carry-v1",
+  "person_id": "PHIBED-TOOTH",
+  "mean_coherence": 0.8684252428697212,
+  "healed_digits": [
+    9,
+    9,
+    7,
+    8,
+    9
+  ],
+  "rebuilt_digits": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+  ],
+  "rebuild_delta": 0.4410759579114887,
+  "floor": 0.6180339887498949,
+  "law": "Law 195 (life = coherence maintenance) / Law 171 (the floor)"
+}

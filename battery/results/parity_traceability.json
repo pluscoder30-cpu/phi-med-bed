@@ -1,0 +1,83 @@
+{
+  "id": "parity_traceability",
+  "title": "row 69 — NIST traceability: the unbroken chain + SHA-256 determinism",
+  "assertions": [
+    {
+      "name": "PARITY_traceability_chain_is_unbroken",
+      "expected": "n_broken_links == 0 and hash_match == True and verify_chain ok and n_receipts > 0",
+      "actual": {
+        "n_broken_links": 0,
+        "hash_match": true,
+        "chain_verify_ok": true,
+        "n_receipts": 800
+      },
+      "pass": true,
+      "detail": "800 receipts walked; 0 broken prev_hash/seq links; drive-table hash_match=True; verify_chain ok=True"
+    },
+    {
+      "name": "PARITY_chain_verify_ok",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "verify_chain: n=800 genesis_ok=True errors=[]"
+    },
+    {
+      "name": "PARITY_drive_table_hash_match",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "anchor=c94ae6a1f7ed6887... rebuild1=c94ae6a1f7ed6887... rebuild2=c94ae6a1f7ed6887..."
+    },
+    {
+      "name": "PARITY_rebuild_hash_equals_anchor",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the rebuild regenerates the drive table from the persisted seed; its hash equals the anchor's"
+    },
+    {
+      "name": "PARITY_rebuild_deterministic_two_passes",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "two independent rebuilds from the same anchor produce the same drive-table SHA-256"
+    },
+    {
+      "name": "PARITY_seed_is_persisted",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "seed=756886356549712026 survives the persist/rebuild"
+    }
+  ],
+  "outputs": {
+    "n_receipts": 800,
+    "n_broken_links": 0,
+    "broken_links": [],
+    "chain_verify_ok": true,
+    "chain_genesis_ok": true,
+    "seed": 756886356549712026,
+    "drive_table_sha256_anchor": "c94ae6a1f7ed6887998b3e9ef6dea303027a2b5684fc976c102e8fcff8514adf",
+    "drive_table_sha256_rebuild_1": "c94ae6a1f7ed6887998b3e9ef6dea303027a2b5684fc976c102e8fcff8514adf",
+    "drive_table_sha256_rebuild_2": "c94ae6a1f7ed6887998b3e9ef6dea303027a2b5684fc976c102e8fcff8514adf",
+    "hash_match": true,
+    "n_drive_rows": 7
+  },
+  "findings": [
+    "Row 69 (NIST/ISO 17025): the campaign chain's 800 receipts carry 0 broken prev_hash/seq links; verify_chain ok=True.",
+    "The same seed (756886356549712026) rebuilds the same drive-table SHA-256 (c94ae6a1f7ed6887...) across two independent rebuilds and matches the persisted anchor — the record is unbroken and reproducible."
+  ],
+  "inputs": {
+    "chain": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\receipts\\PHI_BED_CHAIN.jsonl",
+    "wav": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\SIMS\\results\\s1_sample.wav",
+    "session_id": "PHIBED-PARITY-TRACE-0001"
+  },
+  "n_assertions": 6,
+  "n_pass": 6,
+  "n_fail": 0,
+  "pass": true,
+  "row": "69",
+  "module": "battery/corporate_parity/traceability.py",
+  "function": "run_traceability",
+  "elapsed_s": 0.625
+}

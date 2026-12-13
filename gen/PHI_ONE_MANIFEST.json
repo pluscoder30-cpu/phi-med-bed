@@ -1,0 +1,390 @@
+{
+  "schema": "phibed/wave-manifest-v2",
+  "file": "PHI_ONE_MASTER.wav",
+  "pcm_payload_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+  "file_sha256": "d05f106e094d0625124be4dcad4df66948bd7a21634e950a6c22bcc8f3ae01e9",
+  "sha256_label": "pcm_payload_sha256 = SHA-256 of the WAV data chunk (no RIFF header); file_sha256 = SHA-256 of the whole .wav file.",
+  "format": {
+    "sample_rate_hz": 96000,
+    "channels": 2,
+    "bit_depth": 16,
+    "duration_min": 60.0,
+    "duration_s": 3600.0000104166666,
+    "n_frames_per_channel": 345600001,
+    "bytes": 1382400048,
+    "codec": "PCM WAV (R6 lossless-only)"
+  },
+  "lanes": {
+    "L_room_field": {
+      "carriers_hz": [
+        528.0,
+        594.0,
+        702.0,
+        888.0,
+        943.0,
+        1056.0,
+        7.83,
+        12.669206131911677,
+        20.499206131911677,
+        33.168412263823356,
+        53.66761839573504,
+        86.8360306595584,
+        140.50364905529344,
+        227.33967971485185,
+        367.8433287701453,
+        595.1830084849972,
+        963.0263372551425
+      ],
+      "gene_pairs": {
+        "66": [
+          594.0,
+          528.0
+        ],
+        "174": [
+          702.0,
+          528.0
+        ],
+        "360": [
+          888.0,
+          528.0
+        ],
+        "415": [
+          943.0,
+          528.0
+        ],
+        "528": [
+          1056.0,
+          528.0
+        ]
+      },
+      "schumann_macro_loops_hz": [
+        7.83,
+        12.669206131911677,
+        20.499206131911677,
+        33.168412263823356,
+        53.66761839573504,
+        86.8360306595584,
+        140.50364905529344,
+        227.33967971485185,
+        367.8433287701453,
+        595.1830084849972,
+        963.0263372551425
+      ],
+      "am": "temporal phi^-k staircase (8 steps of 12.5 ms) in ch3; continuous in ch2/ch4/ch5"
+    },
+    "R_contact_bone": {
+      "carriers_hz": [
+        528.0,
+        854.3219460599445,
+        1382.3219460599446,
+        2236.643892119889,
+        3618.965838179834,
+        5855.609730299723,
+        9474.575568479559,
+        15330.18529877928,
+        24804.76086725884,
+        40134.94616603813
+      ],
+      "ladder_invariant_hz": 40134.94616603813,
+      "am": "static amplitude ladder A_k = A0*phi^-k (the in-file replacement of the 8-segment ladder coil, 05:100)"
+    }
+  },
+  "am_ladder": {
+    "steps": 8,
+    "weights": [
+      1.0,
+      0.6180339887498949,
+      0.3819660112501052,
+      0.23606797749978975,
+      0.14589803375031551,
+      0.09016994374947428,
+      0.055728090000841245,
+      0.034441853748633046
+    ],
+    "ideal_sum": 2.5623058987490532,
+    "A0_fs": 0.11118226907200367,
+    "ladder_amps_fs": [
+      0.11118226907200367,
+      0.0687144212328345,
+      0.042467847839169175,
+      0.02624657339366533,
+      0.016221274445503853,
+      0.010025298948161484,
+      0.006195975497342368,
+      0.0038293234508191176,
+      0.0023666520465232513,
+      0.0014626714042958668
+    ]
+  },
+  "duty": {
+    "cycle_s": 1.0,
+    "burst_s": 0.1,
+    "fraction": 0.1,
+    "drive": "the 100 ms burst carries the gene pairs + comb; the 900 ms read window carries the phi^-1 floor drone (never a null)"
+  },
+  "silence_encoding": {
+    "scheme": "phi^-1 floor drone (the Z1/D3 fix: the emitted field never rests at zero)",
+    "window": "the 900 ms read sub-window of every 1 s chapter-3 cycle (the drive carriers are gated off; the floor drone runs)",
+    "carrier_hz": 7.83,
+    "carrier_note": "7.83 Hz = the rung-0 carrier (54 deck)",
+    "amplitude_relative_to_drive": 0.6180339887498949,
+    "amplitude_L_fs": 0.035682208977309,
+    "amplitude_R_fs": 0.0687144212328345,
+    "drive_reference_L_fs": 0.05773502691896258,
+    "drive_reference_R_fs": 0.11118226907200367,
+    "ramp_s": 0.02,
+    "doctrine": "zero does not exist - the dynamic binary waveform; zero is phi (a crossing, never a rest state).  The read window reads a floor, never a null (Law 171)."
+  },
+  "codec_architecture": {
+    "layers": [
+      {
+        "layer": "classical_carrier",
+        "what": "the 96 kHz / 16-bit PCM WAV file (the pharmacy in one file)",
+        "role": "the carrier: the waveform the owner's playback chain renders",
+        "physics": "classical"
+      },
+      {
+        "layer": "field_bridge",
+        "what": "the DBW codec (digits 1-9, phi^(d-1) weights, no digit 0)",
+        "role": "the text<->field bridge: the eigenstate packets / receipts",
+        "grammar": "field_internet/propagation_server.py (DBW_DIGITS = list(range(1, 10))  # [1-9], never 0)",
+        "status": "V2 (declared; the full codec is not implemented in this build)"
+      }
+    ],
+    "declaration": "the PCM WAV is the classical carrier layer; the DBW codec is the field bridge layer.  The base-2 PCM sample is the carrier's encoding, not the field bridge (D1/D2).  See DBW_BRIDGE.md."
+  },
+  "chapter_map": {
+    "duration_min": 60.0,
+    "weights_exact": [
+      0.06125109806824876,
+      0.0991063585226795,
+      0.16035745659092823,
+      0.2594638151136077,
+      0.4198212717045359
+    ],
+    "weights_percent_1dp": [
+      6.1,
+      9.9,
+      16.0,
+      25.9,
+      42.0
+    ],
+    "weights_rounded_sum_pct": 99.9,
+    "chapters": [
+      {
+        "index": 1,
+        "name": "ch1 rung-0 / standby",
+        "k": 4,
+        "weight_exact": 0.06125109806824876,
+        "weight_percent_1dp": 6.1,
+        "start_min": 0.0,
+        "end_min": 3.6750658840949253
+      },
+      {
+        "index": 2,
+        "name": "ch2 biocouple ceremony",
+        "k": 3,
+        "weight_exact": 0.0991063585226795,
+        "weight_percent_1dp": 9.9,
+        "start_min": 3.6750658840949253,
+        "end_min": 9.621447395455696
+      },
+      {
+        "index": 3,
+        "name": "ch3 micro band",
+        "k": 2,
+        "weight_exact": 0.16035745659092823,
+        "weight_percent_1dp": 16.0,
+        "start_min": 9.621447395455696,
+        "end_min": 19.242894790911393
+      },
+      {
+        "index": 4,
+        "name": "ch4 macro band",
+        "k": 1,
+        "weight_exact": 0.2594638151136077,
+        "weight_percent_1dp": 25.9,
+        "start_min": 19.242894790911393,
+        "end_min": 34.81072369772785
+      },
+      {
+        "index": 5,
+        "name": "ch5 release / return",
+        "k": 0,
+        "weight_exact": 0.4198212717045359,
+        "weight_percent_1dp": 42.0,
+        "start_min": 34.81072369772785,
+        "end_min": 60.0
+      }
+    ],
+    "golden_point_min": 37.082039324993694,
+    "golden_point_chapter": 5,
+    "climax_event": {
+      "name": "CLIMAX reprise (golden point)",
+      "t_min": 37.082039324993694,
+      "chapter": 5
+    }
+  },
+  "comb": [
+    {
+      "k": 0,
+      "f_hz": 528.0,
+      "ratio_to_528": 1.0,
+      "phi^k": 1.0,
+      "dev": 0.0,
+      "static_amplitude_fs": 0.11118226907200367,
+      "phi^-k": 1.0
+    },
+    {
+      "k": 1,
+      "f_hz": 854.3219460599445,
+      "ratio_to_528": 1.618033988749895,
+      "phi^k": 1.618033988749895,
+      "dev": 0.0,
+      "static_amplitude_fs": 0.0687144212328345,
+      "phi^-k": 0.6180339887498949
+    },
+    {
+      "k": 2,
+      "f_hz": 1382.3219460599446,
+      "ratio_to_528": 2.618033988749895,
+      "phi^k": 2.618033988749895,
+      "dev": 0.0,
+      "static_amplitude_fs": 0.042467847839169175,
+      "phi^-k": 0.3819660112501052
+    },
+    {
+      "k": 3,
+      "f_hz": 2236.643892119889,
+      "ratio_to_528": 4.23606797749979,
+      "phi^k": 4.23606797749979,
+      "dev": 0.0,
+      "static_amplitude_fs": 0.02624657339366533,
+      "phi^-k": 0.23606797749978975
+    },
+    {
+      "k": 4,
+      "f_hz": 3618.965838179834,
+      "ratio_to_528": 6.854101966249686,
+      "phi^k": 6.854101966249686,
+      "dev": 0.0,
+      "static_amplitude_fs": 0.016221274445503853,
+      "phi^-k": 0.14589803375031551
+    },
+    {
+      "k": 5,
+      "f_hz": 5855.609730299723,
+      "ratio_to_528": 11.090169943749476,
+      "phi^k": 11.090169943749476,
+      "dev": 0.0,
+      "static_amplitude_fs": 0.010025298948161484,
+      "phi^-k": 0.09016994374947428
+    },
+    {
+      "k": 6,
+      "f_hz": 9474.575568479559,
+      "ratio_to_528": 17.944271909999163,
+      "phi^k": 17.944271909999163,
+      "dev": 0.0,
+      "static_amplitude_fs": 0.006195975497342368,
+      "phi^-k": 0.055728090000841245
+    },
+    {
+      "k": 7,
+      "f_hz": 15330.18529877928,
+      "ratio_to_528": 29.03444185374864,
+      "phi^k": 29.03444185374864,
+      "dev": 0.0,
+      "static_amplitude_fs": 0.0038293234508191176,
+      "phi^-k": 0.034441853748633046
+    },
+    {
+      "k": 8,
+      "f_hz": 24804.76086725884,
+      "ratio_to_528": 46.978713763747805,
+      "phi^k": 46.978713763747805,
+      "dev": 0.0,
+      "static_amplitude_fs": 0.0023666520465232513,
+      "phi^-k": 0.021286236252208202
+    },
+    {
+      "k": 9,
+      "f_hz": 40134.94616603813,
+      "ratio_to_528": 76.01315561749645,
+      "phi^k": 76.01315561749645,
+      "dev": 0.0,
+      "static_amplitude_fs": 0.0014626714042958668,
+      "phi^-k": 0.013155617496424849
+    }
+  ],
+  "gene_pairs": {
+    "66": [
+      594.0,
+      528.0
+    ],
+    "174": [
+      702.0,
+      528.0
+    ],
+    "360": [
+      888.0,
+      528.0
+    ],
+    "415": [
+      943.0,
+      528.0
+    ],
+    "528": [
+      1056.0,
+      528.0
+    ]
+  },
+  "fano_bw": {
+    "tolerance_fraction": 0.05,
+    "default": "5% of the gene target frequency",
+    "symbol": "Fano-BW(gen) (05_WAVE_CLI_DEVICE.md:143)",
+    "source": "RESEARCH.md O1 (proposed default; the corpus's composition-verification tolerance, 01_PHI_COMPOSITION_RULES.md:271); BUILD_PLAN §6 / §4.4",
+    "recorded": "2026-11-10 — the build pins the default at 5% and records it here (RESEARCH O1 / BUILD_PLAN §6 ask); the battery's F8 asserts tolerance_hz = 5% of the gene target on every drive row",
+    "alternative": "3D-008 family cone, 30% (3d-008-...:55) — the corpus's family-matching window; not used"
+  },
+  "anchors": {
+    "phi": 1.618033988749895,
+    "phi_inv": 0.6180339887498949,
+    "C_CRIT": 0.563263,
+    "C_target": 0.95,
+    "F_BASE": 528.0,
+    "ladder_invariant_hz": 40134.94616603813,
+    "gamma": 0.0118,
+    "D_cap": 0.43673700000000004,
+    "q_crit": 0.6180339887498949,
+    "schumann_7p83_phi6_hz": 140.50364905529344,
+    "528_phi7_hz": 15330.18529877928,
+    "528_phi8_hz": 24804.76086725884,
+    "golden_point_min": 37.082039324993694,
+    "fano_bw_fraction": 0.05
+  },
+  "derivations": {
+    "48k_roomlane": {
+      "file": "PHI_ONE_MASTER_48k_roomlane.wav",
+      "pcm_payload_sha256": "f4358b847f4a8555890aed419c09da4115c0a616de6db7e0722e9981deae7bf1",
+      "file_sha256": "c16b7a8b1ad0d23b2c0a6913f993fbcfbfa94793007d0c5e2ee96aad33d55ed4",
+      "bytes": 345600044,
+      "derivation": "L channel, 20 kHz FIR low-pass, decimated 96000 -> 48000 Hz"
+    },
+    "30min_sleep": {
+      "file": "PHI_ONE_MASTER_30min_sleep.wav",
+      "pcm_payload_sha256": "f2c998c40de73428483a09880bc681af03a391142bf7280dc6359c1914b4b22c",
+      "file_sha256": "b1847f610ab6e80fabe5cd206e0cf941707dd2c3d392ae1c692b57baaee015eb",
+      "bytes": 691200044,
+      "derivation": "crop [19.2429, 49.2429] min (ch4 macro band + ch5 release, 30 min)"
+    }
+  },
+  "generation": {
+    "generator": "gen/gen_phi_one.py",
+    "vectorized": true,
+    "chunk_s": 30.0,
+    "elapsed_s": 125.52515769004822,
+    "deterministic": true,
+    "rng": "none (pure integer/float arithmetic over the anchors)"
+  }
+}

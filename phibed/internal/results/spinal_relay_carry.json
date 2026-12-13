@@ -1,0 +1,24 @@
+{
+  "schema": "phibed/internal-carry-v1",
+  "lane": "spinal_relay",
+  "person_id": "PHIBED-SPINAL_RELAY",
+  "mean_coherence": 0.924525498370421,
+  "healed_digits": [
+    9,
+    9
+  ],
+  "rebuilt_digits": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+  ],
+  "rebuild_delta": 0.5285875040303507,
+  "floor": 0.6180339887498949,
+  "law": "Law 195 (life = coherence maintenance) / Law 171 (the floor)"
+}

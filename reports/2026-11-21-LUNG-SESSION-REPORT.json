@@ -1,0 +1,132 @@
+{
+  "channel_before": 0.9499999999999953,
+  "coupled": true,
+  "diagnostics": [
+    {
+      "code": "J00",
+      "title": "Acute nasopharyngitis [common cold]",
+      "rung": 5,
+      "C": 0.840479,
+      "below_target": true,
+      "heal_delta": 0.109521
+    }
+  ],
+  "binding": {
+    "refused": false,
+    "mean_gc": 0.0
+  },
+  "structures": [],
+  "cleanse": {
+    "refused": false,
+    "n_targeted": 2,
+    "before": 0.474301,
+    "after": 0.914451,
+    "n_rungs": 3,
+    "rungs": [
+      {
+        "rung": 1,
+        "role": "Molecular vibration, cell membrane, tissue repair",
+        "rung_hz": 854.3219460599445,
+        "depth": 46.978713763747805,
+        "digit": 5,
+        "digit_frequency_hz": 3618.965838179834,
+        "carrier": 0.5555555555555556,
+        "field_carried": 0.915486602783236,
+        "coherence": 0.5086036682129089,
+        "above_c_crit": false,
+        "kappa": 0.0,
+        "q_multiplier": 1.0,
+        "invariant_hz": 40134.94616603813,
+        "invariant_conserved": true,
+        "floor": 0.6180339887498949,
+        "coherence_floor": 1e-300,
+        "zero_free": true
+      },
+      {
+        "rung": 2,
+        "role": "Bond stretching, protein folding, drug binding",
+        "rung_hz": 1382.3219460599446,
+        "depth": 29.03444185374864,
+        "digit": 6,
+        "digit_frequency_hz": 5855.609730299723,
+        "carrier": 0.6666666666666666,
+        "field_carried": 0.9150358104027008,
+        "coherence": 0.6100238736018004,
+        "above_c_crit": true,
+        "kappa": 0.0,
+        "q_multiplier": 1.0,
+        "invariant_hz": 40134.94616603813,
+        "invariant_conserved": true,
+        "floor": 0.6180339887498949,
+        "coherence_floor": 1e-300,
+        "zero_free": true
+      },
+      {
+        "rung": 6,
+        "role": "Electron orbital, gamma brain wave, immune response",
+        "rung_hz": 9474.575568479559,
+        "depth": 4.23606797749979,
+        "digit": 3,
+        "digit_frequency_hz": 1382.3219460599446,
+        "carrier": 0.3333333333333333,
+        "field_carried": 0.9128294484647216,
+        "coherence": 0.3042764828215738,
+        "above_c_crit": false,
+        "kappa": 0.0,
+        "q_multiplier": 1.0,
+        "invariant_hz": 40134.94616603813,
+        "invariant_conserved": true,
+        "floor": 0.6180339887498949,
+        "coherence_floor": 1e-300,
+        "zero_free": true
+      }
+    ],
+    "all_checks_ok": true
+  },
+  "rebuild": {
+    "n_targeted": 2,
+    "mean_coherence_before": 0.47430134154542775,
+    "mean_coherence_after": 0.8366746245339334,
+    "all_checks_ok": true,
+    "full_ladder_restored": true,
+    "document_sha256": "fab29c2ecbc46ec23523da5155ea2db41e19189761e40c30f3c4697e20420bfb"
+  },
+  "meldoids": {
+    "n_stages": 4,
+    "stage_nodes": [
+      6,
+      12,
+      24,
+      48
+    ],
+    "all_viable": true,
+    "ledger_balanced": true,
+    "final_exit_C": 0.95,
+    "register_g": {
+      "Ti": 2.28973769399,
+      "Ce": 3.925264618269,
+      "Zn": 0.654210769711,
+      "Ag": 1.635526924279
+    }
+  },
+  "heal": {
+    "cycles": 776,
+    "C": 0.9499999999999953,
+    "carried": true,
+    "receipt_seq": 1030
+  },
+  "hold": {
+    "raw_keys": [
+      "rows",
+      "held_all",
+      "live",
+      "n_captures",
+      "captures",
+      "C_target",
+      "floor",
+      "law"
+    ]
+  },
+  "channel_after": 0.9499999999999953,
+  "ledger": null
+}

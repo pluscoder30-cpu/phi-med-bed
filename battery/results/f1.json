@@ -1,0 +1,398 @@
+{
+  "id": "f1",
+  "title": "F1 comb invariant + amplitude ladder",
+  "inputs": {
+    "wav": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/SIMS/results/s1_sample.wav",
+    "manifest": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/SIMS/results/s1_manifest.json",
+    "estimator": "Hilbert (primary) / centroid / Hann",
+    "bare_argmax": "FORBIDDEN (diagnostic only)",
+    "windowing": "chapter-3 cycle windows (streamed)"
+  },
+  "outputs": {
+    "wav_file": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/SIMS/results/s1_sample.wav",
+    "manifest_file": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/SIMS/results/s1_manifest.json",
+    "windowing": {
+      "mode": "chapter-3 cycle windows (streamed)",
+      "cycle_s": 1.0,
+      "burst_s": 0.1,
+      "n_cycles": 10,
+      "t0_s": 0.0,
+      "file_duration_s": 10.0,
+      "full_length_fft": false
+    },
+    "wav_pcm_payload_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+    "wav_file_sha256": "627233d4ad88db07aadd35acb27eb90e3d11e2692ddc9afc46a7709b948fde4b",
+    "comb_max_dev_hilbert": 8.905697882388708e-05,
+    "comb_max_dev_centroid": 0.00017242646881765467,
+    "comb_max_dev_hann": 0.0005845790281142627,
+    "comb_max_dev_argmax_diagnostic": 0.0018872892793293516,
+    "static_am_max_dev_fs": 1.3141873441563368e-07,
+    "temporal_am_max_dev_fs": 5.24707418018272e-07,
+    "comb": [
+      {
+        "k": 0,
+        "f_expected_hz": 528.0,
+        "f_hilbert_hz": 528.0015055106503,
+        "f_centroid_hz": 528.0033718437761,
+        "f_hann_hz": 527.9661605799472,
+        "f_argmax_hz": 528.99169921875,
+        "dev_hilbert": 2.8513459287005105e-06,
+        "dev_centroid": 6.386067757713221e-06,
+        "dev_hann": 6.408981070604725e-05,
+        "dev_argmax": 0.0018782182173295858
+      },
+      {
+        "k": 1,
+        "f_expected_hz": 854.3219460599445,
+        "f_hilbert_hz": 854.3083991789741,
+        "f_centroid_hz": 854.2968062944183,
+        "f_hann_hz": 854.2899525922627,
+        "f_argmax_hz": 854.3243408203125,
+        "dev_hilbert": 2.5656971534893103e-05,
+        "dev_centroid": 4.7613192284634565e-05,
+        "dev_hann": 6.059368879141047e-05,
+        "dev_argmax": 4.5355309998829085e-06
+      },
+      {
+        "k": 2,
+        "f_expected_hz": 1382.3219460599446,
+        "f_hilbert_hz": 1382.3689681447636,
+        "f_centroid_hz": 1382.4129872354802,
+        "f_hann_hz": 1382.3682662396093,
+        "f_argmax_hz": 1383.3160400390625,
+        "dev_hilbert": 8.905697882388708e-05,
+        "dev_centroid": 0.00017242646881765467,
+        "dev_hann": 8.772761300157583e-05,
+        "dev_argmax": 0.0018827537483296908
+      },
+      {
+        "k": 3,
+        "f_expected_hz": 2236.643892119889,
+        "f_hilbert_hz": 2236.660351984854,
+        "f_centroid_hz": 2236.673117528646,
+        "f_hann_hz": 2236.66706174326,
+        "f_argmax_hz": 2237.640380859375,
+        "dev_hilbert": 3.117398667651372e-05,
+        "dev_centroid": 5.535115294819093e-05,
+        "dev_hann": 4.3881862445083186e-05,
+        "dev_argmax": 0.0018872892793293516
+      },
+      {
+        "k": 4,
+        "f_expected_hz": 3618.965838179834,
+        "f_hilbert_hz": 3618.9854191846325,
+        "f_centroid_hz": 3619.0037678091985,
+        "f_hann_hz": 3618.9770510767858,
+        "f_argmax_hz": 3617.98095703125,
+        "dev_hilbert": 3.708523636092309e-05,
+        "dev_centroid": 7.183641925134765e-05,
+        "dev_hann": 2.1236547256719973e-05,
+        "dev_argmax": 0.001865305205651424
+      },
+      {
+        "k": 5,
+        "f_expected_hz": 5855.609730299723,
+        "f_hilbert_hz": 5855.6008744299415,
+        "f_centroid_hz": 5855.591467786462,
+        "f_hann_hz": 5855.573905976399,
+        "f_argmax_hz": 5854.6142578125,
+        "dev_hilbert": 1.6772480647020416e-05,
+        "dev_centroid": 3.4588093297927e-05,
+        "dev_hann": 6.784909720458643e-05,
+        "dev_argmax": 0.0018853645591345725
+      },
+      {
+        "k": 6,
+        "f_expected_hz": 9474.575568479559,
+        "f_hilbert_hz": 9474.580396281885,
+        "f_centroid_hz": 9474.583517853926,
+        "f_hann_hz": 9474.57200078628,
+        "f_argmax_hz": 9475.570678710938,
+        "dev_hilbert": 9.143565012692534e-06,
+        "dev_centroid": 1.5055633273419744e-05,
+        "dev_hann": 6.756994842760378e-06,
+        "dev_argmax": 0.0018846784685209172
+      },
+      {
+        "k": 7,
+        "f_expected_hz": 15330.18529877928,
+        "f_hilbert_hz": 15330.184147053127,
+        "f_centroid_hz": 15330.186991903494,
+        "f_hann_hz": 15330.186056264774,
+        "f_argmax_hz": 15330.184936523438,
+        "dev_hilbert": 2.1812995356640386e-06,
+        "dev_centroid": 3.206674644928853e-06,
+        "dev_hann": 1.4346316170588125e-06,
+        "dev_argmax": 6.860906118788535e-07
+      },
+      {
+        "k": 8,
+        "f_expected_hz": 24804.76086725884,
+        "f_hilbert_hz": 24804.771566202133,
+        "f_centroid_hz": 24804.77911618434,
+        "f_hann_hz": 24804.815901965332,
+        "f_argmax_hz": 24805.755615234375,
+        "dev_hilbert": 2.0263150176447198e-05,
+        "dev_centroid": 3.4562358905532164e-05,
+        "dev_hann": 0.00010423239865531286,
+        "dev_argmax": 0.0018839923779054857
+      },
+      {
+        "k": 9,
+        "f_expected_hz": 40134.94616603813,
+        "f_hilbert_hz": 40134.92362897819,
+        "f_centroid_hz": 40134.902623186426,
+        "f_hann_hz": 40134.63750831128,
+        "f_argmax_hz": 40135.94055175781,
+        "dev_hilbert": 4.268382564021067e-05,
+        "dev_centroid": 8.246752216223285e-05,
+        "dev_hann": 0.0005845790281142627,
+        "dev_argmax": 0.0018833062872829487
+      }
+    ],
+    "static_am_rows": [
+      {
+        "k": 0,
+        "declared_fs": 0.11118226907200365,
+        "measured_fs": 0.11118228679145503,
+        "dev_fs": 1.7719451378406248e-08,
+        "ratio_to_k0": 1.0,
+        "phi^-k": 1.0
+      },
+      {
+        "k": 1,
+        "declared_fs": 0.0687144212328345,
+        "measured_fs": 0.06871435558980092,
+        "dev_fs": 6.56430335782554e-08,
+        "ratio_to_k0": 0.6180332998428847,
+        "phi^-k": 0.6180339887498949
+      },
+      {
+        "k": 2,
+        "declared_fs": 0.042467847839169175,
+        "measured_fs": 0.04246783558235165,
+        "dev_fs": 1.2256817526201669e-08,
+        "ratio_to_k0": 0.38196584013430757,
+        "phi^-k": 0.3819660112501052
+      },
+      {
+        "k": 3,
+        "declared_fs": 0.026246573393665328,
+        "measured_fs": 0.026246548257072056,
+        "dev_fs": 2.51365932721348e-08,
+        "ratio_to_k0": 0.2360677137924208,
+        "phi^-k": 0.23606797749978975
+      },
+      {
+        "k": 4,
+        "declared_fs": 0.01622127444550385,
+        "measured_fs": 0.016221405864238266,
+        "dev_fs": 1.3141873441563368e-07,
+        "ratio_to_k0": 0.14589919250954791,
+        "phi^-k": 0.14589803375031551
+      },
+      {
+        "k": 5,
+        "declared_fs": 0.010025298948161484,
+        "measured_fs": 0.010025314224294405,
+        "dev_fs": 1.527613292112706e-08,
+        "ratio_to_k0": 0.0901700667760047,
+        "phi^-k": 0.09016994374947428
+      },
+      {
+        "k": 6,
+        "declared_fs": 0.006195975497342367,
+        "measured_fs": 0.00619604991855728,
+        "dev_fs": 7.442121491285647e-08,
+        "ratio_to_k0": 0.05572875048144342,
+        "phi^-k": 0.055728090000841245
+      },
+      {
+        "k": 7,
+        "declared_fs": 0.0038293234508191168,
+        "measured_fs": 0.0038293510631014055,
+        "dev_fs": 2.7612282288771994e-08,
+        "ratio_to_k0": 0.03444209661098383,
+        "phi^-k": 0.034441853748633046
+      },
+      {
+        "k": 8,
+        "declared_fs": 0.002366652046523251,
+        "measured_fs": 0.0023666609791008235,
+        "dev_fs": 8.9325775725832e-09,
+        "ratio_to_k0": 0.021286313201490242,
+        "phi^-k": 0.021286236252208202
+      },
+      {
+        "k": 9,
+        "declared_fs": 0.0014626714042958666,
+        "measured_fs": 0.0014626359322593755,
+        "dev_fs": 3.5472036491067047e-08,
+        "ratio_to_k0": 0.013155296355820117,
+        "phi^-k": 0.013155617496424849
+      }
+    ],
+    "temporal_am_rows": [
+      {
+        "k": 0,
+        "declared_fs": 0.05773502691896258,
+        "measured_fs": 0.057734649418951095,
+        "dev_fs": 3.77500011486398e-07,
+        "ratio_to_k0": 1.0,
+        "phi^-k": 1.0
+      },
+      {
+        "k": 1,
+        "declared_fs": 0.035682208977309,
+        "measured_fs": 0.035682194150135495,
+        "dev_fs": 1.482717350287377e-08,
+        "ratio_to_k0": 0.6180377729707492,
+        "phi^-k": 0.6180339887498949
+      },
+      {
+        "k": 2,
+        "declared_fs": 0.022052817941653587,
+        "measured_fs": 0.02205229323423557,
+        "dev_fs": 5.24707418018272e-07,
+        "ratio_to_k0": 0.38195942048964826,
+        "phi^-k": 0.3819660112501052
+      },
+      {
+        "k": 3,
+        "declared_fs": 0.013629391035655414,
+        "measured_fs": 0.013629069142396226,
+        "dev_fs": 3.218932591881468e-07,
+        "ratio_to_k0": 0.23606394564721397,
+        "phi^-k": 0.23606797749978975
+      },
+      {
+        "k": 4,
+        "declared_fs": 0.008423426905998177,
+        "measured_fs": 0.008422930843611412,
+        "dev_fs": 4.960623867650282e-07,
+        "ratio_to_k0": 0.14589039560092365,
+        "phi^-k": 0.14589803375031551
+      },
+      {
+        "k": 5,
+        "declared_fs": 0.005205964129657239,
+        "measured_fs": 0.0052060256744937685,
+        "dev_fs": 6.154483652917597e-08,
+        "ratio_to_k0": 0.09017159932359298,
+        "phi^-k": 0.09016994374947428
+      },
+      {
+        "k": 6,
+        "declared_fs": 0.003217462776340939,
+        "measured_fs": 0.0032177330364686813,
+        "dev_fs": 2.702601277423944e-07,
+        "ratio_to_k0": 0.055733135454226514,
+        "phi^-k": 0.055728090000841245
+      },
+      {
+        "k": 7,
+        "declared_fs": 0.0019885013533163013,
+        "measured_fs": 0.001988881848633623,
+        "dev_fs": 3.804953173217919e-07,
+        "ratio_to_k0": 0.03444866936319844,
+        "phi^-k": 0.034441853748633046
+      }
+    ],
+    "corrected_manifest": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/results/f1_manifest_corrected.json"
+  },
+  "assertions": [
+    {
+      "name": "F1_comb_hilbert_max_dev <= 1e-3",
+      "expected": 0.001,
+      "actual": 8.905697882388708e-05,
+      "pass": true,
+      "detail": "amplitude-weighted Hilbert instantaneous-frequency estimator, one chapter-3 cycle window at a time (the pinned F1 estimator)"
+    },
+    {
+      "name": "F1_comb_centroid_max_dev <= 1e-3",
+      "expected": 0.001,
+      "actual": 0.00017242646881765467,
+      "pass": true,
+      "detail": "power centroid of the symmetric sideband cluster, per chapter-3 cycle window"
+    },
+    {
+      "name": "F1_comb_hann_parabolic_max_dev <= 1e-3",
+      "expected": 0.001,
+      "actual": 0.0005845790281142627,
+      "pass": true,
+      "detail": "Hann-windowed parabolic peak (acceptable alternative), per chapter-3 cycle window"
+    },
+    {
+      "name": "F1_bare_argmax_forbidden",
+      "expected": "not used",
+      "actual": {
+        "max_dev": 0.0018872892793293516,
+        "within_tol": false,
+        "diagnostic_window": "10 cycles @ NFFT=2**21"
+      },
+      "pass": true,
+      "detail": "a bare argmax over the 10-cycle diagnostic window lands on the +-1 Hz duty-gate sideband (max dev 1.887e-03 > 1e-3); the F1 estimator is Hilbert/centroid/Hann, never argmax"
+    },
+    {
+      "name": "F1_estimator_is_not_argmax",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F1_ladder_invariant_recomputed_from_phi",
+      "expected": 40134.94616603813,
+      "actual": 40134.94616603813,
+      "pass": true,
+      "detail": "the 10th rung is recomputed independently as 528*phi^9 and matches the ladder module's last rung"
+    },
+    {
+      "name": "F1_ladder_invariant_constant_matches_recompute",
+      "expected": 40134.94616603813,
+      "actual": 40134.94616603813,
+      "pass": true,
+      "detail": "the module constant LADDER_INVARIANT_HZ matches the independent recomputation"
+    },
+    {
+      "name": "F1_static_am_ladder_max_dev <= 1 LSB",
+      "expected": 3.051850947599719e-05,
+      "actual": 1.3141873441563368e-07,
+      "pass": true,
+      "detail": "max |measured - A0*phi^-k| over the 10 ladder rungs (the first chapter-3 drive burst)"
+    },
+    {
+      "name": "F1_temporal_am_step_max_dev <= 1 LSB",
+      "expected": 3.051850947599719e-05,
+      "actual": 5.24707418018272e-07,
+      "pass": true,
+      "detail": "max |measured - A_L*phi^-k| over the 8 staircase steps (the first chapter-3 drive burst)"
+    },
+    {
+      "name": "F1_manifest_sha_is_pcm_payload",
+      "expected": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+      "actual": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+      "pass": true,
+      "detail": "the manifest's pcm_payload_sha256 (legacy 'sha256') is the PCM payload hash (gate-4 hole (c))"
+    },
+    {
+      "name": "F1_file_sha_differs_from_payload",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the whole-file hash (RIFF header + payload) differs from the payload hash — the two are labelled separately"
+    }
+  ],
+  "physics_findings": [
+    "F1 PASS (windowed): the Hilbert estimator's max comb dev is 8.906e-05 (tol 1e-3); the centroid's 1.724e-04; the Hann-windowed parabolic's 5.846e-04. The estimator streams 10 chapter-3 cycle windows (100 ms burst + 900 ms silence each) — no full-length FFT.",
+    "The bare argmax is CONFIRMED confounded: max dev 1.887e-03 > 1e-3 (8/10 rungs land on the +-1 Hz duty-gate sideband). It is forbidden and recorded only as a diagnostic.",
+    "The static AM ladder is realized to 1.314e-07 FS and the temporal staircase to 5.247e-07 FS (< 1 LSB = 3.052e-05).",
+    "Gate-4 (c) closed: the manifest pcm_payload_sha256 is the PCM payload hash (8bbb891807a5b290...); the whole-file hash is 627233d4ad88db07...; both are labelled separately."
+  ],
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 11,
+  "n_pass": 11,
+  "n_fail": 0,
+  "pass": true
+}

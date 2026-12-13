@@ -1,0 +1,15 @@
+{
+  "schema": "phibed/internal-carry-v1",
+  "lane": "electro",
+  "person_id": "PHIBED-ELECTRO",
+  "mean_coherence": 0.6666666666666666,
+  "healed_digits": [
+    6
+  ],
+  "rebuilt_digits": [
+    9
+  ],
+  "rebuild_delta": 0.0,
+  "floor": 0.6180339887498949,
+  "law": "Law 195 (life = coherence maintenance) / Law 171 (the floor)"
+}

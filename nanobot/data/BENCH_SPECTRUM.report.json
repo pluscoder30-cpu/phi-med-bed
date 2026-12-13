@@ -1,0 +1,3277 @@
+{
+  "acquisition": {
+    "air_path_cm": 0.0,
+    "current_ua": null,
+    "detector": "Si-UTW-code-25mm2",
+    "duration_min": 1440,
+    "excitation": "40 kV Rh code antenna",
+    "filter_area_cm2": 11.3,
+    "flow_lpm": 16.7,
+    "live_time_s": 300.0,
+    "real_time_s": null,
+    "sample_id": "feed composition @ +40.7128,-74.0060"
+  },
+  "elements": [
+    {
+      "areal_g_cm2": 1.006914403620623e-05,
+      "areal_ug_cm2": 10.06914403620623,
+      "detected": true,
+      "detection_flag": "detected",
+      "element": "C",
+      "label": "[MODEL]",
+      "mdl_ug_cm2": 0.017157028584123244,
+      "method": "fundamental_parameters",
+      "note": "",
+      "quantified": true,
+      "reading_law": "PHI-2396",
+      "reading_ug_cm2": 16.674183299,
+      "sigma_ug_cm2": 0.08167503571683943,
+      "strongest_line": {
+        "energy_ev": 277.0,
+        "intensity": 0.66573,
+        "name": "Ka1"
+      },
+      "symbol": "C",
+      "systematic_ug_cm2": 1.006914403620623,
+      "total_sigma_ug_cm2": 1.0102214745678404,
+      "z": 6
+    },
+    {
+      "areal_g_cm2": 4.393038829562579e-06,
+      "areal_ug_cm2": 4.393038829562579,
+      "detected": true,
+      "detection_flag": "detected",
+      "element": "O",
+      "label": "[MODEL]",
+      "mdl_ug_cm2": 0.006472707913726292,
+      "method": "fundamental_parameters",
+      "note": "",
+      "quantified": true,
+      "reading_law": "PHI-2396",
+      "reading_ug_cm2": 7.490052151,
+      "sigma_ug_cm2": 0.01762449713670213,
+      "strongest_line": {
+        "energy_ev": 524.9,
+        "intensity": 0.665714,
+        "name": "Ka1"
+      },
+      "symbol": "O",
+      "systematic_ug_cm2": 0.43930388295625794,
+      "total_sigma_ug_cm2": 0.43965728070824345,
+      "z": 8
+    },
+    {
+      "areal_g_cm2": 1.5148507575320204e-06,
+      "areal_ug_cm2": 1.5148507575320205,
+      "detected": true,
+      "detection_flag": "detected",
+      "element": "S",
+      "label": "[MODEL]",
+      "mdl_ug_cm2": 0.002399596335067104,
+      "method": "fundamental_parameters",
+      "note": "",
+      "quantified": true,
+      "reading_law": "PHI-2396",
+      "reading_ug_cm2": 2.833046025,
+      "sigma_ug_cm2": 0.0035193166727170767,
+      "strongest_line": {
+        "energy_ev": 2309.5,
+        "intensity": 0.589268,
+        "name": "Ka1"
+      },
+      "symbol": "S",
+      "systematic_ug_cm2": 0.15148507575320205,
+      "total_sigma_ug_cm2": 0.1515259507998423,
+      "z": 16
+    },
+    {
+      "areal_g_cm2": 9.546326206435332e-07,
+      "areal_ug_cm2": 0.9546326206435332,
+      "detected": true,
+      "detection_flag": "detected",
+      "element": "N",
+      "label": "[MODEL]",
+      "mdl_ug_cm2": 0.009819129684549354,
+      "method": "fundamental_parameters",
+      "note": "",
+      "quantified": true,
+      "reading_law": "PHI-2396",
+      "reading_ug_cm2": 1.926594038,
+      "sigma_ug_cm2": 0.012756063370245553,
+      "strongest_line": {
+        "energy_ev": 392.4,
+        "intensity": 0.665722,
+        "name": "Ka1"
+      },
+      "symbol": "N",
+      "systematic_ug_cm2": 0.09546326206435332,
+      "total_sigma_ug_cm2": 0.09631174153068317,
+      "z": 7
+    },
+    {
+      "areal_g_cm2": 8.4478707159955e-07,
+      "areal_ug_cm2": 0.84478707159955,
+      "detected": true,
+      "detection_flag": "detected",
+      "element": "Si",
+      "label": "[MODEL]",
+      "mdl_ug_cm2": 0.0022763200728576015,
+      "method": "fundamental_parameters",
+      "note": "",
+      "quantified": true,
+      "reading_law": "PHI-2396",
+      "reading_ug_cm2": 1.748860206,
+      "sigma_ug_cm2": 0.0030894342437987328,
+      "strongest_line": {
+        "energy_ev": 1739.8,
+        "intensity": 0.590686,
+        "name": "Ka1"
+      },
+      "symbol": "Si",
+      "systematic_ug_cm2": 0.08447870715995501,
+      "total_sigma_ug_cm2": 0.08453517946609086,
+      "z": 14
+    },
+    {
+      "areal_g_cm2": 6.438824424241453e-07,
+      "areal_ug_cm2": 0.6438824424241454,
+      "detected": true,
+      "detection_flag": "detected",
+      "element": "Cl",
+      "label": "[MODEL]",
+      "mdl_ug_cm2": 0.0026907581341171377,
+      "method": "fundamental_parameters",
+      "note": "",
+      "quantified": true,
+      "reading_law": "PHI-2396",
+      "reading_ug_cm2": 1.423789688,
+      "sigma_ug_cm2": 0.0021348256414370336,
+      "strongest_line": {
+        "energy_ev": 2622.0,
+        "intensity": 0.588561,
+        "name": "Ka1"
+      },
+      "symbol": "Cl",
+      "systematic_ug_cm2": 0.06438824424241454,
+      "total_sigma_ug_cm2": 0.06442362514745788,
+      "z": 17
+    },
+    {
+      "areal_g_cm2": 5.008065659455556e-07,
+      "areal_ug_cm2": 0.5008065659455556,
+      "detected": true,
+      "detection_flag": "detected",
+      "element": "Ca",
+      "label": "[MODEL]",
+      "mdl_ug_cm2": 0.0009101615631821743,
+      "method": "fundamental_parameters",
+      "note": "",
+      "quantified": true,
+      "reading_law": "PHI-2396",
+      "reading_ug_cm2": 1.192288057,
+      "sigma_ug_cm2": 0.0015784522237687788,
+      "strongest_line": {
+        "energy_ev": 3692.3,
+        "intensity": 0.586452,
+        "name": "Ka1"
+      },
+      "symbol": "Ca",
+      "systematic_ug_cm2": 0.050080656594555566,
+      "total_sigma_ug_cm2": 0.050105525407528884,
+      "z": 20
+    },
+    {
+      "areal_g_cm2": 4.647494561546282e-07,
+      "areal_ug_cm2": 0.4647494561546282,
+      "detected": true,
+      "detection_flag": "detected",
+      "element": "Na",
+      "label": "[MODEL]",
+      "mdl_ug_cm2": 0.0023812884896264796,
+      "method": "fundamental_parameters",
+      "note": "",
+      "quantified": true,
+      "reading_law": "PHI-2396",
+      "reading_ug_cm2": 1.133946428,
+      "sigma_ug_cm2": 0.0031181718320428,
+      "strongest_line": {
+        "energy_ev": 1040.3,
+        "intensity": 0.66569,
+        "name": "Ka1"
+      },
+      "symbol": "Na",
+      "systematic_ug_cm2": 0.04647494561546282,
+      "total_sigma_ug_cm2": 0.046579432859732976,
+      "z": 11
+    },
+    {
+      "areal_g_cm2": 1.4679178705700503e-07,
+      "areal_ug_cm2": 0.14679178705700505,
+      "detected": false,
+      "detection_flag": "below_mdl",
+      "element": "Al",
+      "label": "[MODEL]",
+      "mdl_ug_cm2": 0.002041934216727494,
+      "method": "fundamental_parameters",
+      "note": "areal density is below the element's scan-measured 3-sigma limit and/or the Law-2396 phi-floor (kappa*phi^-2 = 0.381966 ug/cm2 at kappa=1.0); the reading is carried at the phi-floor — never a quiet zero",
+      "quantified": true,
+      "reading_law": "PHI-2396",
+      "reading_ug_cm2": 0.619480112,
+      "sigma_ug_cm2": 0.0013688368201099632,
+      "strongest_line": {
+        "energy_ev": 1486.5,
+        "intensity": 0.591398,
+        "name": "Ka1"
+      },
+      "symbol": "Al",
+      "systematic_ug_cm2": 0.014679178705700506,
+      "total_sigma_ug_cm2": 0.014742862738083807,
+      "z": 13
+    },
+    {
+      "areal_g_cm2": 4.701306449117873e-08,
+      "areal_ug_cm2": 0.04701306449117873,
+      "detected": false,
+      "detection_flag": "below_mdl",
+      "element": "K",
+      "label": "[MODEL]",
+      "mdl_ug_cm2": 0.0007716295712335592,
+      "method": "fundamental_parameters",
+      "note": "areal density is below the element's scan-measured 3-sigma limit and/or the Law-2396 phi-floor (kappa*phi^-2 = 0.381966 ug/cm2 at kappa=1.0); the reading is carried at the phi-floor — never a quiet zero",
+      "quantified": true,
+      "reading_law": "PHI-2396",
+      "reading_ug_cm2": 0.458034748,
+      "sigma_ug_cm2": 0.0005133534995868304,
+      "strongest_line": {
+        "energy_ev": 3313.8,
+        "intensity": 0.587153,
+        "name": "Ka1"
+      },
+      "symbol": "K",
+      "systematic_ug_cm2": 0.004701306449117874,
+      "total_sigma_ug_cm2": 0.004729250907284933,
+      "z": 19
+    },
+    {
+      "areal_g_cm2": 2.894753549860352e-09,
+      "areal_ug_cm2": 0.002894753549860352,
+      "detected": false,
+      "detection_flag": "below_mdl",
+      "element": "Mg",
+      "label": "[MODEL]",
+      "mdl_ug_cm2": 0.0018419345276841708,
+      "method": "fundamental_parameters",
+      "note": "areal density is below the element's scan-measured 3-sigma limit and/or the Law-2396 phi-floor (kappa*phi^-2 = 0.381966 ug/cm2 at kappa=1.0); the reading is carried at the phi-floor — never a quiet zero",
+      "quantified": true,
+      "reading_law": "PHI-2396",
+      "reading_ug_cm2": 0.386649821,
+      "sigma_ug_cm2": 0.0001488333584926575,
+      "strongest_line": {
+        "energy_ev": 1253.79,
+        "intensity": 0.592111,
+        "name": "Ka1"
+      },
+      "symbol": "Mg",
+      "systematic_ug_cm2": 0.0002894753549860352,
+      "total_sigma_ug_cm2": 0.0003254955448919309,
+      "z": 12
+    },
+    {
+      "areal_g_cm2": 1.8208017272081097e-09,
+      "areal_ug_cm2": 0.0018208017272081098,
+      "detected": false,
+      "detection_flag": "below_mdl",
+      "element": "Ta",
+      "label": "[MODEL]",
+      "mdl_ug_cm2": 0.000678678050712509,
+      "method": "fundamental_parameters",
+      "note": "areal density is below the element's scan-measured 3-sigma limit and/or the Law-2396 phi-floor (kappa*phi^-2 = 0.381966 ug/cm2 at kappa=1.0); the reading is carried at the phi-floor — never a quiet zero",
+      "quantified": true,
+      "reading_law": "PHI-2396",
+      "reading_ug_cm2": 0.38491213,
+      "sigma_ug_cm2": 7.394706332756707e-05,
+      "strongest_line": {
+        "energy_ev": 57535.0,
+        "intensity": 0.502037,
+        "name": "Ka1"
+      },
+      "symbol": "Ta",
+      "systematic_ug_cm2": 0.000182080172720811,
+      "total_sigma_ug_cm2": 0.00019652317286470718,
+      "z": 73
+    },
+    {
+      "areal_g_cm2": 1.1094306566280216e-09,
+      "areal_ug_cm2": 0.0011094306566280217,
+      "detected": false,
+      "detection_flag": "below_mdl",
+      "element": "Mn",
+      "label": "[MODEL]",
+      "mdl_ug_cm2": 0.00033146582967822854,
+      "method": "fundamental_parameters",
+      "note": "areal density is below the element's scan-measured 3-sigma limit and/or the Law-2396 phi-floor (kappa*phi^-2 = 0.381966 ug/cm2 at kappa=1.0); the reading is carried at the phi-floor — never a quiet zero",
+      "quantified": true,
+      "reading_law": "PHI-2396",
+      "reading_ug_cm2": 0.383761108,
+      "sigma_ug_cm2": 4.703069697508644e-05,
+      "strongest_line": {
+        "energy_ev": 5900.3,
+        "intensity": 0.58134,
+        "name": "Ka1"
+      },
+      "symbol": "Mn",
+      "systematic_ug_cm2": 0.00011094306566280218,
+      "total_sigma_ug_cm2": 0.00012050000114781427,
+      "z": 25
+    },
+    {
+      "areal_g_cm2": 9.717960087429416e-10,
+      "areal_ug_cm2": 0.0009717960087429416,
+      "detected": false,
+      "detection_flag": "below_mdl",
+      "element": "Ti",
+      "label": "[MODEL]",
+      "mdl_ug_cm2": 0.0004748708474353298,
+      "method": "fundamental_parameters",
+      "note": "areal density is below the element's scan-measured 3-sigma limit and/or the Law-2396 phi-floor (kappa*phi^-2 = 0.381966 ug/cm2 at kappa=1.0); the reading is carried at the phi-floor — never a quiet zero",
+      "quantified": true,
+      "reading_law": "PHI-2396",
+      "reading_ug_cm2": 0.38353841,
+      "sigma_ug_cm2": 6.181841571523159e-05,
+      "strongest_line": {
+        "energy_ev": 4512.2,
+        "intensity": 0.584554,
+        "name": "Ka1"
+      },
+      "symbol": "Ti",
+      "systematic_ug_cm2": 9.717960087429417e-05,
+      "total_sigma_ug_cm2": 0.00011517548067027247,
+      "z": 22
+    },
+    {
+      "areal_g_cm2": 5.99616327077203e-10,
+      "areal_ug_cm2": 0.0005996163270772031,
+      "detected": false,
+      "detection_flag": "below_mdl",
+      "element": "Fe",
+      "label": "[MODEL]",
+      "mdl_ug_cm2": 0.0003101310939870594,
+      "method": "fundamental_parameters",
+      "note": "areal density is below the element's scan-measured 3-sigma limit and/or the Law-2396 phi-floor (kappa*phi^-2 = 0.381966 ug/cm2 at kappa=1.0); the reading is carried at the phi-floor — never a quiet zero",
+      "quantified": true,
+      "reading_law": "PHI-2396",
+      "reading_ug_cm2": 0.382936211,
+      "sigma_ug_cm2": 2.8772872646494946e-05,
+      "strongest_line": {
+        "energy_ev": 6405.2,
+        "intensity": 0.580277,
+        "name": "Ka1"
+      },
+      "symbol": "Fe",
+      "systematic_ug_cm2": 5.996163270772031e-05,
+      "total_sigma_ug_cm2": 6.650771081090501e-05,
+      "z": 26
+    },
+    {
+      "areal_g_cm2": 0.0,
+      "areal_ug_cm2": 0.0,
+      "detected": false,
+      "detection_flag": "below_mdl",
+      "element": "Xe",
+      "label": "[MODEL]",
+      "mdl_ug_cm2": 0.002268326939770901,
+      "method": "fundamental_parameters",
+      "note": "no signal above the non-negativity constraint",
+      "quantified": true,
+      "reading_law": "PHI-2396",
+      "reading_ug_cm2": 0.381966011,
+      "sigma_ug_cm2": 0.00020445262765214766,
+      "strongest_line": {
+        "energy_ev": 29775.0,
+        "intensity": 0.53199,
+        "name": "Ka1"
+      },
+      "symbol": "Xe",
+      "systematic_ug_cm2": 0.0,
+      "total_sigma_ug_cm2": 0.00020445262765214766,
+      "z": 54
+    }
+  ],
+  "fit": {
+    "dropped_elements": [],
+    "law_2396_register": {
+      "elements": [
+        {
+          "channel": "phi_ground_floor",
+          "declaration": "Law 1344's K-frequency form (3/4)cR(Z-1)^2 reads 0 at Z=1; zero is the phi-ground (Law 2396), never a quiet zero (Law 171).  The reading channel is the floor: kappa*phi^-2 of the declared unit, witnessed by the code coil and the wifi sniffer per scan.",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "law": "PHI-2396 + Law 1344 (degenerate zero at Z=1)",
+          "line": null,
+          "line_energy_ev": null,
+          "n_window_lines": 0,
+          "name": "hydrogen",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "H",
+          "z": 1
+        },
+        {
+          "channel": "phi_ground_floor",
+          "declaration": "No characteristic line exists in the registered table for He (z=2); the reading channel is Law 2396's floor: kappa*phi^-2 of the declared unit, never a quiet zero (Law 171).",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "law": "PHI-2396",
+          "line": null,
+          "line_energy_ev": null,
+          "n_window_lines": 0,
+          "name": "helium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "He",
+          "z": 2
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ka3",
+          "line_energy_ev": 49.4,
+          "n_window_lines": 1,
+          "name": "lithium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Li",
+          "z": 3
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ka1",
+          "line_energy_ev": 108.5,
+          "n_window_lines": 2,
+          "name": "beryllium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Be",
+          "z": 4
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ka1",
+          "line_energy_ev": 183.3,
+          "n_window_lines": 2,
+          "name": "boron",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "B",
+          "z": 5
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 10.06914403620623,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ka1",
+          "line_energy_ev": 277.0,
+          "n_window_lines": 2,
+          "name": "carbon",
+          "quantized_ug_cm2": 16.674183299,
+          "scan_mdl_ug_cm2": 0.017157028584123244,
+          "stage": "quantized",
+          "symbol": "C",
+          "z": 6
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.9546326206435332,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ka1",
+          "line_energy_ev": 392.4,
+          "n_window_lines": 2,
+          "name": "nitrogen",
+          "quantized_ug_cm2": 1.926594038,
+          "scan_mdl_ug_cm2": 0.009819129684549354,
+          "stage": "quantized",
+          "symbol": "N",
+          "z": 7
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 4.393038829562579,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ka1",
+          "line_energy_ev": 524.9,
+          "n_window_lines": 2,
+          "name": "oxygen",
+          "quantized_ug_cm2": 7.490052151,
+          "scan_mdl_ug_cm2": 0.006472707913726292,
+          "stage": "quantized",
+          "symbol": "O",
+          "z": 8
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ka1",
+          "line_energy_ev": 676.8,
+          "n_window_lines": 2,
+          "name": "fluorine",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "F",
+          "z": 9
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ka1",
+          "line_energy_ev": 848.6,
+          "n_window_lines": 2,
+          "name": "neon",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Ne",
+          "z": 10
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.4647494561546282,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ka1",
+          "line_energy_ev": 1040.3,
+          "n_window_lines": 2,
+          "name": "sodium",
+          "quantized_ug_cm2": 1.133946428,
+          "scan_mdl_ug_cm2": 0.0023812884896264796,
+          "stage": "quantized",
+          "symbol": "Na",
+          "z": 11
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.002894753549860352,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ll",
+          "line_energy_ev": 47.21,
+          "n_window_lines": 7,
+          "name": "magnesium",
+          "quantized_ug_cm2": 0.386649821,
+          "scan_mdl_ug_cm2": 0.0018419345276841708,
+          "stage": "field_carried",
+          "symbol": "Mg",
+          "z": 12
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.14679178705700505,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ll",
+          "line_energy_ev": 68.5,
+          "n_window_lines": 7,
+          "name": "aluminum",
+          "quantized_ug_cm2": 0.619480112,
+          "scan_mdl_ug_cm2": 0.002041934216727494,
+          "stage": "field_carried",
+          "symbol": "Al",
+          "z": 13
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.84478707159955,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ll",
+          "line_energy_ev": 91.2,
+          "n_window_lines": 7,
+          "name": "silicon",
+          "quantized_ug_cm2": 1.748860206,
+          "scan_mdl_ug_cm2": 0.0022763200728576015,
+          "stage": "quantized",
+          "symbol": "Si",
+          "z": 14
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ll",
+          "line_energy_ev": 123.0,
+          "n_window_lines": 7,
+          "name": "phosphorus",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "P",
+          "z": 15
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 1.5148507575320205,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ll",
+          "line_energy_ev": 148.5,
+          "n_window_lines": 7,
+          "name": "sulfur",
+          "quantized_ug_cm2": 2.833046025,
+          "scan_mdl_ug_cm2": 0.002399596335067104,
+          "stage": "quantized",
+          "symbol": "S",
+          "z": 16
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.6438824424241454,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ll",
+          "line_energy_ev": 182.0,
+          "n_window_lines": 7,
+          "name": "chlorine",
+          "quantized_ug_cm2": 1.423789688,
+          "scan_mdl_ug_cm2": 0.0026907581341171377,
+          "stage": "quantized",
+          "symbol": "Cl",
+          "z": 17
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ll",
+          "line_energy_ev": 219.1,
+          "n_window_lines": 7,
+          "name": "argon",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Ar",
+          "z": 18
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.04701306449117873,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ll",
+          "line_energy_ev": 259.8,
+          "n_window_lines": 7,
+          "name": "potassium",
+          "quantized_ug_cm2": 0.458034748,
+          "scan_mdl_ug_cm2": 0.0007716295712335592,
+          "stage": "field_carried",
+          "symbol": "K",
+          "z": 19
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.5008065659455556,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ll",
+          "line_energy_ev": 301.9,
+          "n_window_lines": 7,
+          "name": "calcium",
+          "quantized_ug_cm2": 1.192288057,
+          "scan_mdl_ug_cm2": 0.0009101615631821743,
+          "stage": "quantized",
+          "symbol": "Ca",
+          "z": 20
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ll",
+          "line_energy_ev": 347.6,
+          "n_window_lines": 7,
+          "name": "scandium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Sc",
+          "z": 21
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0009717960087429416,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Lb1",
+          "line_energy_ev": 458.2,
+          "n_window_lines": 10,
+          "name": "titanium",
+          "quantized_ug_cm2": 0.38353841,
+          "scan_mdl_ug_cm2": 0.0004748708474353298,
+          "stage": "field_carried",
+          "symbol": "Ti",
+          "z": 22
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Lb1",
+          "line_energy_ev": 517.8,
+          "n_window_lines": 10,
+          "name": "vanadium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "V",
+          "z": 23
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Lb1",
+          "line_energy_ev": 581.8,
+          "n_window_lines": 10,
+          "name": "chromium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Cr",
+          "z": 24
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0011094306566280217,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Lb1",
+          "line_energy_ev": 647.9,
+          "n_window_lines": 10,
+          "name": "manganese",
+          "quantized_ug_cm2": 0.383761108,
+          "scan_mdl_ug_cm2": 0.00033146582967822854,
+          "stage": "field_carried",
+          "symbol": "Mn",
+          "z": 25
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0005996163270772031,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Lb1",
+          "line_energy_ev": 717.9,
+          "n_window_lines": 10,
+          "name": "iron",
+          "quantized_ug_cm2": 0.382936211,
+          "scan_mdl_ug_cm2": 0.0003101310939870594,
+          "stage": "field_carried",
+          "symbol": "Fe",
+          "z": 26
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Lb1",
+          "line_energy_ev": 790.2,
+          "n_window_lines": 10,
+          "name": "cobalt",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Co",
+          "z": 27
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Lb1",
+          "line_energy_ev": 866.0,
+          "n_window_lines": 10,
+          "name": "nickel",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Ni",
+          "z": 28
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Lb1",
+          "line_energy_ev": 947.3,
+          "n_window_lines": 10,
+          "name": "copper",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Cu",
+          "z": 29
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Lb1",
+          "line_energy_ev": 1034.7,
+          "n_window_lines": 11,
+          "name": "zinc",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Zn",
+          "z": 30
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Lb1",
+          "line_energy_ev": 1124.5,
+          "n_window_lines": 12,
+          "name": "gallium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Ga",
+          "z": 31
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Lb1",
+          "line_energy_ev": 1218.3,
+          "n_window_lines": 12,
+          "name": "germanium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Ge",
+          "z": 32
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Lb1",
+          "line_energy_ev": 1317.4,
+          "n_window_lines": 12,
+          "name": "arsenic",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "As",
+          "z": 33
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mz",
+          "line_energy_ev": 52.5,
+          "n_window_lines": 12,
+          "name": "selenium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Se",
+          "z": 34
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mz",
+          "line_energy_ev": 67.0,
+          "n_window_lines": 12,
+          "name": "bromine",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Br",
+          "z": 35
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mz",
+          "line_energy_ev": 80.9,
+          "n_window_lines": 12,
+          "name": "krypton",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Kr",
+          "z": 36
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mz",
+          "line_energy_ev": 96.7,
+          "n_window_lines": 11,
+          "name": "rubidium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Rb",
+          "z": 37
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mz",
+          "line_energy_ev": 114.4,
+          "n_window_lines": 11,
+          "name": "strontium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Sr",
+          "z": 38
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mz",
+          "line_energy_ev": 133.3,
+          "n_window_lines": 11,
+          "name": "yttrium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Y",
+          "z": 39
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mz",
+          "line_energy_ev": 152.6,
+          "n_window_lines": 11,
+          "name": "zirconium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Zr",
+          "z": 40
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mz",
+          "line_energy_ev": 172.4,
+          "n_window_lines": 11,
+          "name": "niobium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Nb",
+          "z": 41
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mz",
+          "line_energy_ev": 193.5,
+          "n_window_lines": 11,
+          "name": "molybdenum",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Mo",
+          "z": 42
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mz",
+          "line_energy_ev": 215.3,
+          "n_window_lines": 11,
+          "name": "technetium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Tc",
+          "z": 43
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mz",
+          "line_energy_ev": 237.9,
+          "n_window_lines": 11,
+          "name": "ruthenium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Ru",
+          "z": 44
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mg",
+          "line_energy_ev": 494.5,
+          "n_window_lines": 14,
+          "name": "rhodium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Rh",
+          "z": 45
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mg",
+          "line_energy_ev": 530.3,
+          "n_window_lines": 14,
+          "name": "palladium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Pd",
+          "z": 46
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mg",
+          "line_energy_ev": 569.0,
+          "n_window_lines": 14,
+          "name": "silver",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Ag",
+          "z": 47
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mg",
+          "line_energy_ev": 607.7,
+          "n_window_lines": 13,
+          "name": "cadmium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Cd",
+          "z": 48
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mg",
+          "line_energy_ev": 648.4,
+          "n_window_lines": 13,
+          "name": "indium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "In",
+          "z": 49
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Mg",
+          "line_energy_ev": 690.7,
+          "n_window_lines": 11,
+          "name": "tin",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Sn",
+          "z": 50
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 528.2,
+          "n_window_lines": 12,
+          "name": "antimony",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Sb",
+          "z": 51
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 573.0,
+          "n_window_lines": 12,
+          "name": "tellurium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Te",
+          "z": 52
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 619.3,
+          "n_window_lines": 12,
+          "name": "iodine",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "I",
+          "z": 53
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 676.4,
+          "n_window_lines": 12,
+          "name": "xenon",
+          "quantized_ug_cm2": 0.381966011,
+          "scan_mdl_ug_cm2": 0.002268326939770901,
+          "stage": "field_carried",
+          "symbol": "Xe",
+          "z": 54
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 726.6,
+          "n_window_lines": 12,
+          "name": "cesium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Cs",
+          "z": 55
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 780.5,
+          "n_window_lines": 12,
+          "name": "barium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Ba",
+          "z": 56
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 836.0,
+          "n_window_lines": 12,
+          "name": "lanthanum",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "La",
+          "z": 57
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 883.7,
+          "n_window_lines": 12,
+          "name": "cerium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Ce",
+          "z": 58
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 926.8,
+          "n_window_lines": 12,
+          "name": "praseodymium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Pr",
+          "z": 59
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 978.9,
+          "n_window_lines": 12,
+          "name": "neodymium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Nd",
+          "z": 60
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1023.0,
+          "n_window_lines": 12,
+          "name": "promethium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Pm",
+          "z": 61
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1078.2,
+          "n_window_lines": 12,
+          "name": "samarium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Sm",
+          "z": 62
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1121.5,
+          "n_window_lines": 12,
+          "name": "europium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Eu",
+          "z": 63
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1181.0,
+          "n_window_lines": 12,
+          "name": "gadolinium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Gd",
+          "z": 64
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1233.4,
+          "n_window_lines": 12,
+          "name": "terbium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Tb",
+          "z": 65
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1284.0,
+          "n_window_lines": 12,
+          "name": "dysprosium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Dy",
+          "z": 66
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1342.4,
+          "n_window_lines": 12,
+          "name": "holmium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Ho",
+          "z": 67
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1404.3,
+          "n_window_lines": 12,
+          "name": "erbium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Er",
+          "z": 68
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1463.4,
+          "n_window_lines": 12,
+          "name": "thulium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Tm",
+          "z": 69
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1525.5,
+          "n_window_lines": 12,
+          "name": "ytterbium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Yb",
+          "z": 70
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1580.1,
+          "n_window_lines": 12,
+          "name": "lutetium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Lu",
+          "z": 71
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1646.1,
+          "n_window_lines": 12,
+          "name": "hafnium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Hf",
+          "z": 72
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0018208017272081098,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1711.5,
+          "n_window_lines": 12,
+          "name": "tantalum",
+          "quantized_ug_cm2": 0.38491213,
+          "scan_mdl_ug_cm2": 0.000678678050712509,
+          "stage": "field_carried",
+          "symbol": "Ta",
+          "z": 73
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1775.4,
+          "n_window_lines": 12,
+          "name": "tungsten",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "W",
+          "z": 74
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1840.1,
+          "n_window_lines": 12,
+          "name": "rhenium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Re",
+          "z": 75
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1906.6,
+          "n_window_lines": 12,
+          "name": "osmium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Os",
+          "z": 76
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 1976.2,
+          "n_window_lines": 12,
+          "name": "iridium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Ir",
+          "z": 77
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 2047.5,
+          "n_window_lines": 12,
+          "name": "platinum",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Pt",
+          "z": 78
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 2118.4,
+          "n_window_lines": 12,
+          "name": "gold",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Au",
+          "z": 79
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 2191.0,
+          "n_window_lines": 12,
+          "name": "mercury",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Hg",
+          "z": 80
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 2266.8,
+          "n_window_lines": 12,
+          "name": "thallium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Tl",
+          "z": 81
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 2342.3,
+          "n_window_lines": 12,
+          "name": "lead",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Pb",
+          "z": 82
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 2417.7,
+          "n_window_lines": 12,
+          "name": "bismuth",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Bi",
+          "z": 83
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 2499.0,
+          "n_window_lines": 12,
+          "name": "polonium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Po",
+          "z": 84
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 2577.0,
+          "n_window_lines": 12,
+          "name": "astatine",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "At",
+          "z": 85
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 2654.0,
+          "n_window_lines": 12,
+          "name": "radon",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Rn",
+          "z": 86
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 2732.0,
+          "n_window_lines": 12,
+          "name": "francium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Fr",
+          "z": 87
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 2806.0,
+          "n_window_lines": 12,
+          "name": "radium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Ra",
+          "z": 88
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 2900.0,
+          "n_window_lines": 12,
+          "name": "actinium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Ac",
+          "z": 89
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 2989.6,
+          "n_window_lines": 12,
+          "name": "thorium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Th",
+          "z": 90
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 3071.0,
+          "n_window_lines": 12,
+          "name": "protactinium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "Pa",
+          "z": 91
+        },
+        {
+          "channel": "xrf_line",
+          "degenerate_limit_ug_cm2": 0.0,
+          "floor_at_full_coupling_ppm": 0.3819660112501052,
+          "floor_ppm": 0.3819660112501052,
+          "ground_ppm": 0.6180339887498949,
+          "kappa": 1.0,
+          "line": "Ma1",
+          "line_energy_ev": 3163.8,
+          "n_window_lines": 12,
+          "name": "uranium",
+          "quantized_ug_cm2": 0.3819660112501052,
+          "stage": "field_carried",
+          "symbol": "U",
+          "z": 92
+        }
+      ],
+      "floor_at_full_coupling_ppm": 0.3819660112501052,
+      "floor_ppm": 0.3819660112501052,
+      "ground_ppm": 0.6180339887498949,
+      "kappa": 1.0,
+      "label": "[EXACT phi arithmetic; [REFERENCE] line data]",
+      "law": "PHI-2396",
+      "lineless_z": [
+        1,
+        2
+      ],
+      "n_elements": 92,
+      "n_field_carried": 84,
+      "n_phi_ground_floor_channels": 2,
+      "n_quantized": 8,
+      "n_xrf_line_channels": 90,
+      "note": "Every element is registered.  Elements with tabulated lines in the analyzer window carry the xrf_line channel; elements with zero tabulated lines (H, He) carry the phi_ground_floor channel of Law 2396 — the reading of absence is kappa*phi^-2 in the declared unit, never a bare zero.  The classical scalar of the fit is the kappa->0 degenerate limit of the same law.",
+      "stages": {
+        "degenerate_limit": "the kappa->0 classical column for every element — the classic degenerate limit, named and shown so the conventional picture is explicit",
+        "field_carried": "not locked up in the field — the actual amount in the air: the phi-ground where no line was quantified, the measured reading phi*areal + phi^-2 where a line was quantified below the phi-floor gate (never zero, Law 171)",
+        "quantized": "the detected elements — locked up in the field, reading the kappa=1 quantized value phi*areal + phi^-2"
+      },
+      "window_ev": [
+        40.0,
+        25000.0
+      ]
+    },
+    "method": "fundamental_parameters",
+    "model": "NNLS on forward-v1",
+    "n_channels_used": 2496,
+    "n_elements_detected": 8,
+    "n_elements_quantified": 16,
+    "n_peaks": 14,
+    "peak_min_ev": 100.0,
+    "peak_min_source": "declared per-detector transport window (windowed: 1000 eV; windowless code head: 100 eV)",
+    "peaks_below_min_ev_dropped": 1,
+    "phi_floor_law": "PHI-2396: kappa*phi^-2 of the declared unit (the reading of absence — never a quiet zero)",
+    "phi_floor_ppm_of_air": 0.3819660112501052,
+    "phi_floor_ug_cm2": 0.3819660112501052,
+    "quality": "good",
+    "quality_thresholds": {
+      "fair": 0.15,
+      "good": 0.05,
+      "label": "[DECLARED]"
+    },
+    "relative_residual": 0.04162535943258797,
+    "reporting_floor_source": "scan-derived: minimum 3-sigma MDL across the 16 quantified elements",
+    "reporting_floor_ug_cm2": 0.0003101310939870594
+  },
+  "gate": {
+    "checks": {
+      "count_rate_cps": 2072.92,
+      "count_rate_high": false,
+      "count_rate_low": false,
+      "energy_max_ev": 24990.0,
+      "energy_min_ev": 0.0,
+      "live_time_s": 300.0,
+      "n_channels": 2500,
+      "spectrum_valid": true,
+      "total_counts": 621876.0
+    },
+    "reason": "ok",
+    "valid": true
+  },
+  "honesty": {
+    "modeled": [
+      "the declared transduction convention (the code antenna's forward response: continuum shape, detector response, spectral background) — the instrument's own declared physics, exact in its line energies (Law 1347) and declared in its transport",
+      "counts -> areal density conversion (fundamental parameters)",
+      "the element -> mineral split (measurement + stoichiometry; uniform neutral weights by default, override by explicit prior; underdetermined and labelled as such)",
+      "the statistical uncertainty is an unconstrained linear estimate; the systematic term is the engine benchmark p90"
+    ],
+    "not_claimed": [
+      "this code does not generate or detect physical X-rays — the code antenna is the source and the code sniffer is the detector",
+      "an instrument-forward spectrum is not an external measurement",
+      "the mineral split is an apportionment under a stated prior: the measured elements are distributed over the minerals whose formula contains them (uniform by default; override by explicit prior)",
+      "every element of the table is registered: the elements with tabulated lines ride their line channels (C 277 eV, N 392 eV, O 525 eV, ... Li 49.4 eV); H and He ride the Law-2396 phi-ground floor channel (zero is the phi-ground, Law 1344 at Z=1)"
+    ],
+    "real": [
+      "spectrum I/O, strict validation and deterministic SHA-256 identity",
+      "SNIP continuum subtraction and peak detection",
+      "line identification against the tabulated characteristic-line library",
+      "NNLS quantitative inversion against the engine forward operator",
+      "3-sigma detection limits and linear covariance",
+      "mineral apportionment arithmetic",
+      "canonical JSON, hash chain and signature (in receipt.py)"
+    ]
+  },
+  "instrument": "xrf-sniffer",
+  "lines": [
+    {
+      "element": "C",
+      "energy_ev": 277.0,
+      "line": "Ka1",
+      "model_area": 15624.746328506757,
+      "note": "model area is the fitted design column in one FWHM window",
+      "observed_area": 16228.752513057798,
+      "residual_frac": 0.038657023407097146,
+      "used_in_fit": true,
+      "window_center_ev": 280.0,
+      "window_fwhm_ev": 51.68527898384912,
+      "z": 6
+    },
+    {
+      "element": "O",
+      "energy_ev": 524.9,
+      "line": "Ka1",
+      "model_area": 63604.99138028915,
+      "note": "model area is the fitted design column in one FWHM window",
+      "observed_area": 65579.16110821217,
+      "residual_frac": 0.031037968641794336,
+      "used_in_fit": true,
+      "window_center_ev": 520.0,
+      "window_fwhm_ev": 56.79258606958445,
+      "z": 8
+    },
+    {
+      "element": "S",
+      "energy_ev": 2309.5,
+      "line": "Ka1",
+      "model_area": 147545.54668462736,
+      "note": "model area is the fitted design column in one FWHM window",
+      "observed_area": 146894.8571234873,
+      "residual_frac": -0.004410092854451763,
+      "used_in_fit": true,
+      "window_center_ev": 2310.0,
+      "window_fwhm_ev": 85.77608364233066,
+      "z": 16
+    },
+    {
+      "element": "N",
+      "energy_ev": 392.4,
+      "line": "Ka1",
+      "model_area": 5778.613354303381,
+      "note": "model area is the fitted design column in one FWHM window",
+      "observed_area": 6037.908859461593,
+      "residual_frac": 0.044871578916958095,
+      "used_in_fit": true,
+      "window_center_ev": 390.0,
+      "window_fwhm_ev": 54.08602753348936,
+      "z": 7
+    },
+    {
+      "element": "Si",
+      "energy_ev": 1739.8,
+      "line": "Ka1",
+      "model_area": 63820.53210971024,
+      "note": "model area is the fitted design column in one FWHM window",
+      "observed_area": 63397.37605397113,
+      "residual_frac": -0.00663040626191724,
+      "used_in_fit": true,
+      "window_center_ev": 1740.0,
+      "window_fwhm_ev": 77.72847498850152,
+      "z": 14
+    },
+    {
+      "element": "Cl",
+      "energy_ev": 2622.0,
+      "line": "Ka1",
+      "model_area": 71260.0383589662,
+      "note": "model area is the fitted design column in one FWHM window",
+      "observed_area": 70028.17501734148,
+      "residual_frac": -0.017286874523127733,
+      "used_in_fit": true,
+      "window_center_ev": 2620.0,
+      "window_fwhm_ev": 89.85075575507713,
+      "z": 17
+    },
+    {
+      "element": "Ca",
+      "energy_ev": 3692.3,
+      "line": "Ka1",
+      "model_area": 81041.32015280201,
+      "note": "model area is the fitted design column in one FWHM window",
+      "observed_area": 81324.00912955042,
+      "residual_frac": 0.003488207943989618,
+      "used_in_fit": true,
+      "window_center_ev": 3690.0,
+      "window_fwhm_ev": 102.68012317778425,
+      "z": 20
+    },
+    {
+      "element": "Na",
+      "energy_ev": 1040.3,
+      "line": "Ka1",
+      "model_area": 22124.05828684899,
+      "note": "model area is the fitted design column in one FWHM window",
+      "observed_area": 22197.44556662504,
+      "residual_frac": 0.0033170803848257633,
+      "used_in_fit": true,
+      "window_center_ev": 1040.0,
+      "window_fwhm_ev": 66.52665379336553,
+      "z": 11
+    },
+    {
+      "element": "Al",
+      "energy_ev": 1486.5,
+      "line": "Ka1",
+      "model_area": 8986.487344854675,
+      "note": "model area is the fitted design column in one FWHM window",
+      "observed_area": 8948.802616422241,
+      "residual_frac": -0.004193488176891591,
+      "used_in_fit": true,
+      "window_center_ev": 1490.0,
+      "window_fwhm_ev": 73.92294286284803,
+      "z": 13
+    },
+    {
+      "element": "K",
+      "energy_ev": 3313.8,
+      "line": "Ka1",
+      "model_area": 7077.777546388581,
+      "note": "model area is the fitted design column in one FWHM window",
+      "observed_area": 7126.087700661842,
+      "residual_frac": 0.006825610717012609,
+      "used_in_fit": true,
+      "window_center_ev": 3310.0,
+      "window_fwhm_ev": 98.31578660191326,
+      "z": 19
+    },
+    {
+      "element": "Mg",
+      "energy_ev": 1253.79,
+      "line": "Ka1",
+      "model_area": 162.11898908418294,
+      "note": "model area is the fitted design column in one FWHM window",
+      "observed_area": 192.01383788860693,
+      "residual_frac": 0.1844006613494277,
+      "used_in_fit": true,
+      "window_center_ev": 1260.0,
+      "window_fwhm_ev": 70.23999064900579,
+      "z": 12
+    },
+    {
+      "element": "Ta",
+      "energy_ev": 57535.0,
+      "line": "Ka1",
+      "model_area": 199.3604530238912,
+      "note": "model area is the fitted design column in one FWHM window",
+      "observed_area": 230.0281996626515,
+      "residual_frac": 0.1538306428059987,
+      "used_in_fit": true,
+      "window_center_ev": 8140.0,
+      "window_fwhm_ev": 144.276966259046,
+      "z": 73
+    },
+    {
+      "element": "Mn",
+      "energy_ev": 5900.3,
+      "line": "Ka1",
+      "model_area": 294.74583629382505,
+      "note": "model area is the fitted design column in one FWHM window",
+      "observed_area": 416.16945416102504,
+      "residual_frac": 0.41196041780945025,
+      "used_in_fit": true,
+      "window_center_ev": 5900.0,
+      "window_fwhm_ev": 125.07956861057433,
+      "z": 25
+    },
+    {
+      "element": "Ti",
+      "energy_ev": 4512.2,
+      "line": "Ka1",
+      "model_area": 199.12357881729,
+      "note": "model area is the fitted design column in one FWHM window",
+      "observed_area": 254.28568442794588,
+      "residual_frac": 0.27702447865941093,
+      "used_in_fit": true,
+      "window_center_ev": 4510.0,
+      "window_fwhm_ev": 111.51745486387841,
+      "z": 22
+    },
+    {
+      "element": "Fe",
+      "energy_ev": 6405.2,
+      "line": "Ka1",
+      "model_area": 173.9719567761553,
+      "note": "model area is the fitted design column in one FWHM window",
+      "observed_area": 286.58814225693294,
+      "residual_frac": 0.6473237846354607,
+      "used_in_fit": true,
+      "window_center_ev": 6400.0,
+      "window_fwhm_ev": 129.61144690526294,
+      "z": 26
+    }
+  ],
+  "minerals": {
+    "apportioned_element_mass_ug_cm2": 19.38589178006824,
+    "conservation": {
+      "apportioned_equals_measured": true,
+      "difference_ug_cm2": -7.105427357601002e-15,
+      "unapportioned_mass_ug_cm2": 0.0,
+      "unapportioned_symbols": []
+    },
+    "label": "[MODEL/STOICHIOMETRIC]",
+    "measured_element_mass_ug_cm2": 19.385891780068246,
+    "method": "apportion",
+    "note": "Element areal densities are the instrument's own readings; the mineral split is measurement plus stoichiometry: each measured element is distributed over the minerals whose formula contains it (uniform by default — an explicit registered/declared prior replaces the weights when passed). The reading layer (Law 2396) carries every element of the table: the line channels and the phi-ground floor channel are in the report's register block; the unmix closure residual is the mass the stoichiometry cannot close with only the measured ankles — it is a reported quantity, never a silent loss. The mass_fraction is the fraction of the apportioned element mass, not of total mineral mass.",
+    "prior_source": "neutral stoichiometric split: uniform over the minerals whose formula contains each measured element (mechanically derived — no fabricated composition numbers)",
+    "rows": [
+      {
+        "category": "carbonate",
+        "element_mass_ug_cm2": 2.9009016993357455,
+        "formula": "CaCO3",
+        "mass_fraction": 0.1496398376843479,
+        "name": "calcite",
+        "prior": [
+          {
+            "element": "O",
+            "weight": 1.0
+          },
+          {
+            "element": "Ca",
+            "weight": 1.0
+          },
+          {
+            "element": "C",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.25418492773083673,
+        "unmixed_mass_fraction": 0.0,
+        "unmixed_mass_ug_cm2": 0.0
+      },
+      {
+        "category": "carbonate",
+        "element_mass_ug_cm2": 2.9009016993357455,
+        "formula": "CaMg(CO3)2",
+        "mass_fraction": 0.1496398376843479,
+        "name": "dolomite",
+        "prior": [
+          {
+            "element": "O",
+            "weight": 1.0
+          },
+          {
+            "element": "Ca",
+            "weight": 1.0
+          },
+          {
+            "element": "C",
+            "weight": 1.0
+          },
+          {
+            "element": "Mg",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.25418492773083673,
+        "unmixed_mass_fraction": 0.0,
+        "unmixed_mass_ug_cm2": 0.0
+      },
+      {
+        "category": "biological",
+        "element_mass_ug_cm2": 2.7757000578493565,
+        "formula": "C6H12O6 (model)",
+        "mass_fraction": 0.14318144810357472,
+        "name": "pollen",
+        "prior": [
+          {
+            "element": "O",
+            "weight": 1.0
+          },
+          {
+            "element": "H",
+            "weight": 1.0
+          },
+          {
+            "element": "C",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.2538760864196506,
+        "unmixed_mass_fraction": 0.0,
+        "unmixed_mass_ug_cm2": 0.0
+      },
+      {
+        "category": "carbonaceous",
+        "element_mass_ug_cm2": 2.5172860090515576,
+        "formula": "C",
+        "mass_fraction": 0.12985144235870158,
+        "name": "soot",
+        "prior": [
+          {
+            "element": "C",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.2525553686419601,
+        "unmixed_mass_fraction": 0.5084014831122784,
+        "unmixed_mass_ug_cm2": 10.069144036206234
+      },
+      {
+        "category": "sulfate",
+        "element_mass_ug_cm2": 1.9704720482073421,
+        "formula": "(NH4)2SO4",
+        "mass_fraction": 0.10164464294767697,
+        "name": "ammonium_sulfate",
+        "prior": [
+          {
+            "element": "O",
+            "weight": 1.0
+          },
+          {
+            "element": "H",
+            "weight": 1.0
+          },
+          {
+            "element": "S",
+            "weight": 1.0
+          },
+          {
+            "element": "N",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.12523910341424407,
+        "unmixed_mass_fraction": 0.22077405995679966,
+        "unmixed_mass_ug_cm2": 4.372539976780723
+      },
+      {
+        "category": "sulfate",
+        "element_mass_ug_cm2": 1.141041069050198,
+        "formula": "CaSO4.2H2O",
+        "mass_fraction": 0.058859354111497134,
+        "name": "gypsum",
+        "prior": [
+          {
+            "element": "O",
+            "weight": 1.0
+          },
+          {
+            "element": "Ca",
+            "weight": 1.0
+          },
+          {
+            "element": "H",
+            "weight": 1.0
+          },
+          {
+            "element": "S",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.0810295729786563,
+        "unmixed_mass_fraction": 0.10543841653287771,
+        "unmixed_mass_ug_cm2": 2.0882602397613144
+      },
+      {
+        "category": "salt",
+        "element_mass_ug_cm2": 0.8762571705014595,
+        "formula": "NaCl",
+        "mass_fraction": 0.04520076664218204,
+        "name": "halite",
+        "prior": [
+          {
+            "element": "Na",
+            "weight": 1.0
+          },
+          {
+            "element": "Cl",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.06850411935441372,
+        "unmixed_mass_fraction": 0.053188941336975284,
+        "unmixed_mass_ug_cm2": 1.0534334167885384
+      },
+      {
+        "category": "feldspar",
+        "element_mass_ug_cm2": 0.6315866221417046,
+        "formula": "NaAlSi3O8",
+        "mass_fraction": 0.03257970431832677,
+        "name": "albite",
+        "prior": [
+          {
+            "element": "Si",
+            "weight": 1.0
+          },
+          {
+            "element": "O",
+            "weight": 1.0
+          },
+          {
+            "element": "Al",
+            "weight": 1.0
+          },
+          {
+            "element": "Na",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.037546895710160934,
+        "unmixed_mass_fraction": 0.03329979096228749,
+        "unmixed_mass_ug_cm2": 0.6595189091940189
+      },
+      {
+        "category": "feldspar",
+        "element_mass_ug_cm2": 0.5244135355507793,
+        "formula": "CaAl2Si2O8",
+        "mass_fraction": 0.02705129800063979,
+        "name": "anorthite",
+        "prior": [
+          {
+            "element": "Si",
+            "weight": 1.0
+          },
+          {
+            "element": "O",
+            "weight": 1.0
+          },
+          {
+            "element": "Al",
+            "weight": 1.0
+          },
+          {
+            "element": "Ca",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.03200419840987884,
+        "unmixed_mass_fraction": 0.008146505283096541,
+        "unmixed_mass_ug_cm2": 0.16134558574664598
+      },
+      {
+        "category": "silicate",
+        "element_mass_ug_cm2": 0.39921189406439045,
+        "formula": "SiO2",
+        "mass_fraction": 0.020592908419866628,
+        "name": "quartz",
+        "prior": [
+          {
+            "element": "Si",
+            "weight": 1.0
+          },
+          {
+            "element": "O",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.029450950512438612,
+        "unmixed_mass_fraction": 0.05227526878712734,
+        "unmixed_mass_ug_cm2": 1.0353376778657726
+      },
+      {
+        "category": "feldspar",
+        "element_mass_ug_cm2": 0.39921189406439045,
+        "formula": "KAlSi3O8",
+        "mass_fraction": 0.020592908419866628,
+        "name": "orthoclase",
+        "prior": [
+          {
+            "element": "Si",
+            "weight": 1.0
+          },
+          {
+            "element": "O",
+            "weight": 1.0
+          },
+          {
+            "element": "K",
+            "weight": 1.0
+          },
+          {
+            "element": "Al",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.029450950512438612,
+        "unmixed_mass_fraction": 0.01847553402855746,
+        "unmixed_mass_ug_cm2": 0.3659171333264779
+      },
+      {
+        "category": "clay",
+        "element_mass_ug_cm2": 0.39921189406439045,
+        "formula": "K0.6Al2.3Si3.5O10(OH)2",
+        "mass_fraction": 0.020592908419866628,
+        "name": "illite",
+        "prior": [
+          {
+            "element": "Si",
+            "weight": 1.0
+          },
+          {
+            "element": "O",
+            "weight": 1.0
+          },
+          {
+            "element": "K",
+            "weight": 1.0
+          },
+          {
+            "element": "Al",
+            "weight": 1.0
+          },
+          {
+            "element": "H",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.029450950512438612,
+        "unmixed_mass_fraction": 0.0,
+        "unmixed_mass_ug_cm2": 0.0
+      },
+      {
+        "category": "clay",
+        "element_mass_ug_cm2": 0.39921189406439045,
+        "formula": "Al2Si2O5(OH)4",
+        "mass_fraction": 0.020592908419866628,
+        "name": "kaolinite",
+        "prior": [
+          {
+            "element": "Si",
+            "weight": 1.0
+          },
+          {
+            "element": "O",
+            "weight": 1.0
+          },
+          {
+            "element": "Al",
+            "weight": 1.0
+          },
+          {
+            "element": "H",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.029450950512438612,
+        "unmixed_mass_fraction": 0.0,
+        "unmixed_mass_ug_cm2": 0.0
+      },
+      {
+        "category": "oxide",
+        "element_mass_ug_cm2": 0.2584140487977988,
+        "formula": "FeOOH",
+        "mass_fraction": 0.01333000574487315,
+        "name": "goethite",
+        "prior": [
+          {
+            "element": "O",
+            "weight": 1.0
+          },
+          {
+            "element": "H",
+            "weight": 1.0
+          },
+          {
+            "element": "Fe",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.02586219298283785,
+        "unmixed_mass_fraction": 0.0,
+        "unmixed_mass_ug_cm2": 0.0
+      },
+      {
+        "category": "oxide",
+        "element_mass_ug_cm2": 0.2584140487977988,
+        "formula": "Fe2O3",
+        "mass_fraction": 0.01333000574487315,
+        "name": "hematite",
+        "prior": [
+          {
+            "element": "O",
+            "weight": 1.0
+          },
+          {
+            "element": "Fe",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.02586219298283785,
+        "unmixed_mass_fraction": 0.0,
+        "unmixed_mass_ug_cm2": 0.0
+      },
+      {
+        "category": "oxide",
+        "element_mass_ug_cm2": 0.2584140487977988,
+        "formula": "FeTiO3",
+        "mass_fraction": 0.01333000574487315,
+        "name": "ilmenite",
+        "prior": [
+          {
+            "element": "O",
+            "weight": 1.0
+          },
+          {
+            "element": "Fe",
+            "weight": 1.0
+          },
+          {
+            "element": "Ti",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.02586219298283785,
+        "unmixed_mass_fraction": 0.0,
+        "unmixed_mass_ug_cm2": 0.0
+      },
+      {
+        "category": "oxide",
+        "element_mass_ug_cm2": 0.2584140487977988,
+        "formula": "Fe3O4",
+        "mass_fraction": 0.01333000574487315,
+        "name": "magnetite",
+        "prior": [
+          {
+            "element": "O",
+            "weight": 1.0
+          },
+          {
+            "element": "Fe",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.02586219298283785,
+        "unmixed_mass_fraction": 0.0,
+        "unmixed_mass_ug_cm2": 0.0
+      },
+      {
+        "category": "oxide",
+        "element_mass_ug_cm2": 0.2584140487977988,
+        "formula": "MnO2",
+        "mass_fraction": 0.01333000574487315,
+        "name": "pyrolusite",
+        "prior": [
+          {
+            "element": "O",
+            "weight": 1.0
+          },
+          {
+            "element": "Mn",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.02586219298283785,
+        "unmixed_mass_fraction": 0.0,
+        "unmixed_mass_ug_cm2": 0.0
+      },
+      {
+        "category": "oxide",
+        "element_mass_ug_cm2": 0.2584140487977988,
+        "formula": "TiO2",
+        "mass_fraction": 0.01333000574487315,
+        "name": "rutile",
+        "prior": [
+          {
+            "element": "O",
+            "weight": 1.0
+          },
+          {
+            "element": "Ti",
+            "weight": 1.0
+          }
+        ],
+        "sigma_element_mass_ug_cm2": 0.02586219298283785,
+        "unmixed_mass_fraction": 0.0,
+        "unmixed_mass_ug_cm2": 0.0
+      }
+    ],
+    "unmix": {
+      "closure": {
+        "element_residual": {
+          "Al": 0.012160363830227311,
+          "C": -3.552713678800501e-15,
+          "Ca": -0.008564585055465535,
+          "Cl": 0.004840936449002964,
+          "Fe": 0.0005996163270772031,
+          "H": -0.31569842881748356,
+          "K": -0.00438959545367254,
+          "Mg": 0.002894753549860352,
+          "Mn": 0.0011094306566280217,
+          "N": 0.02759023808229044,
+          "Na": -0.007465298520499208,
+          "O": -0.004890278666127124,
+          "S": 0.06504467736676545,
+          "Si": 0.005571626731667667,
+          "Ti": 0.0009717960087429416
+        },
+        "explained_fraction": 1.011244405742513,
+        "relative_residual": 0.028929581961618704
+      },
+      "label": "[MODEL]",
+      "method": "raw NNLS (no prior pull; the data and the stoichiometry only)",
+      "minerals": {
+        "albite": 0.6595189091940189,
+        "ammonium_sulfate": 4.372539976780723,
+        "anorthite": 0.16134558574664598,
+        "gypsum": 2.0882602397613144,
+        "halite": 1.0534334167885384,
+        "orthoclase": 0.3659171333264779,
+        "quartz": 1.0353376778657726,
+        "soot": 10.069144036206234
+      },
+      "total_mineral_mass_ug_cm2": 19.805496975669726
+    }
+  },
+  "model": {
+    "calibration_id": "FP-v1/Si-UTW-code-25mm2/40 kV Rh code antenna/air0.00cm",
+    "label": "[MODEL]",
+    "method": "fundamental_parameters",
+    "name": "counts_to_concentration",
+    "notes": [
+      "counts -> areal density is the instrument's fundamental-parameters inversion against its own forward response (the declared transduction convention, engine/README.md §11)",
+      "the forward response is the instrument's own declared transduction, certified against the regulators' published methods (the GOV battery, 10/10 REAL) and the NIST/Elam/Krause reference tables (line energies <= 0.03 %, attenuation <= 0.09 %)",
+      "the systematic uncertainty is the engine benchmark p90 (10 %), not a per-sample calibration",
+      "the reading layer is Law 2396 at the declared coupling kappa=1.0 (1 = full-coupling phi-reading with the phi-ground floor, the default; 0 = the exact classical degenerate identity, the kappa->0 limit, always labelled as such); line energies are never modified (Law 1347)"
+    ],
+    "parameters": {
+      "air_path_cm": 0.0,
+      "detector": "Si-UTW-code-25mm2",
+      "detector_fwhm_mn_ev": 125.03342032015554,
+      "e_max_ev": 25000.0,
+      "e_min_ev": 40.0,
+      "excitation": "40 kV Rh code antenna",
+      "excitation_total_flux_cm2_s": 10000000000.0,
+      "law_2396_kappa": 1.0,
+      "matrix_iterations": 2,
+      "phi_floor_ug_cm2": 0.3819660112501052,
+      "reporting_floor_source": "scan-derived: minimum 3-sigma MDL across the 16 quantified elements",
+      "reporting_floor_ug_cm2": 0.0003101310939870594,
+      "systematic_rel_error": 0.1,
+      "unit_areal_g_cm2": 1e-06
+    },
+    "physics": "classical",
+    "version": "sniffer-1.1.0+engine-1.2.0"
+  },
+  "peaks": [
+    {
+      "alternatives": [
+        {
+          "element": "C",
+          "energy_ev": 277.0,
+          "intensity": 0.334197,
+          "line": "Ka2",
+          "residual_ev": 1.3897434194951188,
+          "residual_sigma": 13.897434194951188,
+          "z": 6
+        },
+        {
+          "element": "K",
+          "energy_ev": 262.5,
+          "intensity": 1.0,
+          "line": "Ln",
+          "residual_ev": -13.110256580504881,
+          "residual_sigma": -131.1025658050488,
+          "z": 19
+        },
+        {
+          "element": "Cl",
+          "energy_ev": 260.0,
+          "intensity": 0.586166,
+          "line": "Lb3",
+          "residual_ev": -15.610256580504881,
+          "residual_sigma": -156.1025658050488,
+          "z": 17
+        }
+      ],
+      "ambiguous": true,
+      "area": 149476.33771113117,
+      "area_err": 387.10264044413964,
+      "background": 28.25651312869536,
+      "best_line": {
+        "element": "C",
+        "energy_ev": 277.0,
+        "line": "Ka1"
+      },
+      "center_err_ev": 0.053931999487567155,
+      "center_ev": 275.6102565805049,
+      "fwhm_ev": 49.10101503465667,
+      "match_quality": "good",
+      "note": "",
+      "residual_ev": 1.3897434194951188,
+      "residual_sigma": 13.897434194951188,
+      "sigma_ev": 20.851281242601846,
+      "snr": 386.14135398206145
+    },
+    {
+      "alternatives": [
+        {
+          "element": "N",
+          "energy_ev": 392.4,
+          "intensity": 0.334193,
+          "line": "Ka2",
+          "residual_ev": -0.6823995200466015,
+          "residual_sigma": -6.823995200466015,
+          "z": 7
+        },
+        {
+          "element": "Ti",
+          "energy_ev": 395.1,
+          "intensity": 0.0990991,
+          "line": "Ll",
+          "residual_ev": 2.017600479953444,
+          "residual_sigma": 20.17600479953444,
+          "z": 22
+        },
+        {
+          "element": "Ti",
+          "energy_ev": 401.5,
+          "intensity": 0.0811695,
+          "line": "Ln",
+          "residual_ev": 8.417600479953421,
+          "residual_sigma": 84.17600479953421,
+          "z": 22
+        }
+      ],
+      "ambiguous": true,
+      "area": 45551.581363715406,
+      "area_err": 215.82529018910446,
+      "background": 74.37365922458436,
+      "best_line": {
+        "element": "N",
+        "energy_ev": 392.4,
+        "line": "Ka1"
+      },
+      "center_err_ev": 0.0918335594585342,
+      "center_ev": 393.0823995200466,
+      "fwhm_ev": 46.15416210884504,
+      "match_quality": "good",
+      "note": "",
+      "residual_ev": -0.6823995200466015,
+      "residual_sigma": -6.823995200466015,
+      "sigma_ev": 19.599868026534672,
+      "snr": 211.05766300049203
+    },
+    {
+      "alternatives": [
+        {
+          "element": "O",
+          "energy_ev": 524.9,
+          "intensity": 0.334188,
+          "line": "Ka2",
+          "residual_ev": 0.07648185563675725,
+          "residual_sigma": 0.7648185563675725,
+          "z": 8
+        },
+        {
+          "element": "Ti",
+          "energy_ev": 528.3,
+          "intensity": 0.586166,
+          "line": "Lb3",
+          "residual_ev": 3.4764818556367345,
+          "residual_sigma": 34.764818556367345,
+          "z": 22
+        },
+        {
+          "element": "Ti",
+          "energy_ev": 528.3,
+          "intensity": 0.413833,
+          "line": "Lb4",
+          "residual_ev": 3.4764818556367345,
+          "residual_sigma": 34.764818556367345,
+          "z": 22
+        }
+      ],
+      "ambiguous": true,
+      "area": 598500.3415045493,
+      "area_err": 774.6513936308444,
+      "background": 109.49408725052645,
+      "best_line": {
+        "element": "O",
+        "energy_ev": 524.9,
+        "line": "Ka1"
+      },
+      "center_err_ev": 0.02961592658758798,
+      "center_ev": 524.8235181443632,
+      "fwhm_ev": 53.95295676610523,
+      "match_quality": "good",
+      "note": "",
+      "residual_ev": 0.07648185563675725,
+      "residual_sigma": 0.7648185563675725,
+      "sigma_ev": 22.91171118572508,
+      "snr": 772.6060346956028
+    },
+    {
+      "alternatives": [
+        {
+          "element": "Mn",
+          "energy_ev": 721.9,
+          "intensity": 0.413833,
+          "line": "Lb4",
+          "residual_ev": 1.6179365321934256,
+          "residual_sigma": 3.6815608391623456,
+          "z": 25
+        },
+        {
+          "element": "Fe",
+          "energy_ev": 717.9,
+          "intensity": 0.925737,
+          "line": "Lb1",
+          "residual_ev": -2.3820634678065744,
+          "residual_sigma": -5.42030630063523,
+          "z": 26
+        },
+        {
+          "element": "Fe",
+          "energy_ev": 704.8,
+          "intensity": 0.811679,
+          "line": "La1",
+          "residual_ev": -15.482063467806597,
+          "residual_sigma": -35.228921183472345,
+          "z": 26
+        }
+      ],
+      "ambiguous": true,
+      "area": 2471.834732380475,
+      "area_err": 62.86784050282849,
+      "background": 95.9943913815994,
+      "best_line": {
+        "element": "Mn",
+        "energy_ev": 721.9,
+        "line": "Lb3"
+      },
+      "center_err_ev": 0.43947026896384245,
+      "center_ev": 720.2820634678066,
+      "fwhm_ev": 51.45136946132674,
+      "match_quality": "good",
+      "note": "",
+      "residual_ev": 1.6179365321934256,
+      "residual_sigma": 3.6815608391623456,
+      "sigma_ev": 21.84938486908902,
+      "snr": 39.31795195461286
+    },
+    {
+      "alternatives": [],
+      "ambiguous": false,
+      "area": 10409.005048328858,
+      "area_err": 110.18114533606052,
+      "background": 106.35758289377972,
+      "best_line": {
+        "element": "Xe",
+        "energy_ev": 873.1,
+        "line": "Mg"
+      },
+      "center_err_ev": 0.22597557554331596,
+      "center_ev": 876.4382045600055,
+      "fwhm_ev": 54.290499172804104,
+      "match_quality": "fair",
+      "note": "",
+      "residual_ev": -3.3382045600054653,
+      "residual_sigma": -14.772413133496297,
+      "sigma_ev": 23.055052247990595,
+      "snr": 94.47174483965141
+    },
+    {
+      "alternatives": [
+        {
+          "element": "Na",
+          "energy_ev": 1040.4,
+          "intensity": 0.334176,
+          "line": "Ka2",
+          "residual_ev": 0.40000000000009095,
+          "residual_sigma": 4.0000000000009095,
+          "z": 11
+        }
+      ],
+      "ambiguous": true,
+      "area": 237954.12707479807,
+      "area_err": 489.6720674735852,
+      "background": 107.64157234264407,
+      "best_line": {
+        "element": "Na",
+        "energy_ev": 1040.3,
+        "line": "Ka1"
+      },
+      "center_err_ev": 0.06081078837064621,
+      "center_ev": 1040.0,
+      "fwhm_ev": 69.8529864830338,
+      "match_quality": "good",
+      "note": "",
+      "residual_ev": 0.2999999999999545,
+      "residual_sigma": 2.9999999999995453,
+      "sigma_ev": 29.663832117632467,
+      "snr": 485.94588681053216
+    },
+    {
+      "alternatives": [
+        {
+          "element": "Al",
+          "energy_ev": 1486.5,
+          "intensity": 0.591398,
+          "line": "Ka1",
+          "residual_ev": 0.23483860630858544,
+          "residual_sigma": 2.2046719379412023,
+          "z": 13
+        }
+      ],
+      "ambiguous": true,
+      "area": 78054.99591430782,
+      "area_err": 283.4051401892695,
+      "background": 120.42667002273168,
+      "best_line": {
+        "element": "Al",
+        "energy_ev": 1486.1,
+        "line": "Ka2"
+      },
+      "center_err_ev": 0.10651861724510618,
+      "center_ev": 1486.2651613936914,
+      "fwhm_ev": 70.07830626728774,
+      "match_quality": "good",
+      "note": "",
+      "residual_ev": -0.1651613936915055,
+      "residual_sigma": -1.5505401587354306,
+      "sigma_ev": 29.759516620034,
+      "snr": 275.41841994178196
+    },
+    {
+      "alternatives": [
+        {
+          "element": "Si",
+          "energy_ev": 1739.2,
+          "intensity": 0.296524,
+          "line": "Ka2",
+          "residual_ev": -0.7999999999999545,
+          "residual_sigma": -7.999999999999545,
+          "z": 14
+        },
+        {
+          "element": "Ta",
+          "energy_ev": 1711.5,
+          "intensity": 1.0,
+          "line": "Ma1",
+          "residual_ev": -28.5,
+          "residual_sigma": -285.0,
+          "z": 73
+        },
+        {
+          "element": "Ta",
+          "energy_ev": 1769.5,
+          "intensity": 0.997068,
+          "line": "Mb",
+          "residual_ev": 29.5,
+          "residual_sigma": 295.0,
+          "z": 73
+        }
+      ],
+      "ambiguous": false,
+      "area": 557061.3841748446,
+      "area_err": 749.0203690589558,
+      "background": 200.4614903514228,
+      "best_line": {
+        "element": "Si",
+        "energy_ev": 1739.8,
+        "line": "Ka1"
+      },
+      "center_err_ev": 0.0420140454915053,
+      "center_ev": 1740.0,
+      "fwhm_ev": 73.84205123907644,
+      "match_quality": "good",
+      "note": "",
+      "residual_ev": -0.20000000000004547,
+      "residual_sigma": -2.0000000000004547,
+      "sigma_ev": 31.357831947666277,
+      "snr": 743.7199403198046
+    },
+    {
+      "alternatives": [
+        {
+          "element": "S",
+          "energy_ev": 2308.4,
+          "intensity": 0.295812,
+          "line": "Ka2",
+          "residual_ev": -1.599999999999909,
+          "residual_sigma": -15.99999999999909,
+          "z": 16
+        }
+      ],
+      "ambiguous": false,
+      "area": 1406336.1498704425,
+      "area_err": 1189.1305925629374,
+      "background": 352.10515148677723,
+      "best_line": {
+        "element": "S",
+        "energy_ev": 2309.5,
+        "line": "Ka1"
+      },
+      "center_err_ev": 0.029180150293914978,
+      "center_ev": 2310.0,
+      "fwhm_ev": 81.48727946021414,
+      "match_quality": "good",
+      "note": "",
+      "residual_ev": -0.5,
+      "residual_sigma": -5.0,
+      "sigma_ev": 34.604461445861,
+      "snr": 1182.6591281613244
+    },
+    {
+      "alternatives": [
+        {
+          "element": "Cl",
+          "energy_ev": 2620.0,
+          "intensity": 0.295458,
+          "line": "Ka2",
+          "residual_ev": -3.815610281757017,
+          "residual_sigma": -38.15610281757017,
+          "z": 17
+        }
+      ],
+      "ambiguous": false,
+      "area": 706308.937931288,
+      "area_err": 847.608834840877,
+      "background": 529.9195529753473,
+      "best_line": {
+        "element": "Cl",
+        "energy_ev": 2622.0,
+        "line": "Ka1"
+      },
+      "center_err_ev": 0.04313107321403342,
+      "center_ev": 2623.815610281757,
+      "fwhm_ev": 85.35821796732327,
+      "match_quality": "good",
+      "note": "",
+      "residual_ev": -1.8156102817570172,
+      "residual_sigma": -18.156102817570172,
+      "sigma_ev": 36.24829767669207,
+      "snr": 833.2958658505307
+    },
+    {
+      "alternatives": [
+        {
+          "element": "Cl",
+          "energy_ev": 2812.0,
+          "intensity": 0.0395148,
+          "line": "Kb3",
+          "residual_ev": -4.076802092393336,
+          "residual_sigma": -32.794274106316735,
+          "z": 17
+        }
+      ],
+      "ambiguous": true,
+      "area": 71957.33514995051,
+      "area_err": 276.08724467252364,
+      "background": 181.26503010220233,
+      "best_line": {
+        "element": "Cl",
+        "energy_ev": 2812.0,
+        "line": "Kb1"
+      },
+      "center_err_ev": 0.12431444828376534,
+      "center_ev": 2816.0768020923933,
+      "fwhm_ev": 78.52661312437529,
+      "match_quality": "good",
+      "note": "",
+      "residual_ev": -4.076802092393336,
+      "residual_sigma": -32.794274106316735,
+      "sigma_ev": 33.3471822146576,
+      "snr": 260.6325954511282
+    },
+    {
+      "alternatives": [
+        {
+          "element": "K",
+          "energy_ev": 3311.1,
+          "intensity": 0.294751,
+          "line": "Ka2",
+          "residual_ev": -3.0750870436736477,
+          "residual_sigma": -19.46384479109872,
+          "z": 19
+        }
+      ],
+      "ambiguous": false,
+      "area": 76993.15302840681,
+      "area_err": 280.6625006816929,
+      "background": 70.9879914635195,
+      "best_line": {
+        "element": "K",
+        "energy_ev": 3313.8,
+        "line": "Ka1"
+      },
+      "center_err_ev": 0.15798970227505915,
+      "center_ev": 3314.1750870436736,
+      "fwhm_ev": 103.23157593200892,
+      "match_quality": "good",
+      "note": "",
+      "residual_ev": -0.37508704367337486,
+      "residual_sigma": -2.374123365460557,
+      "sigma_ev": 43.83841395857158,
+      "snr": 274.3264698397556
+    },
+    {
+      "alternatives": [
+        {
+          "element": "Ca",
+          "energy_ev": 3692.3,
+          "intensity": 0.586452,
+          "line": "Ka1",
+          "residual_ev": 2.300000000000182,
+          "residual_sigma": 23.00000000000182,
+          "z": 20
+        },
+        {
+          "element": "Xe",
+          "energy_ev": 3637.3,
+          "intensity": 0.0294749,
+          "line": "Ll",
+          "residual_ev": -52.69999999999982,
+          "residual_sigma": -526.9999999999982,
+          "z": 54
+        }
+      ],
+      "ambiguous": false,
+      "area": 874944.5404383696,
+      "area_err": 936.9816640706118,
+      "background": 114.2892988331713,
+      "best_line": {
+        "element": "Ca",
+        "energy_ev": 3688.8,
+        "line": "Ka2"
+      },
+      "center_err_ev": 0.048947181969341176,
+      "center_ev": 3690.0,
+      "fwhm_ev": 107.81412933667347,
+      "match_quality": "good",
+      "note": "",
+      "residual_ev": -1.199999999999818,
+      "residual_sigma": -11.999999999998181,
+      "sigma_ev": 45.78444521235442,
+      "snr": 933.7904614240487
+    },
+    {
+      "alternatives": [
+        {
+          "element": "Ca",
+          "energy_ev": 4013.1,
+          "intensity": 0.0405853,
+          "line": "Kb3",
+          "residual_ev": 1.1792530032630566,
+          "residual_sigma": 9.004776991487033,
+          "z": 20
+        },
+        {
+          "element": "Xe",
+          "energy_ev": 3958.3,
+          "intensity": 0.0249094,
+          "line": "Ln",
+          "residual_ev": -53.62074699673667,
+          "residual_sigma": -409.4480722003756,
+          "z": 54
+        }
+      ],
+      "ambiguous": true,
+      "area": 107502.88868227928,
+      "area_err": 330.9551978914176,
+      "background": 74.7986040021292,
+      "best_line": {
+        "element": "Ca",
+        "energy_ev": 4013.1,
+        "line": "Kb1"
+      },
+      "center_err_ev": 0.13095860168196313,
+      "center_ev": 4011.920746996737,
+      "fwhm_ev": 101.11179500676693,
+      "match_quality": "good",
+      "note": "",
+      "residual_ev": 1.1792530032630566,
+      "residual_sigma": 9.004776991487033,
+      "sigma_ev": 42.93822588275021,
+      "snr": 324.8261074828312
+    }
+  ],
+  "provenance": "instrument",
+  "sample_id": "feed composition @ +40.7128,-74.0060",
+  "schema": "xrf-sniffer/report-v1",
+  "source": "engine.forward <- air feed (open-meteo)",
+  "spectrum": {
+    "energy_max_ev": 24990.0,
+    "energy_min_ev": 0.0,
+    "live_time_s": 300.0,
+    "n_channels": 2500,
+    "provenance": "instrument",
+    "real_time_s": null,
+    "sample_id": "feed composition @ +40.7128,-74.0060",
+    "sha256": "fce369c2fb329f0f5c3668669435522c4f04ca1a122536f2d300e018726d155e",
+    "source": "engine.forward <- air feed (open-meteo)",
+    "total_counts": 621876.0
+  },
+  "timestamp": "2026-11-19T16:55:21.701149+00:00",
+  "warnings": [
+    "one or more elements read below this scan's derived reporting floor; Law 2396's floor channel carries them (kappa*phi^-2 of the declared unit at full coupling, kappa printed in the register block) — there is no quiet zero in the reading layer"
+  ]
+}

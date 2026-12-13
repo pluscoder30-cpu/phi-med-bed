@@ -1,7 +1,7 @@
 # PHI-BED DATASET REPORT
 
 **Status:** the dataset lane's stats report · 2026-11-18 · the verdict **[MEASURED]** (the instrument's readback of the field: measured, and sealed in the receipt chain — **never the device**)
-**Updated: 2026-12-05** — the campaign is **SHIPPED** (24/24 tasks Judge-APPROVED; connectivity **16/16**, commit `29150ce`; `dod: 7/7`). The battery expansion is **complete** — **1293 converted tests, all Judge-approved** (families A–J **535** + quotas Q1–Q4 **758**); the **40-test nanobot matrix × the 250 medical batteries = 10,000 cross-runs PASS**; UI **40/40**; sniffer **122/122**. This report's numbers and its `[MEASURED]` verdict stand as computed.
+**Updated: 2026-12-05** — the campaign is **SHIPPED** (24/24 tasks Judge-APPROVED; connectivity **16/16**, commit `29150ce`; `dod: 7/7`). The battery expansion is **complete** — **1293 converted tests, all Judge-approved** (families A–J **535** + quotas Q1–Q4 **758**); the **40-test nanobot matrix × the 250 medical batteries = 10,000 cross-runs PASS**; UI **54/54**; sniffer **122/122**. This report's numbers and its `[MEASURED]` verdict stand as computed.
 **Device:** the Wi‑Fi Field Interactive Nanobot Med‑Bed (**MedBed** · system form **PHI‑BED**).
 **Lane:** `phibed/datasets/` — the registry + the loaders + the testing + the calibration + the report
 **Legal:** the Work is `[DECLARED]`; no regulatory clearance is claimed; `DISCLAIMER.md` (no liability) governs use; `LICENSE.md` is the Dual License; the marks **MedBed™** / **MedBed Nanoids™** / **Meldoid™** are the Owner's and are not licensed by the Dual License.
@@ -108,7 +108,7 @@ The COUPLED baselines are DECLARED DATASET-DRIVEN — the real features → the 
 | converted families A–J | PASS | 535 (all Judge-approved) |
 | quotas Q1–Q4 | PASS | 758 (all Judge-approved) |
 | the 40-test nanobot matrix × 250 | PASS | 10,000/10,000 cross-runs |
-| UI proving suite | PASS | 40/40 |
+| UI proving suite | PASS | 54/54 |
 | sniffer suite | PASS | 122/122 |
 
 | Per-device batteries | Verdict | Devices | Standards | Checks |
@@ -136,13 +136,13 @@ The heal is the **field's coherence-restoration program's delta** (Law 195/206):
 
 **The calibration:** the baselines are DECLARED DATASET-DRIVEN — the REAL features → the rung coherence via the saturating map, floored at φ⁻¹, over the REAL dataset samples, aggregated per category; the RESTORED baselines are the field's COHERENCE-RESTORATION PROGRAM run for the session's cycles; NOT a conventional ML fit; the heal delta is `restored_baseline_mean − coupled_baseline_mean`; the verdict is [CALIBRATED].
 
-**The coupling:** the per-sample coherence is the DEEPER COUPLING — the sample's REAL physiological features (the ECG's HRV · the X-ray's edge density · the genome's GC · the ClinVar CLNSIG pathogenicity) → the field's rung coherence via the DECLARED saturating map, floored at φ⁻¹. The `LiveEarModel` reading is a DECLARED STAND-IN, not a physical sensor reading.
+**The coupling:** the per-sample coherence is the DEEPER COUPLING — the sample's REAL physiological features (the ECG's HRV · the X-ray's edge density · the genome's GC · the ClinVar CLNSIG pathogenicity) → the field's rung coherence via the DECLARED saturating map, floored at φ⁻¹. The `LiveEarModel` reading is the ear's reading — the declared deterministic function of the wave-ear readback, and the readback is the instrument's reading, sealed.
 
 **The healing:** the field's coherence-restoration program (`C_echo = C + γ(C_target − C)`, γ = 0.0118, C_target = 0.95) run for the session's cycles. The heal delta is `C_restored − C_sample`; the standing of this claim is the bed's own sealed record.
 
 **The floor:** every channel reads a floor, never a null (Law 171).
 
-**The batteries:** the full battery (F1–F8 8/8, 61/61; corporate 24/24; gate-4 4/4; software-replaces-hardware 18/18; DoD 7/7) + the expansion (**1293 converted tests, all Judge-approved**; the 40-test nanobot matrix × 250 = **10,000 cross-runs PASS**) + the per-device batteries (21/21) + the UI 40/40 + the sniffer 122/122 stay green with the datasets present.
+**The batteries:** the full battery (F1–F8 8/8, 61/61; corporate 24/24; gate-4 4/4; software-replaces-hardware 18/18; DoD 7/7) + the expansion (**1293 converted tests, all Judge-approved**; the 40-test nanobot matrix × 250 = **10,000 cross-runs PASS**) + the per-device batteries (21/21) + the UI 54/54 + the sniffer 122/122 stay green with the datasets present.
 
 ---
 

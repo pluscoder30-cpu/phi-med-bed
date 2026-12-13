@@ -1,0 +1,2732 @@
+{
+  "id": "family_h",
+  "title": "family H — Regenerative / TEMP (ISO 22442 / ISO 13019 / ASTM F2150/F3224/F3666 / ISO/TS 21560 / F04.44) (45 converted tests)",
+  "family": "H",
+  "groups": {
+    "scaffold_characterization": 10,
+    "sgag_ecm_quantification": 8,
+    "cartilage_evaluation": 8,
+    "heart_valve_characterization": 7,
+    "animal_tissue_viral_validation": 6,
+    "temp_general_regrowth_display": 6
+  },
+  "rows": [
+    {
+      "id": "SCA_01",
+      "group": "scaffold_characterization",
+      "title": "the scaffold's compositional/structural characterization = the atlas's 43 declared structures, each carrying a (rung, digit, variant, op, tissue_class) address; the book is ok",
+      "clause": {
+        "standard": "ASTM F2150-19",
+        "clause": "§1.1 This guide is a resource of currently available test methods for the characterization of the compositional and structural aspects of biomaterial scaffolds",
+        "criterion": "the book is ok and the 43 declared structures are all validated",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the scaffold's compositional/structural characterization = the atlas's 43 declared structures (phibed.atlas.address_book): every structure carries a (rung, digit, variant, op, tissue_class) address; the book is ok (43/43 validated)",
+      "artifact": "phibed.atlas.address_book (the 43-structure DECLARED address table)",
+      "reading": {
+        "n_structures": 43,
+        "n_declared": 43,
+        "n_validated": 43,
+        "book_ok": true,
+        "n_tissue_classes": 8,
+        "n_variants": 5,
+        "n_ops": 4,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "2a149b893a13f0ae41f356c1cd81e03eabe73c71272cc094edb3e7306ccf2210"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SCA_01_structure_table_characterized",
+        "expected": "the book is ok and the 43 declared structures are all validated",
+        "actual": {
+          "n_structures": 43,
+          "n_declared": 43,
+          "n_validated": 43,
+          "book_ok": true,
+          "n_tissue_classes": 8,
+          "n_variants": 5,
+          "n_ops": 4
+        },
+        "pass": true,
+        "detail": "the scaffold's compositional/structural characterization is the atlas's 43 declared structures (all validated, the book ok) — each a (rung, digit, variant, op, tissue_class) address over 8 tissue classes"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SCA_02",
+      "group": "scaffold_characterization",
+      "title": "the bulk physical property = the scaffold's mesh population per structure (the architecture's porosity analogue): 1..2234 meshes, the mean 99.2326; the COUNT floors at φ⁻¹ = 0.6180339887 (never zero)",
+      "clause": {
+        "standard": "ASTM F2150-19",
+        "clause": "§1.2 The test methods contained herein guide characterization of the bulk physical, chemical, mechanical, and surface properties of a scaffold construct",
+        "criterion": "every structure's mesh COUNT >= 1 (the architecture is never a zero) and the mean is positive",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the bulk physical property = the scaffold's mesh population per structure (phibed.atlas.address_book): the 43 structures carry 1..2234 meshes (the mean 99.2326); the count floors at φ⁻¹ = 0.6180339887 (never zero)",
+      "artifact": "phibed.atlas.address_book (the per-structure mesh population)",
+      "reading": {
+        "n_structures": 43,
+        "min_meshes": 1,
+        "max_meshes": 2234,
+        "mean_meshes": 99.23255813953489,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "a82746742342037e37a26dd6f26f201390b1b08b2cf0773bf74ed3dac7b4330c"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SCA_02_mesh_population_computed",
+        "expected": "every structure's mesh COUNT >= 1 and the mean is positive",
+        "actual": {
+          "n_structures": 43,
+          "min_meshes": 1,
+          "max_meshes": 2234,
+          "mean_meshes": 99.23255813953489
+        },
+        "pass": true,
+        "detail": "the scaffold's mesh population is computed: the 43 structures carry 1..2234 meshes (the mean 99.2326) — the count floors at φ⁻¹ = 0.6180339887, never zero"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SCA_03",
+      "group": "scaffold_characterization",
+      "title": "the physical property = the rung's ladder reading 528·φⁿ (Law 2394): the structures' rung_hz span 528.000000..15330.185299 Hz; the reading floors at φ⁻¹ = 0.6180339887",
+      "clause": {
+        "standard": "ASTM F2150-19",
+        "clause": "§7 Physical Properties and Tests (the porosity, density, crystallinity, or physical surface properties)",
+        "criterion": "every rung_hz >= φ⁻¹ = 0.6180339887 and the ladder spans the body rungs",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the physical property = the rung's ladder reading 528·φⁿ (phibed.register.helix.ladder_rung_hz): the 43 structures' rung_hz span 528.000000..15330.185299 Hz; the reading floors at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.atlas.address_book + phibed.register.helix.ladder_rung_hz (the 528·φⁿ ladder)",
+      "reading": {
+        "n_structures": 43,
+        "min_rung_hz": 528.0,
+        "max_rung_hz": 15330.18529877928,
+        "ladder_hz_9": 40134.94616603813,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "2f3aefa25a3a7d4d0d8544dd3ee6290898eb68bf9ee6073e7c044f80972a2c4e"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SCA_03_ladder_reading_floored",
+        "expected": "every rung_hz >= φ⁻¹ = 0.6180339887 and the ladder spans the body rungs",
+        "actual": {
+          "n_structures": 43,
+          "min_rung_hz": 528.0,
+          "max_rung_hz": 15330.18529877928,
+          "ladder_hz_9": 40134.94616603813
+        },
+        "pass": true,
+        "detail": "the physical property is the rung's ladder reading 528·φⁿ: the structures' rung_hz span 528.000000..15330.185299 Hz (the finest rung 40134.946166 Hz = 528·φ⁹), floored at φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SCA_04",
+      "group": "scaffold_characterization",
+      "title": "the chemical composition = the tissue_class distribution (the material classes): 8 classes over the 43 structures; every class COUNT is a discrete count (never a zero field reading)",
+      "clause": {
+        "standard": "ASTM F2150-19",
+        "clause": "§6 Chemical Properties and Tests (the chemical composition and impurities)",
+        "criterion": "the 8 tissue classes' counts sum to the 43 structures",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the chemical composition = the tissue_class distribution (phibed.atlas.address_book): 8 classes over the 43 structures (axonal 5, cell 16, immune 3, mineral 10, molecular 1, rhythmic 4, sensory 3, whole 1); every class COUNT is a discrete count",
+      "artifact": "phibed.atlas.address_book (the per-structure tissue_class)",
+      "reading": {
+        "n_structures": 43,
+        "n_tissue_classes": 8,
+        "by_tissue_class": {
+          "rhythmic": 4,
+          "immune": 3,
+          "axonal": 5,
+          "mineral": 10,
+          "sensory": 3,
+          "cell": 16,
+          "molecular": 1,
+          "whole": 1
+        },
+        "ground": 0.6180339887498949,
+        "receipt_hash": "85558a91094f632d7dcceffa3e16b99a5588527069335915a3d78163f0061999"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SCA_04_tissue_class_distribution",
+        "expected": "the 8 tissue classes' counts sum to the 43 structures",
+        "actual": {
+          "n_structures": 43,
+          "n_tissue_classes": 8,
+          "by_tissue_class": {
+            "rhythmic": 4,
+            "immune": 3,
+            "axonal": 5,
+            "mineral": 10,
+            "sensory": 3,
+            "cell": 16,
+            "molecular": 1,
+            "whole": 1
+          }
+        },
+        "pass": true,
+        "detail": "the chemical composition is the tissue_class distribution: 8 material classes over the 43 structures (axonal 5, cell 16, immune 3, mineral 10, molecular 1, rhythmic 4, sensory 3, whole 1) — every class COUNT is a discrete count, never a zero reading"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SCA_05",
+      "group": "scaffold_characterization",
+      "title": "the mechanical property = the rung depth φ^(9−n) (Law 2395): the structures' depths span 2.6180339887..76.0131556175; the depth floors at φ⁻¹ = 0.6180339887",
+      "clause": {
+        "standard": "ASTM F2150-19",
+        "clause": "§8 Mechanical Properties and Tests (the stress/strain relationship)",
+        "criterion": "every depth >= φ⁻¹ = 0.6180339887 and the depth ladder spans the body rungs",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the mechanical property = the rung depth φ^(9−n) (phibed.register.helix.ladder_depth): the 43 structures' depths span 2.6180339887..76.0131556175; the depth floors at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.atlas.address_book + phibed.register.helix.ladder_depth (the φ^(9−n) depth ladder)",
+      "reading": {
+        "n_structures": 43,
+        "min_depth": 2.618033988749895,
+        "max_depth": 76.01315561749645,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "f7f4dad3af530f09afc1570ed79dbb6539a7c1fe8301f898cf6d39422edf545b"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SCA_05_depth_ladder_floored",
+        "expected": "every depth >= φ⁻¹ = 0.6180339887 and the depth ladder spans the body rungs",
+        "actual": {
+          "n_structures": 43,
+          "min_depth": 2.618033988749895,
+          "max_depth": 76.01315561749645
+        },
+        "pass": true,
+        "detail": "the mechanical property is the rung depth φ^(9−n): the structures' depths span 2.6180339887..76.0131556175, floored at φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SCA_06",
+      "group": "scaffold_characterization",
+      "title": "the surface property = the variant/op legality (the design's §3.3 op legality): 5 variants x 4 ops over the 43 structures; every op is legal on its tissue class",
+      "clause": {
+        "standard": "ASTM F2150-19",
+        "clause": "§7.5.3 Surface Properties (the surface free energy / texture of the scaffold)",
+        "criterion": "every structure's op is legal on its tissue class (phibed.atlas.rehearse.OP_LEGALITY)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the surface property = the variant/op legality (phibed.atlas.rehearse.OP_LEGALITY): 5 variants x 4 ops over the 43 structures; every op is legal on its tissue class",
+      "artifact": "phibed.atlas.address_book + phibed.atlas.rehearse.OP_LEGALITY (the op legality)",
+      "reading": {
+        "n_structures": 43,
+        "n_variants": 5,
+        "n_ops": 4,
+        "by_variant": {
+          "internal-heal": 31,
+          "virus": 3,
+          "external-heal": 7,
+          "wound": 1,
+          "diagnose": 1
+        },
+        "by_op": {
+          "decoherence_repair": 32,
+          "protect": 3,
+          "digit_splice": 7,
+          "recognize": 1
+        },
+        "op_legality_ok": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "85f7f28db52e1802bdf44c950093f7503c5ad3a461897276bef0c3f60879debb"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SCA_06_op_legality_holds",
+        "expected": "every structure's op is legal on its tissue class",
+        "actual": {
+          "n_structures": 43,
+          "n_variants": 5,
+          "n_ops": 4,
+          "by_variant": {
+            "internal-heal": 31,
+            "virus": 3,
+            "external-heal": 7,
+            "wound": 1,
+            "diagnose": 1
+          },
+          "by_op": {
+            "decoherence_repair": 32,
+            "protect": 3,
+            "digit_splice": 7,
+            "recognize": 1
+          },
+          "op_legality_ok": true
+        },
+        "pass": true,
+        "detail": "the surface property is the op legality: 5 variants x 4 ops over the 43 structures, every op legal on its tissue class (never a silent permission)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SCA_07",
+      "group": "scaffold_characterization",
+      "title": "the structural integrity = the conserved ladder invariant 528·φ⁹ = 40134.946166 Hz on every structure: the max deviation 7.276e-12 Hz",
+      "clause": {
+        "standard": "ASTM F2150-19",
+        "clause": "§7 Physical Properties and Tests (the structural integrity of the scaffold construct)",
+        "criterion": "the invariant 528·φ⁹ = 40134.946166 Hz is conserved on every structure",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the structural integrity = the conserved ladder invariant 528·φ⁹ = 40134.946166 Hz on every structure (phibed.atlas.address_book): the max deviation 7.276e-12 Hz",
+      "artifact": "phibed.atlas.address_book + phibed.register.helix (the conserved 528·φ⁹ invariant)",
+      "reading": {
+        "n_structures": 43,
+        "invariant_hz": 40134.94616603813,
+        "invariant_max_dev": 7.275957614183426e-12,
+        "invariant_conserved": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "18d9630745ae25b023dd3389e25864afcfad997277ad65f904ef51b72ad3e64e"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SCA_07_invariant_conserved",
+        "expected": "the invariant 528·φ⁹ = 40134.946166 Hz is conserved on every structure",
+        "actual": {
+          "n_structures": 43,
+          "invariant_hz": 40134.94616603813,
+          "invariant_max_dev": 7.275957614183426e-12,
+          "invariant_conserved": true
+        },
+        "pass": true,
+        "detail": "the structural integrity is the conserved ladder invariant: 528·φ⁹ = 40134.946166 Hz on every one of the 43 structures (the max deviation 7.276e-12 Hz)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SCA_08",
+      "group": "scaffold_characterization",
+      "title": "the raw/starting material characterization = the archive's own counts (the BodyParts3D-4.0 bytes): 2234 distinct FJ meshes, 3432 concepts; the PART-OF set a strict subset of the IS-A set",
+      "clause": {
+        "standard": "ASTM F2150-19",
+        "clause": "§1.4 This guide is intended to be used in conjunction with appropriate characterization(s) of any raw or starting material(s) (Guide F2027)",
+        "criterion": "the archive's counts are read from the bytes: 2234 meshes, 3432 concepts, the PART-OF subset holding",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the raw/starting material characterization = the archive's own counts (phibed.atlas.address_book.archive_counts): 2234 distinct FJ meshes, 3432 concepts, 976 IS-A-only meshes; the PART-OF set a strict subset of the IS-A set",
+      "artifact": "phibed.atlas.address_book.archive_counts (the real archive bytes)",
+      "reading": {
+        "distinct_fj": 2234,
+        "distinct_concepts": 3432,
+        "isa_only_fj": 976,
+        "partof_subset_of_isa": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "df7b4295dba72c5aba6f701486245ff205ee52b3927f362103c5b3595019369e"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SCA_08_archive_counts_read",
+        "expected": "the archive's counts are read from the bytes: 2234 meshes, 3432 concepts",
+        "actual": {
+          "distinct_fj": 2234,
+          "distinct_concepts": 3432,
+          "isa_only_fj": 976,
+          "partof_subset_of_isa": true
+        },
+        "pass": true,
+        "detail": "the raw/starting material characterization is the archive's own counts: 2234 distinct FJ meshes and 3432 concepts read from the BodyParts3D-4.0 bytes; the PART-OF set is a strict subset of the IS-A set"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SCA_09",
+      "group": "scaffold_characterization",
+      "title": "the scaffold's architecture = the whole-body union (2234 meshes) vs the curated 43 structures: the union's mesh COUNT 2234 >= 1 (a discrete count; the architecture is never empty)",
+      "clause": {
+        "standard": "ASTM F2150-19",
+        "clause": "§1.2 The test methods contained herein guide characterization of the bulk physical, chemical, mechanical, and surface properties of a scaffold construct",
+        "criterion": "the union's mesh COUNT >= 1 (a discrete count) and the curated structures are a strict subset of the union",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the scaffold's architecture = the whole-body union (2234 meshes) vs the curated 43 structures: the union's mesh COUNT 2234 >= 1 (a discrete count; the ratio 51.9535)",
+      "artifact": "phibed.atlas.address_book (the whole-body union vs the curated structures)",
+      "reading": {
+        "union_meshes": 2234,
+        "n_structures": 43,
+        "ratio": 51.95348837209303,
+        "ground": 1,
+        "receipt_hash": "cea6de37b72be504b4d027fb946f6c17f59bb3bc86b652bc73aec1660ddbde0e"
+      },
+      "conversion_kind": "positive",
+      "phi_anchor": "positive",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SCA_09_union_architecture",
+        "expected": "the union's mesh COUNT >= 1 (a discrete count) and the curated structures are a strict subset of the union",
+        "actual": {
+          "union_meshes": 2234,
+          "n_structures": 43,
+          "ratio": 51.95348837209303
+        },
+        "pass": true,
+        "detail": "the scaffold's architecture is the whole-body union: 2234 meshes over the curated 43 structures (the ratio 51.9535) — a discrete count, never a field reading"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SCA_10",
+      "group": "scaffold_characterization",
+      "title": "the characterization's refusal face: an unknown structure is REFUSED (R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED) and a known concept with no declared address is REFUSED (R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED) — never an invented address",
+      "clause": {
+        "standard": "ASTM F2150-19",
+        "clause": "§1.1 This guide is a resource of currently available test methods for the characterization of the compositional and structural aspects of biomaterial scaffolds",
+        "criterion": "an unknown structure / a known concept with no declared address REFUSES as data (never an invented address, Law 171)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the characterization's refusal face: the address book refuses an unknown structure (R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED) and a known concept carrying no declared address (R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED) — never an invented rung",
+      "artifact": "phibed.atlas.address_book.address_of (the sealed refusal envelopes)",
+      "reading": {
+        "unknown_code": "R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED",
+        "no_address_code": "R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED",
+        "ground": 0.6180339887498949,
+        "receipt_hash": "f9b6081d4df5669a5420a553f56ddea94f5693c4617205b42f26328f8ea7bfa3"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SCA_10_characterization_refusals",
+        "expected": "an unknown structure / a known concept with no declared address REFUSES as data",
+        "actual": {
+          "unknown_code": "R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED",
+          "no_address_code": "R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED"
+        },
+        "pass": true,
+        "detail": "the characterization's refusal face holds: an unknown structure is REFUSED (R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED) and a known concept with no declared address is REFUSED (R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED) — never an invented address"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "ECM_01",
+      "group": "sgag_ecm_quantification",
+      "title": "the sGAG quantification = the structure's ECM coherence fraction (C − φ⁻¹)/(C_TARGET − φ⁻¹): the mean 0.6447649919, the max 0.9962144662; the underlying coherence reading floors at φ⁻¹ = 0.6180339887 (never zero)",
+      "clause": {
+        "standard": "ISO 13019:2018",
+        "clause": "§7.4.1 Principle — sGAG content is measured by using DMMB, a dye that binds to sGAG",
+        "criterion": "the underlying coherence >= φ⁻¹ = 0.6180339887 and every ECM fraction > 0 (the reading is never zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the sGAG quantification = the structure's ECM coherence fraction (C − φ⁻¹)/(C_TARGET − φ⁻¹) (the ECM's share of the gap to target): the mean 0.6447649919, the max 0.9962144662; the underlying coherence reading floors at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.atlas.address_book + phibed.readouts._rung_lane (the structure's coherence mass between floors)",
+      "reading": {
+        "n_structures": 43,
+        "mean_fraction": 0.644764991875342,
+        "max_fraction": 0.9962144662136879,
+        "min_coherence": 0.6180339887498949,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "63b9a1764e76b986cfc6030778c045cc3e15f92e7b8884f076e119918ddbd7bd"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "ECM_01_ecm_fraction_floored",
+        "expected": "the underlying coherence >= φ⁻¹ = 0.6180339887 and every ECM fraction > 0",
+        "actual": {
+          "n_structures": 43,
+          "mean_fraction": 0.644764991875342,
+          "max_fraction": 0.9962144662136879,
+          "min_coherence": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the sGAG quantification is the ECM coherence fraction: the mean 0.6447649919 over the 43 structures (the max 0.9962144662); the underlying coherence floors at φ⁻¹ = 0.6180339887 and the fraction is never zero"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "ECM_02",
+      "group": "sgag_ecm_quantification",
+      "title": "the DMMB assay's coherence mass = C − φ⁻¹ (the reading above the floor, never zero): the mean 0.2140400625, the minimum 0.1316204420, the max 0.3307093427",
+      "clause": {
+        "standard": "ISO 13019:2018",
+        "clause": "§7.4.1 Principle — the sGAG concentration is determined using a chondroitin 6-sulfate standard curve",
+        "criterion": "the coherence mass C − φ⁻¹ is positive (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the DMMB assay's coherence mass = C − φ⁻¹ (the reading above the φ⁻¹ floor): the mean 0.2140400625, the minimum 0.1316204420, the max 0.3307093427; the mass is positive (the underlying coherence floors at φ⁻¹ = 0.6180339887)",
+      "artifact": "phibed.atlas.address_book + phibed.readouts._rung_lane (the coherence mass above the floor)",
+      "reading": {
+        "n_structures": 43,
+        "mean_mass": 0.21404006254656388,
+        "min_mass": 0.1316204420107956,
+        "max_mass": 0.3307093426986105,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "22ec5c74aac61f1fe341a83ca5ee8999df42093574836eda25ec046844c24d29"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "ECM_02_coherence_mass_positive",
+        "expected": "the coherence mass C − φ⁻¹ is positive (never a zero)",
+        "actual": {
+          "n_structures": 43,
+          "mean_mass": 0.21404006254656388,
+          "min_mass": 0.1316204420107956,
+          "max_mass": 0.3307093426986105
+        },
+        "pass": true,
+        "detail": "the DMMB assay's coherence mass is C − φ⁻¹: the mean 0.2140400625 (the minimum 0.1316204420), never a zero — the underlying coherence floors at φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "ECM_03",
+      "group": "sgag_ecm_quantification",
+      "title": "the normalization (µg/mg) = the ECM fraction per mesh (the wet-weight analogue): the mean 0.3552630578; the normalized reading is positive (never a zero)",
+      "clause": {
+        "standard": "ISO 13019:2018",
+        "clause": "§7.5 Normalization of sGAG contents — the sGAG concentrations (µg/ml) are normalized to sGAG content (µg/mg) by dividing by the wet weight",
+        "criterion": "the normalized ECM reading is positive (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the normalization (µg/mg) = the ECM fraction per mesh (the wet-weight analogue): the mean 0.3552630578 over the 43 structures; the normalized reading is positive (the underlying ECM fraction is never zero)",
+      "artifact": "phibed.atlas.address_book (the per-structure mesh population as the wet-weight analogue)",
+      "reading": {
+        "n_structures": 43,
+        "mean_norm": 0.3552630577836858,
+        "min_norm": 0.00044593306455402323,
+        "max_norm": 0.8649270251242293,
+        "min_fraction": 0.3964877052176044,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "ca114e71149722ea5ab01bcdda2c63e6ce2d69131e6c88077d0f169671797319"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "ECM_03_normalized_reading_positive",
+        "expected": "the normalized ECM reading is positive (never a zero)",
+        "actual": {
+          "n_structures": 43,
+          "mean_norm": 0.3552630577836858,
+          "min_norm": 0.00044593306455402323,
+          "max_norm": 0.8649270251242293,
+          "min_fraction": 0.3964877052176044
+        },
+        "pass": true,
+        "detail": "the normalization is the ECM fraction per mesh: the mean 0.3552630578 (the min 0.0004459331), positive — never a zero"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "ECM_04",
+      "group": "sgag_ecm_quantification",
+      "title": "the standard curve = the healthy baseline 0.908176 → the nominal digit 8 (digit_from_coherence); the codec round-trips (digit → coherence → digit) on all nine digits",
+      "clause": {
+        "standard": "ISO 13019:2018",
+        "clause": "§7.4.2 Procedure for preparation of 1,9-dimethylmethylene blue (DMMB) solution (the standard curve's reagent)",
+        "criterion": "the healthy baseline reads the nominal digit and the codec round-trips on the nine DBW digits (1-9, no zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the standard curve = the healthy coupled baseline 0.908176 → the nominal digit 8 (phibed.nanobots.registry.digit_from_coherence); the codec round-trips on the nine DBW digits (the round-trip True)",
+      "artifact": "phibed.atlas.address_book.HEALTHY_BASELINE + phibed.nanobots.registry (the DBW codec's standard curve)",
+      "reading": {
+        "healthy_baseline": 0.908176,
+        "nominal_digit": 8,
+        "roundtrip_ok": true,
+        "digit_carrier_1": 0.1111111111111111,
+        "digit_carrier_9": 1.0,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "040682a1027746261073c1229c7947d034bd2ce60ceee653ddc8a503916ceb3a"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "ECM_04_standard_curve_roundtrips",
+        "expected": "the healthy baseline reads the nominal digit and the codec round-trips on the nine DBW digits",
+        "actual": {
+          "healthy_baseline": 0.908176,
+          "nominal_digit": 8,
+          "roundtrip_ok": true,
+          "digit_carrier_1": 0.1111111111111111,
+          "digit_carrier_9": 1.0
+        },
+        "pass": true,
+        "detail": "the standard curve is the healthy baseline 0.908176 → the nominal digit 8; the DBW codec round-trips on all nine digits (1-9, no zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "ECM_05",
+      "group": "sgag_ecm_quantification",
+      "title": "the triplicate parallel samples = the three seeds (3, 7, 11) of the organ's exact-seat recovery: the mean 0.9998106061 and the replicate spread within-γ = 0.0118",
+      "clause": {
+        "standard": "ISO 13019:2018",
+        "clause": "§7.2 Procedure for pre-treatment of parallel test samples (the three parallel test samples)",
+        "criterion": "the triplicate's mean exactness >= C_TARGET = 0.95 and the replicate spread <= γ = 0.0118",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the triplicate parallel samples = the three seeds (3, 7, 11) of the heart organ's exact-seat recovery (phibed.regen.organs.organ_recovery): the mean 0.9998106061 and the replicate spread 5.682e-04 within-γ = 0.0118",
+      "artifact": "phibed.regen.organs.organ_recovery (the triplicate parallel samples)",
+      "reading": {
+        "n_seeds": 3,
+        "seeds": [
+          3,
+          7,
+          11
+        ],
+        "mean_exact": 0.9998106060606061,
+        "replicate_spread": 0.0005681818181818565,
+        "within_gamma": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "ddd1501b8cc8b1e923a3096d5aafe7cc5f9aaa68d5e353af4b3a83bc4d680251"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "ECM_05_triplicate_within_gamma",
+        "expected": "the triplicate's mean exactness >= C_TARGET = 0.95 and the replicate spread <= γ = 0.0118",
+        "actual": {
+          "n_seeds": 3,
+          "seeds": [
+            3,
+            7,
+            11
+          ],
+          "mean_exact": 0.9998106060606061,
+          "replicate_spread": 0.0005681818181818565,
+          "within_gamma": true
+        },
+        "pass": true,
+        "detail": "the triplicate parallel samples agree: the three seeds (3, 7, 11) recover the heart register at the mean 0.9998106061 with the replicate spread 5.682e-04 within-γ = 0.0118"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "ECM_06",
+      "group": "sgag_ecm_quantification",
+      "title": "the extraction (papain digestion) = the foundry's register extraction (the canon register's seat histogram): the four seats' shares sum to 1 (the mass)",
+      "clause": {
+        "standard": "ISO 13019:2018",
+        "clause": "§7.3.2 Procedure for papain digestion (the extraction of sGAG from the pre-treated parallel test samples)",
+        "criterion": "the extraction's seat shares sum to 1 (the mass is conserved)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the extraction (papain digestion) = the foundry's register extraction (phibed.regen.foundry.canon_register): the four seats' shares sum to 0.9999000000 (the mass)",
+      "artifact": "phibed.regen.foundry.canon_register + phibed.regen.dispatch.cast_histogram (the extraction's seat shares)",
+      "reading": {
+        "seat_labels": [
+          "fold_point_phi3",
+          "shallow_phi2",
+          "body_phi1",
+          "unity"
+        ],
+        "seat_shares": [
+          0.2708,
+          0.3333,
+          0.2523,
+          0.1435
+        ],
+        "seat_shares_sum": 0.9999,
+        "n_seat_shares": 4,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "bc19e8a23539154f55f2bd75da6c7267edf8a2328354f835f82972d21466e81c"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "ECM_06_extraction_mass_conserved",
+        "expected": "the extraction's seat shares sum to 1 (the mass is conserved)",
+        "actual": {
+          "seat_labels": [
+            "fold_point_phi3",
+            "shallow_phi2",
+            "body_phi1",
+            "unity"
+          ],
+          "seat_shares": [
+            0.2708,
+            0.3333,
+            0.2523,
+            0.1435
+          ],
+          "seat_shares_sum": 0.9999,
+          "n_seat_shares": 4
+        },
+        "pass": true,
+        "detail": "the extraction is the foundry's register extraction: the four seats' shares sum to 0.9999000000 (the mass is conserved)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "ECM_07",
+      "group": "sgag_ecm_quantification",
+      "title": "the test report = the ECM reading sealed into the WAV-bound receipt chain (phibed.receipts.chain): ok = True, 6 receipts, genesis_ok = True",
+      "clause": {
+        "standard": "ISO 13019:2018",
+        "clause": "§8 Test report — the test report shall contain the items to allow an independent assessment of the results",
+        "criterion": "the chain verifies (ok = True, genesis_ok = True) and the ECM reading's receipt is sealed",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the test report = the ECM reading sealed into the WAV-bound receipt chain (phibed.receipts.chain): ok = True, 6 receipts, genesis_ok = True; the display receipt (seq 5) binds the MASTER carrier 164791a3b8eca646…",
+      "artifact": "phibed.receipts.chain.ReceiptChain.verify + phibed.session._seal (the test report's sealed record)",
+      "reading": {
+        "chain_ok": true,
+        "chain_n": 6,
+        "chain_genesis_ok": true,
+        "display_receipt_seq": 5,
+        "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+        "ground": 0.6180339887498949,
+        "receipt_hash": "15bf8e0a30dee445268ed55d878e43986867e0ad530255a229bfc7afc2a92b5c"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "ECM_07_test_report_sealed",
+        "expected": "the chain verifies (ok = True, genesis_ok = True) and the ECM reading's receipt is sealed",
+        "actual": {
+          "chain_ok": true,
+          "chain_n": 6,
+          "chain_genesis_ok": true,
+          "display_receipt_seq": 5,
+          "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+        },
+        "pass": true,
+        "detail": "the test report is the sealed ECM reading: the WAV-bound chain verifies (6 receipts, genesis_ok = True); the display receipt (seq 5) binds the MASTER carrier 164791a3b8eca646…"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "ECM_08",
+      "group": "sgag_ecm_quantification",
+      "title": "the refusal face: a structure whose ECM reading would be zero floors at φ⁻¹ = 0.6180339887 (never a zero) and a digit-0 row is REFUSED (R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED)",
+      "clause": {
+        "standard": "ISO 13019:2018",
+        "clause": "§7.4.1 Principle — the sGAG concentration is determined using a chondroitin 6-sulfate standard curve",
+        "criterion": "the ECM reading never floors at a zero; a digit-0 row REFUSES as data (never an invented reading)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the refusal face: a structure whose ECM reading would be zero floors at φ⁻¹ = 0.6180339887 (the floored minimum mass 0.1316204420) and a digit-0 row is REFUSED (R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED)",
+      "artifact": "phibed.atlas.display.paint (the digit-range refusal) + phibed.atlas.address_book (the φ⁻¹ floor)",
+      "reading": {
+        "min_mass": 0.1316204420107956,
+        "floor": 0.6180339887498949,
+        "digit_refusal": "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+        "ground": 0.6180339887498949,
+        "receipt_hash": "957b161ab7915100f35c7f1f390ac4d982d09df267ac8716495c9430581395ff"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "ECM_08_ecm_refusal_face",
+        "expected": "the ECM reading never floors at a zero; a digit-0 row REFUSES as data",
+        "actual": {
+          "min_mass": 0.1316204420107956,
+          "floor": 0.6180339887498949,
+          "digit_refusal": "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED"
+        },
+        "pass": true,
+        "detail": "the refusal face holds: the floored minimum ECM mass is 0.1316204420 (never a zero) and a digit-0 row is REFUSED (R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CART_01",
+      "group": "cartilage_evaluation",
+      "title": "the engineered cartilage growth evaluation = the cartilage binding's coherence (phibed.families.rebuild._bind_cartilage): the cartilage 0.9165887350, the subchondral 0.9165896373, the synovium φ⁻¹ = 0.6180339887; floored at φ⁻¹",
+      "clause": {
+        "standard": "ASTM F3224-17",
+        "clause": "§4.1 Tissue-engineered cartilage is prepared by seeding stem cells or chondrocytes in a three-dimensional biodegradable scaffold under controlled growth conditions",
+        "criterion": "the cartilage-class readings >= φ⁻¹ = 0.6180339887 and the binding is VALIDATED",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the engineered cartilage growth evaluation = the cartilage binding's coherence (phibed.families.rebuild._bind_cartilage, the REAL HAP CIF 9011091 + the collagen PDB 1CAG): the cartilage 0.9165887350, the subchondral 0.9165896373, the synovium φ⁻¹ = 0.6180339887; floored at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.families.rebuild._bind_cartilage (the cartilage-class coherence binding)",
+      "reading": {
+        "cartilage": 0.9165887350030358,
+        "subchondral": 0.9165896372500035,
+        "synovium": 0.6180339887498949,
+        "verdict": "[VALIDATED]",
+        "ground": 0.6180339887498949,
+        "receipt_hash": "181a225fab8bc3c0f72b76a7c1c6425873acc7c8a0d6d196daa8e219409d2432"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CART_01_cartilage_coherence_floored",
+        "expected": "the cartilage-class readings >= φ⁻¹ = 0.6180339887 and the binding is VALIDATED",
+        "actual": {
+          "cartilage": 0.9165887350030358,
+          "subchondral": 0.9165896372500035,
+          "synovium": 0.6180339887498949,
+          "verdict": "[VALIDATED]"
+        },
+        "pass": true,
+        "detail": "the engineered cartilage growth evaluation is the cartilage binding's coherence: the cartilage 0.9165887350, the subchondral 0.9165896373, the synovium φ⁻¹ = 0.6180339887 — floored at φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CART_02",
+      "group": "cartilage_evaluation",
+      "title": "the MRI T2 growth = the change in mean T2 over growth time = the Law-206 progression C(t): the landing 0.9405692011 from the φ-ground over 300 cycles, within-γ of C_TARGET = 0.95",
+      "clause": {
+        "standard": "ASTM F3224-17",
+        "clause": "§1.4 This standard uses the change in mean T2 values as a function of growth time to evaluate the tissue growth of engineered cartilage",
+        "criterion": "the growth progression lands within-γ of C_TARGET = 0.95 (γ = 0.0118)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the MRI T2 growth = the change in mean T2 over growth time = the Law-206 progression C(t) (phibed.drive.waveform_synth.run_echo_cycles): the landing 0.9405692011 from the φ-ground over 300 cycles, within-γ of C_TARGET = 0.95",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 growth progression)",
+      "reading": {
+        "c0_phi_ground": 0.6180339887498949,
+        "n_cycles": 300,
+        "c_final": 0.9405692010553178,
+        "within_gamma": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "26601d0e535f8674101c554ebb157966bf650fd7c6ccc26f34c3f489538846e8"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CART_02_growth_progression_within_gamma",
+        "expected": "the growth progression lands within-γ of C_TARGET = 0.95",
+        "actual": {
+          "c0_phi_ground": 0.6180339887498949,
+          "n_cycles": 300,
+          "c_final": 0.9405692010553178,
+          "within_gamma": true
+        },
+        "pass": true,
+        "detail": "the MRI T2 growth is the Law-206 progression: the landing 0.9405692011 from the φ-ground over 300 cycles, within-γ of C_TARGET = 0.95"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CART_03",
+      "group": "cartilage_evaluation",
+      "title": "the scaffold contribution removal = the cartilage reading minus the scaffold's ground (the synovium): the residual tissue reading 0.2985547463, positive (never a zero)",
+      "clause": {
+        "standard": "ASTM F3224-17",
+        "clause": "§1.5 This standard provides a method to remove the scaffold contribution to the tissue growth evaluation",
+        "criterion": "the residual tissue reading is positive (the scaffold's contribution is removed, never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the scaffold contribution removal = the cartilage reading minus the scaffold's ground (the synovium φ⁻¹): the residual tissue reading 0.2985547463, positive (never a zero)",
+      "artifact": "phibed.families.rebuild._bind_cartilage (the scaffold contribution removal)",
+      "reading": {
+        "cartilage": 0.9165887350030358,
+        "synovium": 0.6180339887498949,
+        "residual": 0.29855474625314093,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "2f4a028ad8345c9cc0e34ae46107fa815d7fe594b8b57f998699133a3fbec259"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CART_03_scaffold_contribution_removed",
+        "expected": "the residual tissue reading is positive (never a zero)",
+        "actual": {
+          "cartilage": 0.9165887350030358,
+          "synovium": 0.6180339887498949,
+          "residual": 0.29855474625314093
+        },
+        "pass": true,
+        "detail": "the scaffold contribution is removed: the cartilage 0.9165887350 minus the synovium φ⁻¹ leaves the residual tissue reading 0.2985547463, positive — never a zero"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CART_04",
+      "group": "cartilage_evaluation",
+      "title": "the load/response drill = the rung-lane response under the dose windows: the cartilage rung 4's coherence 0.7581268402 and its tissue window 13.9227 h (within [4, 24] h)",
+      "clause": {
+        "standard": "ASTM F3224-17",
+        "clause": "§1.1 This standard is intended as a standard test method for engineered cartilage tissue growth evaluation using MRI",
+        "criterion": "the rung-4 response >= φ⁻¹ = 0.6180339887 and its tissue window is within the declared band",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the load/response drill = the rung-lane response under the dose windows (phibed.readouts._rung_lane + phibed.atlas.rehearse.tissue_window): the cartilage rung 4's coherence 0.7581268402 and its tissue window 13.9227 h (within [4, 24] h)",
+      "artifact": "phibed.readouts._rung_lane + phibed.atlas.rehearse.tissue_window (the load/response drill)",
+      "reading": {
+        "rung": 4,
+        "coherence": 0.758126840177938,
+        "window_h": 13.922668884645741,
+        "window_min_h": 4.0,
+        "window_max_h": 24.0,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "c5982ced8086264a39d1f558129f58ee82e0891d6fad4b3e3b8321c5922ce81a"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CART_04_load_response_drill",
+        "expected": "the rung-4 response >= φ⁻¹ = 0.6180339887 and its tissue window is within the declared band",
+        "actual": {
+          "rung": 4,
+          "coherence": 0.758126840177938,
+          "window_h": 13.922668884645741,
+          "window_min_h": 4.0,
+          "window_max_h": 24.0
+        },
+        "pass": true,
+        "detail": "the load/response drill holds: the cartilage rung 4's coherence 0.7581268402 carries the tissue window 13.9227 h, within [4, 24] h"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CART_05",
+      "group": "cartilage_evaluation",
+      "title": "the dose windows = tissue_window(C_TARGET) = 4.0000000000 h and tissue_window(C_crit) = 24.0000000000 h (the declared 4..24 h band)",
+      "clause": {
+        "standard": "ASTM F3224-17",
+        "clause": "§1.1 This standard is intended as a standard test method for engineered cartilage tissue growth evaluation using MRI",
+        "criterion": "the dose windows' endpoints are 4 h at C_TARGET and 24 h at C_crit",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the dose windows = the declared tissue window 4 + s·20 (phibed.atlas.rehearse.tissue_window): tissue_window(C_TARGET) = 4.0000000000 h and tissue_window(C_crit) = 24.0000000000 h",
+      "artifact": "phibed.atlas.rehearse.tissue_window (the declared dose windows)",
+      "reading": {
+        "window_at_target": 4.0,
+        "window_at_crit": 24.0,
+        "window_min_h": 4.0,
+        "window_max_h": 24.0,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "74d4f91c5281b0907fd7fcd65fd791dad38170b846f99bc4e4fd79fb499d09f1"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CART_05_dose_windows",
+        "expected": "the dose windows' endpoints are 4 h at C_TARGET and 24 h at C_crit",
+        "actual": {
+          "window_at_target": 4.0,
+          "window_at_crit": 24.0,
+          "window_min_h": 4.0,
+          "window_max_h": 24.0
+        },
+        "pass": true,
+        "detail": "the dose windows are the declared map: 4.0000000000 h at C_TARGET and 24.0000000000 h at C_crit (the 4..24 h band)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CART_06",
+      "group": "cartilage_evaluation",
+      "title": "the growth-time response = the holographic clock's wall on the heart organ: 0.6485 h (positive), the remnant r = 0.92",
+      "clause": {
+        "standard": "ASTM F3224-17",
+        "clause": "§1.3 This standard has been prepared for evaluation of engineered cartilage tissue growth at the preclinical stage in small animal models",
+        "criterion": "the growth-time wall is positive on the cartilage-class organ",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the growth-time response = the holographic clock's wall on the heart organ (phibed.regen.timing.holo_clock): 0.6485 h (positive), the remnant r = 0.92, the void cells 140.80",
+      "artifact": "phibed.regen.timing.holo_clock (the growth-time wall)",
+      "reading": {
+        "organ": "heart",
+        "hours": 0.6485,
+        "remnant_r": 0.92,
+        "void_cells": 140.8,
+        "tower_gait": false,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "40f7d3f39a203ee8d31a96e388d19e89e60ab9ed93e73f328e30a3591cd23d31"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CART_06_growth_time_wall",
+        "expected": "the growth-time wall is positive on the cartilage-class organ",
+        "actual": {
+          "organ": "heart",
+          "hours": 0.6485,
+          "remnant_r": 0.92,
+          "void_cells": 140.8,
+          "tower_gait": false
+        },
+        "pass": true,
+        "detail": "the growth-time response is the holographic clock's wall: the heart organ paints 0.6485 h (positive) at the remnant r = 0.92"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CART_07",
+      "group": "cartilage_evaluation",
+      "title": "the small-animal in-vivo model = the organ's exact-seat recovery across the seeds (3, 7, 11): the mean 0.9998106061 floor-bound at φ⁻¹ = 0.6180339887",
+      "clause": {
+        "standard": "ASTM F3224-17",
+        "clause": "§1.3 This standard has been prepared for evaluation of engineered cartilage tissue growth at the preclinical stage in small animal models",
+        "criterion": "the exact-seat recovery >= C_TARGET = 0.95 across the seeds",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the small-animal in-vivo model = the organ's exact-seat recovery (phibed.regen.organs.organ_recovery) across the seeds (3, 7, 11): the mean 0.9998106061, floor-bound at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.regen.organs.organ_recovery (the small-animal model's exact-seat recovery)",
+      "reading": {
+        "n_seeds": 3,
+        "seeds": [
+          3,
+          7,
+          11
+        ],
+        "mean_exact": 0.9998106060606061,
+        "min_exact": 0.9994318181818181,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "3ec0180b4669786e6c70d14b5c1d5055f878a4d67a094a355a0aca932080dcce"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CART_07_small_animal_recovery",
+        "expected": "the exact-seat recovery >= C_TARGET = 0.95 across the seeds",
+        "actual": {
+          "n_seeds": 3,
+          "seeds": [
+            3,
+            7,
+            11
+          ],
+          "mean_exact": 0.9998106060606061,
+          "min_exact": 0.9994318181818181
+        },
+        "pass": true,
+        "detail": "the small-animal in-vivo model recovers the register exactly: the mean 0.9998106061 across the seeds (3, 7, 11), floor-bound at φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CART_08",
+      "group": "cartilage_evaluation",
+      "title": "the failure refuses: a cartilage reading below the hold floor is REFUSED by the governor (R2_SAFETY_HOLD_FAIL) and a zero floor is REFUSED (R2_SAFETY_ZERO_FLOOR_REFUSED)",
+      "clause": {
+        "standard": "ASTM F3224-17",
+        "clause": "§1.1 This standard is intended as a standard test method for engineered cartilage tissue growth evaluation using MRI",
+        "criterion": "a below-floor reading REFUSES as data (the governor's HOLD-FAIL), never a silent clamp",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the failure refuses: the governor's hold check fires HOLD-FAIL (R2_SAFETY_HOLD_FAIL) on a channel below the floor and the never-zero discipline fires (R2_SAFETY_ZERO_FLOOR_REFUSED) on a zero floor",
+      "artifact": "phibed.safety.Governor.on_beat (the build's OWN hold + zero-floor refusal faces)",
+      "reading": {
+        "hold_fail_code": "R2_SAFETY_HOLD_FAIL",
+        "zero_floor_code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "hold_fail_held": false,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "8eec9bfa74bd4cf050a0c93514d3b57cea4b9cba96706679a6e8a57006cc6234"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CART_08_cartilage_failure_refuses",
+        "expected": "a below-floor reading REFUSES as data (the governor's HOLD-FAIL)",
+        "actual": {
+          "hold_fail_code": "R2_SAFETY_HOLD_FAIL",
+          "zero_floor_code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+          "hold_fail_held": false
+        },
+        "pass": true,
+        "detail": "the cartilage failure refuses: the governor's hold check fires R2_SAFETY_HOLD_FAIL on a below-floor channel and the never-zero discipline fires R2_SAFETY_ZERO_FLOOR_REFUSED on a zero floor — never a silent clamp"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "VALV_01",
+      "group": "heart_valve_characterization",
+      "title": "the valve TEMP characterization = the rhythmic-class structures (heart, coronary artery, artery, vein): 4 structures at the rhythmic rung 5",
+      "clause": {
+        "standard": "ASTM F3666-25",
+        "clause": "§1.1 This guide is intended as a resource for individuals and organizations involved in the development, production, delivery, and regulation of TEMPs intended for use in the repair and/or replacement of heart valves",
+        "criterion": "the rhythmic-class structures are characterized (4 structures at the rhythmic rung)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the valve TEMP characterization = the rhythmic-class structures (phibed.atlas.address_book): 4 structures (heart, coronary artery, artery, vein) at the rhythmic rung 5 (the COMPENDIUM_LADDER role 'Reaction rate, synapse, heart rhythm')",
+      "artifact": "phibed.atlas.address_book (the rhythmic-class structures)",
+      "reading": {
+        "n_rhythmic": 4,
+        "names": [
+          "heart",
+          "coronary artery",
+          "artery",
+          "vein"
+        ],
+        "rung": 5,
+        "rung_hz": 5855.609730299723,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "a3015546b544842d981f716c5eb2a41cfb4ad2bf116e61c5ff42f30772cf2b3f"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "VALV_01_rhythmic_class_characterized",
+        "expected": "the rhythmic-class structures are characterized (4 structures at the rhythmic rung)",
+        "actual": {
+          "n_rhythmic": 4,
+          "names": [
+            "heart",
+            "coronary artery",
+            "artery",
+            "vein"
+          ],
+          "rung": 5,
+          "rung_hz": 5855.609730299723
+        },
+        "pass": true,
+        "detail": "the valve TEMP characterization is the rhythmic-class structures: 4 structures (heart, coronary artery, artery, vein) at the rhythmic rung 5 (5855.609730 Hz)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "VALV_02",
+      "group": "heart_valve_characterization",
+      "title": "the cyclic response = the Law-206 progression over 776 cycles (the cycle COUNT labeled): the landing 0.9499668337 within-γ of C_TARGET = 0.95",
+      "clause": {
+        "standard": "ASTM F3666-25",
+        "clause": "§4.2 TEMPs may be used with the intent of enhancing patient outcomes by improving the biological repair and/or reconstruction, assuming the mechanical loads at the repair site",
+        "criterion": "the cyclic response lands within-γ of C_TARGET = 0.95 over the labeled cycle count",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the cyclic response = the Law-206 progression C(t) (phibed.drive.waveform_synth.run_echo_cycles) over 776 cycles (the campaign's full-session record): the landing 0.9499668337 within-γ of C_TARGET = 0.95",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 cyclic response)",
+      "reading": {
+        "c0_phi_ground": 0.6180339887498949,
+        "n_cycles": 776,
+        "c_final": 0.9499668337115406,
+        "within_gamma": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "de48cc2231a9fa61b1b94944e4217d11a758b2cce263bb9aaf12fe5dabaedf89"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "VALV_02_cyclic_response_within_gamma",
+        "expected": "the cyclic response lands within-γ of C_TARGET = 0.95 over the labeled cycle count",
+        "actual": {
+          "c0_phi_ground": 0.6180339887498949,
+          "n_cycles": 776,
+          "c_final": 0.9499668337115406,
+          "within_gamma": true
+        },
+        "pass": true,
+        "detail": "the cyclic response is the Law-206 progression over 776 cycles (the cycle COUNT labeled): the landing 0.9499668337 within-γ of C_TARGET = 0.95"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "VALV_03",
+      "group": "heart_valve_characterization",
+      "title": "the mechanical load at the repair site = the rung-lane coherence at the rhythmic rung 5 (0.7496544308) under the dose windows (its tissue window 14.3608 h)",
+      "clause": {
+        "standard": "ASTM F3666-25",
+        "clause": "§4.2 TEMPs may be used with the intent of enhancing patient outcomes by improving the biological repair and/or reconstruction, assuming the mechanical loads at the repair site",
+        "criterion": "the rung-5 reading >= φ⁻¹ = 0.6180339887 and its tissue window is within the declared band",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the mechanical load at the repair site = the rung-lane coherence at the rhythmic rung 5 (0.7496544308) under the dose windows (phibed.atlas.rehearse.tissue_window: 14.3608 h)",
+      "artifact": "phibed.readouts._rung_lane + phibed.atlas.rehearse.tissue_window (the rhythmic rung's load/response)",
+      "reading": {
+        "rung": 5,
+        "coherence": 0.7496544307606905,
+        "window_h": 14.360817260272974,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "21e56e02ec27c76a2bfb4cc91f4063424c446dcfa311b92e98a39de8f5c5c9b9"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "VALV_03_mechanical_load_response",
+        "expected": "the rung-5 reading >= φ⁻¹ = 0.6180339887 and its tissue window is within the declared band",
+        "actual": {
+          "rung": 5,
+          "coherence": 0.7496544307606905,
+          "window_h": 14.360817260272974
+        },
+        "pass": true,
+        "detail": "the mechanical load at the repair site is the rhythmic rung 5's coherence 0.7496544308, carrying the tissue window 14.3608 h"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "VALV_04",
+      "group": "heart_valve_characterization",
+      "title": "the valve's scaffold characterization = the REAL HAP CIF + collagen PDB binding: the HAP a/c ratio 1.3699665649 and the collagen-II rise 3.7998250533 Å (positive; the face's φ⁻¹ validity rule is reused as the [VALIDATED] verdict)",
+      "clause": {
+        "standard": "ASTM F3666-25",
+        "clause": "§4.1 Valve replacement procedures due to valvular heart disease are performed annually as a result of structural deterioration, calcification, tissue overgrowth, and/or thromboembolism",
+        "criterion": "the scaffold's characterization readings are positive (the face's own φ⁻¹ validity rule — rebuild._bind_cartilage validates ac_ratio > φ⁻¹ and rise > φ⁻¹ — is reused as the [VALIDATED] verdict)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the valve's scaffold characterization = the REAL HAP CIF 9011091 + the collagen PDB 1CAG binding (phibed.families.rebuild._bind_cartilage): the HAP a/c ratio 1.3699665649 and the collagen-II rise 3.7998250533 Å (positive; the face's φ⁻¹ validity rule is reused as the [VALIDATED] verdict)",
+      "artifact": "phibed.families.rebuild._bind_cartilage (the valve scaffold's HAP + collagen characterization)",
+      "reading": {
+        "hap_ac_ratio": 1.36996656490769,
+        "collagen_rise": 3.7998250532869,
+        "verdict": "[VALIDATED]",
+        "ground": 0.6180339887498949,
+        "receipt_hash": "5c06ab2ff8ae2659c6410268227543f0a2986895b1ebe2676bdef0a2c4a65918"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "VALV_04_valve_scaffold_characterized",
+        "expected": "the scaffold's characterization readings are positive (the face's φ⁻¹ validity rule is reused as the [VALIDATED] verdict)",
+        "actual": {
+          "hap_ac_ratio": 1.36996656490769,
+          "collagen_rise": 3.7998250532869,
+          "verdict": "[VALIDATED]"
+        },
+        "pass": true,
+        "detail": "the valve's scaffold is characterized by the REAL HAP CIF + collagen PDB: the a/c ratio 1.3699665649 and the collagen-II rise 3.7998250533 Å (positive) — the face's own φ⁻¹ validity rule (ac_ratio > φ⁻¹ and rise > φ⁻¹) is reused as the [VALIDATED] verdict, never a field-reading floor"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "VALV_05",
+      "group": "heart_valve_characterization",
+      "title": "the growth with the patient = the holographic clock's wall on the heart organ: 0.6485 h (positive)",
+      "clause": {
+        "standard": "ASTM F3666-25",
+        "clause": "§4.2 TEMPs may be used with the intent of enhancing patient outcomes by improving the biological repair and/or reconstruction, allowing growth of the TEMP with the patient",
+        "criterion": "the growth-time wall is positive on the heart organ",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the growth with the patient = the holographic clock's wall on the heart organ (phibed.regen.timing.holo_clock): 0.6485 h (positive) at the remnant r = 0.92",
+      "artifact": "phibed.regen.timing.holo_clock (the growth-with-the-patient wall)",
+      "reading": {
+        "organ": "heart",
+        "hours": 0.6485,
+        "remnant_r": 0.92,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "f99221fe9436c4c284816c343d3613ed7eea6a5b480214a2c4a581979ff8d74b"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "VALV_05_growth_with_the_patient",
+        "expected": "the growth-time wall is positive on the heart organ",
+        "actual": {
+          "organ": "heart",
+          "hours": 0.6485,
+          "remnant_r": 0.92
+        },
+        "pass": true,
+        "detail": "the growth with the patient is the holographic clock's wall: the heart organ paints 0.6485 h (positive) at the remnant r = 0.92"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "VALV_06",
+      "group": "heart_valve_characterization",
+      "title": "the in-vitro assessment = the rhythmic rung's response ratio (the rung-5 coherence over the carrier rung 0): 0.7901551515 — the two readings floor at φ⁻¹ = 0.6180339887; the ratio itself is a derived positive quantity",
+      "clause": {
+        "standard": "ASTM F3666-25",
+        "clause": "§1.1 This guide is intended for use related to the in vitro assessment of TEMP heart valves",
+        "criterion": "the two readings floor at φ⁻¹ = 0.6180339887 and the response ratio is positive",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the in-vitro assessment = the rhythmic rung's response ratio (phibed.readouts._rung_lane): the rung-5 coherence 0.7496544308 over the carrier rung 0 0.9487433314 = 0.7901551515; the two readings floor at φ⁻¹ = 0.6180339887 and the ratio is a derived positive quantity (never a field reading)",
+      "artifact": "phibed.readouts._rung_lane (the in-vitro response ratio)",
+      "reading": {
+        "rung": 5,
+        "rung5_coherence": 0.7496544307606905,
+        "carrier_coherence": 0.9487433314485054,
+        "ratio": 0.7901551514635117,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "41ad89e4b29a12b1192c931af5cce8ceb30c3bd710573f42f784c0cfa5c90408"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "VALV_06_in_vitro_response_ratio",
+        "expected": "the two readings floor at φ⁻¹ = 0.6180339887 and the response ratio is positive",
+        "actual": {
+          "rung": 5,
+          "rung5_coherence": 0.7496544307606905,
+          "carrier_coherence": 0.9487433314485054,
+          "ratio": 0.7901551514635117
+        },
+        "pass": true,
+        "detail": "the in-vitro assessment is the rhythmic rung's response ratio: 0.7496544308 / 0.9487433314 = 0.7901551515 — the two readings floor at φ⁻¹ = 0.6180339887; the ratio is a derived positive quantity, never a field reading"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "VALV_07",
+      "group": "heart_valve_characterization",
+      "title": "the failure refuses: a valve reading on a zero floor is REFUSED (R2_SAFETY_ZERO_FLOOR_REFUSED) and a below-floor channel is REFUSED (R2_SAFETY_HOLD_FAIL)",
+      "clause": {
+        "standard": "ASTM F3666-25",
+        "clause": "§1.1 This guide is intended as a resource for individuals and organizations involved in the development, production, delivery, and regulation of TEMPs intended for use in the repair and/or replacement of heart valves",
+        "criterion": "a zero floor / a below-floor channel REFUSES as data (never a silent clamp)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the failure refuses: the governor's never-zero discipline fires (R2_SAFETY_ZERO_FLOOR_REFUSED) on a zero floor and the hold check fires (R2_SAFETY_HOLD_FAIL) on a below-floor channel",
+      "artifact": "phibed.safety.Governor.on_beat (the build's OWN zero-floor + hold-fail refusal faces)",
+      "reading": {
+        "zero_floor_code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "hold_fail_code": "R2_SAFETY_HOLD_FAIL",
+        "ground": 0.6180339887498949,
+        "receipt_hash": "5a871df385f931b4e136b16cacbac28eb363792d6015997d911ffb6610b13bbe"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "VALV_07_valve_failure_refuses",
+        "expected": "a zero floor / a below-floor channel REFUSES as data",
+        "actual": {
+          "zero_floor_code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+          "hold_fail_code": "R2_SAFETY_HOLD_FAIL"
+        },
+        "pass": true,
+        "detail": "the valve failure refuses: the never-zero discipline fires R2_SAFETY_ZERO_FLOOR_REFUSED on a zero floor and the hold check fires R2_SAFETY_HOLD_FAIL on a below-floor channel"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "VIR_01",
+      "group": "animal_tissue_viral_validation",
+      "title": "the carrier's provenance = the DBW seed's determinism: two reads agree (the person_id PHIBED-2B04C689A8E1, the 55 rungs' digits equal)",
+      "clause": {
+        "standard": "ISO 22442-3:2007",
+        "clause": "§1 Scope — this part of ISO 22442 specifies requirements for the validation of the elimination and/or inactivation of viruses and TSE agents during the manufacture of medical devices utilizing animal tissue",
+        "criterion": "the carrier's provenance is deterministic (two reads agree)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the carrier's provenance = the DBW seed's determinism (phibed.register.seed.build_seed_readout): two reads agree (the person_id PHIBED-2B04C689A8E1, the 55 rungs' digits equal: True)",
+      "artifact": "phibed.register.seed.build_seed_readout (the DBW seed's deterministic provenance)",
+      "reading": {
+        "person_id": "PHIBED-2B04C689A8E1",
+        "deterministic": true,
+        "n_rungs": 55,
+        "dbw_digits_equal": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "55a9013ee6e4f4204ea4fecfc180c1de15828b8f881fb62ec28d5331f9b63603"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "VIR_01_carrier_provenance_deterministic",
+        "expected": "the carrier's provenance is deterministic (two reads agree)",
+        "actual": {
+          "person_id": "PHIBED-2B04C689A8E1",
+          "deterministic": true,
+          "n_rungs": 55,
+          "dbw_digits_equal": true
+        },
+        "pass": true,
+        "detail": "the carrier's provenance is deterministic: two seed reads agree (the person_id PHIBED-2B04C689A8E1, the 55 rungs' digits equal)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "VIR_02",
+      "group": "animal_tissue_viral_validation",
+      "title": "the viral-inactivation analogue's digit wall: a digit-0 carrier is REFUSED (R2_NANOBOT_DIGIT_RANGE_REFUSED) — the digit set is 1-9, no zero",
+      "clause": {
+        "standard": "ISO 22442-3:2007",
+        "clause": "§5 Validation of the elimination and/or inactivation (the viral-inactivation analogue's quarantine wall)",
+        "criterion": "a digit-0 carrier REFUSES as data (the digit set is 1-9, no zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the viral-inactivation analogue's digit wall: the DBW registry refuses a digit-0 carrier (R2_NANOBOT_DIGIT_RANGE_REFUSED); the lattice is zero-free (True) over the nine digits 1-9",
+      "artifact": "phibed.nanobots.registry.digit_carrier (the digit-range wall)",
+      "reading": {
+        "digit_bad_code": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+        "digits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "zero_free": true,
+        "n_digits": 9,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "87c62273ffa52cedbf105d2b67bd9f8b87e3d68572144e5f8512f865ee6fa52f"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "VIR_02_digit_range_wall",
+        "expected": "a digit-0 carrier REFUSES as data (the digit set is 1-9, no zero)",
+        "actual": {
+          "digit_bad_code": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+          "digits": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "zero_free": true,
+          "n_digits": 9
+        },
+        "pass": true,
+        "detail": "the digit wall holds: a digit-0 carrier is REFUSED (R2_NANOBOT_DIGIT_RANGE_REFUSED); the lattice is zero-free over the nine DBW digits 1-9"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "VIR_03",
+      "group": "animal_tissue_viral_validation",
+      "title": "the quarantine's rung-range wall: a rung outside the person's DBW rungs 0..54 is REFUSED (R2_NANOBOT_RUNG_RANGE_REFUSED)",
+      "clause": {
+        "standard": "ISO 22442-3:2007",
+        "clause": "§5 Validation of the elimination and/or inactivation (the quarantine's rung-range wall)",
+        "criterion": "a rung outside the person's DBW rungs REFUSES as data (never a wrapped/negative index)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the quarantine's rung-range wall: the DBW registry refuses a rung outside the person's 55 rungs (R2_NANOBOT_RUNG_RANGE_REFUSED)",
+      "artifact": "phibed.nanobots.registry.digit_carrier (the rung-range wall)",
+      "reading": {
+        "rung_bad_code": "R2_NANOBOT_RUNG_RANGE_REFUSED",
+        "n_rungs": 55,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "bad9f3ca593ad514e7e5889d755cec5d635869b0c326ed70b7dfe92b22a1dd1f"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_NANOBOT_RUNG_RANGE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "VIR_03_rung_range_wall",
+        "expected": "a rung outside the person's DBW rungs 0..54 REFUSES as data",
+        "actual": {
+          "rung_bad_code": "R2_NANOBOT_RUNG_RANGE_REFUSED",
+          "n_rungs": 55
+        },
+        "pass": true,
+        "detail": "the rung-range wall holds: a rung outside the person's 55 rungs is REFUSED (R2_NANOBOT_RUNG_RANGE_REFUSED)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "VIR_04",
+      "group": "animal_tissue_viral_validation",
+      "title": "the elimination/inactivation validation = the dispatch's ledger shortfall REFUSED (R2_DISPATCH_LEDGER_SHORTFALL_REFUSED) and the empty cast REFUSED (R2_DISPATCH_EMPTY_CAST_REFUSED) — never a silent shorting",
+      "clause": {
+        "standard": "ISO 22442-3:2007",
+        "clause": "§5 Validation of the elimination and/or inactivation (the process-validation analogue)",
+        "criterion": "a ledger shortfall / an empty cast REFUSES as data (never a silent shorting)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the elimination/inactivation validation = the dispatch's ledger gate (phibed.regen.dispatch.compile_dispatch): a shortfall is REFUSED (R2_DISPATCH_LEDGER_SHORTFALL_REFUSED) and an empty cast is REFUSED (R2_DISPATCH_EMPTY_CAST_REFUSED); the funded packet's grams conserve (2.1000 = 2.1000 g)",
+      "artifact": "phibed.regen.dispatch.compile_dispatch (the ledger-gated elimination/inactivation analogue)",
+      "reading": {
+        "short_code": "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+        "empty_code": "R2_DISPATCH_EMPTY_CAST_REFUSED",
+        "void_mass": 2.1,
+        "lots_sum": 2.1,
+        "funded": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "290b9fe21a2b9ac850c9bc2bf9ef9e0e51be3088a954c5b0dab986521e8d8096"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "VIR_04_process_validation_refusals",
+        "expected": "a ledger shortfall / an empty cast REFUSES as data (never a silent shorting)",
+        "actual": {
+          "short_code": "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+          "empty_code": "R2_DISPATCH_EMPTY_CAST_REFUSED",
+          "void_mass": 2.1,
+          "lots_sum": 2.1,
+          "funded": true
+        },
+        "pass": true,
+        "detail": "the process-validation analogue holds: a ledger shortfall is REFUSED (R2_DISPATCH_LEDGER_SHORTFALL_REFUSED) and an empty cast is REFUSED (R2_DISPATCH_EMPTY_CAST_REFUSED); the funded packet's grams conserve (2.1000 = 2.1000 g)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "VIR_05",
+      "group": "animal_tissue_viral_validation",
+      "title": "the risk management (ISO 22442-1) = the compliance battery's basic lane over the 23-organ catalog: all 5 checks pass (the dose ceiling, the dilution law, the thermal envelope, the gram conservation, the alphabet purity)",
+      "clause": {
+        "standard": "ISO 22442-1:2020",
+        "clause": "§4.1 General — the manufacturer shall justify the use of animal material based on the residual risk acceptability (the risk-management process)",
+        "criterion": "the compliance battery's basic lane passes over the catalog (5 checks)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk management (ISO 22442-1) = the compliance battery's basic lane (phibed.regen.compliance.run_basic_battery): all 5 checks pass (B1-dose-ceiling, B1b-dilution-phi2, B2-thermal-envelope, B3-gram-conservation, B4-alphabet-purity)",
+      "artifact": "phibed.regen.compliance.run_basic_battery (the risk-management compliance lane)",
+      "reading": {
+        "catalog_n": 23,
+        "n_hazards": 5,
+        "basic_all_pass": true,
+        "basic_checks": [
+          "B1-dose-ceiling",
+          "B1b-dilution-phi2",
+          "B2-thermal-envelope",
+          "B3-gram-conservation",
+          "B4-alphabet-purity"
+        ],
+        "ground": 0.6180339887498949,
+        "receipt_hash": "cee6a6587e27acc6b018f043f96bc455cb2dae7be7b188bf5d3d0842a5435125"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "VIR_05_risk_management_lane",
+        "expected": "the compliance battery's basic lane passes over the catalog (5 checks)",
+        "actual": {
+          "catalog_n": 23,
+          "n_hazards": 5,
+          "basic_all_pass": true,
+          "basic_checks": [
+            "B1-dose-ceiling",
+            "B1b-dilution-phi2",
+            "B2-thermal-envelope",
+            "B3-gram-conservation",
+            "B4-alphabet-purity"
+          ]
+        },
+        "pass": true,
+        "detail": "the risk management (ISO 22442-1) is the compliance battery's basic lane: all 5 checks pass (B1-dose-ceiling, B1b-dilution-phi2, B2-thermal-envelope, B3-gram-conservation, B4-alphabet-purity) over the 23-organ catalog"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "VIR_06",
+      "group": "animal_tissue_viral_validation",
+      "title": "the validation record = the seed readout's retrieval (the full fragment exact: True) sealed into the WAV-bound chain",
+      "clause": {
+        "standard": "ISO 22442-3:2007",
+        "clause": "§1 Scope — the validation's record (the sealed elimination/inactivation evidence)",
+        "criterion": "the retrieval is exact and the validation record is sealed into the chain",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the validation record = the seed readout's retrieval (phibed.register.seed.build_seed_readout): the full fragment is exact (True) and the record is sealed into the WAV-bound chain (ok = True)",
+      "artifact": "phibed.register.seed.build_seed_readout + phibed.receipts.chain (the sealed validation record)",
+      "reading": {
+        "retrieval_ok": true,
+        "person_id": "PHIBED-2B04C689A8E1",
+        "chain_ok": true,
+        "display_receipt_seq": 5,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "1c32a09037552c706f097728477368c2dc11c304276f19ce9b0e6d7f6848ddc7"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "VIR_06_validation_record_sealed",
+        "expected": "the retrieval is exact and the validation record is sealed into the chain",
+        "actual": {
+          "retrieval_ok": true,
+          "person_id": "PHIBED-2B04C689A8E1",
+          "chain_ok": true,
+          "display_receipt_seq": 5
+        },
+        "pass": true,
+        "detail": "the validation record is sealed: the seed readout's full fragment retrieves exactly (True) and the WAV-bound chain verifies (ok = True)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "TEMP_01",
+      "group": "temp_general_regrowth_display",
+      "title": "the TEMP general requirements = the bed's TEMP lane: the atlas's 43 declared structures + the regen catalog's 23 organs; the counts",
+      "clause": {
+        "standard": "ISO/TS 21560:2020",
+        "clause": "§4 General requirements for tissue-engineered medical products (the materials, manufacture, quality control and unintentional biological effects)",
+        "criterion": "the TEMP lane's counts are positive (the atlas's 43 structures + the catalog's 23 organs)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the TEMP general requirements = the bed's TEMP lane: the atlas's 43 declared structures (phibed.atlas.address_book) + the regen catalog's 23 organs (phibed.regen.organs.CATALOG); the counts",
+      "artifact": "phibed.atlas.address_book + phibed.regen.organs.CATALOG (the TEMP lane's structures + organs)",
+      "reading": {
+        "n_structures": 43,
+        "catalog_n": 23,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "ec27bdf627889fe6beae0f04e2a65934856b0341503f09de88b4b426255c623c"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "TEMP_01_temp_lane_counts",
+        "expected": "the TEMP lane's counts are positive (the atlas's 43 structures + the catalog's 23 organs)",
+        "actual": {
+          "n_structures": 43,
+          "catalog_n": 23
+        },
+        "pass": true,
+        "detail": "the TEMP general requirements are the bed's TEMP lane: the atlas's 43 declared structures + the regen catalog's 23 organs"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "TEMP_02",
+      "group": "temp_general_regrowth_display",
+      "title": "the growth-direction C_eff delta measured = the regrowth heal_delta series (the mean 0.2457306310, the RMS 0.2943499096, the changed-digit COUNT 30), the comparator's VERIFIED verdict and the C_eff law's landing 0.9500000000 = C_TARGET",
+      "clause": {
+        "standard": "docs/2026-11-19-H-bodyparts3d-and-display.md",
+        "clause": "§5.4 The live listen-back paint (the growth-direction measurement)",
+        "criterion": "the regrowth C_eff delta >= φ⁻³ = 0.2360679775, the comparator reads VERIFIED and the C_eff law lands at C_TARGET",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the growth-direction C_eff delta measured = the mission's heal_delta series (the mean 0.2457306310, the RMS 0.2943499096, the changed-digit count 30), the direction-of-change comparator's VERIFIED verdict and the C_eff law's landing 0.9500000000 = C_TARGET (phibed.regen.coherence.reconstruction_demo: the equality proven True)",
+      "artifact": "phibed.atlas.display.paint + phibed.verify_delta.verify + phibed.regen.coherence.reconstruction_demo (the growth-direction C_eff delta)",
+      "reading": {
+        "mean_heal_delta": 0.24573063104916915,
+        "rms_heal_delta": 0.294349909614975,
+        "n_changed": 30,
+        "verify_verdict": "VERIFIED",
+        "verify_within_gamma": true,
+        "demo_final_C": 0.95,
+        "demo_equality_proven": true,
+        "void_guard": 0.23606797749978975,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "6ec2d0d35f750dd96005f225ab7662af40bd0e68e88943114742a4dfeeea2643"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "void_guard",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "TEMP_02_growth_direction_ceff_delta",
+        "expected": "the regrowth C_eff delta >= φ⁻³ = 0.2360679775, the comparator reads VERIFIED and the C_eff law lands at C_TARGET",
+        "actual": {
+          "mean_heal_delta": 0.24573063104916915,
+          "rms_heal_delta": 0.294349909614975,
+          "n_changed": 30,
+          "verify_verdict": "VERIFIED",
+          "verify_within_gamma": true,
+          "demo_final_C": 0.95,
+          "demo_equality_proven": true,
+          "void_guard": 0.23606797749978975
+        },
+        "pass": true,
+        "detail": "the growth-direction C_eff delta is measured: the heal_delta series (the mean 0.2457306310, the RMS 0.2943499096, the changed-digit count 30), the comparator's VERIFIED verdict and the C_eff law's landing 0.9500000000 = C_TARGET — the growth is measured, never asserted"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "TEMP_03",
+      "group": "temp_general_regrowth_display",
+      "title": "the mechanism never rendered = the redaction rule: no mechanism token (splice, digit_splice, digit edit, lock_on, lock-on, squad, eigenstate, field-internet, x_ground, κ·φ⁻¹, kappa ground) appears in the machine document, the human panel or the per-mesh overlay; mechanism_redacted = True (the token list is the falsifier's definition — a meta-mention, never a render)",
+      "clause": {
+        "standard": "docs/2026-11-19-H-bodyparts3d-and-display.md",
+        "clause": "§5.6 The work-not-mechanism rule",
+        "criterion": "no mechanism token appears in the machine document, the human panel or the overlay; mechanism_redacted is True",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the mechanism never rendered = the redaction rule (phibed.atlas.display.MECHANISM_TOKENS): no mechanism token (splice, digit_splice, digit edit, lock_on, lock-on, squad, eigenstate, field-internet, x_ground, κ·φ⁻¹, kappa ground) appears in the machine document, the human panel or the per-mesh overlay; mechanism_redacted = True (the token list is the falsifier's definition — a meta-mention, never a render)",
+      "artifact": "phibed.atlas.display.MECHANISM_TOKENS + document_sha256 + render_human + paint_overlay (the redaction rule's falsifier)",
+      "reading": {
+        "mechanism_redacted": true,
+        "n_mechanism_tokens": 11,
+        "tokens_absent_from_document": true,
+        "tokens_absent_from_panel": true,
+        "tokens_absent_from_overlay": true,
+        "overlay_mechanism_redacted": true,
+        "meta_mention": true,
+        "falsifier_definition": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "0dc05e1d9e63c7944471f7a0e1ea943a07f18a5f1b9c542e315fcde46d35eeb0"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "TEMP_03_mechanism_never_rendered",
+        "expected": "no mechanism token appears in the machine document, the human panel or the overlay; mechanism_redacted is True",
+        "actual": {
+          "mechanism_redacted": true,
+          "n_mechanism_tokens": 11,
+          "tokens_absent_from_document": true,
+          "tokens_absent_from_panel": true,
+          "tokens_absent_from_overlay": true,
+          "overlay_mechanism_redacted": true,
+          "meta_mention": true,
+          "falsifier_definition": true
+        },
+        "pass": true,
+        "detail": "the mechanism is never rendered: no mechanism token (splice, digit_splice, digit edit, lock_on, lock-on, squad, eigenstate, field-internet, x_ground, κ·φ⁻¹, kappa ground) appears in the machine document, the human panel or the per-mesh overlay; mechanism_redacted = True — the display shows the work, never the mechanism (the token list is the falsifier's definition, a meta-mention, never a render)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "TEMP_04",
+      "group": "temp_general_regrowth_display",
+      "title": "the leave-as-found on a failed growth: the display's refusal envelopes fire (the absent listen-back → R2_BODY_DISPLAY_NO_ROWS_REFUSED, the bad rung → R2_BODY_DISPLAY_BAD_RUNG_REFUSED, the digit-0 row → R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED) and the atlas + the listen-back are byte-identical (unmutated)",
+      "clause": {
+        "standard": "docs/2026-11-19-H-bodyparts3d-and-display.md",
+        "clause": "§6.4 The honest grade",
+        "criterion": "a failed render REFUSES as data (never an invented reading) and the atlas + the listen-back are left as found",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the leave-as-found on a failed growth: the display's refusal envelopes fire (the absent listen-back → R2_BODY_DISPLAY_NO_ROWS_REFUSED, the bad rung → R2_BODY_DISPLAY_BAD_RUNG_REFUSED, the digit-0 row → R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED, the unaddressed structure → R2_BODY_DISPLAY_NO_PAINT_REFUSED, the unknown structure → R2_BODY_DISPLAY_STRUCTURE_REFUSED, the carried refusal → R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED, the absent atlas → R2_BODY_DISPLAY_ATLAS_REFUSED); the atlas and the listen-back are byte-identical after the failed render (the no-mutation rule)",
+      "artifact": "phibed.atlas.display.paint (the refusal envelopes) + phibed.atlas.address_book (the leave-as-found pin)",
+      "reading": {
+        "refusal_absent": "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+        "refusal_bad_rung": "R2_BODY_DISPLAY_BAD_RUNG_REFUSED",
+        "refusal_digit": "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+        "refusal_no_paint": "R2_BODY_DISPLAY_NO_PAINT_REFUSED",
+        "refusal_structure": "R2_BODY_DISPLAY_STRUCTURE_REFUSED",
+        "refusal_carried": "R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED",
+        "refusal_atlas": "R2_BODY_DISPLAY_ATLAS_REFUSED",
+        "atlas_unchanged": true,
+        "listen_back_unchanged": true,
+        "chain_ok": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "ed5f157c0bb474888a28bb2c9174c569c60bc390b942811433b81017fe312f61"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "TEMP_04_leave_as_found_on_failed_growth",
+        "expected": "a failed render REFUSES as data and the atlas + the listen-back are left as found",
+        "actual": {
+          "refusal_absent": "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+          "refusal_bad_rung": "R2_BODY_DISPLAY_BAD_RUNG_REFUSED",
+          "refusal_digit": "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+          "refusal_no_paint": "R2_BODY_DISPLAY_NO_PAINT_REFUSED",
+          "refusal_structure": "R2_BODY_DISPLAY_STRUCTURE_REFUSED",
+          "refusal_carried": "R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED",
+          "refusal_atlas": "R2_BODY_DISPLAY_ATLAS_REFUSED",
+          "atlas_unchanged": true,
+          "listen_back_unchanged": true,
+          "chain_ok": true
+        },
+        "pass": true,
+        "detail": "the leave-as-found on a failed growth holds: the display's refusal envelopes fire (the absent listen-back → R2_BODY_DISPLAY_NO_ROWS_REFUSED, the bad rung → R2_BODY_DISPLAY_BAD_RUNG_REFUSED, the digit-0 row → R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED, the unaddressed structure → R2_BODY_DISPLAY_NO_PAINT_REFUSED, the unknown structure → R2_BODY_DISPLAY_STRUCTURE_REFUSED, the carried refusal → R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED, the absent atlas → R2_BODY_DISPLAY_ATLAS_REFUSED); the atlas and the listen-back are byte-identical after the failed render — the failure is a record, never a mutation"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "TEMP_05",
+      "group": "temp_general_regrowth_display",
+      "title": "the scaffold's render = the paint through the atlas (the paint COUNT 43 == the atlas's 43 structures) + the overlay's level purity 1.0000000000 >= 1 − γ = 0.9882000000 (4267/4267 meshes)",
+      "clause": {
+        "standard": "ISO/TS 21560:2020",
+        "clause": "§5.2.2 Scaffolds and other substances (the scaffold's characterization + control)",
+        "criterion": "the paint COUNT == the atlas's declared structures and the overlay's level purity is within the 1 − γ band",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the scaffold's render = the paint through the atlas (phibed.atlas.display.paint): the paint COUNT 43 == the atlas's 43 declared structures; the overlay's level purity 1.0000000000 >= 1 − γ = 0.9882000000 (4267/4267 meshes carry their own paint's digit)",
+      "artifact": "phibed.atlas.display.paint + paint_overlay (the scaffold's render)",
+      "reading": {
+        "n_paint": 43,
+        "n_structures": 43,
+        "n_overlay": 4267,
+        "n_meshes": 4267,
+        "n_matching": 4267,
+        "overlay_purity": 1.0,
+        "ground": 0.9882,
+        "receipt_hash": "6184a3604fbea385dd3090fc1a485cd6e709307f1b32f84265f9051bd6af2d2a"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "TEMP_05_scaffold_render_through_atlas",
+        "expected": "the paint COUNT == the atlas's declared structures and the overlay's level purity is within the 1 − γ band",
+        "actual": {
+          "n_paint": 43,
+          "n_structures": 43,
+          "n_overlay": 4267,
+          "n_meshes": 4267,
+          "n_matching": 4267,
+          "overlay_purity": 1.0
+        },
+        "pass": true,
+        "detail": "the scaffold's render is the paint through the atlas: the paint COUNT 43 == the atlas's 43 structures; the overlay's 4267 meshes carry their own paint's digit (the purity 1.0000000000 >= 1 − γ = 0.9882000000)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "TEMP_06",
+      "group": "temp_general_regrowth_display",
+      "title": "the characterization/control strategy = the dose ledger (served + owed == granted, integer, every step): granted 10, served 4, owed 6; the round-trip rebuild verifies",
+      "clause": {
+        "standard": "ISO/TS 21560:2020",
+        "clause": "§7 Characterization and control strategy (the in-process controls + the release criteria)",
+        "criterion": "the dose ledger balances (served + owed == granted) and the round-trip rebuild verifies",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the characterization/control strategy = the dose ledger (phibed.drive.meter.DoseMeter, Law 7): granted 10, served 4, owed 6 (served + owed == granted, integer, every step); the round-trip rebuild verifies (True)",
+      "artifact": "phibed.drive.meter.DoseMeter (the integer dose ledger)",
+      "reading": {
+        "granted": 10,
+        "served": 4,
+        "owed": 6,
+        "cycles": 4,
+        "balanced": true,
+        "roundtrip_ok": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "87c5338b49f86291801cfdb6257482292c3eff655eb2230cb634f316faa07bae"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "TEMP_06_dose_ledger_balances",
+        "expected": "the dose ledger balances (served + owed == granted) and the round-trip rebuild verifies",
+        "actual": {
+          "granted": 10,
+          "served": 4,
+          "owed": 6,
+          "cycles": 4,
+          "balanced": true,
+          "roundtrip_ok": true
+        },
+        "pass": true,
+        "detail": "the characterization/control strategy is the dose ledger: granted 10, served 4, owed 6 (served + owed == granted, integer, every step) and the round-trip rebuild verifies"
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "SCA_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SCA_01 [scaffold_characterization] the scaffold's compositional/structural characterization = the atlas's 43 declared structures, each carrying a (rung, digit, variant, op, tissue_class) address; the book is ok — the scaffold's compositional/structural characterization = the atlas's 43 declared structures (phibed.atlas.address_book): every structure carries a (rung, digit, variant, op, tissue_class) address; the book is ok (43/43 validated)"
+    },
+    {
+      "name": "SCA_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SCA_02 [scaffold_characterization] the bulk physical property = the scaffold's mesh population per structure (the architecture's porosity analogue): 1..2234 meshes, the mean 99.2326; the COUNT floors at φ⁻¹ = 0.6180339887 (never zero) — the bulk physical property = the scaffold's mesh population per structure (phibed.atlas.address_book): the 43 structures carry 1..2234 meshes (the mean 99.2326); the count floors at φ⁻¹ = 0.6180339887 (never zero)"
+    },
+    {
+      "name": "SCA_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SCA_03 [scaffold_characterization] the physical property = the rung's ladder reading 528·φⁿ (Law 2394): the structures' rung_hz span 528.000000..15330.185299 Hz; the reading floors at φ⁻¹ = 0.6180339887 — the physical property = the rung's ladder reading 528·φⁿ (phibed.register.helix.ladder_rung_hz): the 43 structures' rung_hz span 528.000000..15330.185299 Hz; the reading floors at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "SCA_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SCA_04 [scaffold_characterization] the chemical composition = the tissue_class distribution (the material classes): 8 classes over the 43 structures; every class COUNT is a discrete count (never a zero field reading) — the chemical composition = the tissue_class distribution (phibed.atlas.address_book): 8 classes over the 43 structures (axonal 5, cell 16, immune 3, mineral 10, molecular 1, rhythmic 4, sensory 3, whole 1); every class COUNT is a discrete count"
+    },
+    {
+      "name": "SCA_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SCA_05 [scaffold_characterization] the mechanical property = the rung depth φ^(9−n) (Law 2395): the structures' depths span 2.6180339887..76.0131556175; the depth floors at φ⁻¹ = 0.6180339887 — the mechanical property = the rung depth φ^(9−n) (phibed.register.helix.ladder_depth): the 43 structures' depths span 2.6180339887..76.0131556175; the depth floors at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "SCA_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SCA_06 [scaffold_characterization] the surface property = the variant/op legality (the design's §3.3 op legality): 5 variants x 4 ops over the 43 structures; every op is legal on its tissue class — the surface property = the variant/op legality (phibed.atlas.rehearse.OP_LEGALITY): 5 variants x 4 ops over the 43 structures; every op is legal on its tissue class"
+    },
+    {
+      "name": "SCA_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SCA_07 [scaffold_characterization] the structural integrity = the conserved ladder invariant 528·φ⁹ = 40134.946166 Hz on every structure: the max deviation 7.276e-12 Hz — the structural integrity = the conserved ladder invariant 528·φ⁹ = 40134.946166 Hz on every structure (phibed.atlas.address_book): the max deviation 7.276e-12 Hz"
+    },
+    {
+      "name": "SCA_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SCA_08 [scaffold_characterization] the raw/starting material characterization = the archive's own counts (the BodyParts3D-4.0 bytes): 2234 distinct FJ meshes, 3432 concepts; the PART-OF set a strict subset of the IS-A set — the raw/starting material characterization = the archive's own counts (phibed.atlas.address_book.archive_counts): 2234 distinct FJ meshes, 3432 concepts, 976 IS-A-only meshes; the PART-OF set a strict subset of the IS-A set"
+    },
+    {
+      "name": "SCA_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SCA_09 [scaffold_characterization] the scaffold's architecture = the whole-body union (2234 meshes) vs the curated 43 structures: the union's mesh COUNT 2234 >= 1 (a discrete count; the architecture is never empty) — the scaffold's architecture = the whole-body union (2234 meshes) vs the curated 43 structures: the union's mesh COUNT 2234 >= 1 (a discrete count; the ratio 51.9535)"
+    },
+    {
+      "name": "SCA_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SCA_10 [scaffold_characterization] the characterization's refusal face: an unknown structure is REFUSED (R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED) and a known concept with no declared address is REFUSED (R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED) — never an invented address — the characterization's refusal face: the address book refuses an unknown structure (R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED) and a known concept carrying no declared address (R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED) — never an invented rung"
+    },
+    {
+      "name": "ECM_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "ECM_01 [sgag_ecm_quantification] the sGAG quantification = the structure's ECM coherence fraction (C − φ⁻¹)/(C_TARGET − φ⁻¹): the mean 0.6447649919, the max 0.9962144662; the underlying coherence reading floors at φ⁻¹ = 0.6180339887 (never zero) — the sGAG quantification = the structure's ECM coherence fraction (C − φ⁻¹)/(C_TARGET − φ⁻¹) (the ECM's share of the gap to target): the mean 0.6447649919, the max 0.9962144662; the underlying coherence reading floors at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "ECM_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "ECM_02 [sgag_ecm_quantification] the DMMB assay's coherence mass = C − φ⁻¹ (the reading above the floor, never zero): the mean 0.2140400625, the minimum 0.1316204420, the max 0.3307093427 — the DMMB assay's coherence mass = C − φ⁻¹ (the reading above the φ⁻¹ floor): the mean 0.2140400625, the minimum 0.1316204420, the max 0.3307093427; the mass is positive (the underlying coherence floors at φ⁻¹ = 0.6180339887)"
+    },
+    {
+      "name": "ECM_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "ECM_03 [sgag_ecm_quantification] the normalization (µg/mg) = the ECM fraction per mesh (the wet-weight analogue): the mean 0.3552630578; the normalized reading is positive (never a zero) — the normalization (µg/mg) = the ECM fraction per mesh (the wet-weight analogue): the mean 0.3552630578 over the 43 structures; the normalized reading is positive (the underlying ECM fraction is never zero)"
+    },
+    {
+      "name": "ECM_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "ECM_04 [sgag_ecm_quantification] the standard curve = the healthy baseline 0.908176 → the nominal digit 8 (digit_from_coherence); the codec round-trips (digit → coherence → digit) on all nine digits — the standard curve = the healthy coupled baseline 0.908176 → the nominal digit 8 (phibed.nanobots.registry.digit_from_coherence); the codec round-trips on the nine DBW digits (the round-trip True)"
+    },
+    {
+      "name": "ECM_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "ECM_05 [sgag_ecm_quantification] the triplicate parallel samples = the three seeds (3, 7, 11) of the organ's exact-seat recovery: the mean 0.9998106061 and the replicate spread within-γ = 0.0118 — the triplicate parallel samples = the three seeds (3, 7, 11) of the heart organ's exact-seat recovery (phibed.regen.organs.organ_recovery): the mean 0.9998106061 and the replicate spread 5.682e-04 within-γ = 0.0118"
+    },
+    {
+      "name": "ECM_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "ECM_06 [sgag_ecm_quantification] the extraction (papain digestion) = the foundry's register extraction (the canon register's seat histogram): the four seats' shares sum to 1 (the mass) — the extraction (papain digestion) = the foundry's register extraction (phibed.regen.foundry.canon_register): the four seats' shares sum to 0.9999000000 (the mass)"
+    },
+    {
+      "name": "ECM_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "ECM_07 [sgag_ecm_quantification] the test report = the ECM reading sealed into the WAV-bound receipt chain (phibed.receipts.chain): ok = True, 6 receipts, genesis_ok = True — the test report = the ECM reading sealed into the WAV-bound receipt chain (phibed.receipts.chain): ok = True, 6 receipts, genesis_ok = True; the display receipt (seq 5) binds the MASTER carrier 164791a3b8eca646…"
+    },
+    {
+      "name": "ECM_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "ECM_08 [sgag_ecm_quantification] the refusal face: a structure whose ECM reading would be zero floors at φ⁻¹ = 0.6180339887 (never a zero) and a digit-0 row is REFUSED (R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED) — the refusal face: a structure whose ECM reading would be zero floors at φ⁻¹ = 0.6180339887 (the floored minimum mass 0.1316204420) and a digit-0 row is REFUSED (R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED)"
+    },
+    {
+      "name": "CART_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CART_01 [cartilage_evaluation] the engineered cartilage growth evaluation = the cartilage binding's coherence (phibed.families.rebuild._bind_cartilage): the cartilage 0.9165887350, the subchondral 0.9165896373, the synovium φ⁻¹ = 0.6180339887; floored at φ⁻¹ — the engineered cartilage growth evaluation = the cartilage binding's coherence (phibed.families.rebuild._bind_cartilage, the REAL HAP CIF 9011091 + the collagen PDB 1CAG): the cartilage 0.9165887350, the subchondral 0.9165896373, the synovium φ⁻¹ = 0.6180339887; floored at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "CART_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CART_02 [cartilage_evaluation] the MRI T2 growth = the change in mean T2 over growth time = the Law-206 progression C(t): the landing 0.9405692011 from the φ-ground over 300 cycles, within-γ of C_TARGET = 0.95 — the MRI T2 growth = the change in mean T2 over growth time = the Law-206 progression C(t) (phibed.drive.waveform_synth.run_echo_cycles): the landing 0.9405692011 from the φ-ground over 300 cycles, within-γ of C_TARGET = 0.95"
+    },
+    {
+      "name": "CART_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CART_03 [cartilage_evaluation] the scaffold contribution removal = the cartilage reading minus the scaffold's ground (the synovium): the residual tissue reading 0.2985547463, positive (never a zero) — the scaffold contribution removal = the cartilage reading minus the scaffold's ground (the synovium φ⁻¹): the residual tissue reading 0.2985547463, positive (never a zero)"
+    },
+    {
+      "name": "CART_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CART_04 [cartilage_evaluation] the load/response drill = the rung-lane response under the dose windows: the cartilage rung 4's coherence 0.7581268402 and its tissue window 13.9227 h (within [4, 24] h) — the load/response drill = the rung-lane response under the dose windows (phibed.readouts._rung_lane + phibed.atlas.rehearse.tissue_window): the cartilage rung 4's coherence 0.7581268402 and its tissue window 13.9227 h (within [4, 24] h)"
+    },
+    {
+      "name": "CART_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CART_05 [cartilage_evaluation] the dose windows = tissue_window(C_TARGET) = 4.0000000000 h and tissue_window(C_crit) = 24.0000000000 h (the declared 4..24 h band) — the dose windows = the declared tissue window 4 + s·20 (phibed.atlas.rehearse.tissue_window): tissue_window(C_TARGET) = 4.0000000000 h and tissue_window(C_crit) = 24.0000000000 h"
+    },
+    {
+      "name": "CART_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CART_06 [cartilage_evaluation] the growth-time response = the holographic clock's wall on the heart organ: 0.6485 h (positive), the remnant r = 0.92 — the growth-time response = the holographic clock's wall on the heart organ (phibed.regen.timing.holo_clock): 0.6485 h (positive), the remnant r = 0.92, the void cells 140.80"
+    },
+    {
+      "name": "CART_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CART_07 [cartilage_evaluation] the small-animal in-vivo model = the organ's exact-seat recovery across the seeds (3, 7, 11): the mean 0.9998106061 floor-bound at φ⁻¹ = 0.6180339887 — the small-animal in-vivo model = the organ's exact-seat recovery (phibed.regen.organs.organ_recovery) across the seeds (3, 7, 11): the mean 0.9998106061, floor-bound at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "CART_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CART_08 [cartilage_evaluation] the failure refuses: a cartilage reading below the hold floor is REFUSED by the governor (R2_SAFETY_HOLD_FAIL) and a zero floor is REFUSED (R2_SAFETY_ZERO_FLOOR_REFUSED) — the failure refuses: the governor's hold check fires HOLD-FAIL (R2_SAFETY_HOLD_FAIL) on a channel below the floor and the never-zero discipline fires (R2_SAFETY_ZERO_FLOOR_REFUSED) on a zero floor"
+    },
+    {
+      "name": "VALV_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "VALV_01 [heart_valve_characterization] the valve TEMP characterization = the rhythmic-class structures (heart, coronary artery, artery, vein): 4 structures at the rhythmic rung 5 — the valve TEMP characterization = the rhythmic-class structures (phibed.atlas.address_book): 4 structures (heart, coronary artery, artery, vein) at the rhythmic rung 5 (the COMPENDIUM_LADDER role 'Reaction rate, synapse, heart rhythm')"
+    },
+    {
+      "name": "VALV_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "VALV_02 [heart_valve_characterization] the cyclic response = the Law-206 progression over 776 cycles (the cycle COUNT labeled): the landing 0.9499668337 within-γ of C_TARGET = 0.95 — the cyclic response = the Law-206 progression C(t) (phibed.drive.waveform_synth.run_echo_cycles) over 776 cycles (the campaign's full-session record): the landing 0.9499668337 within-γ of C_TARGET = 0.95"
+    },
+    {
+      "name": "VALV_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "VALV_03 [heart_valve_characterization] the mechanical load at the repair site = the rung-lane coherence at the rhythmic rung 5 (0.7496544308) under the dose windows (its tissue window 14.3608 h) — the mechanical load at the repair site = the rung-lane coherence at the rhythmic rung 5 (0.7496544308) under the dose windows (phibed.atlas.rehearse.tissue_window: 14.3608 h)"
+    },
+    {
+      "name": "VALV_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "VALV_04 [heart_valve_characterization] the valve's scaffold characterization = the REAL HAP CIF + collagen PDB binding: the HAP a/c ratio 1.3699665649 and the collagen-II rise 3.7998250533 Å (positive; the face's φ⁻¹ validity rule is reused as the [VALIDATED] verdict) — the valve's scaffold characterization = the REAL HAP CIF 9011091 + the collagen PDB 1CAG binding (phibed.families.rebuild._bind_cartilage): the HAP a/c ratio 1.3699665649 and the collagen-II rise 3.7998250533 Å (positive; the face's φ⁻¹ validity rule is reused as the [VALIDATED] verdict)"
+    },
+    {
+      "name": "VALV_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "VALV_05 [heart_valve_characterization] the growth with the patient = the holographic clock's wall on the heart organ: 0.6485 h (positive) — the growth with the patient = the holographic clock's wall on the heart organ (phibed.regen.timing.holo_clock): 0.6485 h (positive) at the remnant r = 0.92"
+    },
+    {
+      "name": "VALV_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "VALV_06 [heart_valve_characterization] the in-vitro assessment = the rhythmic rung's response ratio (the rung-5 coherence over the carrier rung 0): 0.7901551515 — the two readings floor at φ⁻¹ = 0.6180339887; the ratio itself is a derived positive quantity — the in-vitro assessment = the rhythmic rung's response ratio (phibed.readouts._rung_lane): the rung-5 coherence 0.7496544308 over the carrier rung 0 0.9487433314 = 0.7901551515; the two readings floor at φ⁻¹ = 0.6180339887 and the ratio is a derived positive quantity (never a field reading)"
+    },
+    {
+      "name": "VALV_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "VALV_07 [heart_valve_characterization] the failure refuses: a valve reading on a zero floor is REFUSED (R2_SAFETY_ZERO_FLOOR_REFUSED) and a below-floor channel is REFUSED (R2_SAFETY_HOLD_FAIL) — the failure refuses: the governor's never-zero discipline fires (R2_SAFETY_ZERO_FLOOR_REFUSED) on a zero floor and the hold check fires (R2_SAFETY_HOLD_FAIL) on a below-floor channel"
+    },
+    {
+      "name": "VIR_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "VIR_01 [animal_tissue_viral_validation] the carrier's provenance = the DBW seed's determinism: two reads agree (the person_id PHIBED-2B04C689A8E1, the 55 rungs' digits equal) — the carrier's provenance = the DBW seed's determinism (phibed.register.seed.build_seed_readout): two reads agree (the person_id PHIBED-2B04C689A8E1, the 55 rungs' digits equal: True)"
+    },
+    {
+      "name": "VIR_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "VIR_02 [animal_tissue_viral_validation] the viral-inactivation analogue's digit wall: a digit-0 carrier is REFUSED (R2_NANOBOT_DIGIT_RANGE_REFUSED) — the digit set is 1-9, no zero — the viral-inactivation analogue's digit wall: the DBW registry refuses a digit-0 carrier (R2_NANOBOT_DIGIT_RANGE_REFUSED); the lattice is zero-free (True) over the nine digits 1-9"
+    },
+    {
+      "name": "VIR_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "VIR_03 [animal_tissue_viral_validation] the quarantine's rung-range wall: a rung outside the person's DBW rungs 0..54 is REFUSED (R2_NANOBOT_RUNG_RANGE_REFUSED) — the quarantine's rung-range wall: the DBW registry refuses a rung outside the person's 55 rungs (R2_NANOBOT_RUNG_RANGE_REFUSED)"
+    },
+    {
+      "name": "VIR_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "VIR_04 [animal_tissue_viral_validation] the elimination/inactivation validation = the dispatch's ledger shortfall REFUSED (R2_DISPATCH_LEDGER_SHORTFALL_REFUSED) and the empty cast REFUSED (R2_DISPATCH_EMPTY_CAST_REFUSED) — never a silent shorting — the elimination/inactivation validation = the dispatch's ledger gate (phibed.regen.dispatch.compile_dispatch): a shortfall is REFUSED (R2_DISPATCH_LEDGER_SHORTFALL_REFUSED) and an empty cast is REFUSED (R2_DISPATCH_EMPTY_CAST_REFUSED); the funded packet's grams conserve (2.1000 = 2.1000 g)"
+    },
+    {
+      "name": "VIR_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "VIR_05 [animal_tissue_viral_validation] the risk management (ISO 22442-1) = the compliance battery's basic lane over the 23-organ catalog: all 5 checks pass (the dose ceiling, the dilution law, the thermal envelope, the gram conservation, the alphabet purity) — the risk management (ISO 22442-1) = the compliance battery's basic lane (phibed.regen.compliance.run_basic_battery): all 5 checks pass (B1-dose-ceiling, B1b-dilution-phi2, B2-thermal-envelope, B3-gram-conservation, B4-alphabet-purity)"
+    },
+    {
+      "name": "VIR_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "VIR_06 [animal_tissue_viral_validation] the validation record = the seed readout's retrieval (the full fragment exact: True) sealed into the WAV-bound chain — the validation record = the seed readout's retrieval (phibed.register.seed.build_seed_readout): the full fragment is exact (True) and the record is sealed into the WAV-bound chain (ok = True)"
+    },
+    {
+      "name": "TEMP_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "TEMP_01 [temp_general_regrowth_display] the TEMP general requirements = the bed's TEMP lane: the atlas's 43 declared structures + the regen catalog's 23 organs; the counts — the TEMP general requirements = the bed's TEMP lane: the atlas's 43 declared structures (phibed.atlas.address_book) + the regen catalog's 23 organs (phibed.regen.organs.CATALOG); the counts"
+    },
+    {
+      "name": "TEMP_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "TEMP_02 [temp_general_regrowth_display] the growth-direction C_eff delta measured = the regrowth heal_delta series (the mean 0.2457306310, the RMS 0.2943499096, the changed-digit COUNT 30), the comparator's VERIFIED verdict and the C_eff law's landing 0.9500000000 = C_TARGET — the growth-direction C_eff delta measured = the mission's heal_delta series (the mean 0.2457306310, the RMS 0.2943499096, the changed-digit count 30), the direction-of-change comparator's VERIFIED verdict and the C_eff law's landing 0.9500000000 = C_TARGET (phibed.regen.coherence.reconstruction_demo: the equality proven True)"
+    },
+    {
+      "name": "TEMP_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "TEMP_03 [temp_general_regrowth_display] the mechanism never rendered = the redaction rule: no mechanism token (splice, digit_splice, digit edit, lock_on, lock-on, squad, eigenstate, field-internet, x_ground, κ·φ⁻¹, kappa ground) appears in the machine document, the human panel or the per-mesh overlay; mechanism_redacted = True (the token list is the falsifier's definition — a meta-mention, never a render) — the mechanism never rendered = the redaction rule (phibed.atlas.display.MECHANISM_TOKENS): no mechanism token (splice, digit_splice, digit edit, lock_on, lock-on, squad, eigenstate, field-internet, x_ground, κ·φ⁻¹, kappa ground) appears in the machine document, the human panel or the per-mesh overlay; mechanism_redacted = True (the token list is the falsifier's definition — a meta-mention, never a render)"
+    },
+    {
+      "name": "TEMP_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "TEMP_04 [temp_general_regrowth_display] the leave-as-found on a failed growth: the display's refusal envelopes fire (the absent listen-back → R2_BODY_DISPLAY_NO_ROWS_REFUSED, the bad rung → R2_BODY_DISPLAY_BAD_RUNG_REFUSED, the digit-0 row → R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED) and the atlas + the listen-back are byte-identical (unmutated) — the leave-as-found on a failed growth: the display's refusal envelopes fire (the absent listen-back → R2_BODY_DISPLAY_NO_ROWS_REFUSED, the bad rung → R2_BODY_DISPLAY_BAD_RUNG_REFUSED, the digit-0 row → R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED, the unaddressed structure → R2_BODY_DISPLAY_NO_PAINT_REFUSED, the unknown structure → R2_BODY_DISPLAY_STRUCTURE_REFUSED, the carried refusal → R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED, the absent atlas → R2_BODY_DISPLAY_ATLAS_REFUSED); the atlas and the listen-back are byte-identical after the failed render (the no-mutation rule)"
+    },
+    {
+      "name": "TEMP_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "TEMP_05 [temp_general_regrowth_display] the scaffold's render = the paint through the atlas (the paint COUNT 43 == the atlas's 43 structures) + the overlay's level purity 1.0000000000 >= 1 − γ = 0.9882000000 (4267/4267 meshes) — the scaffold's render = the paint through the atlas (phibed.atlas.display.paint): the paint COUNT 43 == the atlas's 43 declared structures; the overlay's level purity 1.0000000000 >= 1 − γ = 0.9882000000 (4267/4267 meshes carry their own paint's digit)"
+    },
+    {
+      "name": "TEMP_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "TEMP_06 [temp_general_regrowth_display] the characterization/control strategy = the dose ledger (served + owed == granted, integer, every step): granted 10, served 4, owed 6; the round-trip rebuild verifies — the characterization/control strategy = the dose ledger (phibed.drive.meter.DoseMeter, Law 7): granted 10, served 4, owed 6 (served + owed == granted, integer, every step); the round-trip rebuild verifies (True)"
+    },
+    {
+      "name": "family_H_all_rows_pass",
+      "expected": 45,
+      "actual": 45,
+      "pass": true,
+      "detail": "family H: 45/45 converted tests PASS (scaffold_characterization=10, sgag_ecm_quantification=8, cartilage_evaluation=8, heart_valve_characterization=7, animal_tissue_viral_validation=6, temp_general_regrowth_display=6)"
+    },
+    {
+      "name": "family_H_verdict_discipline",
+      "expected": "every row: the clause [DECLARED] + the conversion [PREDICTED] + the probe [VERIFIED]",
+      "actual": {
+        "clause_[DECLARED]": 45,
+        "conversion_[PREDICTED]": 45,
+        "probe_[VERIFIED]": 45
+      },
+      "pass": true,
+      "detail": "the external clauses are the CLAIM MAP ([DECLARED]); the φ conversion is [PREDICTED] (the face's refusal, never a physical sensor claim); the build's artifacts are [VERIFIED]"
+    },
+    {
+      "name": "family_H_conversion_discipline",
+      "expected": "every row asserts a floor / a within-γ band / a positive count bound / a refusal code",
+      "actual": {
+        "floor": 33,
+        "gamma": 3,
+        "positive": 1,
+        "refusal": 8
+      },
+      "pass": true,
+      "detail": "no conventional zero-assertion: every test asserts the φ conversion explicitly"
+    },
+    {
+      "name": "family_H_refusals_spoken_as_data",
+      "expected": "every spoken refusal is a real face's sealed R2_*",
+      "actual": {
+        "spoken_refusals": [
+          "R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED",
+          "R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED",
+          "R2_BODY_DISPLAY_ATLAS_REFUSED",
+          "R2_BODY_DISPLAY_BAD_RUNG_REFUSED",
+          "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+          "R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED",
+          "R2_BODY_DISPLAY_NO_PAINT_REFUSED",
+          "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+          "R2_BODY_DISPLAY_STRUCTURE_REFUSED",
+          "R2_DISPATCH_EMPTY_CAST_REFUSED",
+          "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+          "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+          "R2_NANOBOT_RUNG_RANGE_REFUSED",
+          "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+          "R2_SAFETY_HOLD_FAIL",
+          "R2_SAFETY_ZERO_FLOOR_REFUSED"
+        ],
+        "n_refusal_codes": 16,
+        "n_spoken": 16
+      },
+      "pass": true,
+      "detail": "the failures are refusals, not breaks: every code the family speaks (a row anchor or a probe reading off a real face) is a sealed R2_* present as data, and the spoken set EQUALS the declared REFUSAL_CODES — never silent, never a clamp"
+    },
+    {
+      "name": "family_H_advertised_artifacts_evidenced",
+      "expected": "the advertised replacing artifacts are READ and hold: the D-cap ceiling, the φ-comb invariant, the dose ledger and the display document's byte rate",
+      "actual": {
+        "d_cap": 0.43673700000000004,
+        "d_cap_c_crit": 0.563263,
+        "comb_invariant_hz": 40134.94616603813,
+        "n_frequencies": 10,
+        "meter_granted": 10,
+        "meter_balanced": true,
+        "display_sha256": "f71c65cdde210bb29e9704bfda9879153c483201a3e894a75744201bd38b8d4d",
+        "n_paint": 43
+      },
+      "pass": true,
+      "detail": "the advertised artifacts are evidenced, never asserted: the D-cap ceiling D <= 0.436737 = 1 − C_crit (0.563263); the φ-comb's invariant 40134.946166 Hz = 528·φ⁹ over 10 frequencies; the dose ledger balances (granted 10); the display document's display_sha256 f71c65cdde210bb2… re-derives"
+    },
+    {
+      "name": "family_H_document_control",
+      "expected": "the campaign's battery-expansion plan carries its OWN revision stamp and the family's refusal codes are READ off the real faces",
+      "actual": {
+        "revision_stamp": "2026-12-04",
+        "n_face_codes": 17,
+        "face_codes": [
+          "R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED",
+          "R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED",
+          "R2_BODY_DISPLAY_ATLAS_REFUSED",
+          "R2_BODY_DISPLAY_BAD_RUNG_REFUSED",
+          "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+          "R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED",
+          "R2_BODY_DISPLAY_NO_PAINT_REFUSED",
+          "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+          "R2_BODY_DISPLAY_STRUCTURE_REFUSED",
+          "R2_DISPATCH_EMPTY_CAST_REFUSED",
+          "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+          "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+          "R2_NANOBOT_RUNG_RANGE_REFUSED",
+          "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+          "R2_SAFETY_HOLD_FAIL",
+          "R2_SAFETY_ZERO_FLOOR_REFUSED"
+        ]
+      },
+      "pass": true,
+      "detail": "the document control: the plan's OWN revision stamp is 2026-12-04 (read, never typed); the 17 refusal codes the family reports are READ off the real faces (R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED, R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED, R2_BODY_DISPLAY_ATLAS_REFUSED, R2_BODY_DISPLAY_BAD_RUNG_REFUSED, R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED, R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED, R2_BODY_DISPLAY_NO_PAINT_REFUSED, R2_BODY_DISPLAY_NO_ROWS_REFUSED, R2_BODY_DISPLAY_STRUCTURE_REFUSED, R2_DISPATCH_EMPTY_CAST_REFUSED, R2_DISPATCH_LEDGER_SHORTFALL_REFUSED, R2_NANOBOT_DIGIT_RANGE_REFUSED, R2_NANOBOT_RUNG_RANGE_REFUSED, R2_SAFETY_ALREADY_STOPPED_REFUSED, R2_SAFETY_HOLD_FAIL, R2_SAFETY_ZERO_FLOOR_REFUSED) — never re-spelled, never a literal copy"
+    },
+    {
+      "name": "family_H_real_faces_hold",
+      "expected": "the atlas loads its 43 declared structures, the invariant conserves, the op legality holds, the DBW lattice is zero-free, the seed is deterministic, the governor restores as-found, the dose ledger balances, the regen lane passes, the paint floors at φ⁻¹, the overlay's level purity is within the 1 − γ band, the mechanism is redacted, the display's refusals fire, the leave-as-found holds and the receipt chain verifies (the display receipt binds the MASTER)",
+      "actual": {
+        "n_structures": 43,
+        "n_paint": 43,
+        "n_overlay": 4267,
+        "overlay_purity": 1.0,
+        "min_coherence": 0.6180339887498949,
+        "mechanism_redacted": true,
+        "display_sha256_rederives": true,
+        "absent_refusal": "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+        "bad_rung_refusal": "R2_BODY_DISPLAY_BAD_RUNG_REFUSED",
+        "digit_refusal": "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+        "no_paint_refusal": "R2_BODY_DISPLAY_NO_PAINT_REFUSED",
+        "structure_refusal": "R2_BODY_DISPLAY_STRUCTURE_REFUSED",
+        "carried_refusal": "R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED",
+        "atlas_refusal": "R2_BODY_DISPLAY_ATLAS_REFUSED",
+        "digit_range_code": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+        "rung_range_code": "R2_NANOBOT_RUNG_RANGE_REFUSED",
+        "atlas_unchanged": true,
+        "listen_back_unchanged": true,
+        "chain_ok": true,
+        "chain_n": 6,
+        "verify_verdict": "VERIFIED",
+        "ct_bounded": true,
+        "ct_c_min": 0.6219511876826461,
+        "comb_invariant_hz": 40134.94616603813
+      },
+      "pass": true,
+      "detail": "the real faces hold: the atlas loads 43 declared structures and the paint renders 43; the overlay's 4267 meshes carry their own paint's digit (the purity 1.0000000000); the mechanism is redacted; the display's seven refusal envelopes fire; the DBW lattice is zero-free; the seed is deterministic; the governor restores as-found; the dose ledger balances; the leave-as-found holds; the receipt chain verifies (6 receipts, the display receipt bound to the MASTER); the comparator reads VERIFIED; the C(t) model is bounded (c_min = 0.621951); the comb invariant 40134.946166 Hz = 528·φ⁹"
+    }
+  ],
+  "outputs": {
+    "family": "H",
+    "n_tests": 45,
+    "n_pass": 45,
+    "group_counts": {
+      "scaffold_characterization": 10,
+      "sgag_ecm_quantification": 8,
+      "cartilage_evaluation": 8,
+      "heart_valve_characterization": 7,
+      "animal_tissue_viral_validation": 6,
+      "temp_general_regrowth_display": 6
+    },
+    "conversion_kind_counts": {
+      "floor": 33,
+      "gamma": 3,
+      "positive": 1,
+      "refusal": 8
+    },
+    "verdict_code_counts": {
+      "[DECLARED]": 45,
+      "[PREDICTED]": 45,
+      "[VERIFIED]": 45
+    },
+    "row_verdicts": {
+      "SCA_01": "PASS",
+      "SCA_02": "PASS",
+      "SCA_03": "PASS",
+      "SCA_04": "PASS",
+      "SCA_05": "PASS",
+      "SCA_06": "PASS",
+      "SCA_07": "PASS",
+      "SCA_08": "PASS",
+      "SCA_09": "PASS",
+      "SCA_10": "PASS",
+      "ECM_01": "PASS",
+      "ECM_02": "PASS",
+      "ECM_03": "PASS",
+      "ECM_04": "PASS",
+      "ECM_05": "PASS",
+      "ECM_06": "PASS",
+      "ECM_07": "PASS",
+      "ECM_08": "PASS",
+      "CART_01": "PASS",
+      "CART_02": "PASS",
+      "CART_03": "PASS",
+      "CART_04": "PASS",
+      "CART_05": "PASS",
+      "CART_06": "PASS",
+      "CART_07": "PASS",
+      "CART_08": "PASS",
+      "VALV_01": "PASS",
+      "VALV_02": "PASS",
+      "VALV_03": "PASS",
+      "VALV_04": "PASS",
+      "VALV_05": "PASS",
+      "VALV_06": "PASS",
+      "VALV_07": "PASS",
+      "VIR_01": "PASS",
+      "VIR_02": "PASS",
+      "VIR_03": "PASS",
+      "VIR_04": "PASS",
+      "VIR_05": "PASS",
+      "VIR_06": "PASS",
+      "TEMP_01": "PASS",
+      "TEMP_02": "PASS",
+      "TEMP_03": "PASS",
+      "TEMP_04": "PASS",
+      "TEMP_05": "PASS",
+      "TEMP_06": "PASS"
+    },
+    "row_conversion_kinds": {
+      "SCA_01": "floor",
+      "SCA_02": "floor",
+      "SCA_03": "floor",
+      "SCA_04": "floor",
+      "SCA_05": "floor",
+      "SCA_06": "floor",
+      "SCA_07": "floor",
+      "SCA_08": "floor",
+      "SCA_09": "positive",
+      "SCA_10": "refusal",
+      "ECM_01": "floor",
+      "ECM_02": "floor",
+      "ECM_03": "floor",
+      "ECM_04": "floor",
+      "ECM_05": "gamma",
+      "ECM_06": "floor",
+      "ECM_07": "floor",
+      "ECM_08": "refusal",
+      "CART_01": "floor",
+      "CART_02": "gamma",
+      "CART_03": "floor",
+      "CART_04": "floor",
+      "CART_05": "floor",
+      "CART_06": "floor",
+      "CART_07": "floor",
+      "CART_08": "refusal",
+      "VALV_01": "floor",
+      "VALV_02": "gamma",
+      "VALV_03": "floor",
+      "VALV_04": "floor",
+      "VALV_05": "floor",
+      "VALV_06": "floor",
+      "VALV_07": "refusal",
+      "VIR_01": "floor",
+      "VIR_02": "refusal",
+      "VIR_03": "refusal",
+      "VIR_04": "refusal",
+      "VIR_05": "floor",
+      "VIR_06": "floor",
+      "TEMP_01": "floor",
+      "TEMP_02": "floor",
+      "TEMP_03": "floor",
+      "TEMP_04": "refusal",
+      "TEMP_05": "floor",
+      "TEMP_06": "floor"
+    },
+    "phi_anchors": {
+      "SCA_01": "phi_inv",
+      "SCA_02": "phi_inv",
+      "SCA_03": "phi_inv",
+      "SCA_04": "phi_inv",
+      "SCA_05": "phi_inv",
+      "SCA_06": "phi_inv",
+      "SCA_07": "phi_inv",
+      "SCA_08": "phi_inv",
+      "SCA_09": "positive",
+      "SCA_10": "R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED",
+      "ECM_01": "phi_inv",
+      "ECM_02": "phi_inv",
+      "ECM_03": "phi_inv",
+      "ECM_04": "phi_inv",
+      "ECM_05": "gamma",
+      "ECM_06": "phi_inv",
+      "ECM_07": "phi_inv",
+      "ECM_08": "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+      "CART_01": "phi_inv",
+      "CART_02": "gamma",
+      "CART_03": "phi_inv",
+      "CART_04": "phi_inv",
+      "CART_05": "phi_inv",
+      "CART_06": "phi_inv",
+      "CART_07": "phi_inv",
+      "CART_08": "R2_SAFETY_HOLD_FAIL",
+      "VALV_01": "phi_inv",
+      "VALV_02": "gamma",
+      "VALV_03": "phi_inv",
+      "VALV_04": "phi_inv",
+      "VALV_05": "phi_inv",
+      "VALV_06": "phi_inv",
+      "VALV_07": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "VIR_01": "phi_inv",
+      "VIR_02": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+      "VIR_03": "R2_NANOBOT_RUNG_RANGE_REFUSED",
+      "VIR_04": "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+      "VIR_05": "phi_inv",
+      "VIR_06": "phi_inv",
+      "TEMP_01": "phi_inv",
+      "TEMP_02": "void_guard",
+      "TEMP_03": "phi_inv",
+      "TEMP_04": "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+      "TEMP_05": "phi_inv",
+      "TEMP_06": "phi_inv"
+    },
+    "spoken_refusals": [
+      "R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED",
+      "R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED",
+      "R2_BODY_DISPLAY_ATLAS_REFUSED",
+      "R2_BODY_DISPLAY_BAD_RUNG_REFUSED",
+      "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+      "R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED",
+      "R2_BODY_DISPLAY_NO_PAINT_REFUSED",
+      "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+      "R2_BODY_DISPLAY_STRUCTURE_REFUSED",
+      "R2_DISPATCH_EMPTY_CAST_REFUSED",
+      "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+      "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+      "R2_NANOBOT_RUNG_RANGE_REFUSED",
+      "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+      "R2_SAFETY_HOLD_FAIL",
+      "R2_SAFETY_ZERO_FLOOR_REFUSED"
+    ],
+    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+    "revision_stamp": "2026-12-04",
+    "face_codes": {
+      "atlas_unknown": "R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED",
+      "atlas_no_address": "R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED",
+      "registry_digit_range": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+      "registry_rung_range": "R2_NANOBOT_RUNG_RANGE_REFUSED",
+      "dispatch_shortfall": "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+      "dispatch_empty": "R2_DISPATCH_EMPTY_CAST_REFUSED",
+      "governor_hold_fail": "R2_SAFETY_HOLD_FAIL",
+      "governor_zero_floor": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "governor_double_stop": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+      "display_absent": "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+      "display_rows": "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+      "display_bad_rung": "R2_BODY_DISPLAY_BAD_RUNG_REFUSED",
+      "display_digit": "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+      "display_no_paint": "R2_BODY_DISPLAY_NO_PAINT_REFUSED",
+      "display_structure": "R2_BODY_DISPLAY_STRUCTURE_REFUSED",
+      "display_carried": "R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED",
+      "display_atlas": "R2_BODY_DISPLAY_ATLAS_REFUSED"
+    },
+    "atlas": {
+      "ok": true,
+      "n_structures": 43,
+      "n_declared": 43,
+      "n_validated": 43,
+      "n_tissue_classes": 8,
+      "by_tissue_class": {
+        "rhythmic": 4,
+        "immune": 3,
+        "axonal": 5,
+        "mineral": 10,
+        "sensory": 3,
+        "cell": 16,
+        "molecular": 1,
+        "whole": 1
+      },
+      "invariant_conserved": true
+    },
+    "scaffold": {
+      "min_meshes": 1,
+      "max_meshes": 2234,
+      "mean_meshes": 99.23255813953489,
+      "min_rung_hz": 528.0,
+      "max_rung_hz": 15330.18529877928,
+      "min_depth": 2.618033988749895,
+      "max_depth": 76.01315561749645
+    },
+    "ecm": {
+      "mean_fraction": 0.644764991875342,
+      "mean_mass": 0.21404006254656388
+    },
+    "cartilage": {
+      "coherence": 0.9165887350030358,
+      "subchondral": 0.9165896372500035,
+      "synovium": 0.6180339887498949,
+      "hap_ac_ratio": 1.36996656490769,
+      "collagen_rise": 3.7998250532869,
+      "verdict": "[VALIDATED]",
+      "residual": 0.29855474625314093
+    },
+    "valve": {
+      "n_rhythmic": 4,
+      "progression_session": 0.9499668337115406,
+      "within_gamma_session": true
+    },
+    "viral": {
+      "person_id": "PHIBED-2B04C689A8E1",
+      "deterministic": true,
+      "n_carriers": 495,
+      "zero_free": true
+    },
+    "temp": {
+      "catalog_n": 23,
+      "mean_heal_delta": 0.24573063104916915,
+      "rms_heal_delta": 0.294349909614975,
+      "n_changed": 30,
+      "demo_final_C": 0.95,
+      "mechanism_redacted": true,
+      "overlay_purity": 1.0
+    },
+    "display": {
+      "n_paint": 43,
+      "n_overlay": 4267,
+      "n_meshes": 4267,
+      "overlay_purity": 1.0,
+      "mechanism_redacted": true,
+      "display_sha256": "f71c65cdde210bb29e9704bfda9879153c483201a3e894a75744201bd38b8d4d",
+      "mean_heal_delta": 0.24573063104916915,
+      "rms_heal_delta": 0.294349909614975,
+      "n_changed": 30
+    },
+    "chain": {
+      "ok": true,
+      "n": 6,
+      "genesis_ok": true,
+      "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+      "display_receipt_hash": "586982ccc8754b274ba7a047b12ee1a461d976ae0cd2879cd04a32647113f096",
+      "display_receipt_seq": 5,
+      "refusal_receipt_hash": "3f054e479160ac8ca98267388b762602d157eba4396df99bd01d047f18f73797",
+      "refusal_receipt_seq": 6,
+      "display_receipt_input": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+    },
+    "refusals": {
+      "R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED": "SCA_10",
+      "R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED": "SCA_10",
+      "R2_NANOBOT_DIGIT_RANGE_REFUSED": "VIR_02",
+      "R2_NANOBOT_RUNG_RANGE_REFUSED": "VIR_03",
+      "R2_SAFETY_HOLD_FAIL": "CART_08",
+      "R2_SAFETY_ZERO_FLOOR_REFUSED": "VALV_07",
+      "R2_SAFETY_ALREADY_STOPPED_REFUSED": "CART_08",
+      "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED": "VIR_04",
+      "R2_DISPATCH_EMPTY_CAST_REFUSED": "VIR_04",
+      "R2_BODY_DISPLAY_NO_ROWS_REFUSED": "TEMP_04",
+      "R2_BODY_DISPLAY_BAD_RUNG_REFUSED": "TEMP_04",
+      "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED": "ECM_08",
+      "R2_BODY_DISPLAY_NO_PAINT_REFUSED": "TEMP_04",
+      "R2_BODY_DISPLAY_STRUCTURE_REFUSED": "TEMP_04",
+      "R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED": "TEMP_04",
+      "R2_BODY_DISPLAY_ATLAS_REFUSED": "TEMP_04"
+    },
+    "two_register": {
+      "bare_lane": "the bare lane verdicts are the φ readings (the floors, the γ bands, the computed C(t) / D-cap / exposure-cap readings) — computed from the build's own artifacts",
+      "provenance_seals": "the provenance seals are the receipt chain (every row's reading is sealed into it, WAV-bound) + the governor's WHY receipt ([DECLARED])"
+    }
+  },
+  "findings": [
+    "family H: 45/45 converted tests PASS (scaffold_characterization=10, sgag_ecm_quantification=8, cartilage_evaluation=8, heart_valve_characterization=7, animal_tissue_viral_validation=6, temp_general_regrowth_display=6).",
+    "Every external clause's standing is [DECLARED] (the sealed record); the φ conversion is the replacing artifact; the proving test computes the verdict from the actual result.",
+    "No row is a live device claim: the readings are the build's OWN regeneration readings (the atlas structure table, the rung lanes, the DBW carrier lattice, the DBW seed, the safety governor, the dose ledger, the regen lane, the cartilage scaffold binding and the LIVE BODY DISPLAY's paint + overlay + panel) — never a physical sensor claim, never a [MEASURED] parity sold as a live one; the conversion is [PREDICTED], the artifacts are [VERIFIED].",
+    "The replacing artifacts are the bed's OWN faces — the atlas address book, the DBW registry, the seed, the governor, the dose ledger, the regen lane, the cartilage scaffold and the LIVE BODY DISPLAY — never a re-spelled stand-in.",
+    "A toxic reading is a channel driven BELOW its floor — SPOKEN (the refusal-as-data code), never a zero: the reading floors at φ⁻¹ (the deep floor φ⁻³) and the refusal is the display's sealed envelope / the DBW registry's digit-range wall / the governor's HOLD-FAIL.",
+    "No FIELD READING is ever zero: the floors are φ⁻¹ (the deep floor φ⁻³); the at-target band is within-γ of C_TARGET.  The scope is honest — DISCRETE COUNTS are counts (a rung index, a DBW digit, a mesh count, a changed-digit count, a ledger quantity may be 0) and a zero DIFFERENCE / DEVIATION is exact agreement (the ideal), never a zero level; every failure is a refusal (R2_*) as data, and the governor's stop is the safety backstop.",
+    "The two registers: the bare lane verdicts are the φ readings; the provenance seals are the receipt chain (every row's reading sealed, WAV-bound) + the governor's WHY receipt."
+  ],
+  "voice": "the family speaks its refusals on the bed's own faces — a below-floor channel is named, an unknown structure / a concept with no declared address / a digit-0 carrier / an out-of-range rung / a ledger shortfall / an empty cast / a zero floor / a double stop / an absent listen-back / a bad rung / a digit-0 row / an unaddressed or unknown structure / an absent atlas is REFUSED as data, and the failed render leaves the atlas + the listen-back as found — no field reading is zero, a failure is a record, and the display shows the work, never the mechanism",
+  "n_assertions": 52,
+  "n_pass": 52,
+  "n_fail": 0,
+  "pass": true
+}

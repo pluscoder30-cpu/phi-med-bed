@@ -1,0 +1,166 @@
+{
+  "id": "parity_ihe_swf",
+  "title": "row 64 — IHE SWF workflow message grammar (monotonic state machine)",
+  "assertions": [
+    {
+      "name": "PARITY_ihe_swf_workflow_monotonic",
+      "expected": "n_transitions == 4 and final_state == 'STORAGE_COMMITMENT' and schema_ok == True",
+      "actual": {
+        "n_transitions": 4,
+        "final_state": "STORAGE_COMMITMENT",
+        "schema_ok": true
+      },
+      "pass": true,
+      "detail": "4 transitions IDLE -> WORKLIST_RECEIVED -> STORAGE_COMPLETE -> MPPS_COMPLETE -> STORAGE_COMMITMENT; every message validates against its schema"
+    },
+    {
+      "name": "PARITY_swf_n_transitions",
+      "expected": 4,
+      "actual": 4,
+      "pass": true,
+      "detail": "the four SWF messages advance the state machine exactly four times"
+    },
+    {
+      "name": "PARITY_swf_final_state",
+      "expected": "STORAGE_COMMITMENT",
+      "actual": "STORAGE_COMMITMENT",
+      "pass": true,
+      "detail": "the workflow terminates at STORAGE_COMMITMENT"
+    },
+    {
+      "name": "PARITY_swf_monotonic",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the state index never decreases: ['IDLE->WORKLIST_RECEIVED', 'WORKLIST_RECEIVED->STORAGE_COMPLETE', 'STORAGE_COMPLETE->MPPS_COMPLETE', 'MPPS_COMPLETE->STORAGE_COMMITMENT']"
+    },
+    {
+      "name": "PARITY_swf_schema_ok",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "every message carries its required fields and a SOP class UID"
+    },
+    {
+      "name": "PARITY_swf_messages_bind_to_the_chain",
+      "expected": "accession/study/SOP instance from the chain",
+      "actual": {
+        "accession": "PHIBED-594a209895e7",
+        "study_instance_uid": "1.2.826.0.1.3680043.8.498.261388403",
+        "sop_instance_uid": "1.2.826.0.1.3680043.8.498.909322727",
+        "transaction_uid": "PHIBED-SC-594a209895e7"
+      },
+      "pass": true,
+      "detail": "the worklist query, the storage message and the storage commitment all name chain-derived identities"
+    },
+    {
+      "name": "PARITY_chain_verify_before_workflow",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "verify_chain: n=800 errors=[]"
+    }
+  ],
+  "outputs": {
+    "n_transitions": 4,
+    "final_state": "STORAGE_COMMITMENT",
+    "schema_ok": true,
+    "monotonic": true,
+    "history": [
+      {
+        "from": "IDLE",
+        "to": "WORKLIST_RECEIVED",
+        "message_type": "WORKLIST_C_FIND",
+        "sop_class_uid": "1.2.840.10008.5.1.4.32.1"
+      },
+      {
+        "from": "WORKLIST_RECEIVED",
+        "to": "STORAGE_COMPLETE",
+        "message_type": "STORAGE_C_STORE",
+        "sop_class_uid": "1.2.840.10008.5.1.4.1.1.88.3"
+      },
+      {
+        "from": "STORAGE_COMPLETE",
+        "to": "MPPS_COMPLETE",
+        "message_type": "MPPS_N_CREATE",
+        "sop_class_uid": "1.2.840.10008.5.1.4.32.2"
+      },
+      {
+        "from": "MPPS_COMPLETE",
+        "to": "STORAGE_COMMITMENT",
+        "message_type": "STORAGE_COMMITMENT_N_ACTION",
+        "sop_class_uid": "1.2.840.10008.5.1.4.1.1.20.1"
+      }
+    ],
+    "messages": [
+      {
+        "message_type": "WORKLIST_C_FIND",
+        "sop_class_uid": "1.2.840.10008.5.1.4.32.1",
+        "originating_device": "PHI-BED",
+        "query": {
+          "accession_number": "PHIBED-594a209895e7",
+          "study_instance_uid": "1.2.826.0.1.3680043.8.498.261388403",
+          "modality": "SR"
+        },
+        "schema": "phibed/ihe-swf-v1"
+      },
+      {
+        "message_type": "STORAGE_C_STORE",
+        "sop_class_uid": "1.2.840.10008.5.1.4.1.1.88.3",
+        "sop_instance_uid": "1.2.826.0.1.3680043.8.498.909322727",
+        "payload": {
+          "kind": "DICOM_SR",
+          "description": "PHI-BED dose/energy record"
+        },
+        "schema": "phibed/ihe-swf-v1"
+      },
+      {
+        "message_type": "MPPS_N_CREATE",
+        "sop_class_uid": "1.2.840.10008.5.1.4.32.2",
+        "study_instance_uid": "1.2.826.0.1.3680043.8.498.261388403",
+        "mpps_status": "IN PROGRESS",
+        "schema": "phibed/ihe-swf-v1"
+      },
+      {
+        "message_type": "STORAGE_COMMITMENT_N_ACTION",
+        "sop_class_uid": "1.2.840.10008.5.1.4.1.1.20.1",
+        "transaction_uid": "PHIBED-SC-594a209895e7",
+        "sop_instance_uids": [
+          "1.2.826.0.1.3680043.8.498.909322727"
+        ],
+        "schema": "phibed/ihe-swf-v1"
+      }
+    ],
+    "inputs": {
+      "accession": "PHIBED-594a209895e7",
+      "study_instance_uid": "1.2.826.0.1.3680043.8.498.261388403",
+      "sop_instance_uid": "1.2.826.0.1.3680043.8.498.909322727",
+      "series_instance_uid": "1.2.826.0.1.3680043.8.498.64207004",
+      "receipt_hash": "594a209895e795dcbaec3e73e50cc861969c4fadf76e6925135c79d5aec1492a",
+      "seq": 5,
+      "sha256": "d58c0ded54d34fd5b5c2470ee5a93891a16d4a99df732dd042df772c58348b82"
+    },
+    "sop_class_uids": {
+      "worklist_find": "1.2.840.10008.5.1.4.32.1",
+      "sr_storage": "1.2.840.10008.5.1.4.1.1.88.3",
+      "mpps": "1.2.840.10008.5.1.4.32.2",
+      "storage_commitment": "1.2.840.10008.5.1.4.1.1.20.1"
+    },
+    "chain_verify_ok": true
+  },
+  "findings": [
+    "Row 64 (IHE SWF): the message grammar runs IDLE -> WORKLIST_RECEIVED -> STORAGE_COMPLETE -> MPPS_COMPLETE -> STORAGE_COMMITMENT in 4 monotonic transitions; every message validates.",
+    "The workflow inputs are bound to the campaign chain (the accession, Study/SOP Instance UIDs and the storage-commitment transaction UID are derived from the emit receipt's hash)."
+  ],
+  "inputs": {
+    "chain": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\receipts\\PHI_BED_CHAIN.jsonl"
+  },
+  "n_assertions": 7,
+  "n_pass": 7,
+  "n_fail": 0,
+  "pass": true,
+  "row": "64",
+  "module": "battery/corporate_parity/ihe_swf.py",
+  "function": "run_ihe_swf",
+  "elapsed_s": 0.581
+}

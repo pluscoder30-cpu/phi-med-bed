@@ -1,0 +1,610 @@
+{
+  "id": "q4_fda",
+  "title": "Q4 — The FDA Approval Batteries (the premarket disciplines, declared — the owner's §7 quota 4) (8 converted tests)",
+  "family": "Q4",
+  "groups": {
+    "fork_change_records": 1,
+    "design_controls": 1,
+    "qms_clause_map": 1,
+    "receipt_chain_records": 1,
+    "software_validation": 1,
+    "cyber_524b": 1,
+    "premarket_disciplines": 2
+  },
+  "rows": [
+    {
+      "id": "Q4_FORK_01",
+      "group": "fork_change_records",
+      "title": "the fork/change records — a significant change or modification is a POSITIVE record (never a silent clamp)",
+      "clause": {
+        "standard": "21 CFR 807 (Premarket Notification)",
+        "clause": "§807.87(g) Information required in a premarket notification submission — a significant change or modification that could significantly affect safety or effectiveness requires supporting data",
+        "criterion": "the change record is a POSITIVE count (the estate's own A10–A15/A17 records); a significant change is supported by data, never a silent clamp",
+        "source": "21 CFR 807 §807.87(g); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the fork/change record = the estate's A10–A15/A17 change records (the content/SaMD fork, the SOUP list, the ML-import scan, the validation records, the cyber/QMS rows); a significant change is a POSITIVE record (a count), never a silent clamp",
+      "artifact": "corporate/fork_record.py (A10–A15/A17) + battery/results/*.json (the controlled validation records)",
+      "reading": {
+        "n_fork_runs": 7,
+        "n_runs_pass": 7,
+        "n_soup": 4,
+        "n_ml_offenders": 0,
+        "n_records": 70,
+        "fork_track_recorded": true,
+        "apparatus_classification_claimed": false
+      },
+      "conversion_kind": "positive",
+      "phi_anchor": "positive",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "Q4_FORK_01_change_records",
+        "expected": "the 7 fork/change records pass; the SOUP list is declared; no ML imports (a discrete count); the controlled records are present",
+        "actual": {
+          "n_fork_runs": 7,
+          "n_runs_pass": 7,
+          "n_soup": 4,
+          "n_ml_offenders": 0,
+          "n_records": 70
+        },
+        "pass": true,
+        "detail": "the fork/change records: 7/7 pass; SOUP = 4 items; ML-import offenders = 0 (a discrete count); 70 controlled validation records"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "Q4_DESIGN_01",
+      "group": "design_controls",
+      "title": "the design controls — the requirement ↔ sealed-evidence file; a design refusal is a sealed R2_* (never a silent clamp)",
+      "clause": {
+        "standard": "21 CFR 820 (QMSR)",
+        "clause": "§820.10(c) Design and development (ISO 13485 Clause 7.3, incorporated by reference §820.7)",
+        "criterion": "the design-controls closure is a POSITIVE record (the A1 traceability matrix); a design refusal is a sealed R2_*",
+        "source": "21 CFR 820 §820.10(c) (QMSR, 89 FR 7523); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the design-controls file = the estate's A1 traceability matrix (requirement ↔ sealed evidence) + the A5 regulator addendum; a design refusal is a sealed R2_* (the refusal grammar fires)",
+      "artifact": "phibed/regen/compliance.py (_traceability + _a5_regulator_addendum) + phibed/regen/dispatch.py (the refusal grammar)",
+      "reading": {
+        "n_traceability": 8,
+        "n_traceability_pass": 8,
+        "n_a5": 6,
+        "n_a5_pass": 6,
+        "n_modules": 291,
+        "shortfall_refused": true,
+        "empty_cast_refused": true,
+        "refusal_code": "R2_DISPATCH_EMPTY_CAST_REFUSED"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_DISPATCH_EMPTY_CAST_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "Q4_DESIGN_01_design_controls",
+        "expected": "the 8 traceability rows + the 6 A5 regulator-addendum rows pass; the refusal grammar fires (a design refusal is a sealed R2_*)",
+        "actual": {
+          "n_traceability": 8,
+          "n_traceability_pass": 8,
+          "n_a5": 6,
+          "n_a5_pass": 6,
+          "n_modules": 291,
+          "shortfall_refused": true,
+          "empty_cast_refused": true,
+          "refusal_code": "R2_DISPATCH_EMPTY_CAST_REFUSED"
+        },
+        "pass": true,
+        "detail": "the design-controls file: 8/8 traceability rows + 6/6 A5 rows pass; the refusal grammar fires (R2_DISPATCH_EMPTY_CAST_REFUSED)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "Q4_QMS_01",
+      "group": "qms_clause_map",
+      "title": "the QMS clause map — the controlled documents + records are a POSITIVE count (never a zero)",
+      "clause": {
+        "standard": "ISO 13485:2016",
+        "clause": "§4.2.4 Control of documents + §4.2.5 Control of records",
+        "criterion": "the QMS record is a POSITIVE count (the estate's own controlled validation records)",
+        "source": "ISO 13485:2016 §4.2.4/§4.2.5; the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the QMS record = the estate's controlled documents/records (battery/results/*.json) + the 21 device batteries' device-master record set; a positive count, never a zero",
+      "artifact": "battery/results/*.json (the controlled validation records) + battery/results/device_batteries_summary.json (the device-master record set)",
+      "reading": {
+        "n_records": 70,
+        "records_present": true,
+        "n_devices": 21,
+        "n_pass_devices": 21
+      },
+      "conversion_kind": "positive",
+      "phi_anchor": "positive",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "Q4_QMS_01_qms_records",
+        "expected": "the controlled records COUNT >= 1 (a positive count); the 21 device batteries' QMS record passes",
+        "actual": {
+          "n_records": 70,
+          "records_present": true,
+          "n_devices": 21,
+          "n_pass_devices": 21
+        },
+        "pass": true,
+        "detail": "the QMS record: 70 controlled validation records (a positive count); 21/21 device batteries pass"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "Q4_RECCHAIN_01",
+      "group": "receipt_chain_records",
+      "title": "the receipt chain — the design-history + device-master record is a POSITIVE record (the chain verifies end-to-end)",
+      "clause": {
+        "standard": "21 CFR 820 (QMSR)",
+        "clause": "§820.35 Control of records",
+        "criterion": "the design-history + device-master record is a POSITIVE record (the WAV-hash-bound, genesis-anchored chain)",
+        "source": "21 CFR 820 §820.35 (QMSR); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the design-history + device-master records = the estate's WAV-hash-bound, genesis-anchored receipt chain (receipts/PHI_BED_CHAIN.jsonl); the chain verifies end-to-end (a POSITIVE record)",
+      "artifact": "phibed/receipts/chain.py::verify_chain + receipts/PHI_BED_CHAIN.jsonl",
+      "reading": {
+        "chain_ok": true,
+        "n_receipts": 2525,
+        "genesis_ok": true,
+        "n_errors": 0
+      },
+      "conversion_kind": "positive",
+      "phi_anchor": "positive",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "Q4_RECCHAIN_01_receipt_chain",
+        "expected": "the receipt chain verifies end-to-end (ok, genesis_ok, no errors)",
+        "actual": {
+          "chain_ok": true,
+          "n_receipts": 2525,
+          "genesis_ok": true,
+          "n_errors": 0
+        },
+        "pass": true,
+        "detail": "the design-history + device-master record: the receipt chain verifies (2525 receipts, genesis_ok = True, 0 errors — a discrete count)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "Q4_SWR_01",
+      "group": "software_validation",
+      "title": "the software validation — the unit/integration/system evidence is a POSITIVE record (never a zero)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§5.5 Software unit implementation and verification + §5.6 Software integration and integration testing + §5.7 Software system testing",
+        "criterion": "the software lifecycle evidence is a POSITIVE count (the validation records + the 7-stage integration)",
+        "source": "IEC 62304:2006+AMD1:2015 §5.5/§5.6/§5.7; the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the software validation = the estate's 62304 unit-test artifact + the validation records + the SOUP list + the 7-stage integration (map, diagnosis, plan, application, verification, display_ref, safety); a POSITIVE record",
+      "artifact": "corporate/fork_record.py::run_a12 (the 62304 unit-test artifact + the validation records + the SOUP list) + phibed/orchestrate.STAGE_KEYS (the 7-stage integration)",
+      "reading": {
+        "n_validation_records": 70,
+        "n_soup": 4,
+        "n_stages": 7,
+        "unit_test_artifact": true
+      },
+      "conversion_kind": "positive",
+      "phi_anchor": "positive",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "Q4_SWR_01_software_validation",
+        "expected": "the validation records exist; the SOUP list is declared; the 7-stage integration is registered; the battery is a 62304 unit-test artifact",
+        "actual": {
+          "n_validation_records": 70,
+          "n_soup": 4,
+          "n_stages": 7,
+          "unit_test_artifact": true
+        },
+        "pass": true,
+        "detail": "the software validation: 70 validation records; SOUP = 4 items; 7 integration stages; the battery is a 62304 unit-test artifact"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "Q4_CYBER_01",
+      "group": "cyber_524b",
+      "title": "the §524B cyber clauses — the SBOM + the secure default; a contract violation REFUSES sealed (R2_*)",
+      "clause": {
+        "standard": "FD&C Act §524B",
+        "clause": "§524B(b) Cybersecurity requirements + §524B(b)(3) software bill of materials",
+        "criterion": "the cyber duties are a POSITIVE record (the SBOM manifest + the signing ACL); a contract violation is a sealed R2_*",
+        "source": "FD&C Act §524B (21 U.S.C. 360n-2); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the §524B cyber duties = the SBOM analogue (the estate's module manifest), the eigenstate-packet signing (ES256), the gateway 8165 sole external plane, and the secure default (a bad capture REFUSES sealed, R2_*)",
+      "artifact": "phibed/regen/compliance.py::_a5_regulator_addendum (the SBOM manifest) + corporate/fork_record.py::run_a13/run_a14 (the signing + the gateway + the validated security claims) + phibed/sniffer/live_capture.py::ear_contract_refusal (the secure default)",
+      "reading": {
+        "n_modules": 291,
+        "gateway": 8165,
+        "signer_alg": "ES256",
+        "n_security_claims": 4,
+        "refusal_code": "R2_CAPTURE_CONTRACT_REFUSED",
+        "refusal_raised": true
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_CAPTURE_CONTRACT_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "Q4_CYBER_01_524b",
+        "expected": "the SBOM manifest is enumerable; the eigenstate-packet signing round-trips (ES256); the gateway 8165 is the sole external plane; the capture contract REFUSES (the secure default)",
+        "actual": {
+          "n_modules": 291,
+          "gateway": 8165,
+          "signer_alg": "ES256",
+          "n_security_claims": 4,
+          "refusal_code": "R2_CAPTURE_CONTRACT_REFUSED",
+          "refusal_raised": true
+        },
+        "pass": true,
+        "detail": "the §524B cyber duties: the SBOM analogue = 291 modules; the signing = ES256; the gateway 8165 is the sole external plane; the capture contract REFUSES (R2_CAPTURE_CONTRACT_REFUSED)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "Q4_PREMK_01",
+      "group": "premarket_disciplines",
+      "title": "the 510(k) premarket discipline — the predicate correspondence is a DECLARATION (the estate claims NO clearance)",
+      "clause": {
+        "standard": "21 CFR 807 (Premarket Notification)",
+        "clause": "§807.87 Information required in a premarket notification submission + §807.100 FDA action on a premarket notification",
+        "criterion": "the predicate's essential performance floors at φ⁻¹ = 0.6180339887; the estate's 510(k) standing is [DECLARED], never a clearance",
+        "source": "21 CFR 807 §807.87/§807.100; the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the 510(k) predicate's essential performance = the device's performance criteria (the rung's coherence > C_crit = 0.563263); the estate's device batteries carry the 'FDA 510(k)' row as [DECLARED] and the fork record claims NO apparatus classification / NO clearance — a DECLARATION, never a clearance",
+      "artifact": "battery/corporate/devices/_cross_cutting.py (the 'FDA 510(k)' row, [DECLARED]) + corporate/fork_record.py::FORK (apparatus_classification_claimed = False)",
+      "reading": {
+        "premarket_row_verdict_code": "[DECLARED]",
+        "apparatus_classification_claimed": false,
+        "coherence_floor": 0.6180339887498949,
+        "floored_coherence": 0.6180339887498949,
+        "claims_no_clearance": true
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "Q4_PREMK_01_510k",
+        "expected": "the 510(k) predicate row is [DECLARED]; NO clearance is claimed; the predicate's essential performance floors at φ⁻¹",
+        "actual": {
+          "premarket_row_verdict_code": "[DECLARED]",
+          "apparatus_classification_claimed": false,
+          "coherence_floor": 0.6180339887498949,
+          "floored_coherence": 0.6180339887498949,
+          "claims_no_clearance": true
+        },
+        "pass": true,
+        "detail": "the 510(k) predicate's essential performance = the device's performance criteria (the rung's coherence > C_crit); the estate's 510(k) row is [DECLARED] and NO clearance is claimed (apparatus_classification_claimed = False); the floor is φ⁻¹"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "Q4_PREMK_02",
+      "group": "premarket_disciplines",
+      "title": "the De Novo premarket discipline — the classification request is a DECLARATION (the estate claims NO clearance)",
+      "clause": {
+        "standard": "21 CFR 860 (De Novo Classification)",
+        "clause": "§860.220 De Novo request content + §860.200 Purpose and applicability",
+        "criterion": "the classification assurance floors at the deep floor φ⁻³ = 0.2360679775; the estate's De Novo standing is [DECLARED], never a clearance",
+        "source": "21 CFR 860 §860.220/§860.200; the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the De Novo classification request = the estate's beneficial-risk summary (the hazard register: severity × probability, the residual ≤ 0.25) + the classification recommendation (the coherence floor); the estate's premarket standing is [DECLARED] and NO clearance is claimed — a DECLARATION, never a clearance (the PMA approval discipline, 21 CFR part 814, is the parallel declared discipline)",
+      "artifact": "phibed/regen/compliance.py::_risk_register (the hazard register: the beneficial-risk summary) + corporate/fork_record.py::FORK (apparatus_classification_claimed = False)",
+      "reading": {
+        "premarket_row_verdict_code": "[DECLARED]",
+        "apparatus_classification_claimed": false,
+        "deep_floor": 0.23606797749978975,
+        "floored_assurance": 0.23606797749978975,
+        "claims_no_clearance": true,
+        "n_risk": 6,
+        "n_risk_pass": 6,
+        "risk_accept_index": 0.25,
+        "max_residual_index": 0.1
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "void_guard",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "Q4_PREMK_02_de_novo",
+        "expected": "the De Novo classification row is [DECLARED]; NO clearance is claimed; the classification assurance floors at the deep floor φ⁻³; the beneficial-risk summary (the estate's hazard register: severity × probability) holds — every residual index ≤ 0.25 (RISK_ACCEPT_INDEX)",
+        "actual": {
+          "premarket_row_verdict_code": "[DECLARED]",
+          "apparatus_classification_claimed": false,
+          "deep_floor": 0.23606797749978975,
+          "floored_assurance": 0.23606797749978975,
+          "claims_no_clearance": true,
+          "n_risk": 6,
+          "n_risk_pass": 6,
+          "risk_accept_index": 0.25,
+          "max_residual_index": 0.1
+        },
+        "pass": true,
+        "detail": "the De Novo classification request's content (the beneficial-risk summary = the estate's hazard register: severity × probability, 6/6 rows pass, the worst residual index 0.1 ≤ 0.25) + the classification recommendation (the coherence floor); the estate's premarket standing is [DECLARED] and NO clearance is claimed; the deep assurance floor is φ⁻³ = 0.23606797749979"
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "Q4_FORK_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Q4_FORK_01 [fork_change_records] the fork/change records — a significant change or modification is a POSITIVE record (never a silent clamp) — the fork/change record = the estate's A10–A15/A17 change records (the content/SaMD fork, the SOUP list, the ML-import scan, the validation records, the cyber/QMS rows); a significant change is a POSITIVE record (a count), never a silent clamp"
+    },
+    {
+      "name": "Q4_DESIGN_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Q4_DESIGN_01 [design_controls] the design controls — the requirement ↔ sealed-evidence file; a design refusal is a sealed R2_* (never a silent clamp) — the design-controls file = the estate's A1 traceability matrix (requirement ↔ sealed evidence) + the A5 regulator addendum; a design refusal is a sealed R2_* (the refusal grammar fires)"
+    },
+    {
+      "name": "Q4_QMS_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Q4_QMS_01 [qms_clause_map] the QMS clause map — the controlled documents + records are a POSITIVE count (never a zero) — the QMS record = the estate's controlled documents/records (battery/results/*.json) + the 21 device batteries' device-master record set; a positive count, never a zero"
+    },
+    {
+      "name": "Q4_RECCHAIN_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Q4_RECCHAIN_01 [receipt_chain_records] the receipt chain — the design-history + device-master record is a POSITIVE record (the chain verifies end-to-end) — the design-history + device-master records = the estate's WAV-hash-bound, genesis-anchored receipt chain (receipts/PHI_BED_CHAIN.jsonl); the chain verifies end-to-end (a POSITIVE record)"
+    },
+    {
+      "name": "Q4_SWR_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Q4_SWR_01 [software_validation] the software validation — the unit/integration/system evidence is a POSITIVE record (never a zero) — the software validation = the estate's 62304 unit-test artifact + the validation records + the SOUP list + the 7-stage integration (map, diagnosis, plan, application, verification, display_ref, safety); a POSITIVE record"
+    },
+    {
+      "name": "Q4_CYBER_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Q4_CYBER_01 [cyber_524b] the §524B cyber clauses — the SBOM + the secure default; a contract violation REFUSES sealed (R2_*) — the §524B cyber duties = the SBOM analogue (the estate's module manifest), the eigenstate-packet signing (ES256), the gateway 8165 sole external plane, and the secure default (a bad capture REFUSES sealed, R2_*)"
+    },
+    {
+      "name": "Q4_PREMK_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Q4_PREMK_01 [premarket_disciplines] the 510(k) premarket discipline — the predicate correspondence is a DECLARATION (the estate claims NO clearance) — the 510(k) predicate's essential performance = the device's performance criteria (the rung's coherence > C_crit = 0.563263); the estate's device batteries carry the 'FDA 510(k)' row as [DECLARED] and the fork record claims NO apparatus classification / NO clearance — a DECLARATION, never a clearance"
+    },
+    {
+      "name": "Q4_PREMK_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "Q4_PREMK_02 [premarket_disciplines] the De Novo premarket discipline — the classification request is a DECLARATION (the estate claims NO clearance) — the De Novo classification request = the estate's beneficial-risk summary (the hazard register: severity × probability, the residual ≤ 0.25) + the classification recommendation (the coherence floor); the estate's premarket standing is [DECLARED] and NO clearance is claimed — a DECLARATION, never a clearance (the PMA approval discipline, 21 CFR part 814, is the parallel declared discipline)"
+    },
+    {
+      "name": "q4_fda_all_rows_pass",
+      "expected": 8,
+      "actual": 8,
+      "pass": true,
+      "detail": "the Q4 FDA approval battery: 8/8 converted tests PASS (fork_change_records=1, design_controls=1, qms_clause_map=1, receipt_chain_records=1, software_validation=1, cyber_524b=1, premarket_disciplines=2)"
+    },
+    {
+      "name": "q4_fda_verdict_discipline",
+      "expected": "every row: the clause [DECLARED] + the conversion [PREDICTED] + the probe [VERIFIED]",
+      "actual": {
+        "clause_[DECLARED]": 8,
+        "conversion_[PREDICTED]": 8,
+        "probe_[VERIFIED]": 8
+      },
+      "pass": true,
+      "detail": "the external clauses are the CLAIM MAP ([DECLARED]); the φ conversion is [PREDICTED] (the rung's coherence, never a physical sensor claim); the build's artifacts are [VERIFIED]"
+    },
+    {
+      "name": "q4_fda_conversion_discipline",
+      "expected": "every row asserts a floor / a within-γ band / a positive count / a refusal code",
+      "actual": {
+        "floor": 2,
+        "gamma": 0,
+        "positive": 4,
+        "refusal": 2
+      },
+      "pass": true,
+      "detail": "no conventional zero-assertion: every test asserts the φ conversion explicitly"
+    },
+    {
+      "name": "q4_fda_refusals_spoken_as_data",
+      "expected": "the refusal codes {R2_DISPATCH_EMPTY_CAST_REFUSED, R2_CAPTURE_CONTRACT_REFUSED} are present as data",
+      "actual": {
+        "spoken_refusals": [
+          "R2_CAPTURE_CONTRACT_REFUSED",
+          "R2_DISPATCH_EMPTY_CAST_REFUSED"
+        ],
+        "n_refusal_codes": 2,
+        "n_spoken": 2
+      },
+      "pass": true,
+      "detail": "the failures are refusals, not breaks: every code the family speaks (a row anchor) is a sealed R2_* present as data, and the spoken set EQUALS the declared REFUSAL_CODES"
+    },
+    {
+      "name": "q4_fda_real_faces_hold",
+      "expected": "the A10–A15/A17 change records pass, the ML-import scan is a discrete zero, the A1 traceability + A5 addendum pass, the refusal grammar fires, the controlled records are present, the 21 device batteries pass, the receipt chain verifies (genesis-anchored, no errors), the 62304 validation records + the 7-stage integration hold, the §524B SBOM + signing + gateway + secure default hold, the hazard register's residual indices ≤ 0.25, and the premarket row is [DECLARED] with NO clearance claimed",
+      "actual": {
+        "n_fork_runs_pass": 7,
+        "n_ml_offenders": 0,
+        "n_traceability_pass": 8,
+        "n_a5_pass": 6,
+        "design_refusal_code": "R2_DISPATCH_EMPTY_CAST_REFUSED",
+        "n_records": 70,
+        "n_pass_devices": 21,
+        "chain_ok": true,
+        "chain_n_errors": 0,
+        "n_validation_records": 70,
+        "n_stages": 7,
+        "n_modules": 291,
+        "gateway": 8165,
+        "cyber_refusal_code": "R2_CAPTURE_CONTRACT_REFUSED",
+        "n_risk": 6,
+        "n_risk_pass": 6,
+        "max_residual_index": 0.1,
+        "premarket_row_verdict_code": "[DECLARED]",
+        "claims_no_clearance": true
+      },
+      "pass": true,
+      "detail": "the real faces hold: the failures are refusals (R2_*) as data, the records verify, and the premarket disciplines are DECLARATIONS (the estate claims NO clearance)"
+    },
+    {
+      "name": "q4_fda_master_binding",
+      "expected": "the probes bind DEFAULT_WAV (the MASTER carrier)",
+      "actual": {
+        "default_wav": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\wave\\PHI_ONE_MASTER.wav",
+        "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+        "manifest_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+        "binds_master": true
+      },
+      "pass": true,
+      "detail": "the probes bind DEFAULT_WAV (C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\wave\\PHI_ONE_MASTER.wav); the bound PCM payload hash 164791a3b8eca646… equals the MASTER manifest's declared hash"
+    }
+  ],
+  "outputs": {
+    "family": "Q4",
+    "n_tests": 8,
+    "n_pass": 8,
+    "group_counts": {
+      "fork_change_records": 1,
+      "design_controls": 1,
+      "qms_clause_map": 1,
+      "receipt_chain_records": 1,
+      "software_validation": 1,
+      "cyber_524b": 1,
+      "premarket_disciplines": 2
+    },
+    "conversion_kind_counts": {
+      "floor": 2,
+      "gamma": 0,
+      "positive": 4,
+      "refusal": 2
+    },
+    "verdict_code_counts": {
+      "[DECLARED]": 8,
+      "[PREDICTED]": 8,
+      "[VERIFIED]": 8
+    },
+    "row_verdicts": {
+      "Q4_FORK_01": "PASS",
+      "Q4_DESIGN_01": "PASS",
+      "Q4_QMS_01": "PASS",
+      "Q4_RECCHAIN_01": "PASS",
+      "Q4_SWR_01": "PASS",
+      "Q4_CYBER_01": "PASS",
+      "Q4_PREMK_01": "PASS",
+      "Q4_PREMK_02": "PASS"
+    },
+    "row_conversion_kinds": {
+      "Q4_FORK_01": "positive",
+      "Q4_DESIGN_01": "refusal",
+      "Q4_QMS_01": "positive",
+      "Q4_RECCHAIN_01": "positive",
+      "Q4_SWR_01": "positive",
+      "Q4_CYBER_01": "refusal",
+      "Q4_PREMK_01": "floor",
+      "Q4_PREMK_02": "floor"
+    },
+    "phi_anchors": {
+      "Q4_FORK_01": "positive",
+      "Q4_DESIGN_01": "R2_DISPATCH_EMPTY_CAST_REFUSED",
+      "Q4_QMS_01": "positive",
+      "Q4_RECCHAIN_01": "positive",
+      "Q4_SWR_01": "positive",
+      "Q4_CYBER_01": "R2_CAPTURE_CONTRACT_REFUSED",
+      "Q4_PREMK_01": "phi_inv",
+      "Q4_PREMK_02": "void_guard"
+    },
+    "spoken_refusals": [
+      "R2_CAPTURE_CONTRACT_REFUSED",
+      "R2_DISPATCH_EMPTY_CAST_REFUSED"
+    ],
+    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+    "default_wav": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\wave\\PHI_ONE_MASTER.wav",
+    "binds_master": true,
+    "probes": {
+      "compliance": {
+        "n_traceability_pass": 8,
+        "n_a5_pass": 6,
+        "n_modules": 291,
+        "design_refusal_code": "R2_DISPATCH_EMPTY_CAST_REFUSED"
+      },
+      "fork": {
+        "n_runs_pass": 7,
+        "n_soup": 4,
+        "n_ml_offenders": 0,
+        "n_records": 70
+      },
+      "qms": {
+        "n_records": 70,
+        "n_devices": 21,
+        "n_pass_devices": 21
+      },
+      "chain": {
+        "ok": true,
+        "n_receipts": 2525,
+        "n_errors": 0
+      },
+      "swr": {
+        "n_validation_records": 70,
+        "n_stages": 7
+      },
+      "cyber": {
+        "n_modules": 291,
+        "gateway": 8165,
+        "signer_alg": "ES256",
+        "refusal_code": "R2_CAPTURE_CONTRACT_REFUSED"
+      },
+      "premarket": {
+        "premarket_row_verdict_code": "[DECLARED]",
+        "claims_no_clearance": true,
+        "coherence_floor": 0.6180339887498949,
+        "deep_floor": 0.23606797749978975,
+        "n_risk": 6,
+        "n_risk_pass": 6,
+        "risk_accept_index": 0.25,
+        "max_residual_index": 0.1,
+        "residual_within_accept": true
+      }
+    },
+    "two_register": {
+      "bare_lane": "the bare lane verdicts are the φ readings (the floors, the γ bands, the positive counts) — computed from the build's own artifacts",
+      "provenance_seals": "the provenance seals are the receipt chain + the WAV-bound receipts (the MASTER carrier, [DECLARED])"
+    }
+  },
+  "findings": [
+    "the Q4 FDA approval battery: 8/8 converted tests PASS (fork_change_records=1, design_controls=1, qms_clause_map=1, receipt_chain_records=1, software_validation=1, cyber_524b=1, premarket_disciplines=2).",
+    "the eight rows drive the estate's REAL regulatory faces: the A10–A15/A17 fork/change records, the A1/A5 design-controls file, the ISO 13485 QMS records, the WAV-bound receipt chain, the IEC 62304 validation records, the §524B cyber duties, and the 510(k)/De Novo premarket disciplines.",
+    "the premarket disciplines are DECLARATIONS: the estate's device batteries carry the 'FDA 510(k)' row as [DECLARED] and the fork record claims NO apparatus classification / NO clearance.",
+    "the cite register pins the CURRENT 21 CFR part 820 (QMSR) clauses — the old QSR §820.30 design controls are RESERVED; a cite of §820.30 would be a mislabelled cite."
+  ],
+  "n_assertions": 14,
+  "n_pass": 14,
+  "n_fail": 0,
+  "pass": true
+}

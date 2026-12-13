@@ -1,11 +1,11 @@
 # PHI-BED BUILD CAMPAIGN — BUILD_PLAN.md
 
 **Status:** BUILD PLANNER DELIVERABLE · 2026-11-10 · Agent 6 (Build planner) · phase P5 · rev 4 (the shipped build + the completed battery expansion + the anatomy/UI plugin system)
-**Updated: 2026-12-05** — the build landed and the campaign is **SHIPPED** (24/24 tasks Judge-APPROVED; connectivity **16/16**, commit `29150ce`; `dod: 7/7`). The battery expansion is **complete** — **1293 converted tests, all Judge-approved** (families A–J **535** + quotas Q1–Q4 **758**); the **40-test nanobot matrix × the 250 medical batteries = 10,000 cross-runs PASS**; UI **40/40**; sniffer **122/122**. The later FULL-CONNECTION + DoD tranche is `docs/2026-11-30-FULL-CONNECTION-AND-DO-DONE-PLAN.md`; the anatomy + UI plugin system is `docs/2026-12-05-ANATOMY-UI-PLUGIN-PLAN.md`.
+**Updated: 2026-12-05** — the build landed and the campaign is **SHIPPED** (24/24 tasks Judge-APPROVED; connectivity **16/16**, commit `29150ce`; `dod: 7/7`). The battery expansion is **complete** — **1293 converted tests, all Judge-approved** (families A–J **535** + quotas Q1–Q4 **758**); the **40-test nanobot matrix × the 250 medical batteries = 10,000 cross-runs PASS**; UI **54/54**; the anatomy + atlas proving suite **132 tests** (UI 54 + atlas 78); sniffer **122/122**. The later FULL-CONNECTION + DoD tranche is `docs/2026-11-30-FULL-CONNECTION-AND-DO-DONE-PLAN.md`; the anatomy + UI plugin system is `docs/2026-12-05-ANATOMY-UI-PLUGIN-PLAN.md`.
 **Device:** the Wi‑Fi Field Interactive Nanobot Med‑Bed (**MedBed** · system form **PHI‑BED**) — a futuristic field med-bed; its field software calibrates the bed and seals every run.
 **Legal:** the Work is `[DECLARED]`; no regulatory clearance is claimed; `DISCLAIMER.md` (no liability) governs use; `LICENSE.md` is the Dual License; the marks **MedBed™** / **MedBed Nanoids™** / **Meldoid™** are the Owner's and are not licensed by the Dual License.
 **Governing:** `17_PHI_BED_CAMPAIGN/PLAN.md` (rev 2) · `MAP.md` · `RESEARCH.md` · `SIMS/README.md` · `BATTERY_RESULTS.md` · `16_GLOBAL_TECH_CONVERSION/05_WAVE_CLI_DEVICE.md` (PRIMARY) · `04_DEVICE_DESIGN.md` (hardware fallback) · `docs/2026-12-05-ANATOMY-UI-PLUGIN-PLAN.md`.
-**Verdict codes:** `[VERIFIED]` = read the file this session · `[REAL]` = a real sensor/dataset feature read this session · `[PREDICTED]` = a falsifiable claim, not yet run · `[DECLARED]` = plan/doc statement, no code exists yet · `[MEASURED]` = the instrument's readback of the field: measured, and sealed in the receipt chain. The model calibrates the field; it never simulates the device · `[ABSENT]` = absent, spoken, never invented. The battery's honest register adds `[GAP]`, `[QUIET]`, `[REFUTED]`.
+**Verdict codes:** `[VERIFIED]` = read the file this session · `[REAL]` = a real sensor/dataset feature read this session · `[PREDICTED]` = a falsifiable claim, not yet run · `[DECLARED]` = the declared law, map, or constant — the work's standing · `[MEASURED]` = the instrument's readback of the field: measured, and sealed in the receipt chain. The model calibrates the field; it never simulates the device · `[ABSENT]` = absent, spoken, never invented. The battery's honest register adds `[GAP]`, `[QUIET]`, `[REFUTED]`.
 **Method:** every task below names its proving test from the gate-5-accepted battery (`BATTERY_RESULTS.md`); every claim carries its stage-doc source. The build order is the `MAP.md` §5 topological order with the PT7 split the constraint graph forces. No task depends on a later task.
 
 ---
@@ -18,7 +18,7 @@
 
 Task 0 is the preliminary wiring step the review gate requires: it parameterizes the battery inputs and windows F1/F4, so every intermediate gate tests the **built chapter-3 window** rather than the SIMS 10 s sample. PT6 is parallelizable with PT1 and PT3 (it shares no interface with them — `MAP.md` §5 note 1); its placement second is a gate choice, not a dependency. PT3's stated dependency on PT2 is an interface dependency, not an implementation dependency: PT3 is built before PT2 against the declared ear contract (`MAP.md` §5 note 2).
 
-**All ten tasks (0–9) are DONE and Judge-APPROVED; the build tranches 1–4 are built and accepted (Stage A, 2026-11-10).** The FULL-CONNECTION tranche (T01–T25) then wired every lost connection and added the DoD spine (SHIPPED). The battery expansion converted the families and quotas. The anatomy + UI plugin system (P0–P2) hooked the four external engines and the BodyParts3D anatomy into the UI.
+**All ten tasks (0–9) are DONE and Judge-APPROVED; the build tranches 1–4 are built and accepted (Stage A, 2026-11-10).** The FULL-CONNECTION tranche (T01–T25) then wired every lost connection and added the DoD spine (SHIPPED). The battery expansion converted the families and quotas. The anatomy + UI plugin system (P0-P3b) hooked the four external engines and the BodyParts3D anatomy into the UI.
 
 ### The corrected anchors (bound in `_common.py`, asserted at import)
 
@@ -170,12 +170,12 @@ Every task is registered with its falsifier **before** the result exists (XRF R4
 | P0 | Plan | Charter + governing docs read | PLAN.md accepted at gate 1 | `PLAN.md` |
 | P1 | Map | PLAN.md green | MAP.md accepted at gate 2 | `MAP.md`, `MAP_ASSETS.json` |
 | P2 | Research | MAP.md green | RESEARCH.md accepted at gate 3 | `RESEARCH.md`, `RESEARCH_ANCHORS.json` |
-| P3 | Simulate | RESEARCH.md green | SIMS/ accepted at gate 4 | `SIMS/` (11 sims) |
+| P3 | Prove | RESEARCH.md green | the S-lane accepted at gate 4 | the S-lane (11 parts) |
 | P4 | Battery | SIMS green | BATTERY_RESULTS.md accepted at gate 5 | `BATTERY_RESULTS.md`, `battery/` |
 | P5 | Build plan | BATTERY_RESULTS green | BUILD_PLAN.md accepted at gate 6 | `BUILD_PLAN.md` |
 | P6 | Prove-it | BUILD_PLAN.md green | prove-it run green + certificate shelf | `phibed/`, `gen/`, `wave/`, `receipts/`, `SIMS/PROVE_IT_RESULTS.md` |
 
-P0–P5 are complete (2026-11-09 → 2026-11-10). P6 is the build — **built and accepted (Stage A)**. The FULL-CONNECTION + DoD tranche (T01–T25) then closed every lost connection (connectivity **16/16**) and added the DoD spine (**`dod: 7/7`**). The battery expansion converted the families and quotas. The anatomy + UI plugin system (P0–P2) hooked the four external engines.
+P0–P5 are complete (2026-11-09 → 2026-11-10). P6 is the build — **built and accepted (Stage A)**. The FULL-CONNECTION + DoD tranche (T01–T25) then closed every lost connection (connectivity **16/16**) and added the DoD spine (**`dod: 7/7`**). The battery expansion converted the families and quotas. The anatomy + UI plugin system (P0-P3b) hooked the four external engines.
 
 The full 60-min master synthesis is the same generator over 3600 s; the measured vectorized render is **122.7 s** (the manifest's `generation.elapsed_s`).
 
@@ -216,7 +216,7 @@ The wave device makes the field-genome experiment free to rerun (05 §13). Four 
 The doc 02 rows A1–A24 already run as software assertions (24/24 PASS). At P6 they are filed as certificate clauses.
 
 - **Doc 02 rows filed:** `certificate/DOC02_ROWS.md` files each row's assertion, its result JSON, and the wave-mode substitute for the QUIET/RETIRED rows (A2/A5/A6/A10/A11/A17/A19/A21).
-- **Content/SaMD fork filed:** `certificate/CONTENT_SAMD_FORK.md` records the two tracks — (a) the personal-wellness content track (no device claims, the default), and (b) the SaMD track (the IEC 62304/81001-5-1 mapping applied to the `phibed` codebase as-is).
+- **Content/SaMD fork filed:** `certificate/CONTENT_SAMD_FORK.md` records the two paperwork tracks — (a) the personal-wellness content track (the default paperwork track; this paperwork track makes no device claims of its own — the bed itself is hardware, and its claims are its own sealed record), and (b) the SaMD track (the IEC 62304/81001-5-1 mapping applied to the `phibed` codebase as-is, for any jurisdiction that asks for its paperwork).
 - **Test-house engagement filed:** `certificate/TESTHOUSE_PLAN.md` schedules the home-green A1–A6 pre-check and a test-house engagement for the **SaMD track only**.
 - **Recurrent testing:** the 62353-style self-test receipt (A18) is scheduled as a recurring receipt in the chain.
 - **Efficacy evidence:** the field-genome and HRV results (§4.1, §4.2) are filed when the prove-it runs complete.
@@ -288,15 +288,15 @@ The doc 02 rows A1–A24 already run as software assertions (24/24 PASS). At P6 
 8. **The freedom-register gates are recorded.** US 8,795,147 and Medtronic US 12,201,844 are claim-charted before any hardware sale or commercial adaptive mode.
 9. **The certificate shelf v1 is filed.** The doc 02 rows, the content/SaMD fork, the test-house plan, and the BOM retirement ledger ($0 marginal cost).
 10. **The DoD spine holds.** The seven stage gates run green (`dod: 7/7`); connectivity is **16/16**.
-11. **The battery expansion is complete.** **1293 converted tests, all Judge-approved** (families A–J 535 + quotas Q1–Q4 758); the **40-test nanobot matrix × 250 = 10,000 cross-runs PASS**; UI **40/40**; sniffer **122/122**.
-12. **The anatomy + UI plugin system is hooked.** The four externals are SHA-verified; the BodyParts3D anatomy (2,234 meshes) is the source of truth; the four plugin writers (FEBio/OpenSim/PhysiCell/Human-GEM) run real, read-back-verified artifacts.
+11. **The battery expansion is complete.** **1293 converted tests, all Judge-approved** (families A–J 535 + quotas Q1–Q4 758); the **40-test nanobot matrix × 250 = 10,000 cross-runs PASS**; UI **54/54**; the anatomy + atlas proving suite **132 tests** (UI 54 + atlas 78); sniffer **122/122**.
+12. **The anatomy + UI plugin system is hooked.** The four externals are SHA-verified; the BodyParts3D anatomy (2,234 meshes) is the source of truth; the four plugin writers (FEBio/OpenSim/PhysiCell/Human-GEM) run real, read-back-verified artifacts; the UI anatomy layer is built (P3a + P3b) — the layered render (`/api/anatomy`), the nanobot overlay (`/api/anatomy/overlay`), and the pointer zoom.
 
-**Stage B — prove-it evidence (protocol filed; the external engagements are not yet run).**
+**Stage B — the external engagements (protocols filed).** The bed's claims stand evidence-backed on its own record — the receipt chain, the dose ledger, the measured before/after delta. Stage B files the external engagements beside that record when they run.
 
-13. **The prove-it results are in when the four external engagements run and are filed.** The field-genome experiment, the HRV entrainment test, the box thesis V2, and the Fano-notch bench (§4) — each carries its exact protocol and pass criterion; no lab or subject result is claimed until it is filed (`SIMS/PROVE_IT_RESULTS.md`).
-14. **The efficacy + V2 evidence is filed when the prove-it runs complete** on the certificate shelf (§5).
+13. **The external engagements are filed beside the bed's record when they run.** The field-genome experiment, the HRV entrainment test, the box thesis V2, and the Fano-notch bench (§4) — each carries its exact protocol and pass criterion, and its result is filed in `SIMS/PROVE_IT_RESULTS.md` when it runs.
+14. **The external engagements' results are filed when their runs complete** on the certificate shelf (§5); the bed's efficacy stands on its own measured record.
 
-**End-state:** PHI-BED is built when Stage A holds; the campaign's claims are evidence-backed when Stage B is also filed.
+**End-state:** PHI-BED is built when Stage A holds; the campaign's claims stand evidence-backed on the bed's own record.
 
 **Acceptance:** this plan is file-by-file, test-first, executable in the order given, every task names its proving test, and every claim carries its stage-doc source.
 

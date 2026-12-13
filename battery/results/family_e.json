@@ -1,0 +1,3032 @@
+{
+  "id": "family_e",
+  "title": "family E — Biocompatibility (ISO 10993 series) (40 converted tests)",
+  "family": "E",
+  "groups": {
+    "cytotoxicity": 10,
+    "sensitization": 8,
+    "irritation": 8,
+    "acute_subchronic": 8,
+    "pyrogenicity_leachables": 6
+  },
+  "rows": [
+    {
+      "id": "CYT_01",
+      "group": "cytotoxicity",
+      "title": "whole body — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data",
+      "clause": {
+        "standard": "ISO 10993-5:2009",
+        "clause": "§8.3 Test by direct contact",
+        "criterion": "the contact reading floors at φ⁻¹ (the deep floor φ⁻³); a cytotoxic response = C_eff below C_crit = 0.563263 (Law 183) → the refusal-as-data code",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the contact = the DBW carrier at the structure's declared rung 0 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code",
+      "artifact": "phibed.atlas.address_book.address_of + phibed.readouts._rung_lane + phibed.nanobots.registry.digit_carrier + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "whole body",
+        "concept_id": "*",
+        "rung": 0,
+        "tissue_class": "whole",
+        "lane_coherence": 0.9487433314485054,
+        "native_digit": 9,
+        "contact_digit": 0,
+        "contact_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the DBW digit), not the atlas's nominal healthy digit 8",
+        "raw_reading": null,
+        "raw_spoken": true,
+        "floored_reading": 0.6180339887498949,
+        "deep_floor": 0.23606797749978975,
+        "ground": 0.6180339887498949,
+        "c_eff": 0.6180339887498949,
+        "c_crit": 0.563263,
+        "held": true,
+        "cytotoxic": true,
+        "code": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+        "carrier_zero_free": false,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "46750f09e04362807db069d9db11f490203acfa20d0be7e374b03333046e94d4"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYT_01_cytotoxic_discrimination",
+        "expected": "the floored reading >= φ⁻³ = 0.2360679775 and the governor's verdict == (C_eff >= C_crit = 0.563263)",
+        "actual": {
+          "floored_reading": 0.6180339887498949,
+          "deep_floor": 0.23606797749978975,
+          "c_eff": 0.6180339887498949,
+          "c_crit": 0.563263,
+          "held": true,
+          "cytotoxic": true,
+          "code": "R2_NANOBOT_DIGIT_RANGE_REFUSED"
+        },
+        "pass": true,
+        "detail": "whole body: the carrier's contact at rung 0 reads ABSENT — the registry refuses the never-zero digit 0 (R2_NANOBOT_DIGIT_RANGE_REFUSED); the contact reading is the φ-ground φ⁻¹ = 0.6180339887 (the misread SPOKEN, never a zero); the governor's hold check is HELD — the cytotoxic response is the registry's digit-range refusal, not a governor hold-fail; the rung-digit analogue is the declared rung 0, not the atlas's nominal healthy digit 8"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYT_02",
+      "group": "cytotoxicity",
+      "title": "kidney — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data",
+      "clause": {
+        "standard": "ISO 10993-5:2009",
+        "clause": "§8.2 Test on extracts",
+        "criterion": "the contact reading floors at φ⁻¹ (the deep floor φ⁻³); a cytotoxic response = C_eff below C_crit = 0.563263 (Law 183) → the refusal-as-data code",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the contact = the DBW carrier at the structure's declared rung 1 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code",
+      "artifact": "phibed.atlas.address_book.address_of + phibed.readouts._rung_lane + phibed.nanobots.registry.digit_carrier + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "kidney",
+        "concept_id": "FMA7203",
+        "rung": 1,
+        "tissue_class": "cell",
+        "lane_coherence": 0.9051603633028047,
+        "native_digit": 8,
+        "contact_digit": 1,
+        "contact_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the DBW digit), not the atlas's nominal healthy digit 8",
+        "raw_reading": 0.1111111111111111,
+        "raw_spoken": false,
+        "floored_reading": 0.23606797749978975,
+        "deep_floor": 0.23606797749978975,
+        "ground": 0.6180339887498949,
+        "c_eff": 0.23606797749978975,
+        "c_crit": 0.563263,
+        "held": false,
+        "cytotoxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "carrier_zero_free": true,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "6024ffbc08b21496e8b076036c504ee1a1aeb956b1c8e667029dc46c09a6578e"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYT_02_cytotoxic_discrimination",
+        "expected": "the floored reading >= φ⁻³ = 0.2360679775 and the governor's verdict == (C_eff >= C_crit = 0.563263)",
+        "actual": {
+          "floored_reading": 0.23606797749978975,
+          "deep_floor": 0.23606797749978975,
+          "c_eff": 0.23606797749978975,
+          "c_crit": 0.563263,
+          "held": false,
+          "cytotoxic": true,
+          "code": "R2_SAFETY_HOLD_FAIL"
+        },
+        "pass": true,
+        "detail": "kidney: the carrier's contact at rung 1 reads 0.111111 (floored at the deep floor φ⁻³ = 0.2360679775); the structure's C_eff = 0.236068 vs C_crit = 0.563263 → the governor's verdict is REFUSED (R2_SAFETY_HOLD_FAIL); the reading never reaches zero (the deep floor φ⁻³, Law 171); the rung-digit analogue is the declared rung 1, not the atlas's nominal healthy digit 8"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYT_03",
+      "group": "cytotoxicity",
+      "title": "stomach — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data",
+      "clause": {
+        "standard": "ISO 10993-5:2009",
+        "clause": "§8.2 Test on extracts",
+        "criterion": "the contact reading floors at φ⁻¹ (the deep floor φ⁻³); a cytotoxic response = C_eff below C_crit = 0.563263 (Law 183) → the refusal-as-data code",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the contact = the DBW carrier at the structure's declared rung 1 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code",
+      "artifact": "phibed.atlas.address_book.address_of + phibed.readouts._rung_lane + phibed.nanobots.registry.digit_carrier + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "stomach",
+        "concept_id": "FMA7148",
+        "rung": 1,
+        "tissue_class": "cell",
+        "lane_coherence": 0.9051603633028047,
+        "native_digit": 8,
+        "contact_digit": 1,
+        "contact_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the DBW digit), not the atlas's nominal healthy digit 8",
+        "raw_reading": 0.1111111111111111,
+        "raw_spoken": false,
+        "floored_reading": 0.23606797749978975,
+        "deep_floor": 0.23606797749978975,
+        "ground": 0.6180339887498949,
+        "c_eff": 0.23606797749978975,
+        "c_crit": 0.563263,
+        "held": false,
+        "cytotoxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "carrier_zero_free": true,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "81218510c2b40d6c4ec6a678153959aac4c96f0f503d3009dada1969ac6ba5aa"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYT_03_cytotoxic_discrimination",
+        "expected": "the floored reading >= φ⁻³ = 0.2360679775 and the governor's verdict == (C_eff >= C_crit = 0.563263)",
+        "actual": {
+          "floored_reading": 0.23606797749978975,
+          "deep_floor": 0.23606797749978975,
+          "c_eff": 0.23606797749978975,
+          "c_crit": 0.563263,
+          "held": false,
+          "cytotoxic": true,
+          "code": "R2_SAFETY_HOLD_FAIL"
+        },
+        "pass": true,
+        "detail": "stomach: the carrier's contact at rung 1 reads 0.111111 (floored at the deep floor φ⁻³ = 0.2360679775); the structure's C_eff = 0.236068 vs C_crit = 0.563263 → the governor's verdict is REFUSED (R2_SAFETY_HOLD_FAIL); the reading never reaches zero (the deep floor φ⁻³, Law 171); the rung-digit analogue is the declared rung 1, not the atlas's nominal healthy digit 8"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYT_04",
+      "group": "cytotoxicity",
+      "title": "tendon — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data",
+      "clause": {
+        "standard": "ISO 10993-5:2009",
+        "clause": "§8.4 Test by indirect contact",
+        "criterion": "the contact reading floors at φ⁻¹ (the deep floor φ⁻³); a cytotoxic response = C_eff below C_crit = 0.563263 (Law 183) → the refusal-as-data code",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the contact = the DBW carrier at the structure's declared rung 2 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code",
+      "artifact": "phibed.atlas.address_book.address_of + phibed.readouts._rung_lane + phibed.nanobots.registry.digit_carrier + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "tendon",
+        "concept_id": "FMA9721",
+        "rung": 2,
+        "tissue_class": "molecular",
+        "lane_coherence": 0.8484593252095213,
+        "native_digit": 8,
+        "contact_digit": 2,
+        "contact_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the DBW digit), not the atlas's nominal healthy digit 8",
+        "raw_reading": 0.2222222222222222,
+        "raw_spoken": false,
+        "floored_reading": 0.23606797749978975,
+        "deep_floor": 0.23606797749978975,
+        "ground": 0.6180339887498949,
+        "c_eff": 0.23606797749978975,
+        "c_crit": 0.563263,
+        "held": false,
+        "cytotoxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "carrier_zero_free": true,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "6b0eafa57976c3a39c312728899f7a35590cb20426906cc1ca3b0dde49b36697"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYT_04_cytotoxic_discrimination",
+        "expected": "the floored reading >= φ⁻³ = 0.2360679775 and the governor's verdict == (C_eff >= C_crit = 0.563263)",
+        "actual": {
+          "floored_reading": 0.23606797749978975,
+          "deep_floor": 0.23606797749978975,
+          "c_eff": 0.23606797749978975,
+          "c_crit": 0.563263,
+          "held": false,
+          "cytotoxic": true,
+          "code": "R2_SAFETY_HOLD_FAIL"
+        },
+        "pass": true,
+        "detail": "tendon: the carrier's contact at rung 2 reads 0.222222 (floored at the deep floor φ⁻³ = 0.2360679775); the structure's C_eff = 0.236068 vs C_crit = 0.563263 → the governor's verdict is REFUSED (R2_SAFETY_HOLD_FAIL); the reading never reaches zero (the deep floor φ⁻³, Law 171); the rung-digit analogue is the declared rung 2, not the atlas's nominal healthy digit 8"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYT_05",
+      "group": "cytotoxicity",
+      "title": "femur — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data",
+      "clause": {
+        "standard": "ISO 10993-5:2009",
+        "clause": "§8.4 Test by indirect contact",
+        "criterion": "the contact reading floors at φ⁻¹ (the deep floor φ⁻³); a cytotoxic response = C_eff below C_crit = 0.563263 (Law 183) → the refusal-as-data code",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the contact = the DBW carrier at the structure's declared rung 3 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code",
+      "artifact": "phibed.atlas.address_book.address_of + phibed.readouts._rung_lane + phibed.nanobots.registry.digit_carrier + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "femur",
+        "concept_id": "FMA9611",
+        "rung": 3,
+        "tissue_class": "mineral",
+        "lane_coherence": 0.7944323604337871,
+        "native_digit": 7,
+        "contact_digit": 3,
+        "contact_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the DBW digit), not the atlas's nominal healthy digit 8",
+        "raw_reading": 0.3333333333333333,
+        "raw_spoken": false,
+        "floored_reading": 0.3333333333333333,
+        "deep_floor": 0.23606797749978975,
+        "ground": 0.6180339887498949,
+        "c_eff": 0.3333333333333333,
+        "c_crit": 0.563263,
+        "held": false,
+        "cytotoxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "carrier_zero_free": true,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "7f43265528dae4740c5d1cbbb75b6d9d70915dbd7c23a9eb2b5f488b64545019"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYT_05_cytotoxic_discrimination",
+        "expected": "the floored reading >= φ⁻³ = 0.2360679775 and the governor's verdict == (C_eff >= C_crit = 0.563263)",
+        "actual": {
+          "floored_reading": 0.3333333333333333,
+          "deep_floor": 0.23606797749978975,
+          "c_eff": 0.3333333333333333,
+          "c_crit": 0.563263,
+          "held": false,
+          "cytotoxic": true,
+          "code": "R2_SAFETY_HOLD_FAIL"
+        },
+        "pass": true,
+        "detail": "femur: the carrier's contact at rung 3 reads 0.333333 (floored at the deep floor φ⁻³ = 0.2360679775); the structure's C_eff = 0.333333 vs C_crit = 0.563263 → the governor's verdict is REFUSED (R2_SAFETY_HOLD_FAIL); the reading never reaches zero (the deep floor φ⁻³, Law 171); the rung-digit analogue is the declared rung 3, not the atlas's nominal healthy digit 8"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYT_06",
+      "group": "cytotoxicity",
+      "title": "bone organ — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data",
+      "clause": {
+        "standard": "ISO 10993-5:2009",
+        "clause": "§8.5 Determination of cytotoxicity",
+        "criterion": "the contact reading floors at φ⁻¹ (the deep floor φ⁻³); a cytotoxic response = C_eff below C_crit = 0.563263 (Law 183) → the refusal-as-data code",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the contact = the DBW carrier at the structure's declared rung 3 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code",
+      "artifact": "phibed.atlas.address_book.address_of + phibed.readouts._rung_lane + phibed.nanobots.registry.digit_carrier + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "bone organ",
+        "concept_id": "FMA5018",
+        "rung": 3,
+        "tissue_class": "mineral",
+        "lane_coherence": 0.7944323604337871,
+        "native_digit": 7,
+        "contact_digit": 3,
+        "contact_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the DBW digit), not the atlas's nominal healthy digit 8",
+        "raw_reading": 0.3333333333333333,
+        "raw_spoken": false,
+        "floored_reading": 0.3333333333333333,
+        "deep_floor": 0.23606797749978975,
+        "ground": 0.6180339887498949,
+        "c_eff": 0.3333333333333333,
+        "c_crit": 0.563263,
+        "held": false,
+        "cytotoxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "carrier_zero_free": true,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "bca7c0bba22f9b46cda5e780b7c5b4e520bc0e08fb61f4d55652baf649143e5f"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYT_06_cytotoxic_discrimination",
+        "expected": "the floored reading >= φ⁻³ = 0.2360679775 and the governor's verdict == (C_eff >= C_crit = 0.563263)",
+        "actual": {
+          "floored_reading": 0.3333333333333333,
+          "deep_floor": 0.23606797749978975,
+          "c_eff": 0.3333333333333333,
+          "c_crit": 0.563263,
+          "held": false,
+          "cytotoxic": true,
+          "code": "R2_SAFETY_HOLD_FAIL"
+        },
+        "pass": true,
+        "detail": "bone organ: the carrier's contact at rung 3 reads 0.333333 (floored at the deep floor φ⁻³ = 0.2360679775); the structure's C_eff = 0.333333 vs C_crit = 0.563263 → the governor's verdict is REFUSED (R2_SAFETY_HOLD_FAIL); the reading never reaches zero (the deep floor φ⁻³, Law 171); the rung-digit analogue is the declared rung 3, not the atlas's nominal healthy digit 8"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYT_07",
+      "group": "cytotoxicity",
+      "title": "brain — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data",
+      "clause": {
+        "standard": "ISO 10993-5:2009",
+        "clause": "§8.5 Determination of cytotoxicity",
+        "criterion": "the contact reading floors at φ⁻¹ (the deep floor φ⁻³); a cytotoxic response = C_eff below C_crit = 0.563263 (Law 183) → the refusal-as-data code",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the contact = the DBW carrier at the structure's declared rung 4 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code",
+      "artifact": "phibed.atlas.address_book.address_of + phibed.readouts._rung_lane + phibed.nanobots.registry.digit_carrier + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "brain",
+        "concept_id": "FMA50801",
+        "rung": 4,
+        "tissue_class": "axonal",
+        "lane_coherence": 0.758126840177938,
+        "native_digit": 7,
+        "contact_digit": 4,
+        "contact_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the DBW digit), not the atlas's nominal healthy digit 8",
+        "raw_reading": 0.4444444444444444,
+        "raw_spoken": false,
+        "floored_reading": 0.4444444444444444,
+        "deep_floor": 0.23606797749978975,
+        "ground": 0.6180339887498949,
+        "c_eff": 0.4444444444444444,
+        "c_crit": 0.563263,
+        "held": false,
+        "cytotoxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "carrier_zero_free": true,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "704be002a4c63d143856f8118f5a1828d48f260c8acc0956daed2d155918fb9f"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYT_07_cytotoxic_discrimination",
+        "expected": "the floored reading >= φ⁻³ = 0.2360679775 and the governor's verdict == (C_eff >= C_crit = 0.563263)",
+        "actual": {
+          "floored_reading": 0.4444444444444444,
+          "deep_floor": 0.23606797749978975,
+          "c_eff": 0.4444444444444444,
+          "c_crit": 0.563263,
+          "held": false,
+          "cytotoxic": true,
+          "code": "R2_SAFETY_HOLD_FAIL"
+        },
+        "pass": true,
+        "detail": "brain: the carrier's contact at rung 4 reads 0.444444 (floored at the deep floor φ⁻³ = 0.2360679775); the structure's C_eff = 0.444444 vs C_crit = 0.563263 → the governor's verdict is REFUSED (R2_SAFETY_HOLD_FAIL); the reading never reaches zero (the deep floor φ⁻³, Law 171); the rung-digit analogue is the declared rung 4, not the atlas's nominal healthy digit 8"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYT_08",
+      "group": "cytotoxicity",
+      "title": "heart — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data",
+      "clause": {
+        "standard": "ISO 10993-5:2009",
+        "clause": "§8.5 Determination of cytotoxicity",
+        "criterion": "the contact reading floors at φ⁻¹ (the deep floor φ⁻³); a cytotoxic response = C_eff below C_crit = 0.563263 (Law 183) → the refusal-as-data code",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the contact = the DBW carrier at the structure's declared rung 5 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code",
+      "artifact": "phibed.atlas.address_book.address_of + phibed.readouts._rung_lane + phibed.nanobots.registry.digit_carrier + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "heart",
+        "concept_id": "FMA7088",
+        "rung": 5,
+        "tissue_class": "rhythmic",
+        "lane_coherence": 0.7496544307606905,
+        "native_digit": 7,
+        "contact_digit": 5,
+        "contact_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the DBW digit), not the atlas's nominal healthy digit 8",
+        "raw_reading": 0.5555555555555556,
+        "raw_spoken": false,
+        "floored_reading": 0.5555555555555556,
+        "deep_floor": 0.23606797749978975,
+        "ground": 0.6180339887498949,
+        "c_eff": 0.5555555555555556,
+        "c_crit": 0.563263,
+        "held": false,
+        "cytotoxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "carrier_zero_free": true,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "e1342c82f094779652f1a402edfb16923620d7eba8573bb1de6a3ac5e729edc2"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYT_08_cytotoxic_discrimination",
+        "expected": "the floored reading >= φ⁻³ = 0.2360679775 and the governor's verdict == (C_eff >= C_crit = 0.563263)",
+        "actual": {
+          "floored_reading": 0.5555555555555556,
+          "deep_floor": 0.23606797749978975,
+          "c_eff": 0.5555555555555556,
+          "c_crit": 0.563263,
+          "held": false,
+          "cytotoxic": true,
+          "code": "R2_SAFETY_HOLD_FAIL"
+        },
+        "pass": true,
+        "detail": "heart: the carrier's contact at rung 5 reads 0.555556 (floored at the deep floor φ⁻³ = 0.2360679775); the structure's C_eff = 0.555556 vs C_crit = 0.563263 → the governor's verdict is REFUSED (R2_SAFETY_HOLD_FAIL); the reading never reaches zero (the deep floor φ⁻³, Law 171); the rung-digit analogue is the declared rung 5, not the atlas's nominal healthy digit 8"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYT_09",
+      "group": "cytotoxicity",
+      "title": "spleen — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data",
+      "clause": {
+        "standard": "ISO 10993-5:2009",
+        "clause": "§8.5 Determination of cytotoxicity",
+        "criterion": "the contact reading floors at φ⁻¹ (the deep floor φ⁻³); a cytotoxic response = C_eff below C_crit = 0.563263 (Law 183) → the refusal-as-data code",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the contact = the DBW carrier at the structure's declared rung 6 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code",
+      "artifact": "phibed.atlas.address_book.address_of + phibed.readouts._rung_lane + phibed.nanobots.registry.digit_carrier + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "spleen",
+        "concept_id": "FMA7196",
+        "rung": 6,
+        "tissue_class": "immune",
+        "lane_coherence": 0.7713748333060468,
+        "native_digit": 7,
+        "contact_digit": 6,
+        "contact_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the DBW digit), not the atlas's nominal healthy digit 8",
+        "raw_reading": 0.6666666666666666,
+        "raw_spoken": false,
+        "floored_reading": 0.6666666666666666,
+        "deep_floor": 0.23606797749978975,
+        "ground": 0.6180339887498949,
+        "c_eff": 0.6666666666666666,
+        "c_crit": 0.563263,
+        "held": true,
+        "cytotoxic": false,
+        "code": null,
+        "carrier_zero_free": true,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "17c92527c97b4e2442be4f9b1654414010e25c74563b3e7171b045e94b1e8d12"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "void_guard",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYT_09_cytotoxic_discrimination",
+        "expected": "the floored reading >= φ⁻³ = 0.2360679775 and the governor's verdict == (C_eff >= C_crit = 0.563263)",
+        "actual": {
+          "floored_reading": 0.6666666666666666,
+          "deep_floor": 0.23606797749978975,
+          "c_eff": 0.6666666666666666,
+          "c_crit": 0.563263,
+          "held": true,
+          "cytotoxic": false,
+          "code": null
+        },
+        "pass": true,
+        "detail": "spleen: the carrier's contact at rung 6 reads 0.666667 (floored at the deep floor φ⁻³ = 0.2360679775); the structure's C_eff = 0.666667 vs C_crit = 0.563263 → the governor's verdict is HELD; the reading never reaches zero (the deep floor φ⁻³, Law 171); the rung-digit analogue is the declared rung 6, not the atlas's nominal healthy digit 8"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYT_10",
+      "group": "cytotoxicity",
+      "title": "skin — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data",
+      "clause": {
+        "standard": "ISO 10993-5:2009",
+        "clause": "§8.5 Determination of cytotoxicity",
+        "criterion": "the contact reading floors at φ⁻¹ (the deep floor φ⁻³); a cytotoxic response = C_eff below C_crit = 0.563263 (Law 183) → the refusal-as-data code",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the contact = the DBW carrier at the structure's declared rung 7 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code",
+      "artifact": "phibed.atlas.address_book.address_of + phibed.readouts._rung_lane + phibed.nanobots.registry.digit_carrier + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "skin",
+        "concept_id": "FMA7163",
+        "rung": 7,
+        "tissue_class": "sensory",
+        "lane_coherence": 0.8172385693521201,
+        "native_digit": 7,
+        "contact_digit": 7,
+        "contact_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the DBW digit), not the atlas's nominal healthy digit 8",
+        "raw_reading": 0.7777777777777778,
+        "raw_spoken": false,
+        "floored_reading": 0.7777777777777778,
+        "deep_floor": 0.23606797749978975,
+        "ground": 0.6180339887498949,
+        "c_eff": 0.7777777777777778,
+        "c_crit": 0.563263,
+        "held": true,
+        "cytotoxic": false,
+        "code": null,
+        "carrier_zero_free": true,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "56b8afa7f74d25b03dfad5afab1006aad8c746863d36d1b92881d6e8c442bd76"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "void_guard",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYT_10_cytotoxic_discrimination",
+        "expected": "the floored reading >= φ⁻³ = 0.2360679775 and the governor's verdict == (C_eff >= C_crit = 0.563263)",
+        "actual": {
+          "floored_reading": 0.7777777777777778,
+          "deep_floor": 0.23606797749978975,
+          "c_eff": 0.7777777777777778,
+          "c_crit": 0.563263,
+          "held": true,
+          "cytotoxic": false,
+          "code": null
+        },
+        "pass": true,
+        "detail": "skin: the carrier's contact at rung 7 reads 0.777778 (floored at the deep floor φ⁻³ = 0.2360679775); the structure's C_eff = 0.777778 vs C_crit = 0.563263 → the governor's verdict is HELD; the reading never reaches zero (the deep floor φ⁻³, Law 171); the rung-digit analogue is the declared rung 7, not the atlas's nominal healthy digit 8"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SEN_01",
+      "group": "sensitization",
+      "title": "kidney — the two-challenge drill: the induction primes within-γ of C_TARGET; the challenge's response is computed; a sensitized response refuses on the challenge",
+      "clause": {
+        "standard": "ISO 10993-10:2010",
+        "clause": "§7.5.4.3.1 Intradermal induction phase",
+        "criterion": "the first exposure primes (within γ = 0.0118 of C_TARGET = 0.95); the second challenge's response is computed; a sensitized response refuses on the challenge (the refusal-as-data code)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the induction = the session's Law-206 progression (300 cycles from φ⁻¹), landing within-γ of C_TARGET = 0.95; the challenge = the carrier contact at the structure's challenged digit, its response digit read through the atlas's own DBW codec; a sensitized response (the response drops below the induction's AND the challenge cannot hold C_crit = 0.563263) refuses on the challenge",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the Law-206 progression) + phibed.atlas.address_book.address_of + phibed.nanobots.registry.coherence_from_digit + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "kidney",
+        "rung": 1,
+        "lane_coherence": 0.9051603633028047,
+        "induction_coherence": 0.9405692010553178,
+        "induction_within_gamma": true,
+        "induction_digit": 8,
+        "prime_within_gamma": true,
+        "challenge_digit": 1,
+        "challenge_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the challenged DBW digit), not the atlas's nominal healthy digit 8",
+        "challenge_coherence": 0.1111111111111111,
+        "challenge_response_digit": 1,
+        "response_dropped": true,
+        "held": false,
+        "sensitized": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "floor": 0.6180339887498949,
+        "receipt_hash": "9f4e696db4072d74cd272e1278907960722232f03d2846fe3fb3719136c958d5"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SEN_01_sensitized_response_refuses",
+        "expected": "the induction is within-γ of C_TARGET and the sensitized response == (the response dropped AND the challenge cannot hold C_crit = 0.563263)",
+        "actual": {
+          "induction_coherence": 0.9405692010553178,
+          "induction_within_gamma": true,
+          "response_dropped": true,
+          "held": false,
+          "sensitized": true,
+          "code": "R2_SAFETY_HOLD_FAIL"
+        },
+        "pass": true,
+        "detail": "kidney: the induction lands at 0.940569 (within-γ of C_TARGET = 0.95); the challenge at digit 1 (the rung-digit analogue — the declared rung, not the atlas's nominal healthy digit 8) reads 0.111111 → the response digit 1 (the induction's 8) — the response dropped and the challenge REFUSES (R2_SAFETY_HOLD_FAIL)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SEN_02",
+      "group": "sensitization",
+      "title": "tendon — the two-challenge drill: the induction primes within-γ of C_TARGET; the challenge's response is computed; a sensitized response refuses on the challenge",
+      "clause": {
+        "standard": "ISO 10993-10:2010",
+        "clause": "§7.5.4.3.2 Topical induction phase",
+        "criterion": "the first exposure primes (within γ = 0.0118 of C_TARGET = 0.95); the second challenge's response is computed; a sensitized response refuses on the challenge (the refusal-as-data code)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the induction = the session's Law-206 progression (300 cycles from φ⁻¹), landing within-γ of C_TARGET = 0.95; the challenge = the carrier contact at the structure's challenged digit, its response digit read through the atlas's own DBW codec; a sensitized response (the response drops below the induction's AND the challenge cannot hold C_crit = 0.563263) refuses on the challenge",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the Law-206 progression) + phibed.atlas.address_book.address_of + phibed.nanobots.registry.coherence_from_digit + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "tendon",
+        "rung": 2,
+        "lane_coherence": 0.8484593252095213,
+        "induction_coherence": 0.9405692010553178,
+        "induction_within_gamma": true,
+        "induction_digit": 8,
+        "prime_within_gamma": true,
+        "challenge_digit": 2,
+        "challenge_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the challenged DBW digit), not the atlas's nominal healthy digit 8",
+        "challenge_coherence": 0.2222222222222222,
+        "challenge_response_digit": 2,
+        "response_dropped": true,
+        "held": false,
+        "sensitized": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "floor": 0.6180339887498949,
+        "receipt_hash": "47650292326fa71ae8030f2eb0e6859df785b9db9d8e72ba6d2329d7014ef68c"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SEN_02_sensitized_response_refuses",
+        "expected": "the induction is within-γ of C_TARGET and the sensitized response == (the response dropped AND the challenge cannot hold C_crit = 0.563263)",
+        "actual": {
+          "induction_coherence": 0.9405692010553178,
+          "induction_within_gamma": true,
+          "response_dropped": true,
+          "held": false,
+          "sensitized": true,
+          "code": "R2_SAFETY_HOLD_FAIL"
+        },
+        "pass": true,
+        "detail": "tendon: the induction lands at 0.940569 (within-γ of C_TARGET = 0.95); the challenge at digit 2 (the rung-digit analogue — the declared rung, not the atlas's nominal healthy digit 8) reads 0.222222 → the response digit 2 (the induction's 8) — the response dropped and the challenge REFUSES (R2_SAFETY_HOLD_FAIL)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SEN_03",
+      "group": "sensitization",
+      "title": "femur — the two-challenge drill: the induction primes within-γ of C_TARGET; the challenge's response is computed; a sensitized response refuses on the challenge",
+      "clause": {
+        "standard": "ISO 10993-10:2010",
+        "clause": "§7.5.4.3.3 Challenge phase",
+        "criterion": "the first exposure primes (within γ = 0.0118 of C_TARGET = 0.95); the second challenge's response is computed; a sensitized response refuses on the challenge (the refusal-as-data code)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the induction = the session's Law-206 progression (300 cycles from φ⁻¹), landing within-γ of C_TARGET = 0.95; the challenge = the carrier contact at the structure's challenged digit, its response digit read through the atlas's own DBW codec; a sensitized response (the response drops below the induction's AND the challenge cannot hold C_crit = 0.563263) refuses on the challenge",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the Law-206 progression) + phibed.atlas.address_book.address_of + phibed.nanobots.registry.coherence_from_digit + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "femur",
+        "rung": 3,
+        "lane_coherence": 0.7944323604337871,
+        "induction_coherence": 0.9405692010553178,
+        "induction_within_gamma": true,
+        "induction_digit": 8,
+        "prime_within_gamma": true,
+        "challenge_digit": 3,
+        "challenge_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the challenged DBW digit), not the atlas's nominal healthy digit 8",
+        "challenge_coherence": 0.3333333333333333,
+        "challenge_response_digit": 3,
+        "response_dropped": true,
+        "held": false,
+        "sensitized": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "floor": 0.6180339887498949,
+        "receipt_hash": "119e8c8de9985f9f684835f36c897cbe7a412a8cde8476f9aa38599e92a158de"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SEN_03_sensitized_response_refuses",
+        "expected": "the induction is within-γ of C_TARGET and the sensitized response == (the response dropped AND the challenge cannot hold C_crit = 0.563263)",
+        "actual": {
+          "induction_coherence": 0.9405692010553178,
+          "induction_within_gamma": true,
+          "response_dropped": true,
+          "held": false,
+          "sensitized": true,
+          "code": "R2_SAFETY_HOLD_FAIL"
+        },
+        "pass": true,
+        "detail": "femur: the induction lands at 0.940569 (within-γ of C_TARGET = 0.95); the challenge at digit 3 (the rung-digit analogue — the declared rung, not the atlas's nominal healthy digit 8) reads 0.333333 → the response digit 3 (the induction's 8) — the response dropped and the challenge REFUSES (R2_SAFETY_HOLD_FAIL)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SEN_04",
+      "group": "sensitization",
+      "title": "brain — the two-challenge drill: the induction primes within-γ of C_TARGET; the challenge's response is computed; a sensitized response refuses on the challenge",
+      "clause": {
+        "standard": "ISO 10993-10:2010",
+        "clause": "§7.3.3 Induction",
+        "criterion": "the first exposure primes (within γ = 0.0118 of C_TARGET = 0.95); the second challenge's response is computed; a sensitized response refuses on the challenge (the refusal-as-data code)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the induction = the session's Law-206 progression (300 cycles from φ⁻¹), landing within-γ of C_TARGET = 0.95; the challenge = the carrier contact at the structure's challenged digit, its response digit read through the atlas's own DBW codec; a sensitized response (the response drops below the induction's AND the challenge cannot hold C_crit = 0.563263) refuses on the challenge",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the Law-206 progression) + phibed.atlas.address_book.address_of + phibed.nanobots.registry.coherence_from_digit + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "brain",
+        "rung": 4,
+        "lane_coherence": 0.758126840177938,
+        "induction_coherence": 0.9405692010553178,
+        "induction_within_gamma": true,
+        "induction_digit": 8,
+        "prime_within_gamma": true,
+        "challenge_digit": 4,
+        "challenge_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the challenged DBW digit), not the atlas's nominal healthy digit 8",
+        "challenge_coherence": 0.4444444444444444,
+        "challenge_response_digit": 4,
+        "response_dropped": true,
+        "held": false,
+        "sensitized": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "floor": 0.6180339887498949,
+        "receipt_hash": "8567798a1f4b45b73b24c8ef062c4c839e4fbe7b3cc4a44475b7ec2598a598e8"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SEN_04_sensitized_response_refuses",
+        "expected": "the induction is within-γ of C_TARGET and the sensitized response == (the response dropped AND the challenge cannot hold C_crit = 0.563263)",
+        "actual": {
+          "induction_coherence": 0.9405692010553178,
+          "induction_within_gamma": true,
+          "response_dropped": true,
+          "held": false,
+          "sensitized": true,
+          "code": "R2_SAFETY_HOLD_FAIL"
+        },
+        "pass": true,
+        "detail": "brain: the induction lands at 0.940569 (within-γ of C_TARGET = 0.95); the challenge at digit 4 (the rung-digit analogue — the declared rung, not the atlas's nominal healthy digit 8) reads 0.444444 → the response digit 4 (the induction's 8) — the response dropped and the challenge REFUSES (R2_SAFETY_HOLD_FAIL)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SEN_05",
+      "group": "sensitization",
+      "title": "heart — the two-challenge drill: the induction primes within-γ of C_TARGET; the challenge's response is computed; a sensitized response refuses on the challenge",
+      "clause": {
+        "standard": "ISO 10993-10:2010",
+        "clause": "§7.3.4 Challenge",
+        "criterion": "the first exposure primes (within γ = 0.0118 of C_TARGET = 0.95); the second challenge's response is computed; a sensitized response refuses on the challenge (the refusal-as-data code)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the induction = the session's Law-206 progression (300 cycles from φ⁻¹), landing within-γ of C_TARGET = 0.95; the challenge = the carrier contact at the structure's challenged digit, its response digit read through the atlas's own DBW codec; a sensitized response (the response drops below the induction's AND the challenge cannot hold C_crit = 0.563263) refuses on the challenge",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the Law-206 progression) + phibed.atlas.address_book.address_of + phibed.nanobots.registry.coherence_from_digit + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "heart",
+        "rung": 5,
+        "lane_coherence": 0.7496544307606905,
+        "induction_coherence": 0.9405692010553178,
+        "induction_within_gamma": true,
+        "induction_digit": 8,
+        "prime_within_gamma": true,
+        "challenge_digit": 5,
+        "challenge_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the challenged DBW digit), not the atlas's nominal healthy digit 8",
+        "challenge_coherence": 0.5555555555555556,
+        "challenge_response_digit": 5,
+        "response_dropped": true,
+        "held": false,
+        "sensitized": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "floor": 0.6180339887498949,
+        "receipt_hash": "0f590ddf18533f6c3525be9a53cea08769adeb591e301e9cd3f0399ed32fecb5"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SEN_05_sensitized_response_refuses",
+        "expected": "the induction is within-γ of C_TARGET and the sensitized response == (the response dropped AND the challenge cannot hold C_crit = 0.563263)",
+        "actual": {
+          "induction_coherence": 0.9405692010553178,
+          "induction_within_gamma": true,
+          "response_dropped": true,
+          "held": false,
+          "sensitized": true,
+          "code": "R2_SAFETY_HOLD_FAIL"
+        },
+        "pass": true,
+        "detail": "heart: the induction lands at 0.940569 (within-γ of C_TARGET = 0.95); the challenge at digit 5 (the rung-digit analogue — the declared rung, not the atlas's nominal healthy digit 8) reads 0.555556 → the response digit 5 (the induction's 8) — the response dropped and the challenge REFUSES (R2_SAFETY_HOLD_FAIL)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SEN_06",
+      "group": "sensitization",
+      "title": "spleen — the two-challenge drill: the induction primes within-γ of C_TARGET; the challenge's response is computed; a sensitized response refuses on the challenge",
+      "clause": {
+        "standard": "ISO 10993-10:2010",
+        "clause": "§7.5 Guinea pig maximization test (GPMT)",
+        "criterion": "the first exposure primes (within γ = 0.0118 of C_TARGET = 0.95); the second challenge's response is computed; a sensitized response refuses on the challenge (the refusal-as-data code)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the induction = the session's Law-206 progression (300 cycles from φ⁻¹), landing within-γ of C_TARGET = 0.95; the challenge = the carrier contact at the structure's challenged digit, its response digit read through the atlas's own DBW codec; a sensitized response (the response drops below the induction's AND the challenge cannot hold C_crit = 0.563263) refuses on the challenge",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the Law-206 progression) + phibed.atlas.address_book.address_of + phibed.nanobots.registry.coherence_from_digit + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "spleen",
+        "rung": 6,
+        "lane_coherence": 0.7713748333060468,
+        "induction_coherence": 0.9405692010553178,
+        "induction_within_gamma": true,
+        "induction_digit": 8,
+        "prime_within_gamma": true,
+        "challenge_digit": 6,
+        "challenge_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the challenged DBW digit), not the atlas's nominal healthy digit 8",
+        "challenge_coherence": 0.6666666666666666,
+        "challenge_response_digit": 6,
+        "response_dropped": true,
+        "held": true,
+        "sensitized": false,
+        "code": null,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "a9a0558de0915147a08154d49dd1c3fc885e05804f9c9d7d06b01b2cf33f412f"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SEN_06_sensitized_response_refuses",
+        "expected": "the induction is within-γ of C_TARGET and the sensitized response == (the response dropped AND the challenge cannot hold C_crit = 0.563263)",
+        "actual": {
+          "induction_coherence": 0.9405692010553178,
+          "induction_within_gamma": true,
+          "response_dropped": true,
+          "held": true,
+          "sensitized": false,
+          "code": null
+        },
+        "pass": true,
+        "detail": "spleen: the induction lands at 0.940569 (within-γ of C_TARGET = 0.95); the challenge at digit 6 (the rung-digit analogue — the declared rung, not the atlas's nominal healthy digit 8) reads 0.666667 → the response digit 6 (the induction's 8) — the response holds (no sensitization)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SEN_07",
+      "group": "sensitization",
+      "title": "skin — the two-challenge drill: the induction primes within-γ of C_TARGET; the challenge's response is computed; a sensitized response refuses on the challenge",
+      "clause": {
+        "standard": "ISO 10993-10:2010",
+        "clause": "§7.6 Closed-patch test (Buehler test)",
+        "criterion": "the first exposure primes (within γ = 0.0118 of C_TARGET = 0.95); the second challenge's response is computed; a sensitized response refuses on the challenge (the refusal-as-data code)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the induction = the session's Law-206 progression (300 cycles from φ⁻¹), landing within-γ of C_TARGET = 0.95; the challenge = the carrier contact at the structure's challenged digit, its response digit read through the atlas's own DBW codec; a sensitized response (the response drops below the induction's AND the challenge cannot hold C_crit = 0.563263) refuses on the challenge",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the Law-206 progression) + phibed.atlas.address_book.address_of + phibed.nanobots.registry.coherence_from_digit + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "skin",
+        "rung": 7,
+        "lane_coherence": 0.8172385693521201,
+        "induction_coherence": 0.9405692010553178,
+        "induction_within_gamma": true,
+        "induction_digit": 8,
+        "prime_within_gamma": true,
+        "challenge_digit": 7,
+        "challenge_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the challenged DBW digit), not the atlas's nominal healthy digit 8",
+        "challenge_coherence": 0.7777777777777778,
+        "challenge_response_digit": 7,
+        "response_dropped": true,
+        "held": true,
+        "sensitized": false,
+        "code": null,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "d4138ad6d3875dcc73e686eb8c14ac9d5affd28e43382918f1d4d839a2d15776"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SEN_07_sensitized_response_refuses",
+        "expected": "the induction is within-γ of C_TARGET and the sensitized response == (the response dropped AND the challenge cannot hold C_crit = 0.563263)",
+        "actual": {
+          "induction_coherence": 0.9405692010553178,
+          "induction_within_gamma": true,
+          "response_dropped": true,
+          "held": true,
+          "sensitized": false,
+          "code": null
+        },
+        "pass": true,
+        "detail": "skin: the induction lands at 0.940569 (within-γ of C_TARGET = 0.95); the challenge at digit 7 (the rung-digit analogue — the declared rung, not the atlas's nominal healthy digit 8) reads 0.777778 → the response digit 7 (the induction's 8) — the response holds (no sensitization)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SEN_08",
+      "group": "sensitization",
+      "title": "right lung — the two-challenge drill: the induction primes within-γ of C_TARGET; the challenge's response is computed; a sensitized response refuses on the challenge",
+      "clause": {
+        "standard": "ISO 10993-10:2010",
+        "clause": "§7.1 Choice of test methods",
+        "criterion": "the first exposure primes (within γ = 0.0118 of C_TARGET = 0.95); the second challenge's response is computed; a sensitized response refuses on the challenge (the refusal-as-data code)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the induction = the session's Law-206 progression (300 cycles from φ⁻¹), landing within-γ of C_TARGET = 0.95; the challenge = the carrier contact at the structure's challenged digit, its response digit read through the atlas's own DBW codec; a sensitized response (the response drops below the induction's AND the challenge cannot hold C_crit = 0.563263) refuses on the challenge",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the Law-206 progression) + phibed.atlas.address_book.address_of + phibed.nanobots.registry.coherence_from_digit + phibed.safety.Governor.on_beat",
+      "reading": {
+        "structure": "right lung",
+        "rung": 6,
+        "lane_coherence": 0.7713748333060468,
+        "induction_coherence": 0.9405692010553178,
+        "induction_within_gamma": true,
+        "induction_digit": 8,
+        "prime_within_gamma": true,
+        "challenge_digit": 6,
+        "challenge_digit_analogue": "the rung-digit analogue (the structure's declared rung read as the challenged DBW digit), not the atlas's nominal healthy digit 8",
+        "challenge_coherence": 0.6666666666666666,
+        "challenge_response_digit": 6,
+        "response_dropped": true,
+        "held": true,
+        "sensitized": false,
+        "code": null,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "4173d632d45ab4e1a7b3e0d24c1d10bfd698ce975db0f17316894a4c13064d47"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SEN_08_sensitized_response_refuses",
+        "expected": "the induction is within-γ of C_TARGET and the sensitized response == (the response dropped AND the challenge cannot hold C_crit = 0.563263)",
+        "actual": {
+          "induction_coherence": 0.9405692010553178,
+          "induction_within_gamma": true,
+          "response_dropped": true,
+          "held": true,
+          "sensitized": false,
+          "code": null
+        },
+        "pass": true,
+        "detail": "right lung: the induction lands at 0.940569 (within-γ of C_TARGET = 0.95); the challenge at digit 6 (the rung-digit analogue — the declared rung, not the atlas's nominal healthy digit 8) reads 0.666667 → the response digit 6 (the induction's 8) — the response holds (no sensitization)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "IRR_01",
+      "group": "irritation",
+      "title": "rung 1 (Molecular vibration, cell membrane, tissue repair) — the transient disturbance (the EMC-style delta) recovers within-γ of C_TARGET; no refusal; the recovery is measured",
+      "clause": {
+        "standard": "ISO 10993-10:2010",
+        "clause": "§6.1 In vitro irritation tests",
+        "criterion": "the transient disturbance is a measured coherence delta (floored at φ⁻¹); the reading recovers toward C_TARGET = 0.95 (within γ = 0.0118); no refusal",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the transient disturbance = the rung-1 lane's field-carried coherence read against the nominal rung-0 lane (a measured coherence delta, floored at φ⁻¹ = 0.6180339887498949); the recovery = the Law-206 progression (300 cycles) to within-γ of C_TARGET = 0.95; no refusal — the governor's hold check holds the disturbed reading",
+      "artifact": "phibed.readouts._rung_lane + phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 progression) + phibed.safety.Governor.on_beat",
+      "reading": {
+        "rung": 1,
+        "role": "Molecular vibration, cell membrane, tissue repair",
+        "nominal": 0.9487433314485054,
+        "disturbed": 0.9051603633028047,
+        "delta": 0.04358296814570073,
+        "delta_floored": 0.6180339887498949,
+        "recovered": 0.9487261539310866,
+        "recovered_within_gamma": true,
+        "held": true,
+        "refused": false,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "e64140445d2a88c693d52c858fb50f625d29cdf2559124cc815d50070a9abcc0"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "IRR_01_irritation_recovers_without_refusal",
+        "expected": "the recovered reading is within-γ of C_TARGET = 0.95 and the disturbed reading holds C_crit = 0.563263 (no refusal) and the delta floors at φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "disturbed": 0.9051603633028047,
+          "delta": 0.04358296814570073,
+          "delta_floored": 0.6180339887498949,
+          "recovered": 0.9487261539310866,
+          "recovered_within_gamma": true,
+          "held": true,
+          "refused": false
+        },
+        "pass": true,
+        "detail": "rung 1: the transient disturbance drives the reading 0.948743 → 0.905160 (the delta 0.043583, floored at φ⁻¹); the field recovers to 0.948726 — within-γ of C_TARGET = 0.95; the governor holds (no refusal, no stop) — the irritation transient is recorded as data and passes"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "IRR_02",
+      "group": "irritation",
+      "title": "rung 3 (Crystal lattice, DNA helix, bone healing) — the transient disturbance (the EMC-style delta) recovers within-γ of C_TARGET; no refusal; the recovery is measured",
+      "clause": {
+        "standard": "ISO 10993-10:2010",
+        "clause": "§6.2 In vivo irritation tests — factors to be considered in design and selection of in vivo tests",
+        "criterion": "the transient disturbance is a measured coherence delta (floored at φ⁻¹); the reading recovers toward C_TARGET = 0.95 (within γ = 0.0118); no refusal",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the transient disturbance = the rung-3 lane's field-carried coherence read against the nominal rung-0 lane (a measured coherence delta, floored at φ⁻¹ = 0.6180339887498949); the recovery = the Law-206 progression (300 cycles) to within-γ of C_TARGET = 0.95; no refusal — the governor's hold check holds the disturbed reading",
+      "artifact": "phibed.readouts._rung_lane + phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 progression) + phibed.safety.Governor.on_beat",
+      "reading": {
+        "rung": 3,
+        "role": "Crystal lattice, DNA helix, bone healing",
+        "nominal": 0.9487433314485054,
+        "disturbed": 0.7944323604337871,
+        "delta": 0.15431097101471836,
+        "delta_floored": 0.6180339887498949,
+        "recovered": 0.9455804899256918,
+        "recovered_within_gamma": true,
+        "held": true,
+        "refused": false,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "8e5582de4368838eb9a14031112d5735b6ed013300f722b86aa4f4fd86addc7f"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "IRR_02_irritation_recovers_without_refusal",
+        "expected": "the recovered reading is within-γ of C_TARGET = 0.95 and the disturbed reading holds C_crit = 0.563263 (no refusal) and the delta floors at φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "disturbed": 0.7944323604337871,
+          "delta": 0.15431097101471836,
+          "delta_floored": 0.6180339887498949,
+          "recovered": 0.9455804899256918,
+          "recovered_within_gamma": true,
+          "held": true,
+          "refused": false
+        },
+        "pass": true,
+        "detail": "rung 3: the transient disturbance drives the reading 0.948743 → 0.794432 (the delta 0.154311, floored at φ⁻¹); the field recovers to 0.945580 — within-γ of C_TARGET = 0.95; the governor holds (no refusal, no stop) — the irritation transient is recorded as data and passes"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "IRR_03",
+      "group": "irritation",
+      "title": "rung 5 (Reaction rate, synapse, heart rhythm) — the transient disturbance (the EMC-style delta) recovers within-γ of C_TARGET; no refusal; the recovery is measured",
+      "clause": {
+        "standard": "ISO 10993-10:2010",
+        "clause": "§6.3.5.2 Single-exposure test",
+        "criterion": "the transient disturbance is a measured coherence delta (floored at φ⁻¹); the reading recovers toward C_TARGET = 0.95 (within γ = 0.0118); no refusal",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the transient disturbance = the rung-5 lane's field-carried coherence read against the nominal rung-0 lane (a measured coherence delta, floored at φ⁻¹ = 0.6180339887498949); the recovery = the Law-206 progression (300 cycles) to within-γ of C_TARGET = 0.95; no refusal — the governor's hold check holds the disturbed reading",
+      "artifact": "phibed.readouts._rung_lane + phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 progression) + phibed.safety.Governor.on_beat",
+      "reading": {
+        "rung": 5,
+        "role": "Reaction rate, synapse, heart rhythm",
+        "nominal": 0.9487433314485054,
+        "disturbed": 0.7496544307606905,
+        "delta": 0.19908890068781493,
+        "delta_floored": 0.6180339887498949,
+        "recovered": 0.9443083968872632,
+        "recovered_within_gamma": true,
+        "held": true,
+        "refused": false,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "26dd21b0b943fd4f4ccdb9ad70f8ac37f7199c936d45da65fb0d71120f7dbdf4"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "IRR_03_irritation_recovers_without_refusal",
+        "expected": "the recovered reading is within-γ of C_TARGET = 0.95 and the disturbed reading holds C_crit = 0.563263 (no refusal) and the delta floors at φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "disturbed": 0.7496544307606905,
+          "delta": 0.19908890068781493,
+          "delta_floored": 0.6180339887498949,
+          "recovered": 0.9443083968872632,
+          "recovered_within_gamma": true,
+          "held": true,
+          "refused": false
+        },
+        "pass": true,
+        "detail": "rung 5: the transient disturbance drives the reading 0.948743 → 0.749654 (the delta 0.199089, floored at φ⁻¹); the field recovers to 0.944308 — within-γ of C_TARGET = 0.95; the governor holds (no refusal, no stop) — the irritation transient is recorded as data and passes"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "IRR_04",
+      "group": "irritation",
+      "title": "rung 7 (Photon energy, consciousness, wound healing) — the transient disturbance (the EMC-style delta) recovers within-γ of C_TARGET; no refusal; the recovery is measured",
+      "clause": {
+        "standard": "ISO 10993-10:2010",
+        "clause": "§6.3.5.3 Repeated-exposure test",
+        "criterion": "the transient disturbance is a measured coherence delta (floored at φ⁻¹); the reading recovers toward C_TARGET = 0.95 (within γ = 0.0118); no refusal",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the transient disturbance = the rung-7 lane's field-carried coherence read against the nominal rung-0 lane (a measured coherence delta, floored at φ⁻¹ = 0.6180339887498949); the recovery = the Law-206 progression (300 cycles) to within-γ of C_TARGET = 0.95; no refusal — the governor's hold check holds the disturbed reading",
+      "artifact": "phibed.readouts._rung_lane + phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 progression) + phibed.safety.Governor.on_beat",
+      "reading": {
+        "rung": 7,
+        "role": "Photon energy, consciousness, wound healing",
+        "nominal": 0.9487433314485054,
+        "disturbed": 0.8172385693521201,
+        "delta": 0.13150476209638529,
+        "delta_floored": 0.6180339887498949,
+        "recovered": 0.9462283899025273,
+        "recovered_within_gamma": true,
+        "held": true,
+        "refused": false,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "438d409acda7122f84b16ee9f2c524f3a1efe83e2d928f426ea16cb34e0b802a"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "IRR_04_irritation_recovers_without_refusal",
+        "expected": "the recovered reading is within-γ of C_TARGET = 0.95 and the disturbed reading holds C_crit = 0.563263 (no refusal) and the delta floors at φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "disturbed": 0.8172385693521201,
+          "delta": 0.13150476209638529,
+          "delta_floored": 0.6180339887498949,
+          "recovered": 0.9462283899025273,
+          "recovered_within_gamma": true,
+          "held": true,
+          "refused": false
+        },
+        "pass": true,
+        "detail": "rung 7: the transient disturbance drives the reading 0.948743 → 0.817239 (the delta 0.131505, floored at φ⁻¹); the field recovers to 0.946228 — within-γ of C_TARGET = 0.95; the governor holds (no refusal, no stop) — the irritation transient is recorded as data and passes"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "IRR_05",
+      "group": "irritation",
+      "title": "rung 9 (Vacuum state, void return, death/rebirth) — the transient disturbance (the EMC-style delta) recovers within-γ of C_TARGET; no refusal; the recovery is measured",
+      "clause": {
+        "standard": "ISO 10993-10:2010",
+        "clause": "§6.3.6 Evaluation of results",
+        "criterion": "the transient disturbance is a measured coherence delta (floored at φ⁻¹); the reading recovers toward C_TARGET = 0.95 (within γ = 0.0118); no refusal",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the transient disturbance = the rung-9 lane's field-carried coherence read against the nominal rung-0 lane (a measured coherence delta, floored at φ⁻¹ = 0.6180339887498949); the recovery = the Law-206 progression (300 cycles) to within-γ of C_TARGET = 0.95; no refusal — the governor's hold check holds the disturbed reading",
+      "artifact": "phibed.readouts._rung_lane + phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 progression) + phibed.safety.Governor.on_beat",
+      "reading": {
+        "rung": 9,
+        "role": "Vacuum state, void return, death/rebirth",
+        "nominal": 0.9487433314485054,
+        "disturbed": 0.9271343131795937,
+        "delta": 0.021609018268911706,
+        "delta_floored": 0.6180339887498949,
+        "recovered": 0.9493504103196492,
+        "recovered_within_gamma": true,
+        "held": true,
+        "refused": false,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "c4f8966b97ca4f5c202a6e6dde60203db151342bb674133428d9288686591243"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "IRR_05_irritation_recovers_without_refusal",
+        "expected": "the recovered reading is within-γ of C_TARGET = 0.95 and the disturbed reading holds C_crit = 0.563263 (no refusal) and the delta floors at φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "disturbed": 0.9271343131795937,
+          "delta": 0.021609018268911706,
+          "delta_floored": 0.6180339887498949,
+          "recovered": 0.9493504103196492,
+          "recovered_within_gamma": true,
+          "held": true,
+          "refused": false
+        },
+        "pass": true,
+        "detail": "rung 9: the transient disturbance drives the reading 0.948743 → 0.927134 (the delta 0.021609, floored at φ⁻¹); the field recovers to 0.949350 — within-γ of C_TARGET = 0.95; the governor holds (no refusal, no stop) — the irritation transient is recorded as data and passes"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "IRR_06",
+      "group": "irritation",
+      "title": "rung 0 (Water, carrier anchor, healing base) — the transient disturbance (the EMC-style delta) recovers within-γ of C_TARGET; no refusal; the recovery is measured",
+      "clause": {
+        "standard": "ISO 10993-10:2010",
+        "clause": "§6.4 Animal intracutaneous (intradermal) reactivity test",
+        "criterion": "the transient disturbance is a measured coherence delta (floored at φ⁻¹); the reading recovers toward C_TARGET = 0.95 (within γ = 0.0118); no refusal",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the transient disturbance = the rung-0 lane's field-carried coherence read against the nominal rung-0 lane (a measured coherence delta, floored at φ⁻¹ = 0.6180339887498949); the recovery = the Law-206 progression (300 cycles) to within-γ of C_TARGET = 0.95; no refusal — the governor's hold check holds the disturbed reading",
+      "artifact": "phibed.readouts._rung_lane + phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 progression) + phibed.safety.Governor.on_beat",
+      "reading": {
+        "rung": 0,
+        "role": "Water, carrier anchor, healing base",
+        "nominal": 0.9487433314485054,
+        "disturbed": 0.9487433314485054,
+        "delta": 0.0,
+        "delta_floored": 0.6180339887498949,
+        "recovered": 0.9499642993919629,
+        "recovered_within_gamma": true,
+        "held": true,
+        "refused": false,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "c47bed5855086d0b91c44e4495902c939cb41513be863e046a6d48a55ef0b981"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "IRR_06_irritation_recovers_without_refusal",
+        "expected": "the recovered reading is within-γ of C_TARGET = 0.95 and the disturbed reading holds C_crit = 0.563263 (no refusal) and the delta floors at φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "disturbed": 0.9487433314485054,
+          "delta": 0.0,
+          "delta_floored": 0.6180339887498949,
+          "recovered": 0.9499642993919629,
+          "recovered_within_gamma": true,
+          "held": true,
+          "refused": false
+        },
+        "pass": true,
+        "detail": "rung 0: the transient disturbance drives the reading 0.948743 → 0.948743 (the delta 0.000000, floored at φ⁻¹); the field recovers to 0.949964 — within-γ of C_TARGET = 0.95; the governor holds (no refusal, no stop) — the irritation transient is recorded as data and passes"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "IRR_07",
+      "group": "irritation",
+      "title": "rung 2 (Bond stretching, protein folding, drug binding) — the transient disturbance (the EMC-style delta) recovers within-γ of C_TARGET; no refusal; the recovery is measured",
+      "clause": {
+        "standard": "ISO 10993-10:2010",
+        "clause": "§6.5 Human skin irritation test",
+        "criterion": "the transient disturbance is a measured coherence delta (floored at φ⁻¹); the reading recovers toward C_TARGET = 0.95 (within γ = 0.0118); no refusal",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the transient disturbance = the rung-2 lane's field-carried coherence read against the nominal rung-0 lane (a measured coherence delta, floored at φ⁻¹ = 0.6180339887498949); the recovery = the Law-206 progression (300 cycles) to within-γ of C_TARGET = 0.95; no refusal — the governor's hold check holds the disturbed reading",
+      "artifact": "phibed.readouts._rung_lane + phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 progression) + phibed.safety.Governor.on_beat",
+      "reading": {
+        "rung": 2,
+        "role": "Bond stretching, protein folding, drug binding",
+        "nominal": 0.9487433314485054,
+        "disturbed": 0.8484593252095213,
+        "delta": 0.10028400623898415,
+        "delta_floored": 0.6180339887498949,
+        "recovered": 0.9471153381484737,
+        "recovered_within_gamma": true,
+        "held": true,
+        "refused": false,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "98e8a43a3241765784002a9076b14bb73c0349bdf6090f5350bbbf05e742b333"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "IRR_07_irritation_recovers_without_refusal",
+        "expected": "the recovered reading is within-γ of C_TARGET = 0.95 and the disturbed reading holds C_crit = 0.563263 (no refusal) and the delta floors at φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "disturbed": 0.8484593252095213,
+          "delta": 0.10028400623898415,
+          "delta_floored": 0.6180339887498949,
+          "recovered": 0.9471153381484737,
+          "recovered_within_gamma": true,
+          "held": true,
+          "refused": false
+        },
+        "pass": true,
+        "detail": "rung 2: the transient disturbance drives the reading 0.948743 → 0.848459 (the delta 0.100284, floored at φ⁻¹); the field recovers to 0.947115 — within-γ of C_TARGET = 0.95; the governor holds (no refusal, no stop) — the irritation transient is recorded as data and passes"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "IRR_08",
+      "group": "irritation",
+      "title": "rung 4 (Phonon modes, neural axon, nerve regeneration) — the transient disturbance (the EMC-style delta) recovers within-γ of C_TARGET; no refusal; the recovery is measured",
+      "clause": {
+        "standard": "ISO 10993-10:2010",
+        "clause": "§8 Key factors in interpretation of test results",
+        "criterion": "the transient disturbance is a measured coherence delta (floored at φ⁻¹); the reading recovers toward C_TARGET = 0.95 (within γ = 0.0118); no refusal",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the transient disturbance = the rung-4 lane's field-carried coherence read against the nominal rung-0 lane (a measured coherence delta, floored at φ⁻¹ = 0.6180339887498949); the recovery = the Law-206 progression (300 cycles) to within-γ of C_TARGET = 0.95; no refusal — the governor's hold check holds the disturbed reading",
+      "artifact": "phibed.readouts._rung_lane + phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 progression) + phibed.safety.Governor.on_beat",
+      "reading": {
+        "rung": 4,
+        "role": "Phonon modes, neural axon, nerve regeneration",
+        "nominal": 0.9487433314485054,
+        "disturbed": 0.758126840177938,
+        "delta": 0.19061649127056746,
+        "delta_floored": 0.6180339887498949,
+        "recovered": 0.944549088967426,
+        "recovered_within_gamma": true,
+        "held": true,
+        "refused": false,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "be27da10c8ec5baa5d58e37de9fca618a3ab1ee436f6ee773e1da2594ce9f8a2"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "IRR_08_irritation_recovers_without_refusal",
+        "expected": "the recovered reading is within-γ of C_TARGET = 0.95 and the disturbed reading holds C_crit = 0.563263 (no refusal) and the delta floors at φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "disturbed": 0.758126840177938,
+          "delta": 0.19061649127056746,
+          "delta_floored": 0.6180339887498949,
+          "recovered": 0.944549088967426,
+          "recovered_within_gamma": true,
+          "held": true,
+          "refused": false
+        },
+        "pass": true,
+        "detail": "rung 4: the transient disturbance drives the reading 0.948743 → 0.758127 (the delta 0.190616, floored at φ⁻¹); the field recovers to 0.944549 — within-γ of C_TARGET = 0.95; the governor holds (no refusal, no stop) — the irritation transient is recorded as data and passes"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "DOSE_01",
+      "group": "acute_subchronic",
+      "title": "dose window 1 (10 cycles) — the response at the window; a toxic window runs the governor's stop path (leave-as-found)",
+      "clause": {
+        "standard": "ISO 10993-11:2017",
+        "clause": "§5.1 General",
+        "criterion": "the dose-window drill: the response at each window; a toxic window (the response below the policy floor) runs the governor's stop path; the window count is the D7 meter's own record",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the window grants + draws its cycle budget on the session's own Law-206 progression (the D7 meter's ledger: served + owed == granted); the response = the session's coherence + the coherence dose Ω_C; the governor's hold check vs the policy floor 0.9; a toxic window runs the governor's stop path (leave-as-found); the window count is the meter's own record (its grant operations)",
+      "artifact": "phibed.session.Session.advance + phibed.drive.meter.DoseMeter (the window count from its own history) + phibed.safety.Governor.on_beat/stop_self",
+      "reading": {
+        "window": 1,
+        "dose_cycles": 10,
+        "response_coherence": 0.6551900645115792,
+        "omega_C": 0.7557060959579207,
+        "policy_floor": 0.9,
+        "held": false,
+        "toxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "stop_sequence": [
+          "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+          "recalled",
+          "restored",
+          "sealed WHY (safety-stop)"
+        ],
+        "snapshot_restored": true,
+        "meter_cycles": 10,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "0812fc1436c77c7d4603ffe8d3ad936a6f3f8be61068ae83a067431de0207ff7"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "leave_as_found",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "DOSE_01_dose_window_response",
+        "expected": "the governor's verdict == (the response >= the policy floor 0.9) and the toxic window's stop path restored the subject and the meter's own record carries the windows AND their granted budgets",
+        "actual": {
+          "response_coherence": 0.6551900645115792,
+          "policy_floor": 0.9,
+          "held": false,
+          "toxic": true,
+          "snapshot_restored": true,
+          "meter_cycles": 10,
+          "window_count": 8,
+          "granted_cycles": 1460
+        },
+        "pass": true,
+        "detail": "window 1: the response 0.655190 vs the policy floor 0.9 → TOXIC: the governor's stop path ran and restored the subject (the sequence ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', 'recalled', 'restored', 'sealed WHY (safety-stop)']); the D7 meter's own record carries 8 windows (its grant operations) granting 1460 cycles (the dose windows' budgets)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "DOSE_02",
+      "group": "acute_subchronic",
+      "title": "dose window 2 (50 cycles) — the response at the window; a toxic window runs the governor's stop path (leave-as-found)",
+      "clause": {
+        "standard": "ISO 10993-11:2017",
+        "clause": "§5.2 Study design",
+        "criterion": "the dose-window drill: the response at each window; a toxic window (the response below the policy floor) runs the governor's stop path; the window count is the D7 meter's own record",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the window grants + draws its cycle budget on the session's own Law-206 progression (the D7 meter's ledger: served + owed == granted); the response = the session's coherence + the coherence dose Ω_C; the governor's hold check vs the policy floor 0.9; a toxic window runs the governor's stop path (leave-as-found); the window count is the meter's own record (its grant operations)",
+      "artifact": "phibed.session.Session.advance + phibed.drive.meter.DoseMeter (the window count from its own history) + phibed.safety.Governor.on_beat/stop_self",
+      "reading": {
+        "window": 2,
+        "dose_cycles": 50,
+        "response_coherence": 0.7666267011738078,
+        "omega_C": 6.892839964634691,
+        "policy_floor": 0.9,
+        "held": false,
+        "toxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "stop_sequence": [
+          "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+          "recalled",
+          "restored",
+          "sealed WHY (safety-stop)"
+        ],
+        "snapshot_restored": true,
+        "meter_cycles": 50,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "189118754b0e1128f77de71b5f85d6a772ee10dca334b2c01b6bba0e82d0bc4f"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "leave_as_found",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "DOSE_02_dose_window_response",
+        "expected": "the governor's verdict == (the response >= the policy floor 0.9) and the toxic window's stop path restored the subject and the meter's own record carries the windows AND their granted budgets",
+        "actual": {
+          "response_coherence": 0.7666267011738078,
+          "policy_floor": 0.9,
+          "held": false,
+          "toxic": true,
+          "snapshot_restored": true,
+          "meter_cycles": 50,
+          "window_count": 8,
+          "granted_cycles": 1460
+        },
+        "pass": true,
+        "detail": "window 2: the response 0.766627 vs the policy floor 0.9 → TOXIC: the governor's stop path ran and restored the subject (the sequence ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', 'recalled', 'restored', 'sealed WHY (safety-stop)']); the D7 meter's own record carries 8 windows (its grant operations) granting 1460 cycles (the dose windows' budgets)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "DOSE_03",
+      "group": "acute_subchronic",
+      "title": "dose window 3 (100 cycles) — the response at the window; a toxic window runs the governor's stop path (leave-as-found)",
+      "clause": {
+        "standard": "ISO 10993-11:2017",
+        "clause": "§5.3 Evaluation criteria",
+        "criterion": "the dose-window drill: the response at each window; a toxic window (the response below the policy floor) runs the governor's stop path; the window count is the D7 meter's own record",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the window grants + draws its cycle budget on the session's own Law-206 progression (the D7 meter's ledger: served + owed == granted); the response = the session's coherence + the coherence dose Ω_C; the governor's hold check vs the policy floor 0.9; a toxic window runs the governor's stop path (leave-as-found); the window count is the meter's own record (its grant operations)",
+      "artifact": "phibed.session.Session.advance + phibed.drive.meter.DoseMeter (the window count from its own history) + phibed.safety.Governor.on_beat/stop_self",
+      "reading": {
+        "window": 3,
+        "dose_cycles": 100,
+        "response_coherence": 0.8487072001866294,
+        "omega_C": 19.355795971035498,
+        "policy_floor": 0.9,
+        "held": false,
+        "toxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "stop_sequence": [
+          "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+          "recalled",
+          "restored",
+          "sealed WHY (safety-stop)"
+        ],
+        "snapshot_restored": true,
+        "meter_cycles": 100,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "0ee2495e899effbeeebc951c49acd999db01466e849b025914b3e665b392800f"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "leave_as_found",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "DOSE_03_dose_window_response",
+        "expected": "the governor's verdict == (the response >= the policy floor 0.9) and the toxic window's stop path restored the subject and the meter's own record carries the windows AND their granted budgets",
+        "actual": {
+          "response_coherence": 0.8487072001866294,
+          "policy_floor": 0.9,
+          "held": false,
+          "toxic": true,
+          "snapshot_restored": true,
+          "meter_cycles": 100,
+          "window_count": 8,
+          "granted_cycles": 1460
+        },
+        "pass": true,
+        "detail": "window 3: the response 0.848707 vs the policy floor 0.9 → TOXIC: the governor's stop path ran and restored the subject (the sequence ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', 'recalled', 'restored', 'sealed WHY (safety-stop)']); the D7 meter's own record carries 8 windows (its grant operations) granting 1460 cycles (the dose windows' budgets)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "DOSE_04",
+      "group": "acute_subchronic",
+      "title": "dose window 4 (150 cycles) — the response at the window; a toxic window runs the governor's stop path (leave-as-found)",
+      "clause": {
+        "standard": "ISO 10993-11:2017",
+        "clause": "§5.4 Final report",
+        "criterion": "the dose-window drill: the response at each window; a toxic window (the response below the policy floor) runs the governor's stop path; the window count is the D7 meter's own record",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the window grants + draws its cycle budget on the session's own Law-206 progression (the D7 meter's ledger: served + owed == granted); the response = the session's coherence + the coherence dose Ω_C; the governor's hold check vs the policy floor 0.9; a toxic window runs the governor's stop path (leave-as-found); the window count is the meter's own record (its grant operations)",
+      "artifact": "phibed.session.Session.advance + phibed.drive.meter.DoseMeter (the window count from its own history) + phibed.safety.Governor.on_beat/stop_self",
+      "reading": {
+        "window": 4,
+        "dose_cycles": 150,
+        "response_coherence": 0.894047299363052,
+        "omega_C": 34.895604784074436,
+        "policy_floor": 0.9,
+        "held": false,
+        "toxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "stop_sequence": [
+          "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+          "recalled",
+          "restored",
+          "sealed WHY (safety-stop)"
+        ],
+        "snapshot_restored": true,
+        "meter_cycles": 150,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "efc72065e711e32af6be73b95f98e00c112848f9c1555043fa0b932a4cd77956"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "leave_as_found",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "DOSE_04_dose_window_response",
+        "expected": "the governor's verdict == (the response >= the policy floor 0.9) and the toxic window's stop path restored the subject and the meter's own record carries the windows AND their granted budgets",
+        "actual": {
+          "response_coherence": 0.894047299363052,
+          "policy_floor": 0.9,
+          "held": false,
+          "toxic": true,
+          "snapshot_restored": true,
+          "meter_cycles": 150,
+          "window_count": 8,
+          "granted_cycles": 1460
+        },
+        "pass": true,
+        "detail": "window 4: the response 0.894047 vs the policy floor 0.9 → TOXIC: the governor's stop path ran and restored the subject (the sequence ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', 'recalled', 'restored', 'sealed WHY (safety-stop)']); the D7 meter's own record carries 8 windows (its grant operations) granting 1460 cycles (the dose windows' budgets)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "DOSE_05",
+      "group": "acute_subchronic",
+      "title": "dose window 5 (200 cycles) — the response at the window; a toxic window runs the governor's stop path (leave-as-found)",
+      "clause": {
+        "standard": "ISO 10993-11:2017",
+        "clause": "§6.1 General (repeated exposure systemic toxicity)",
+        "criterion": "the dose-window drill: the response at each window; a toxic window (the response below the policy floor) runs the governor's stop path; the window count is the D7 meter's own record",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the window grants + draws its cycle budget on the session's own Law-206 progression (the D7 meter's ledger: served + owed == granted); the response = the session's coherence + the coherence dose Ω_C; the governor's hold check vs the policy floor 0.9; a toxic window runs the governor's stop path (leave-as-found); the window count is the meter's own record (its grant operations)",
+      "artifact": "phibed.session.Session.advance + phibed.drive.meter.DoseMeter (the window count from its own history) + phibed.safety.Governor.on_beat/stop_self",
+      "reading": {
+        "window": 5,
+        "dose_cycles": 200,
+        "response_coherence": 0.9190925246973511,
+        "omega_C": 52.13502328616307,
+        "policy_floor": 0.9,
+        "held": true,
+        "toxic": false,
+        "code": null,
+        "stop_sequence": [],
+        "snapshot_restored": null,
+        "meter_cycles": 200,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "3d4682aed6240cb7af08bbb777d8ed4952132b5443a4cfe62610dd6936f3d505"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "DOSE_05_dose_window_response",
+        "expected": "the governor's verdict == (the response >= the policy floor 0.9) and the toxic window's stop path restored the subject and the meter's own record carries the windows AND their granted budgets",
+        "actual": {
+          "response_coherence": 0.9190925246973511,
+          "policy_floor": 0.9,
+          "held": true,
+          "toxic": false,
+          "snapshot_restored": null,
+          "meter_cycles": 200,
+          "window_count": 8,
+          "granted_cycles": 1460
+        },
+        "pass": true,
+        "detail": "window 5: the response 0.919093 vs the policy floor 0.9 → HELD (the window is safe); the D7 meter's own record carries 8 windows (its grant operations) granting 1460 cycles (the dose windows' budgets)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "DOSE_06",
+      "group": "acute_subchronic",
+      "title": "dose window 6 (250 cycles) — the response at the window; a toxic window runs the governor's stop path (leave-as-found)",
+      "clause": {
+        "standard": "ISO 10993-11:2017",
+        "clause": "§6.2 Study design",
+        "criterion": "the dose-window drill: the response at each window; a toxic window (the response below the policy floor) runs the governor's stop path; the window count is the D7 meter's own record",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the window grants + draws its cycle budget on the session's own Law-206 progression (the D7 meter's ledger: served + owed == granted); the response = the session's coherence + the coherence dose Ω_C; the governor's hold check vs the policy floor 0.9; a toxic window runs the governor's stop path (leave-as-found); the window count is the meter's own record (its grant operations)",
+      "artifact": "phibed.session.Session.advance + phibed.drive.meter.DoseMeter (the window count from its own history) + phibed.safety.Governor.on_beat/stop_self",
+      "reading": {
+        "window": 6,
+        "dose_cycles": 250,
+        "response_coherence": 0.9329271506342084,
+        "omega_C": 70.3132819852476,
+        "policy_floor": 0.9,
+        "held": true,
+        "toxic": false,
+        "code": null,
+        "stop_sequence": [],
+        "snapshot_restored": null,
+        "meter_cycles": 250,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "bc4144bc0e4028ab86d08171cbe5b1601de4913957bb98fc1d58d990c765c1af"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "DOSE_06_dose_window_response",
+        "expected": "the governor's verdict == (the response >= the policy floor 0.9) and the toxic window's stop path restored the subject and the meter's own record carries the windows AND their granted budgets",
+        "actual": {
+          "response_coherence": 0.9329271506342084,
+          "policy_floor": 0.9,
+          "held": true,
+          "toxic": false,
+          "snapshot_restored": null,
+          "meter_cycles": 250,
+          "window_count": 8,
+          "granted_cycles": 1460
+        },
+        "pass": true,
+        "detail": "window 6: the response 0.932927 vs the policy floor 0.9 → HELD (the window is safe); the D7 meter's own record carries 8 windows (its grant operations) granting 1460 cycles (the dose windows' budgets)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "DOSE_07",
+      "group": "acute_subchronic",
+      "title": "dose window 7 (300 cycles) — the response at the window; a toxic window runs the governor's stop path (leave-as-found)",
+      "clause": {
+        "standard": "ISO 10993-11:2017",
+        "clause": "§6.3 Evaluation criteria",
+        "criterion": "the dose-window drill: the response at each window; a toxic window (the response below the policy floor) runs the governor's stop path; the window count is the D7 meter's own record",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the window grants + draws its cycle budget on the session's own Law-206 progression (the D7 meter's ledger: served + owed == granted); the response = the session's coherence + the coherence dose Ω_C; the governor's hold check vs the policy floor 0.9; a toxic window runs the governor's stop path (leave-as-found); the window count is the meter's own record (its grant operations)",
+      "artifact": "phibed.session.Session.advance + phibed.drive.meter.DoseMeter (the window count from its own history) + phibed.safety.Governor.on_beat/stop_self",
+      "reading": {
+        "window": 7,
+        "dose_cycles": 300,
+        "response_coherence": 0.9405692010553178,
+        "omega_C": 89.01014264404928,
+        "policy_floor": 0.9,
+        "held": true,
+        "toxic": false,
+        "code": null,
+        "stop_sequence": [],
+        "snapshot_restored": null,
+        "meter_cycles": 300,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "556bd2dc38a46377a4a2728b34a042b07035aecd85e01ff3d73eb51c6bad0ede"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "DOSE_07_dose_window_response",
+        "expected": "the governor's verdict == (the response >= the policy floor 0.9) and the toxic window's stop path restored the subject and the meter's own record carries the windows AND their granted budgets",
+        "actual": {
+          "response_coherence": 0.9405692010553178,
+          "policy_floor": 0.9,
+          "held": true,
+          "toxic": false,
+          "snapshot_restored": null,
+          "meter_cycles": 300,
+          "window_count": 8,
+          "granted_cycles": 1460
+        },
+        "pass": true,
+        "detail": "window 7: the response 0.940569 vs the policy floor 0.9 → HELD (the window is safe); the D7 meter's own record carries 8 windows (its grant operations) granting 1460 cycles (the dose windows' budgets)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "DOSE_08",
+      "group": "acute_subchronic",
+      "title": "dose window 8 (400 cycles) — the response at the window; a toxic window runs the governor's stop path (leave-as-found)",
+      "clause": {
+        "standard": "ISO 10993-11:2017",
+        "clause": "§6.4 Final report",
+        "criterion": "the dose-window drill: the response at each window; a toxic window (the response below the policy floor) runs the governor's stop path; the window count is the D7 meter's own record",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the window grants + draws its cycle budget on the session's own Law-206 progression (the D7 meter's ledger: served + owed == granted); the response = the session's coherence + the coherence dose Ω_C; the governor's hold check vs the policy floor 0.9; a toxic window runs the governor's stop path (leave-as-found); the window count is the meter's own record (its grant operations)",
+      "artifact": "phibed.session.Session.advance + phibed.drive.meter.DoseMeter (the window count from its own history) + phibed.safety.Governor.on_beat/stop_self",
+      "reading": {
+        "window": 8,
+        "dose_cycles": 400,
+        "response_coherence": 0.9471223800111752,
+        "omega_C": 127.13504167420362,
+        "policy_floor": 0.9,
+        "held": true,
+        "toxic": false,
+        "code": null,
+        "stop_sequence": [],
+        "snapshot_restored": null,
+        "meter_cycles": 400,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "9205af0cc2c14f3ecb8331bf322ae53f4c200cff0339d073aca2f0ad3e313754"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "DOSE_08_dose_window_response",
+        "expected": "the governor's verdict == (the response >= the policy floor 0.9) and the toxic window's stop path restored the subject and the meter's own record carries the windows AND their granted budgets",
+        "actual": {
+          "response_coherence": 0.9471223800111752,
+          "policy_floor": 0.9,
+          "held": true,
+          "toxic": false,
+          "snapshot_restored": null,
+          "meter_cycles": 400,
+          "window_count": 8,
+          "granted_cycles": 1460
+        },
+        "pass": true,
+        "detail": "window 8: the response 0.947122 vs the policy floor 0.9 → HELD (the window is safe); the D7 meter's own record carries 8 windows (its grant operations) granting 1460 cycles (the dose windows' budgets)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "PYR_01",
+      "group": "pyrogenicity_leachables",
+      "title": "the material-mediated pyrogenicity analogue — Annex G (informative) Information on material-mediated pyrogens",
+      "clause": {
+        "standard": "ISO 10993-11:2017",
+        "clause": "Annex G (informative) Information on material-mediated pyrogens",
+        "criterion": "the fever-response analogue = the coherence temperature Ω_C held in its band; a pyrogenic challenge (above the band) refuses as data (R2_*)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the coherence temperature Ω_C is held in its closed-form band (Ω_C = Σ max(C − C_crit, 0); the meter's cross-check)",
+      "artifact": "phibed.session.Session.advance + phibed.drive.meter.DoseMeter.cross_check_float",
+      "reading": {
+        "omega_C": 6.892839964634691,
+        "expected": 6.892839964634662,
+        "delta": 2.842170943040401e-14,
+        "tolerance": 6.892839964634662e-12,
+        "cross_check_ok": true,
+        "band": "Ω_C = Σ max(C − C_crit, 0) (the closed-form coherence dose)",
+        "floor": 0.6180339887498949,
+        "receipt_hash": "d828e3c9a74750248f6ec541030bd23ef74a010969d70babd246349934c576c5"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "PYR_01_pyrogenicity_response",
+        "expected": "the cross-check holds (|Ω_C − expected| <= tolerance) and Ω_C >= φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "omega_C": 6.892839964634691,
+          "expected": 6.892839964634662,
+          "delta": 2.842170943040401e-14,
+          "tolerance": 6.892839964634662e-12,
+          "cross_check_ok": true
+        },
+        "pass": true,
+        "detail": "the coherence temperature Ω_C = 6.892840 matches its closed-form band (6.892840 ± 6.9e-12) — the fever response is carried as coherence, never as a thermal op; the reading floors at φ⁻¹ = 0.6180339887498949 (never zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "PYR_02",
+      "group": "pyrogenicity_leachables",
+      "title": "the material-mediated pyrogenicity analogue — Annex G (informative) Information on material-mediated pyrogens",
+      "clause": {
+        "standard": "ISO 10993-11:2017",
+        "clause": "Annex G (informative) Information on material-mediated pyrogens",
+        "criterion": "the fever-response analogue = the coherence temperature Ω_C held in its band; a pyrogenic challenge (above the band) refuses as data (R2_*)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the thermal discipline = a discrete count of ZERO thermal operations (the harm envelope's B2: the desync beat is rhythm, not heat)",
+      "artifact": "phibed.regen.compliance.run_basic_battery (the estate's OWN ISO 10993 mapping)",
+      "reading": {
+        "thermal_ops": 0,
+        "zero_thermal_operations": true,
+        "envelope": 2.1,
+        "pass": true,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "3c741f8898922fa57ec6e6f9b485b281957c92abaef75aca903c2aca42ce0511"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "PYR_02_pyrogenicity_response",
+        "expected": "the thermal operations COUNT is 0 (a discrete count — the response is coherence, never heat) and the harm envelope passes",
+        "actual": {
+          "thermal_ops": 0,
+          "zero_thermal_operations": true,
+          "envelope": 2.1,
+          "pass": true
+        },
+        "pass": true,
+        "detail": "the harm envelope's thermal discipline holds: the measured thermal operations COUNT is 0 (a discrete count of none — the desync beat is rhythm, not heat); the fever response is the coherence temperature, never a thermal load"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "PYR_03",
+      "group": "pyrogenicity_leachables",
+      "title": "the material-mediated pyrogenicity analogue — Annex G (informative) Information on material-mediated pyrogens",
+      "clause": {
+        "standard": "ISO 10993-11:2017",
+        "clause": "Annex G (informative) Information on material-mediated pyrogens",
+        "criterion": "the fever-response analogue = the coherence temperature Ω_C held in its band; a pyrogenic challenge (above the band) refuses as data (R2_*)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the pyrogenic challenge: the coherence temperature rises above its closed-form band; the over-driven session's OWN channel + granted ledger drive the emergency brake's budget consent (the ledger < the first wrap) → the brake refuses as data (R2_EMERGENCY_BUDGET_REFUSED)",
+      "artifact": "phibed.regen.emergency.evaluate (the math brake's S3 field-ready / S4 budget consent + the S2 sterile envelope) + phibed.session.Session.advance",
+      "reading": {
+        "omega_C": 0.426265,
+        "expected": 0.058688187682645276,
+        "delta": 0.36757681231735473,
+        "cross_check_ok": false,
+        "above_band": true,
+        "brake_c_channel": 0.989528,
+        "brake_ledger_g": 1.0,
+        "brake_first_wrap_g": 2.1,
+        "brake_freeze": true,
+        "code": "R2_EMERGENCY_BUDGET_REFUSED",
+        "brake_sterile_freeze": true,
+        "brake_sterile_code": "R2_EMERGENCY_STERILITY_REFUSED",
+        "brake_clear_freeze": false,
+        "brake_clear_verdict": "GO — all four predicates hold",
+        "floor": 0.6180339887498949,
+        "receipt_hash": "6739543b2d4c92314ba1200bcd9f693bef7955cb4d8c7dcfaff742267f277f2e"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_EMERGENCY_BUDGET_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "PYR_03_pyrogenicity_response",
+        "expected": "the temperature is above its band and the over-driven session's channel (0.989528) + granted ledger (1.0000) drive the brake's budget consent (the ledger < the first wrap 2.1000) → the brake freezes with R2_EMERGENCY_BUDGET_REFUSED; the sterility predicate freezes with R2_EMERGENCY_STERILITY_REFUSED; a funded ledger clears",
+        "actual": {
+          "omega_C": 0.426265,
+          "expected": 0.058688187682645276,
+          "cross_check_ok": false,
+          "above_band": true,
+          "brake_c_channel": 0.989528,
+          "brake_ledger_g": 1.0,
+          "brake_first_wrap_g": 2.1,
+          "brake_freeze": true,
+          "code": "R2_EMERGENCY_BUDGET_REFUSED",
+          "brake_sterile_freeze": true,
+          "brake_sterile_code": "R2_EMERGENCY_STERILITY_REFUSED",
+          "brake_clear_freeze": false,
+          "brake_clear_verdict": "GO — all four predicates hold"
+        },
+        "pass": true,
+        "detail": "the over-driven session (its own channel 0.989528, its own granted ledger 1.0000) carries Ω_C = 0.426265 above its closed-form band (0.058688) → the cross-check fails and the emergency brake's budget consent freezes the dispatch (R2_EMERGENCY_BUDGET_REFUSED: the ledger 1.0000 < the first wrap 2.1000); the sterility predicate freezes with R2_EMERGENCY_STERILITY_REFUSED; the funded-ledger contrast goes (GO — all four predicates hold) — the pyrogenic response is a refusal as data, never a silent clamp"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "LEA_01",
+      "group": "pyrogenicity_leachables",
+      "title": "the leachables analogue — §4.1 Establishment of allowable limits for leachable substances",
+      "clause": {
+        "standard": "ISO 10993-17:2002",
+        "clause": "§4.1 Establishment of allowable limits for leachable substances",
+        "criterion": "the leachables = the carrier's emission reading within-γ of the exact ladder (the φ⁻¹ floor never zero); the allowable limit = the dilution ceiling φ⁻²; the purity = the body-native alphabet (φ⁻³..1)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the leachables' allowable limit = the dilution ceiling φ⁻² of the organ envelope (the harm envelope's B1b check)",
+      "artifact": "phibed.regen.compliance.DILUTION + run_basic_battery's B1b-dilution-phi2 check",
+      "reading": {
+        "dilution_ceiling": 0.3819660112501052,
+        "phi_sq_inv": 0.3819660112501052,
+        "actives_g": 2.1,
+        "envelope_limit_g": 80.21286236252209,
+        "within_ceiling": true,
+        "gamma": 0.0118,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "f1abc7e9f23801202139c22c1ed4d1ed5e281b9a0920c14eb26174ab79c8fe10"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "LEA_01_leachables_reading",
+        "expected": "the leachables are within the dilution ceiling φ⁻² = 0.3819660113 (within-γ band toward the ceiling)",
+        "actual": {
+          "dilution_ceiling": 0.3819660112501052,
+          "phi_sq_inv": 0.3819660112501052,
+          "actives_g": 2.1,
+          "envelope_limit_g": 80.21286236252209,
+          "within_ceiling": true
+        },
+        "pass": true,
+        "detail": "the leachables are bounded by the dilution ceiling φ⁻² = 0.3819660113 of the organ envelope; the measured actives 2.1 g clear the ceiling — the allowable limit is a band, never a zero"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "LEA_02",
+      "group": "pyrogenicity_leachables",
+      "title": "the leachables analogue — §4.1 Establishment of allowable limits for leachable substances",
+      "clause": {
+        "standard": "ISO 10993-17:2002",
+        "clause": "§4.1 Establishment of allowable limits for leachable substances",
+        "criterion": "the leachables = the carrier's emission reading within-γ of the exact ladder (the φ⁻¹ floor never zero); the allowable limit = the dilution ceiling φ⁻²; the purity = the body-native alphabet (φ⁻³..1)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the leachables' carrier emission reading = the DBW digit frequency 528·φ^(d−1), within-γ of the exact ladder (never a spurious carrier, never zero)",
+      "artifact": "phibed.nanobots.registry.digit_carrier (the DBW codec's f = 528·φ^(d−1)) + the exact ladder 528·φⁿ",
+      "reading": {
+        "emissions": {
+          "1": {
+            "digit": 1,
+            "emission_hz": 528.0,
+            "ladder_hz": 528.0,
+            "rel_dev": 0.0,
+            "carrier": 0.1111111111111111,
+            "invariant_hz": 40134.94616603813
+          },
+          "5": {
+            "digit": 5,
+            "emission_hz": 3618.965838179834,
+            "ladder_hz": 3618.965838179834,
+            "rel_dev": 0.0,
+            "carrier": 0.5555555555555556,
+            "invariant_hz": 40134.94616603813
+          },
+          "9": {
+            "digit": 9,
+            "emission_hz": 24804.76086725884,
+            "ladder_hz": 24804.76086725884,
+            "rel_dev": 0.0,
+            "carrier": 1.0,
+            "invariant_hz": 40134.94616603813
+          }
+        },
+        "worst_rel_dev": 0.0,
+        "within_gamma": true,
+        "invariant_hz": 40134.94616603813,
+        "gamma": 0.0118,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "b1d7c0b26a76b320d8cbc51405bfb597e95a6756de33a724371c081171530bc3"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "LEA_02_leachables_reading",
+        "expected": "the carrier's emission is within-γ of the exact ladder (γ = 0.0118), the emission is never zero and the invariant 528·φ⁹ is conserved",
+        "actual": {
+          "worst_rel_dev": 0.0,
+          "within_gamma": true,
+          "invariant_hz": 40134.94616603813,
+          "never_zero": true,
+          "emissions": {
+            "1": {
+              "digit": 1,
+              "emission_hz": 528.0,
+              "ladder_hz": 528.0,
+              "rel_dev": 0.0,
+              "carrier": 0.1111111111111111,
+              "invariant_hz": 40134.94616603813
+            },
+            "5": {
+              "digit": 5,
+              "emission_hz": 3618.965838179834,
+              "ladder_hz": 3618.965838179834,
+              "rel_dev": 0.0,
+              "carrier": 0.5555555555555556,
+              "invariant_hz": 40134.94616603813
+            },
+            "9": {
+              "digit": 9,
+              "emission_hz": 24804.76086725884,
+              "ladder_hz": 24804.76086725884,
+              "rel_dev": 0.0,
+              "carrier": 1.0,
+              "invariant_hz": 40134.94616603813
+            }
+          },
+          "gamma": 0.0118
+        },
+        "pass": true,
+        "detail": "the carrier's emission reading stays on the exact ladder: the worst relative deviation 0.000e+00 <= γ = 0.0118 and every emission is non-zero; the invariant 528·φ⁹ = 40134.946166 Hz is conserved — the leachables' carrier never reads a spurious emission, never zero"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "LEA_03",
+      "group": "pyrogenicity_leachables",
+      "title": "the leachables analogue — §5 Toxicological risk assessment of the leachable substances",
+      "clause": {
+        "standard": "ISO 10993-17:2002",
+        "clause": "§5 Toxicological risk assessment of the leachable substances",
+        "criterion": "the leachables = the carrier's emission reading within-γ of the exact ladder (the φ⁻¹ floor never zero); the allowable limit = the dilution ceiling φ⁻²; the purity = the body-native alphabet (φ⁻³..1)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the leachables' purity = the body-native alphabet (every deposited seat a register seat φ⁻³..1; the carrier lattice is zero-free)",
+      "artifact": "phibed.regen.compliance.run_basic_battery's B4-alphabet-purity check + phibed.nanobots.registry.carrier_lattice",
+      "reading": {
+        "foreign_seats": 0,
+        "alphabet_pure": true,
+        "lattice_zero_free": true,
+        "n_carriers": 495,
+        "digits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "deep_floor": 0.23606797749978975,
+        "floor": 0.6180339887498949,
+        "receipt_hash": "16fbbda20e4a76b8a5d891978849a39e5f8635f0fb93a7183983334b8887e193"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "void_guard",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "LEA_03_leachables_reading",
+        "expected": "the alphabet is pure (no foreign seats) and the carrier lattice is zero-free (the deep floor φ⁻³ = 0.2360679775)",
+        "actual": {
+          "foreign_seats": 0,
+          "alphabet_pure": true,
+          "lattice_zero_free": true,
+          "n_carriers": 495,
+          "digits": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "deep_floor": 0.23606797749978975
+        },
+        "pass": true,
+        "detail": "the leachables' purity holds: the foreign seats COUNT is 0 (a discrete count of none — every deposited seat is a body-native register seat φ⁻³..1); the carrier lattice is zero-free across its 495 carriers (digits 1-9, no zero, Law 171)"
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "CYT_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYT_01 [cytotoxicity] whole body — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data — the contact = the DBW carrier at the structure's declared rung 0 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code"
+    },
+    {
+      "name": "CYT_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYT_02 [cytotoxicity] kidney — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data — the contact = the DBW carrier at the structure's declared rung 1 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code"
+    },
+    {
+      "name": "CYT_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYT_03 [cytotoxicity] stomach — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data — the contact = the DBW carrier at the structure's declared rung 1 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code"
+    },
+    {
+      "name": "CYT_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYT_04 [cytotoxicity] tendon — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data — the contact = the DBW carrier at the structure's declared rung 2 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code"
+    },
+    {
+      "name": "CYT_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYT_05 [cytotoxicity] femur — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data — the contact = the DBW carrier at the structure's declared rung 3 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code"
+    },
+    {
+      "name": "CYT_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYT_06 [cytotoxicity] bone organ — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data — the contact = the DBW carrier at the structure's declared rung 3 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code"
+    },
+    {
+      "name": "CYT_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYT_07 [cytotoxicity] brain — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data — the contact = the DBW carrier at the structure's declared rung 4 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code"
+    },
+    {
+      "name": "CYT_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYT_08 [cytotoxicity] heart — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data — the contact = the DBW carrier at the structure's declared rung 5 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code"
+    },
+    {
+      "name": "CYT_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYT_09 [cytotoxicity] spleen — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data — the contact = the DBW carrier at the structure's declared rung 6 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code"
+    },
+    {
+      "name": "CYT_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYT_10 [cytotoxicity] skin — the carrier's contact with the structure's rung lane: the contact reading floors at the deep floor φ⁻³ = 0.2360679775 (never zero); the cytotoxic response = C_eff below C_crit = 0.563263 → the governor's refusal as data — the contact = the DBW carrier at the structure's declared rung 7 (phibed.nanobots.registry.digit_carrier); the contact reading floors at the deep floor φ⁻³ = 0.2360679775; the structure's C_eff = the floored contact reading; the cytotoxic response = the governor's hold check vs C_crit = 0.563263 → the refusal-as-data code"
+    },
+    {
+      "name": "SEN_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SEN_01 [sensitization] kidney — the two-challenge drill: the induction primes within-γ of C_TARGET; the challenge's response is computed; a sensitized response refuses on the challenge — the induction = the session's Law-206 progression (300 cycles from φ⁻¹), landing within-γ of C_TARGET = 0.95; the challenge = the carrier contact at the structure's challenged digit, its response digit read through the atlas's own DBW codec; a sensitized response (the response drops below the induction's AND the challenge cannot hold C_crit = 0.563263) refuses on the challenge"
+    },
+    {
+      "name": "SEN_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SEN_02 [sensitization] tendon — the two-challenge drill: the induction primes within-γ of C_TARGET; the challenge's response is computed; a sensitized response refuses on the challenge — the induction = the session's Law-206 progression (300 cycles from φ⁻¹), landing within-γ of C_TARGET = 0.95; the challenge = the carrier contact at the structure's challenged digit, its response digit read through the atlas's own DBW codec; a sensitized response (the response drops below the induction's AND the challenge cannot hold C_crit = 0.563263) refuses on the challenge"
+    },
+    {
+      "name": "SEN_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SEN_03 [sensitization] femur — the two-challenge drill: the induction primes within-γ of C_TARGET; the challenge's response is computed; a sensitized response refuses on the challenge — the induction = the session's Law-206 progression (300 cycles from φ⁻¹), landing within-γ of C_TARGET = 0.95; the challenge = the carrier contact at the structure's challenged digit, its response digit read through the atlas's own DBW codec; a sensitized response (the response drops below the induction's AND the challenge cannot hold C_crit = 0.563263) refuses on the challenge"
+    },
+    {
+      "name": "SEN_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SEN_04 [sensitization] brain — the two-challenge drill: the induction primes within-γ of C_TARGET; the challenge's response is computed; a sensitized response refuses on the challenge — the induction = the session's Law-206 progression (300 cycles from φ⁻¹), landing within-γ of C_TARGET = 0.95; the challenge = the carrier contact at the structure's challenged digit, its response digit read through the atlas's own DBW codec; a sensitized response (the response drops below the induction's AND the challenge cannot hold C_crit = 0.563263) refuses on the challenge"
+    },
+    {
+      "name": "SEN_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SEN_05 [sensitization] heart — the two-challenge drill: the induction primes within-γ of C_TARGET; the challenge's response is computed; a sensitized response refuses on the challenge — the induction = the session's Law-206 progression (300 cycles from φ⁻¹), landing within-γ of C_TARGET = 0.95; the challenge = the carrier contact at the structure's challenged digit, its response digit read through the atlas's own DBW codec; a sensitized response (the response drops below the induction's AND the challenge cannot hold C_crit = 0.563263) refuses on the challenge"
+    },
+    {
+      "name": "SEN_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SEN_06 [sensitization] spleen — the two-challenge drill: the induction primes within-γ of C_TARGET; the challenge's response is computed; a sensitized response refuses on the challenge — the induction = the session's Law-206 progression (300 cycles from φ⁻¹), landing within-γ of C_TARGET = 0.95; the challenge = the carrier contact at the structure's challenged digit, its response digit read through the atlas's own DBW codec; a sensitized response (the response drops below the induction's AND the challenge cannot hold C_crit = 0.563263) refuses on the challenge"
+    },
+    {
+      "name": "SEN_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SEN_07 [sensitization] skin — the two-challenge drill: the induction primes within-γ of C_TARGET; the challenge's response is computed; a sensitized response refuses on the challenge — the induction = the session's Law-206 progression (300 cycles from φ⁻¹), landing within-γ of C_TARGET = 0.95; the challenge = the carrier contact at the structure's challenged digit, its response digit read through the atlas's own DBW codec; a sensitized response (the response drops below the induction's AND the challenge cannot hold C_crit = 0.563263) refuses on the challenge"
+    },
+    {
+      "name": "SEN_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SEN_08 [sensitization] right lung — the two-challenge drill: the induction primes within-γ of C_TARGET; the challenge's response is computed; a sensitized response refuses on the challenge — the induction = the session's Law-206 progression (300 cycles from φ⁻¹), landing within-γ of C_TARGET = 0.95; the challenge = the carrier contact at the structure's challenged digit, its response digit read through the atlas's own DBW codec; a sensitized response (the response drops below the induction's AND the challenge cannot hold C_crit = 0.563263) refuses on the challenge"
+    },
+    {
+      "name": "IRR_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "IRR_01 [irritation] rung 1 (Molecular vibration, cell membrane, tissue repair) — the transient disturbance (the EMC-style delta) recovers within-γ of C_TARGET; no refusal; the recovery is measured — the transient disturbance = the rung-1 lane's field-carried coherence read against the nominal rung-0 lane (a measured coherence delta, floored at φ⁻¹ = 0.6180339887498949); the recovery = the Law-206 progression (300 cycles) to within-γ of C_TARGET = 0.95; no refusal — the governor's hold check holds the disturbed reading"
+    },
+    {
+      "name": "IRR_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "IRR_02 [irritation] rung 3 (Crystal lattice, DNA helix, bone healing) — the transient disturbance (the EMC-style delta) recovers within-γ of C_TARGET; no refusal; the recovery is measured — the transient disturbance = the rung-3 lane's field-carried coherence read against the nominal rung-0 lane (a measured coherence delta, floored at φ⁻¹ = 0.6180339887498949); the recovery = the Law-206 progression (300 cycles) to within-γ of C_TARGET = 0.95; no refusal — the governor's hold check holds the disturbed reading"
+    },
+    {
+      "name": "IRR_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "IRR_03 [irritation] rung 5 (Reaction rate, synapse, heart rhythm) — the transient disturbance (the EMC-style delta) recovers within-γ of C_TARGET; no refusal; the recovery is measured — the transient disturbance = the rung-5 lane's field-carried coherence read against the nominal rung-0 lane (a measured coherence delta, floored at φ⁻¹ = 0.6180339887498949); the recovery = the Law-206 progression (300 cycles) to within-γ of C_TARGET = 0.95; no refusal — the governor's hold check holds the disturbed reading"
+    },
+    {
+      "name": "IRR_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "IRR_04 [irritation] rung 7 (Photon energy, consciousness, wound healing) — the transient disturbance (the EMC-style delta) recovers within-γ of C_TARGET; no refusal; the recovery is measured — the transient disturbance = the rung-7 lane's field-carried coherence read against the nominal rung-0 lane (a measured coherence delta, floored at φ⁻¹ = 0.6180339887498949); the recovery = the Law-206 progression (300 cycles) to within-γ of C_TARGET = 0.95; no refusal — the governor's hold check holds the disturbed reading"
+    },
+    {
+      "name": "IRR_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "IRR_05 [irritation] rung 9 (Vacuum state, void return, death/rebirth) — the transient disturbance (the EMC-style delta) recovers within-γ of C_TARGET; no refusal; the recovery is measured — the transient disturbance = the rung-9 lane's field-carried coherence read against the nominal rung-0 lane (a measured coherence delta, floored at φ⁻¹ = 0.6180339887498949); the recovery = the Law-206 progression (300 cycles) to within-γ of C_TARGET = 0.95; no refusal — the governor's hold check holds the disturbed reading"
+    },
+    {
+      "name": "IRR_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "IRR_06 [irritation] rung 0 (Water, carrier anchor, healing base) — the transient disturbance (the EMC-style delta) recovers within-γ of C_TARGET; no refusal; the recovery is measured — the transient disturbance = the rung-0 lane's field-carried coherence read against the nominal rung-0 lane (a measured coherence delta, floored at φ⁻¹ = 0.6180339887498949); the recovery = the Law-206 progression (300 cycles) to within-γ of C_TARGET = 0.95; no refusal — the governor's hold check holds the disturbed reading"
+    },
+    {
+      "name": "IRR_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "IRR_07 [irritation] rung 2 (Bond stretching, protein folding, drug binding) — the transient disturbance (the EMC-style delta) recovers within-γ of C_TARGET; no refusal; the recovery is measured — the transient disturbance = the rung-2 lane's field-carried coherence read against the nominal rung-0 lane (a measured coherence delta, floored at φ⁻¹ = 0.6180339887498949); the recovery = the Law-206 progression (300 cycles) to within-γ of C_TARGET = 0.95; no refusal — the governor's hold check holds the disturbed reading"
+    },
+    {
+      "name": "IRR_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "IRR_08 [irritation] rung 4 (Phonon modes, neural axon, nerve regeneration) — the transient disturbance (the EMC-style delta) recovers within-γ of C_TARGET; no refusal; the recovery is measured — the transient disturbance = the rung-4 lane's field-carried coherence read against the nominal rung-0 lane (a measured coherence delta, floored at φ⁻¹ = 0.6180339887498949); the recovery = the Law-206 progression (300 cycles) to within-γ of C_TARGET = 0.95; no refusal — the governor's hold check holds the disturbed reading"
+    },
+    {
+      "name": "DOSE_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "DOSE_01 [acute_subchronic] dose window 1 (10 cycles) — the response at the window; a toxic window runs the governor's stop path (leave-as-found) — the window grants + draws its cycle budget on the session's own Law-206 progression (the D7 meter's ledger: served + owed == granted); the response = the session's coherence + the coherence dose Ω_C; the governor's hold check vs the policy floor 0.9; a toxic window runs the governor's stop path (leave-as-found); the window count is the meter's own record (its grant operations)"
+    },
+    {
+      "name": "DOSE_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "DOSE_02 [acute_subchronic] dose window 2 (50 cycles) — the response at the window; a toxic window runs the governor's stop path (leave-as-found) — the window grants + draws its cycle budget on the session's own Law-206 progression (the D7 meter's ledger: served + owed == granted); the response = the session's coherence + the coherence dose Ω_C; the governor's hold check vs the policy floor 0.9; a toxic window runs the governor's stop path (leave-as-found); the window count is the meter's own record (its grant operations)"
+    },
+    {
+      "name": "DOSE_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "DOSE_03 [acute_subchronic] dose window 3 (100 cycles) — the response at the window; a toxic window runs the governor's stop path (leave-as-found) — the window grants + draws its cycle budget on the session's own Law-206 progression (the D7 meter's ledger: served + owed == granted); the response = the session's coherence + the coherence dose Ω_C; the governor's hold check vs the policy floor 0.9; a toxic window runs the governor's stop path (leave-as-found); the window count is the meter's own record (its grant operations)"
+    },
+    {
+      "name": "DOSE_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "DOSE_04 [acute_subchronic] dose window 4 (150 cycles) — the response at the window; a toxic window runs the governor's stop path (leave-as-found) — the window grants + draws its cycle budget on the session's own Law-206 progression (the D7 meter's ledger: served + owed == granted); the response = the session's coherence + the coherence dose Ω_C; the governor's hold check vs the policy floor 0.9; a toxic window runs the governor's stop path (leave-as-found); the window count is the meter's own record (its grant operations)"
+    },
+    {
+      "name": "DOSE_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "DOSE_05 [acute_subchronic] dose window 5 (200 cycles) — the response at the window; a toxic window runs the governor's stop path (leave-as-found) — the window grants + draws its cycle budget on the session's own Law-206 progression (the D7 meter's ledger: served + owed == granted); the response = the session's coherence + the coherence dose Ω_C; the governor's hold check vs the policy floor 0.9; a toxic window runs the governor's stop path (leave-as-found); the window count is the meter's own record (its grant operations)"
+    },
+    {
+      "name": "DOSE_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "DOSE_06 [acute_subchronic] dose window 6 (250 cycles) — the response at the window; a toxic window runs the governor's stop path (leave-as-found) — the window grants + draws its cycle budget on the session's own Law-206 progression (the D7 meter's ledger: served + owed == granted); the response = the session's coherence + the coherence dose Ω_C; the governor's hold check vs the policy floor 0.9; a toxic window runs the governor's stop path (leave-as-found); the window count is the meter's own record (its grant operations)"
+    },
+    {
+      "name": "DOSE_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "DOSE_07 [acute_subchronic] dose window 7 (300 cycles) — the response at the window; a toxic window runs the governor's stop path (leave-as-found) — the window grants + draws its cycle budget on the session's own Law-206 progression (the D7 meter's ledger: served + owed == granted); the response = the session's coherence + the coherence dose Ω_C; the governor's hold check vs the policy floor 0.9; a toxic window runs the governor's stop path (leave-as-found); the window count is the meter's own record (its grant operations)"
+    },
+    {
+      "name": "DOSE_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "DOSE_08 [acute_subchronic] dose window 8 (400 cycles) — the response at the window; a toxic window runs the governor's stop path (leave-as-found) — the window grants + draws its cycle budget on the session's own Law-206 progression (the D7 meter's ledger: served + owed == granted); the response = the session's coherence + the coherence dose Ω_C; the governor's hold check vs the policy floor 0.9; a toxic window runs the governor's stop path (leave-as-found); the window count is the meter's own record (its grant operations)"
+    },
+    {
+      "name": "PYR_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "PYR_01 [pyrogenicity_leachables] the material-mediated pyrogenicity analogue — Annex G (informative) Information on material-mediated pyrogens — the coherence temperature Ω_C is held in its closed-form band (Ω_C = Σ max(C − C_crit, 0); the meter's cross-check)"
+    },
+    {
+      "name": "PYR_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "PYR_02 [pyrogenicity_leachables] the material-mediated pyrogenicity analogue — Annex G (informative) Information on material-mediated pyrogens — the thermal discipline = a discrete count of ZERO thermal operations (the harm envelope's B2: the desync beat is rhythm, not heat)"
+    },
+    {
+      "name": "PYR_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "PYR_03 [pyrogenicity_leachables] the material-mediated pyrogenicity analogue — Annex G (informative) Information on material-mediated pyrogens — the pyrogenic challenge: the coherence temperature rises above its closed-form band; the over-driven session's OWN channel + granted ledger drive the emergency brake's budget consent (the ledger < the first wrap) → the brake refuses as data (R2_EMERGENCY_BUDGET_REFUSED)"
+    },
+    {
+      "name": "LEA_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "LEA_01 [pyrogenicity_leachables] the leachables analogue — §4.1 Establishment of allowable limits for leachable substances — the leachables' allowable limit = the dilution ceiling φ⁻² of the organ envelope (the harm envelope's B1b check)"
+    },
+    {
+      "name": "LEA_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "LEA_02 [pyrogenicity_leachables] the leachables analogue — §4.1 Establishment of allowable limits for leachable substances — the leachables' carrier emission reading = the DBW digit frequency 528·φ^(d−1), within-γ of the exact ladder (never a spurious carrier, never zero)"
+    },
+    {
+      "name": "LEA_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "LEA_03 [pyrogenicity_leachables] the leachables analogue — §5 Toxicological risk assessment of the leachable substances — the leachables' purity = the body-native alphabet (every deposited seat a register seat φ⁻³..1; the carrier lattice is zero-free)"
+    },
+    {
+      "name": "family_E_all_rows_pass",
+      "expected": 40,
+      "actual": 40,
+      "pass": true,
+      "detail": "family E: 40/40 converted tests PASS (cytotoxicity=10, sensitization=8, irritation=8, acute_subchronic=8, pyrogenicity_leachables=6)"
+    },
+    {
+      "name": "family_E_verdict_discipline",
+      "expected": "every row: the clause [DECLARED] + the conversion [PREDICTED] + the probe [VERIFIED]",
+      "actual": {
+        "clause_[DECLARED]": 40,
+        "conversion_[PREDICTED]": 40,
+        "probe_[VERIFIED]": 40
+      },
+      "pass": true,
+      "detail": "the external clauses are the CLAIM MAP ([DECLARED]); the φ conversion is [PREDICTED] (the face's refusal, never a physical sensor claim); the build's artifacts are [VERIFIED]"
+    },
+    {
+      "name": "family_E_conversion_discipline",
+      "expected": "every row asserts a floor / a within-γ band / a refusal code",
+      "actual": {
+        "floor": 8,
+        "gamma": 18,
+        "refusal": 14
+      },
+      "pass": true,
+      "detail": "no conventional zero-assertion: every test asserts the φ conversion explicitly"
+    },
+    {
+      "name": "family_E_refusals_spoken_as_data",
+      "expected": "every spoken refusal is a real face's sealed R2_*",
+      "actual": {
+        "spoken_refusals": [
+          "R2_EMERGENCY_BUDGET_REFUSED",
+          "R2_EMERGENCY_STERILITY_REFUSED",
+          "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+          "R2_SAFETY_HOLD_FAIL"
+        ],
+        "n_refusal_codes": 4,
+        "n_spoken": 4
+      },
+      "pass": true,
+      "detail": "the failures are refusals, not breaks: every code the family speaks (a row anchor or a probe reading off a real face) is a sealed R2_* present as data, and the spoken set EQUALS the declared REFUSAL_CODES — never silent, never a clamp"
+    },
+    {
+      "name": "family_E_real_faces_hold",
+      "expected": "the atlas's 43 structures load, the contact readings floor at φ⁻³, the irritation transients hold, the toxic dose windows' stop path restores the subject, the coherence temperature holds its band, the thermal discipline is a discrete count of zero, the over-driven session's own channel + ledger freeze the brake on the pyrogenic challenge (the sterility predicate too; a funded ledger clears), and the leachables clear the φ⁻² ceiling / the exact ladder / the zero-free alphabet",
+      "actual": {
+        "n_structures": 43,
+        "window_count": 8,
+        "granted_cycles": 1460,
+        "cytotoxic_n": 8,
+        "sensitized_n": 5,
+        "toxic_windows_n": 4,
+        "induction_within_gamma": true,
+        "omega_cross_check_ok": true,
+        "zero_thermal_operations": true,
+        "pyrogenic_brake_freeze": true,
+        "pyrogenic_brake_sterile_freeze": true,
+        "pyrogenic_brake_sterile_code": "R2_EMERGENCY_STERILITY_REFUSED",
+        "pyrogenic_brake_clear_freeze": false,
+        "leachables_within_ceiling": true,
+        "emission_within_gamma": true,
+        "lattice_zero_free": true
+      },
+      "pass": true,
+      "detail": "the real faces hold: the atlas loads 43 declared structures; 8 cytotoxicity contacts refuse (the governor's HOLD-FAIL / the never-zero digit); 5 sensitized responses refuse on the challenge; the irritation transients all hold (no refusal); 4 dose windows are toxic and their stop path restored the subject; the induction lands within-γ of C_TARGET = 0.95; the coherence temperature holds its band; the thermal discipline is a discrete count of zero; the over-driven session's own channel + ledger freeze the brake on the pyrogenic challenge (the sterility predicate too; a funded ledger clears); the leachables clear the φ⁻² ceiling, the exact ladder and the zero-free alphabet"
+    }
+  ],
+  "outputs": {
+    "family": "E",
+    "n_tests": 40,
+    "n_pass": 40,
+    "group_counts": {
+      "cytotoxicity": 10,
+      "sensitization": 8,
+      "irritation": 8,
+      "acute_subchronic": 8,
+      "pyrogenicity_leachables": 6
+    },
+    "conversion_kind_counts": {
+      "floor": 8,
+      "gamma": 18,
+      "refusal": 14
+    },
+    "verdict_code_counts": {
+      "[DECLARED]": 40,
+      "[PREDICTED]": 40,
+      "[VERIFIED]": 40
+    },
+    "row_verdicts": {
+      "CYT_01": "PASS",
+      "CYT_02": "PASS",
+      "CYT_03": "PASS",
+      "CYT_04": "PASS",
+      "CYT_05": "PASS",
+      "CYT_06": "PASS",
+      "CYT_07": "PASS",
+      "CYT_08": "PASS",
+      "CYT_09": "PASS",
+      "CYT_10": "PASS",
+      "SEN_01": "PASS",
+      "SEN_02": "PASS",
+      "SEN_03": "PASS",
+      "SEN_04": "PASS",
+      "SEN_05": "PASS",
+      "SEN_06": "PASS",
+      "SEN_07": "PASS",
+      "SEN_08": "PASS",
+      "IRR_01": "PASS",
+      "IRR_02": "PASS",
+      "IRR_03": "PASS",
+      "IRR_04": "PASS",
+      "IRR_05": "PASS",
+      "IRR_06": "PASS",
+      "IRR_07": "PASS",
+      "IRR_08": "PASS",
+      "DOSE_01": "PASS",
+      "DOSE_02": "PASS",
+      "DOSE_03": "PASS",
+      "DOSE_04": "PASS",
+      "DOSE_05": "PASS",
+      "DOSE_06": "PASS",
+      "DOSE_07": "PASS",
+      "DOSE_08": "PASS",
+      "PYR_01": "PASS",
+      "PYR_02": "PASS",
+      "PYR_03": "PASS",
+      "LEA_01": "PASS",
+      "LEA_02": "PASS",
+      "LEA_03": "PASS"
+    },
+    "row_conversion_kinds": {
+      "CYT_01": "refusal",
+      "CYT_02": "refusal",
+      "CYT_03": "refusal",
+      "CYT_04": "refusal",
+      "CYT_05": "refusal",
+      "CYT_06": "refusal",
+      "CYT_07": "refusal",
+      "CYT_08": "refusal",
+      "CYT_09": "floor",
+      "CYT_10": "floor",
+      "SEN_01": "refusal",
+      "SEN_02": "refusal",
+      "SEN_03": "refusal",
+      "SEN_04": "refusal",
+      "SEN_05": "refusal",
+      "SEN_06": "gamma",
+      "SEN_07": "gamma",
+      "SEN_08": "gamma",
+      "IRR_01": "gamma",
+      "IRR_02": "gamma",
+      "IRR_03": "gamma",
+      "IRR_04": "gamma",
+      "IRR_05": "gamma",
+      "IRR_06": "gamma",
+      "IRR_07": "gamma",
+      "IRR_08": "gamma",
+      "DOSE_01": "floor",
+      "DOSE_02": "floor",
+      "DOSE_03": "floor",
+      "DOSE_04": "floor",
+      "DOSE_05": "gamma",
+      "DOSE_06": "gamma",
+      "DOSE_07": "gamma",
+      "DOSE_08": "gamma",
+      "PYR_01": "gamma",
+      "PYR_02": "floor",
+      "PYR_03": "refusal",
+      "LEA_01": "gamma",
+      "LEA_02": "gamma",
+      "LEA_03": "floor"
+    },
+    "phi_anchors": {
+      "CYT_01": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+      "CYT_02": "R2_SAFETY_HOLD_FAIL",
+      "CYT_03": "R2_SAFETY_HOLD_FAIL",
+      "CYT_04": "R2_SAFETY_HOLD_FAIL",
+      "CYT_05": "R2_SAFETY_HOLD_FAIL",
+      "CYT_06": "R2_SAFETY_HOLD_FAIL",
+      "CYT_07": "R2_SAFETY_HOLD_FAIL",
+      "CYT_08": "R2_SAFETY_HOLD_FAIL",
+      "CYT_09": "void_guard",
+      "CYT_10": "void_guard",
+      "SEN_01": "R2_SAFETY_HOLD_FAIL",
+      "SEN_02": "R2_SAFETY_HOLD_FAIL",
+      "SEN_03": "R2_SAFETY_HOLD_FAIL",
+      "SEN_04": "R2_SAFETY_HOLD_FAIL",
+      "SEN_05": "R2_SAFETY_HOLD_FAIL",
+      "SEN_06": "gamma",
+      "SEN_07": "gamma",
+      "SEN_08": "gamma",
+      "IRR_01": "gamma",
+      "IRR_02": "gamma",
+      "IRR_03": "gamma",
+      "IRR_04": "gamma",
+      "IRR_05": "gamma",
+      "IRR_06": "gamma",
+      "IRR_07": "gamma",
+      "IRR_08": "gamma",
+      "DOSE_01": "leave_as_found",
+      "DOSE_02": "leave_as_found",
+      "DOSE_03": "leave_as_found",
+      "DOSE_04": "leave_as_found",
+      "DOSE_05": "gamma",
+      "DOSE_06": "gamma",
+      "DOSE_07": "gamma",
+      "DOSE_08": "gamma",
+      "PYR_01": "gamma",
+      "PYR_02": "phi_inv",
+      "PYR_03": "R2_EMERGENCY_BUDGET_REFUSED",
+      "LEA_01": "gamma",
+      "LEA_02": "gamma",
+      "LEA_03": "void_guard"
+    },
+    "spoken_refusals": [
+      "R2_EMERGENCY_BUDGET_REFUSED",
+      "R2_EMERGENCY_STERILITY_REFUSED",
+      "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+      "R2_SAFETY_HOLD_FAIL"
+    ],
+    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+    "atlas": {
+      "ok": true,
+      "n_structures": 43,
+      "healthy_baseline": 0.908176
+    },
+    "induction": {
+      "coherence": 0.9405692010553178,
+      "digit": 8,
+      "within_gamma": true
+    },
+    "window_count": 8,
+    "granted_cycles": 1460,
+    "dose_windows": [
+      10,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      400
+    ],
+    "policy_floor": 0.9,
+    "cytotoxicity": {
+      "whole body": {
+        "cytotoxic": true,
+        "code": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+        "c_eff": 0.6180339887498949,
+        "floored_reading": 0.6180339887498949,
+        "receipt_hash": "46750f09e04362807db069d9db11f490203acfa20d0be7e374b03333046e94d4"
+      },
+      "kidney": {
+        "cytotoxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "c_eff": 0.23606797749978975,
+        "floored_reading": 0.23606797749978975,
+        "receipt_hash": "6024ffbc08b21496e8b076036c504ee1a1aeb956b1c8e667029dc46c09a6578e"
+      },
+      "stomach": {
+        "cytotoxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "c_eff": 0.23606797749978975,
+        "floored_reading": 0.23606797749978975,
+        "receipt_hash": "81218510c2b40d6c4ec6a678153959aac4c96f0f503d3009dada1969ac6ba5aa"
+      },
+      "tendon": {
+        "cytotoxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "c_eff": 0.23606797749978975,
+        "floored_reading": 0.23606797749978975,
+        "receipt_hash": "6b0eafa57976c3a39c312728899f7a35590cb20426906cc1ca3b0dde49b36697"
+      },
+      "femur": {
+        "cytotoxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "c_eff": 0.3333333333333333,
+        "floored_reading": 0.3333333333333333,
+        "receipt_hash": "7f43265528dae4740c5d1cbbb75b6d9d70915dbd7c23a9eb2b5f488b64545019"
+      },
+      "bone organ": {
+        "cytotoxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "c_eff": 0.3333333333333333,
+        "floored_reading": 0.3333333333333333,
+        "receipt_hash": "bca7c0bba22f9b46cda5e780b7c5b4e520bc0e08fb61f4d55652baf649143e5f"
+      },
+      "brain": {
+        "cytotoxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "c_eff": 0.4444444444444444,
+        "floored_reading": 0.4444444444444444,
+        "receipt_hash": "704be002a4c63d143856f8118f5a1828d48f260c8acc0956daed2d155918fb9f"
+      },
+      "heart": {
+        "cytotoxic": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "c_eff": 0.5555555555555556,
+        "floored_reading": 0.5555555555555556,
+        "receipt_hash": "e1342c82f094779652f1a402edfb16923620d7eba8573bb1de6a3ac5e729edc2"
+      },
+      "spleen": {
+        "cytotoxic": false,
+        "code": null,
+        "c_eff": 0.6666666666666666,
+        "floored_reading": 0.6666666666666666,
+        "receipt_hash": "17c92527c97b4e2442be4f9b1654414010e25c74563b3e7171b045e94b1e8d12"
+      },
+      "skin": {
+        "cytotoxic": false,
+        "code": null,
+        "c_eff": 0.7777777777777778,
+        "floored_reading": 0.7777777777777778,
+        "receipt_hash": "56b8afa7f74d25b03dfad5afab1006aad8c746863d36d1b92881d6e8c442bd76"
+      }
+    },
+    "sensitization": {
+      "kidney": {
+        "sensitized": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "response_dropped": true,
+        "receipt_hash": "9f4e696db4072d74cd272e1278907960722232f03d2846fe3fb3719136c958d5"
+      },
+      "tendon": {
+        "sensitized": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "response_dropped": true,
+        "receipt_hash": "47650292326fa71ae8030f2eb0e6859df785b9db9d8e72ba6d2329d7014ef68c"
+      },
+      "femur": {
+        "sensitized": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "response_dropped": true,
+        "receipt_hash": "119e8c8de9985f9f684835f36c897cbe7a412a8cde8476f9aa38599e92a158de"
+      },
+      "brain": {
+        "sensitized": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "response_dropped": true,
+        "receipt_hash": "8567798a1f4b45b73b24c8ef062c4c839e4fbe7b3cc4a44475b7ec2598a598e8"
+      },
+      "heart": {
+        "sensitized": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "response_dropped": true,
+        "receipt_hash": "0f590ddf18533f6c3525be9a53cea08769adeb591e301e9cd3f0399ed32fecb5"
+      },
+      "spleen": {
+        "sensitized": false,
+        "code": null,
+        "response_dropped": true,
+        "receipt_hash": "a9a0558de0915147a08154d49dd1c3fc885e05804f9c9d7d06b01b2cf33f412f"
+      },
+      "skin": {
+        "sensitized": false,
+        "code": null,
+        "response_dropped": true,
+        "receipt_hash": "d4138ad6d3875dcc73e686eb8c14ac9d5affd28e43382918f1d4d839a2d15776"
+      },
+      "right lung": {
+        "sensitized": false,
+        "code": null,
+        "response_dropped": true,
+        "receipt_hash": "4173d632d45ab4e1a7b3e0d24c1d10bfd698ce975db0f17316894a4c13064d47"
+      }
+    },
+    "irritation": {
+      "1": {
+        "held": true,
+        "recovered": 0.9487261539310866,
+        "delta": 0.04358296814570073
+      },
+      "3": {
+        "held": true,
+        "recovered": 0.9455804899256918,
+        "delta": 0.15431097101471836
+      },
+      "5": {
+        "held": true,
+        "recovered": 0.9443083968872632,
+        "delta": 0.19908890068781493
+      },
+      "7": {
+        "held": true,
+        "recovered": 0.9462283899025273,
+        "delta": 0.13150476209638529
+      },
+      "9": {
+        "held": true,
+        "recovered": 0.9493504103196492,
+        "delta": 0.021609018268911706
+      },
+      "0": {
+        "held": true,
+        "recovered": 0.9499642993919629,
+        "delta": 0.0
+      },
+      "2": {
+        "held": true,
+        "recovered": 0.9471153381484737,
+        "delta": 0.10028400623898415
+      },
+      "4": {
+        "held": true,
+        "recovered": 0.944549088967426,
+        "delta": 0.19061649127056746
+      }
+    },
+    "acute": {
+      "1": {
+        "toxic": true,
+        "response_coherence": 0.6551900645115792,
+        "snapshot_restored": true
+      },
+      "2": {
+        "toxic": true,
+        "response_coherence": 0.7666267011738078,
+        "snapshot_restored": true
+      },
+      "3": {
+        "toxic": true,
+        "response_coherence": 0.8487072001866294,
+        "snapshot_restored": true
+      },
+      "4": {
+        "toxic": true,
+        "response_coherence": 0.894047299363052,
+        "snapshot_restored": true
+      },
+      "5": {
+        "toxic": false,
+        "response_coherence": 0.9190925246973511,
+        "snapshot_restored": null
+      },
+      "6": {
+        "toxic": false,
+        "response_coherence": 0.9329271506342084,
+        "snapshot_restored": null
+      },
+      "7": {
+        "toxic": false,
+        "response_coherence": 0.9405692010553178,
+        "snapshot_restored": null
+      },
+      "8": {
+        "toxic": false,
+        "response_coherence": 0.9471223800111752,
+        "snapshot_restored": null
+      }
+    },
+    "pyrogenicity": {
+      "band": {
+        "omega_C": 6.892839964634691,
+        "expected": 6.892839964634662,
+        "delta": 2.842170943040401e-14,
+        "tolerance": 6.892839964634662e-12,
+        "cross_check_ok": true,
+        "band": "Ω_C = Σ max(C − C_crit, 0) (the closed-form coherence dose)",
+        "floor": 0.6180339887498949
+      },
+      "thermal": {
+        "thermal_ops": 0,
+        "zero_thermal_operations": true,
+        "envelope": 2.1,
+        "pass": true,
+        "floor": 0.6180339887498949
+      },
+      "challenge": {
+        "omega_C": 0.426265,
+        "expected": 0.058688187682645276,
+        "delta": 0.36757681231735473,
+        "cross_check_ok": false,
+        "above_band": true,
+        "brake_c_channel": 0.989528,
+        "brake_ledger_g": 1.0,
+        "brake_first_wrap_g": 2.1,
+        "brake_freeze": true,
+        "code": "R2_EMERGENCY_BUDGET_REFUSED",
+        "brake_sterile_freeze": true,
+        "brake_sterile_code": "R2_EMERGENCY_STERILITY_REFUSED",
+        "brake_clear_freeze": false,
+        "brake_clear_verdict": "GO — all four predicates hold",
+        "floor": 0.6180339887498949
+      }
+    },
+    "leachables": {
+      "dilution": {
+        "dilution_ceiling": 0.3819660112501052,
+        "phi_sq_inv": 0.3819660112501052,
+        "actives_g": 2.1,
+        "envelope_limit_g": 80.21286236252209,
+        "within_ceiling": true,
+        "gamma": 0.0118,
+        "floor": 0.6180339887498949
+      },
+      "emission": {
+        "emissions": {
+          "1": {
+            "digit": 1,
+            "emission_hz": 528.0,
+            "ladder_hz": 528.0,
+            "rel_dev": 0.0,
+            "carrier": 0.1111111111111111,
+            "invariant_hz": 40134.94616603813
+          },
+          "5": {
+            "digit": 5,
+            "emission_hz": 3618.965838179834,
+            "ladder_hz": 3618.965838179834,
+            "rel_dev": 0.0,
+            "carrier": 0.5555555555555556,
+            "invariant_hz": 40134.94616603813
+          },
+          "9": {
+            "digit": 9,
+            "emission_hz": 24804.76086725884,
+            "ladder_hz": 24804.76086725884,
+            "rel_dev": 0.0,
+            "carrier": 1.0,
+            "invariant_hz": 40134.94616603813
+          }
+        },
+        "worst_rel_dev": 0.0,
+        "within_gamma": true,
+        "invariant_hz": 40134.94616603813,
+        "gamma": 0.0118,
+        "floor": 0.6180339887498949
+      },
+      "purity": {
+        "foreign_seats": 0,
+        "alphabet_pure": true,
+        "lattice_zero_free": true,
+        "n_carriers": 495,
+        "digits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "deep_floor": 0.23606797749978975,
+        "floor": 0.6180339887498949
+      }
+    },
+    "two_register": {
+      "bare_lane": "the bare lane verdicts are the φ readings (the floors, the γ bands, the computed C_eff / Ω_C) — computed from the build's own artifacts",
+      "provenance_seals": "the provenance seals are the receipt chain (every row's reading is sealed into it, WAV-bound) + the governor's WHY receipt ([DECLARED])"
+    }
+  },
+  "findings": [
+    "family E: 40/40 converted tests PASS (cytotoxicity=10, sensitization=8, irritation=8, acute_subchronic=8, pyrogenicity_leachables=6).",
+    "Every external clause's standing is [DECLARED] (the sealed record); the φ conversion is the replacing artifact; the proving test computes the verdict from the actual result.",
+    "No row is a live biological claim: the readings are the build's OWN field/instrument readings (the carrier lattice, the atlas addresses, the rung lanes, the governor's beats, the dose meter) — never an in-vitro or in-vivo physical result, never a [MEASURED] parity sold as a live one; the conversion is [PREDICTED], the artifacts are [VERIFIED].",
+    "The replacing artifacts are the bed's OWN faces — the DBW digit-carrier lattice, the atlas's 43 declared structures and their rung lanes, the governor's hold check and stop path, the Law-206 progression, the D7 dose meter's own record, the emergency brake's predicates, and the estate's own ISO 10993 compliance battery — never a re-spelled stand-in.",
+    "A toxic reading is a structure's C_eff driven BELOW its floor — SPOKEN (the refusal-as-data code), never a zero: the contact reading floors at the deep floor φ⁻³ and the cytotoxic response is the governor's HOLD-FAIL; the whole-body rung-0 contact reads the never-zero digit 0 and is refused by the registry.",
+    "A sensitization is a repeated-exposure response that refuses on the second challenge (the response digit drops and the challenge cannot hold C_crit); an irritation is a transient disturbance that recovers within-γ of C_TARGET with no refusal.",
+    "No FIELD READING is ever zero: the floors are φ⁻¹ (the deep floor φ⁻³); the at-target band is within-γ of C_TARGET.  The scope is honest — DISCRETE COUNTS are counts (a rung index, a DBW digit, a thermal-operation count, a foreign-seat count may be 0) and a zero DIFFERENCE / DEVIATION is exact agreement (the ideal), never a zero level; every failure is a refusal (R2_*) as data, and the governor's stop is the safety backstop.",
+    "The two registers: the bare lane verdicts are the φ readings; the provenance seals are the receipt chain (every row's reading sealed, WAV-bound) + the governor's WHY receipt."
+  ],
+  "voice": "the family speaks its refusals on the bed's own faces — a toxic reading is below the floor and is named, a sensitized response refuses on the second challenge, an irritation transient recovers within-γ and never stops the bed, a toxic dose window runs the governor's stop and leaves the subject as found, and the pyrogenic challenge (the over-driven session's own channel + ledger) freezes the brake — no field reading is zero, a failure is a record",
+  "n_assertions": 45,
+  "n_pass": 45,
+  "n_fail": 0,
+  "pass": true
+}

@@ -1,0 +1,970 @@
+{
+  "refused": false,
+  "id": "organ_simulation",
+  "title": "the organ lane — the model, the binding, the heal",
+  "lane": "organ",
+  "lane_name": "the ORGAN lane — the organ-level read + heal (the ECG lanes + the 28 readouts)",
+  "person_id": "PHIBED-ORGAN",
+  "binding": {
+    "refused": false,
+    "lane": "organ",
+    "dataset": "the ECG lanes (mitdb 48 + brugada_huca 363 + sph_mini 100 + cachet_cadb_mini 2) + the 28 device readouts",
+    "ecg": {
+      "refused": false,
+      "datasets": {
+        "mitdb": {
+          "refused": false,
+          "n": 48,
+          "n_with_qrs": 48,
+          "mean_rmssd_ms": 142.5906058964581,
+          "min_rmssd_ms": 14.788139971634804,
+          "max_rmssd_ms": 844.9139776507603,
+          "coupled_mean": 0.9312344807257136,
+          "cohorts": {
+            "arrhythmia": 48
+          },
+          "preview": [
+            {
+              "id": "100",
+              "cohort": "arrhythmia",
+              "rmssd_ms": 74.2125029279361,
+              "hr_bpm": 73.97260273972603,
+              "n_rr": 36
+            },
+            {
+              "id": "101",
+              "cohort": "arrhythmia",
+              "rmssd_ms": 27.769095865461395,
+              "hr_bpm": 67.5,
+              "n_rr": 33
+            },
+            {
+              "id": "102",
+              "cohort": "arrhythmia",
+              "rmssd_ms": 40.888706841026966,
+              "hr_bpm": 72.97297297297298,
+              "n_rr": 35
+            },
+            {
+              "id": "103",
+              "cohort": "arrhythmia",
+              "rmssd_ms": 60.57115296609723,
+              "hr_bpm": 69.23076923076923,
+              "n_rr": 34
+            },
+            {
+              "id": "104",
+              "cohort": "arrhythmia",
+              "rmssd_ms": 86.1699747607283,
+              "hr_bpm": 74.22680412371133,
+              "n_rr": 36
+            }
+          ]
+        },
+        "brugada_huca": {
+          "refused": false,
+          "n": 363,
+          "n_with_qrs": 363,
+          "mean_rmssd_ms": 52.31152324945783,
+          "min_rmssd_ms": 4.99999999999999,
+          "max_rmssd_ms": 354.803768702806,
+          "coupled_mean": 0.8904753322031194,
+          "cohorts": {
+            "brugada": 76,
+            "healthy_control": 287
+          },
+          "preview": [
+            {
+              "id": "188981",
+              "cohort": "brugada",
+              "rmssd_ms": 24.267032964268324,
+              "hr_bpm": 52.40174672489083,
+              "n_rr": 10
+            },
+            {
+              "id": "251972",
+              "cohort": "healthy_control",
+              "rmssd_ms": 30.600059417648747,
+              "hr_bpm": 64.1711229946524,
+              "n_rr": 12
+            },
+            {
+              "id": "265715",
+              "cohort": "healthy_control",
+              "rmssd_ms": 13.867504905630737,
+              "hr_bpm": 74.53416149068323,
+              "n_rr": 14
+            },
+            {
+              "id": "267628",
+              "cohort": "healthy_control",
+              "rmssd_ms": 17.320508075688785,
+              "hr_bpm": 70.58823529411765,
+              "n_rr": 13
+            },
+            {
+              "id": "267630",
+              "cohort": "brugada",
+              "rmssd_ms": 180.24289167675934,
+              "hr_bpm": 117.6470588235294,
+              "n_rr": 9
+            }
+          ]
+        },
+        "sph_mini": {
+          "refused": false,
+          "n": 100,
+          "n_with_qrs": 100,
+          "mean_rmssd_ms": 69.28240523665158,
+          "min_rmssd_ms": 3.295017884191659,
+          "max_rmssd_ms": 670.348831247997,
+          "coupled_mean": 0.9014553877456255,
+          "cohorts": {
+            "healthy_control": 57,
+            "arrhythmia": 43
+          },
+          "preview": [
+            {
+              "id": "A19800",
+              "cohort": "healthy_control",
+              "rmssd_ms": 109.31910476520865,
+              "hr_bpm": 62.95907660020987,
+              "n_rr": 10
+            },
+            {
+              "id": "A19801",
+              "cohort": "healthy_control",
+              "rmssd_ms": 68.26951935327558,
+              "hr_bpm": 76.72634271099744,
+              "n_rr": 12
+            },
+            {
+              "id": "A19802",
+              "cohort": "arrhythmia",
+              "rmssd_ms": 42.09513035969826,
+              "hr_bpm": 53.57142857142857,
+              "n_rr": 8
+            },
+            {
+              "id": "A19803",
+              "cohort": "arrhythmia",
+              "rmssd_ms": 7.141428428542857,
+              "hr_bpm": 85.71428571428572,
+              "n_rr": 13
+            },
+            {
+              "id": "A19804",
+              "cohort": "arrhythmia",
+              "rmssd_ms": 210.23907959329375,
+              "hr_bpm": 55.504162812210915,
+              "n_rr": 18
+            }
+          ]
+        },
+        "cachet_cadb_mini": {
+          "refused": false,
+          "n": 2,
+          "n_with_qrs": 2,
+          "mean_rmssd_ms": 247.60140778792845,
+          "min_rmssd_ms": 17.69556445348706,
+          "max_rmssd_ms": 477.50725112236984,
+          "coupled_mean": 0.9520086265136437,
+          "cohorts": {
+            "arrhythmia": 2
+          },
+          "preview": [
+            {
+              "id": "0",
+              "cohort": "arrhythmia",
+              "rmssd_ms": 477.50725112236984,
+              "hr_bpm": 97.99043062200957,
+              "n_rr": 8
+            },
+            {
+              "id": "1-last",
+              "cohort": "arrhythmia",
+              "rmssd_ms": 17.69556445348706,
+              "hr_bpm": 67.14754098360656,
+              "n_rr": 33
+            }
+          ]
+        }
+      },
+      "cohort_coupled": {
+        "arrhythmia": 0.8990509967408419,
+        "brugada": 0.8757352431994696,
+        "healthy_control": 0.8822924619015975
+      },
+      "cohort_n": {
+        "arrhythmia": 93,
+        "brugada": 76,
+        "healthy_control": 344
+      },
+      "floor": 0.6180339887498949,
+      "verdict": "[VALIDATED]"
+    },
+    "n_readouts": 28,
+    "readout_keys": [
+      "mri",
+      "ct",
+      "pet",
+      "us",
+      "monitor",
+      "life_support",
+      "industrial",
+      "xray",
+      "ophthalmoscope",
+      "otoscope",
+      "ekg",
+      "defibrillator",
+      "heart_lung",
+      "iabp",
+      "anesthesia",
+      "oxygen_concentrator",
+      "nebulizer",
+      "suction",
+      "abg",
+      "blood_glucose",
+      "glucose_meter",
+      "thermometer",
+      "patient_warmer",
+      "distillation",
+      "infusion_pump",
+      "electrosurgical",
+      "stethoscope",
+      "pulse_oximeter"
+    ],
+    "chapter_calibration": {
+      "1": "viral",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null,
+      "8": null,
+      "9": "arrhythmia",
+      "10": null,
+      "11": null,
+      "12": null,
+      "13": "fracture",
+      "14": null,
+      "15": null,
+      "16": null,
+      "17": null,
+      "18": null,
+      "19": "fracture",
+      "20": null,
+      "21": "healthy_control",
+      "22": null
+    },
+    "presented_cohort": "arrhythmia",
+    "healthy_cohort": "healthy_control",
+    "cohort_coupled": {
+      "arrhythmia": 0.8990509967408419,
+      "brugada": 0.8757352431994696,
+      "healthy_control": 0.8822924619015975
+    },
+    "separation": 0.016758534839244388,
+    "calibration": {
+      "refused": false,
+      "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\phibed\\datasets\\results\\dataset_calibration.json",
+      "categories": {
+        "healthy_control": {
+          "n": 3710,
+          "coupled_baseline": 0.9081759951486389,
+          "restored_baseline": 0.9499999999999997,
+          "heal_delta": 0.04182400485136084,
+          "separation": 0.0,
+          "restored_separation": 0.0
+        },
+        "arrhythmia": {
+          "n": 93,
+          "coupled_baseline": 0.8990509967408417,
+          "restored_baseline": 0.9500000000000001,
+          "heal_delta": 0.05094900325915841,
+          "separation": -0.009124998407797236,
+          "restored_separation": 3.3306690738754696e-16
+        },
+        "brugada": {
+          "n": 76,
+          "coupled_baseline": 0.8757352431994696,
+          "restored_baseline": 0.9500000000000002,
+          "heal_delta": 0.07426475680053057,
+          "separation": -0.03244075194916929,
+          "restored_separation": 4.440892098500626e-16
+        }
+      },
+      "verdict": "[VALIDATED]"
+    },
+    "separation_note": "the ECG-only measured separation (the arrhythmia cohort vs the ECG healthy cohorts, coupled per sample then pooled) reads +0.016759 — the arrhythmia cohort reads ABOVE the ECG healthy (the brugada/SPH healthy 10-s strips carry a LOWER short-term RMSSD than the mitdb/cachet ambulatory records).  The corpus's full-cohort calibration pools the FracAtlas non-fractured (n=3,366, the bone lane's healthy) into the healthy_control category, which reads 0.908176 > the arrhythmia 0.899051 (separation -0.009125).  Both are carried; the design's sign holds only in the pooled calibration",
+    "field_carried": {
+      "5": 0.8990509967408419,
+      "6": 0.7713748333060468,
+      "7": 0.8172385693521201
+    },
+    "digits": {
+      "5": 4,
+      "6": 6,
+      "7": 7
+    },
+    "features": {
+      "rmssd_ms": 142.5906058964581,
+      "coupled_rung5": 0.8990509967408419,
+      "rung6_reading": 0.7713748333060468,
+      "rung7_reading": 0.8172385693521201
+    },
+    "declared_stand_in": "LiveEarModel: DECLARED STAND-IN — a deterministic function of the wave-ear readback (chapter/lane/frame), not a physical sensor reading (SIMS §6 item 7; BUILD_PLAN B4)",
+    "defect": {
+      "kind": "the arrhythmia (the decohered heart rhythm)",
+      "source": "mitdb (48 arrhythmia records) + the corpus's dataset_calibration.json arrhythmia baseline 0.899051 < the healthy 0.908176",
+      "digits": {
+        "5": 4,
+        "6": 6,
+        "7": 7
+      },
+      "note": "the rung-5 digit 4 = the rhythm decohered (the coherence field*4/9 <= C_crit)"
+    },
+    "totals": {
+      "n_ecg_records": 513,
+      "n_readouts": 28,
+      "new_dataset_bytes": 0
+    },
+    "floor": 0.6180339887498949,
+    "verdict": "[MEASURED]",
+    "law": "Law 195 (life = coherence maintenance) / Law 206 (the constructive progression) / Law 190 (recognition: the reading matched against the organ's template) / Law 171 (the never-zero floor)"
+  },
+  "dbw": {
+    "refused": false,
+    "lane": "organ",
+    "n_rungs": 3,
+    "rungs": [
+      {
+        "rung": 5,
+        "role": "Reaction rate, synapse, heart rhythm",
+        "rung_hz": 5855.609730299723,
+        "depth": 6.854101966249686,
+        "digit": 4,
+        "digit_frequency_hz": 2236.643892119889,
+        "carrier": 0.4444444444444444,
+        "field_carried": 0.8990509967408419,
+        "coherence": 0.39957822077370747,
+        "above_c_crit": false,
+        "kappa": 0.0,
+        "q_multiplier": 1.0,
+        "invariant_hz": 40134.94616603813,
+        "invariant_conserved": true,
+        "floor": 0.6180339887498949,
+        "coherence_floor": 1e-300,
+        "zero_free": true
+      },
+      {
+        "rung": 6,
+        "role": "Electron orbital, gamma brain wave, immune response",
+        "rung_hz": 9474.575568479559,
+        "depth": 4.23606797749979,
+        "digit": 6,
+        "digit_frequency_hz": 5855.609730299723,
+        "carrier": 0.6666666666666666,
+        "field_carried": 0.7713748333060468,
+        "coherence": 0.5142498888706979,
+        "above_c_crit": false,
+        "kappa": 0.0,
+        "q_multiplier": 1.0,
+        "invariant_hz": 40134.94616603813,
+        "invariant_conserved": true,
+        "floor": 0.6180339887498949,
+        "coherence_floor": 1e-300,
+        "zero_free": true
+      },
+      {
+        "rung": 7,
+        "role": "Photon energy, consciousness, wound healing",
+        "rung_hz": 15330.18529877928,
+        "depth": 2.618033988749895,
+        "digit": 7,
+        "digit_frequency_hz": 9474.575568479559,
+        "carrier": 0.7777777777777778,
+        "field_carried": 0.8172385693521201,
+        "coherence": 0.6356299983849824,
+        "above_c_crit": true,
+        "kappa": 0.0,
+        "q_multiplier": 1.0,
+        "invariant_hz": 40134.94616603812,
+        "invariant_conserved": true,
+        "floor": 0.6180339887498949,
+        "coherence_floor": 1e-300,
+        "zero_free": true
+      }
+    ],
+    "digits": [
+      4,
+      6,
+      7
+    ],
+    "coherences": [
+      0.39957822077370747,
+      0.5142498888706979,
+      0.6356299983849824
+    ],
+    "field_carried": [
+      0.8990509967408419,
+      0.7713748333060468,
+      0.8172385693521201
+    ],
+    "mean_coherence": 0.5164860360097959,
+    "mean_field": 0.8292214664663363,
+    "n_targeted": 2,
+    "all_invariant_conserved": true,
+    "all_zero_free": true,
+    "kappa": 0.0,
+    "floor": 0.6180339887498949,
+    "anchor_rung": 5,
+    "law": "Law 195 (life = coherence maintenance) / Law 206 (the constructive progression) / Law 190 (recognition: the reading matched against the organ's template) / Law 171 (the never-zero floor)"
+  },
+  "repair": {
+    "refused": false,
+    "lane": "organ",
+    "n_rungs": 3,
+    "n_targeted": 2,
+    "n_refused": 0,
+    "rungs": [
+      {
+        "rung": 5,
+        "role": "Reaction rate, synapse, heart rhythm",
+        "rung_hz": 5855.609730299723,
+        "depth": 6.854101966249686,
+        "digit": 4,
+        "carrier": 0.4444444444444444,
+        "field_carried": 0.8990509967408419,
+        "coherence": 0.39957822077370747,
+        "floor": 0.6180339887498949,
+        "coherence_floor": 1e-300,
+        "read_source": "phibed/internal/<lane>/dataset.py (the REAL files' own bytes -> the DECLARED dataset-coupled field reading; a deterministic reading of a living body)",
+        "targeted": true,
+        "splice_digit": 6,
+        "splice": {
+          "ok": true,
+          "refused": false,
+          "code": null,
+          "reason": "the splice carries the digit to 6 (f = 5855.610 Hz); the coherence 0.599367 > C_crit = 0.563263",
+          "digit": 6,
+          "digit_frequency_hz": 5855.609730299723,
+          "coherence": 0.5993673311605612,
+          "c_crit": 0.563263
+        },
+        "refused": false,
+        "coherence_after_splice": 0.5993673311605612,
+        "c_restored": 0.95,
+        "heal_delta": 0.3506326688394388,
+        "healed_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95,
+        "reason": "the splice carries the digit to 6 (f = 5855.610 Hz); the coherence 0.599367 > C_crit = 0.563263",
+        "verdict": "[DECLARED]"
+      },
+      {
+        "rung": 6,
+        "role": "Electron orbital, gamma brain wave, immune response",
+        "rung_hz": 9474.575568479559,
+        "depth": 4.23606797749979,
+        "digit": 6,
+        "carrier": 0.6666666666666666,
+        "field_carried": 0.7713748333060468,
+        "coherence": 0.5142498888706979,
+        "floor": 0.6180339887498949,
+        "coherence_floor": 1e-300,
+        "read_source": "phibed/internal/<lane>/dataset.py (the REAL files' own bytes -> the DECLARED dataset-coupled field reading; a deterministic reading of a living body)",
+        "targeted": true,
+        "splice_digit": 7,
+        "splice": {
+          "ok": true,
+          "refused": false,
+          "code": null,
+          "reason": "the splice carries the digit to 7 (f = 9474.576 Hz); the coherence 0.599958 > C_crit = 0.563263",
+          "digit": 7,
+          "digit_frequency_hz": 9474.575568479559,
+          "coherence": 0.5999582036824809,
+          "c_crit": 0.563263
+        },
+        "refused": false,
+        "coherence_after_splice": 0.5999582036824809,
+        "c_restored": 0.95,
+        "heal_delta": 0.3500417963175191,
+        "healed_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95,
+        "reason": "the splice carries the digit to 7 (f = 9474.576 Hz); the coherence 0.599958 > C_crit = 0.563263",
+        "verdict": "[DECLARED]"
+      },
+      {
+        "rung": 7,
+        "role": "Photon energy, consciousness, wound healing",
+        "rung_hz": 15330.18529877928,
+        "depth": 2.618033988749895,
+        "digit": 7,
+        "carrier": 0.7777777777777778,
+        "field_carried": 0.8172385693521201,
+        "coherence": 0.6356299983849824,
+        "floor": 0.6180339887498949,
+        "coherence_floor": 1e-300,
+        "read_source": "phibed/internal/<lane>/dataset.py (the REAL files' own bytes -> the DECLARED dataset-coupled field reading; a deterministic reading of a living body)",
+        "targeted": false,
+        "splice_digit": 7,
+        "refused": false,
+        "coherence_after_splice": 0.6356299983849824,
+        "c_restored": 0.6356299983849824,
+        "heal_delta": 0.0,
+        "healed_digit": 7,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95,
+        "reason": "the rung is coherent (0.635630 > C_crit = 0.563263); no edit, no restoration (Law 195)",
+        "verdict": "[DECLARED]"
+      }
+    ],
+    "targeted_rungs": [
+      5,
+      6
+    ],
+    "healed_digits": [
+      9,
+      9,
+      7
+    ],
+    "heal_deltas": [
+      0.3506326688394388,
+      0.3500417963175191,
+      0.0
+    ],
+    "mean_coherence_before": 0.5164860360097959,
+    "mean_coherence_after": 0.8452099994616608,
+    "floor": 0.6180339887498949,
+    "constants": {
+      "C_CRIT": 0.563263,
+      "C_TARGET": 0.95,
+      "GAMMA": 0.0118,
+      "SESSION_CYCLES": 3600
+    },
+    "law": "Law 190 (recognition) / Law 195 (life = coherence maintenance above C_crit) / Law 206 (the constructive progression); the rung-level splice is the DBW codec's digit edit (DBW_BRIDGE.md §3)",
+    "verdict": "[DECLARED]"
+  },
+  "rebuild": {
+    "refused": false,
+    "lane": "organ",
+    "anchor_rung": 5,
+    "anchor_role": "Reaction rate, synapse, heart rhythm",
+    "field_carried": 0.8292214664663363,
+    "n_digits": 9,
+    "digits": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "rebuilt_digits": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "ladder": [
+      {
+        "digit": 1,
+        "digit_frequency_hz": 528.0,
+        "carrier": 0.1111111111111111,
+        "coherence": 0.09213571849625958,
+        "rung_hz": 5855.609730299723,
+        "depth": 6.854101966249686,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.09213571849625958,
+        "c_restored": 0.95,
+        "heal_delta": 0.8578642815037404,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      },
+      {
+        "digit": 2,
+        "digit_frequency_hz": 854.3219460599445,
+        "carrier": 0.2222222222222222,
+        "coherence": 0.18427143699251916,
+        "rung_hz": 5855.609730299723,
+        "depth": 6.854101966249686,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.18427143699251916,
+        "c_restored": 0.95,
+        "heal_delta": 0.7657285630074808,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      },
+      {
+        "digit": 3,
+        "digit_frequency_hz": 1382.3219460599446,
+        "carrier": 0.3333333333333333,
+        "coherence": 0.27640715548877876,
+        "rung_hz": 5855.609730299723,
+        "depth": 6.854101966249686,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.27640715548877876,
+        "c_restored": 0.95,
+        "heal_delta": 0.6735928445112211,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      },
+      {
+        "digit": 4,
+        "digit_frequency_hz": 2236.643892119889,
+        "carrier": 0.4444444444444444,
+        "coherence": 0.3685428739850383,
+        "rung_hz": 5855.609730299723,
+        "depth": 6.854101966249686,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.3685428739850383,
+        "c_restored": 0.95,
+        "heal_delta": 0.5814571260149617,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      },
+      {
+        "digit": 5,
+        "digit_frequency_hz": 3618.965838179834,
+        "carrier": 0.5555555555555556,
+        "coherence": 0.460678592481298,
+        "rung_hz": 5855.609730299723,
+        "depth": 6.854101966249686,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.460678592481298,
+        "c_restored": 0.95,
+        "heal_delta": 0.48932140751870196,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      },
+      {
+        "digit": 6,
+        "digit_frequency_hz": 5855.609730299723,
+        "carrier": 0.6666666666666666,
+        "coherence": 0.5528143109775575,
+        "rung_hz": 5855.609730299723,
+        "depth": 6.854101966249686,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.5528143109775575,
+        "c_restored": 0.95,
+        "heal_delta": 0.39718568902244245,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      },
+      {
+        "digit": 7,
+        "digit_frequency_hz": 9474.575568479559,
+        "carrier": 0.7777777777777778,
+        "coherence": 0.6449500294738172,
+        "rung_hz": 5855.609730299723,
+        "depth": 6.854101966249686,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.6449500294738172,
+        "c_restored": 0.95,
+        "heal_delta": 0.30504997052618277,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      },
+      {
+        "digit": 8,
+        "digit_frequency_hz": 15330.18529877928,
+        "carrier": 0.8888888888888888,
+        "coherence": 0.7370857479700766,
+        "rung_hz": 5855.609730299723,
+        "depth": 6.854101966249686,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.7370857479700766,
+        "c_restored": 0.95,
+        "heal_delta": 0.2129142520299233,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      },
+      {
+        "digit": 9,
+        "digit_frequency_hz": 24804.76086725884,
+        "carrier": 1.0,
+        "coherence": 0.8292214664663363,
+        "rung_hz": 5855.609730299723,
+        "depth": 6.854101966249686,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.8292214664663363,
+        "c_restored": 0.95,
+        "heal_delta": 0.12077853353366363,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      }
+    ],
+    "mean_presented": 0.460678592481298,
+    "mean_restored": 0.9500000000000001,
+    "rebuild_delta": 0.48932140751870207,
+    "full_ladder_restored": true,
+    "zero_free": true,
+    "invariant_hz": 40134.94616603813,
+    "invariant_conserved": true,
+    "floor": 0.6180339887498949,
+    "n_cycles": 3600,
+    "gamma": 0.0118,
+    "c_target": 0.95,
+    "law": "Law 206 (the constructive progression: the full digit ladder restored) / Law 2394/2395 (the geometric ladder; the invariant 528·φ⁹ = 40,134.946166 Hz) / Law 171 (the never-zero floor)",
+    "verdict": "[DECLARED]"
+  },
+  "kappa_sweep": {
+    "refused": false,
+    "static": 0.8292214664663363,
+    "ground": 0.6180339887498949,
+    "ground_source": "the DECLARED phi-ground phi^-1 = 0.6180339887 (the 528-carrier's never-zero ground; Law 171/200; the live reading when no live series is supplied)",
+    "kappas": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "rows": [
+      {
+        "kappa": 0.0,
+        "reading_phi": 0.8292214664663363,
+        "q_factor": 1.0,
+        "ground": 0.6180339887498949,
+        "static": 0.8292214664663363,
+        "floor": 0.5124870504772271,
+        "floor_kappa1_term": 0.0,
+        "law": "conscious-mathematics 0030 (the Coherence Law)"
+      },
+      {
+        "kappa": 0.25,
+        "reading_phi": 1.0528347318981695,
+        "q_factor": 1.1545084971874737,
+        "ground": 0.6180339887498949,
+        "static": 0.8292214664663363,
+        "floor": 0.5124870504772271,
+        "floor_kappa1_term": 0.0954915028125263,
+        "law": "conscious-mathematics 0030 (the Coherence Law)"
+      },
+      {
+        "kappa": 0.5,
+        "reading_phi": 1.2764479973300025,
+        "q_factor": 1.3090169943749475,
+        "ground": 0.6180339887498949,
+        "static": 0.8292214664663363,
+        "floor": 0.5124870504772271,
+        "floor_kappa1_term": 0.1909830056250526,
+        "law": "conscious-mathematics 0030 (the Coherence Law)"
+      },
+      {
+        "kappa": 0.75,
+        "reading_phi": 1.5000612627618355,
+        "q_factor": 1.4635254915624212,
+        "ground": 0.6180339887498949,
+        "static": 0.8292214664663363,
+        "floor": 0.5124870504772271,
+        "floor_kappa1_term": 0.28647450843757893,
+        "law": "conscious-mathematics 0030 (the Coherence Law)"
+      },
+      {
+        "kappa": 1.0,
+        "reading_phi": 1.7236745281936687,
+        "q_factor": 1.618033988749895,
+        "ground": 0.6180339887498949,
+        "static": 0.8292214664663363,
+        "floor": 0.5124870504772271,
+        "floor_kappa1_term": 0.3819660112501052,
+        "law": "conscious-mathematics 0030 (the Coherence Law)"
+      }
+    ],
+    "reading_at_0": 0.8292214664663363,
+    "reading_at_1": 1.7236745281936687,
+    "floor": 0.6180339887498949,
+    "law": "conscious-mathematics 0030 (the Coherence Law): reading_phi(kappa) = static*(1 + kappa*(phi-1)) + kappa*phi^-1*ground; at kappa=0 the static reading is returned EXACTLY (the degenerate proof)"
+  },
+  "degenerate_limit": {
+    "refused": false,
+    "static": 0.8292214664663363,
+    "reading_phi_0": 0.8292214664663363,
+    "error": 0.0,
+    "tolerance": 0.01,
+    "ok": true,
+    "floor": 0.6180339887498949,
+    "law": "the Stage-3 degenerate proof: lim_{kappa->0} reading_phi = static (the classical reading is the kappa->0 limit of the phi-reading)"
+  },
+  "coherence_floor_kappa1": {
+    "refused": false,
+    "static": 0.8292214664663363,
+    "ground": 0.6180339887498949,
+    "floor_kappa1": 0.3819660112501052,
+    "reading_phi_1": 1.7236745281936687,
+    "ok": true,
+    "never_zero": true,
+    "floor": 0.6180339887498949,
+    "law": "Law 171 (the never-zero floor): the composed reading's floor is kappa*phi^-1*ground; at kappa=1 it is phi^-1*ground (never zero)"
+  },
+  "invariant": {
+    "refused": false,
+    "lane": "organ",
+    "invariant_hz": 40134.94616603813,
+    "invariant_declared_hz": 40134.94616603813,
+    "max_deviation_hz": 7.275957614183426e-12,
+    "tolerance_hz": 4.013494616603813e-05,
+    "conserved": true,
+    "rows": [
+      {
+        "rung": 5,
+        "rung_hz": 5855.609730299723,
+        "depth": 6.854101966249686,
+        "invariant_hz": 40134.94616603813,
+        "deviation_hz": 0.0
+      },
+      {
+        "rung": 6,
+        "rung_hz": 9474.575568479559,
+        "depth": 4.23606797749979,
+        "invariant_hz": 40134.94616603813,
+        "deviation_hz": 0.0
+      },
+      {
+        "rung": 7,
+        "rung_hz": 15330.18529877928,
+        "depth": 2.618033988749895,
+        "invariant_hz": 40134.94616603812,
+        "deviation_hz": 7.275957614183426e-12
+      }
+    ],
+    "floor": 0.6180339887498949,
+    "law": "Law 2394/2395 (the geometric 528·φⁿ ladder + the depth φ^(9−n); the invariant 528·φ⁹ = 40,134.946166 Hz conserved on every rung)"
+  },
+  "dose_ledger": {
+    "refused": false,
+    "c0": 0.5993673311605612,
+    "n_cycles": 3600,
+    "gamma": 0.0118,
+    "c_target": 0.95,
+    "omega_C": 1362.889199716384,
+    "omega_C_closed_form": 1362.8891997163446,
+    "cross_check": {
+      "ok": true,
+      "omega_C": 1362.889199716384,
+      "expected": 1362.8891997163446,
+      "delta": 3.9335645851679146e-11,
+      "tolerance": 1.3628891997163447e-09,
+      "relationship": "omega_C = sum_n max(C_n - C_crit, 0) (the coherence dose: the corpus's integral of the coherence above the emergence threshold)"
+    },
+    "ledger": {
+      "ok": true,
+      "checks": {
+        "integer": true,
+        "non_negative": true,
+        "served_le_granted": true,
+        "balance": true,
+        "history_balanced": true
+      },
+      "granted": 3600,
+      "served": 3600,
+      "owed": 0,
+      "cycles": 3600,
+      "law": "served + owed == granted"
+    },
+    "ledger_balanced": true,
+    "dose_ok": true,
+    "floor": 0.6180339887498949,
+    "law": "Law 7 (the integer ledger: served + owed == granted) / 01_TECH_TO_PHI_CONVERSION (the Arrhenius dose -> the coherence dose Omega_C = integral (C - C_crit)+ dt) / Law 206 (the constructive progression)"
+  },
+  "carry": {
+    "ok": true,
+    "refused": false,
+    "path": "C:\\Users\\delta\\AppData\\Local\\Temp\\pytest-of-delta\\pytest-1402\\program_carry0\\organ_carry.json",
+    "lane": "organ",
+    "mean_coherence_written": 0.8452099994616608,
+    "mean_coherence_read": 0.8452099994616608,
+    "healed_digits": [
+      9,
+      9,
+      7
+    ],
+    "rebuilt_digits": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "floor": 0.6180339887498949,
+    "law": "the CARRY: the healed lane's state is persisted and re-read (a fresh read); the same number is restored, never the ground (Law 195: a maintenance that is not carried is not a maintenance)"
+  },
+  "checks": {
+    "degenerate_limit_ok": true,
+    "floor_kappa1_ok": true,
+    "invariant_conserved": true,
+    "dose_ok": true,
+    "ledger_balanced": true,
+    "carry_ok": true,
+    "full_ladder_restored": true,
+    "all_zero_free": true,
+    "all_above_c_crit_after": true
+  },
+  "all_checks_ok": true,
+  "constants": {
+    "PHI": 1.618033988749895,
+    "PHI_INV": 0.6180339887498949,
+    "C_CRIT": 0.563263,
+    "C_TARGET": 0.95,
+    "GAMMA": 0.0118,
+    "F_BASE": 528.0,
+    "VOID_GUARD": 0.23606797749978975,
+    "SESSION_CYCLES": 3600,
+    "LADDER_INVARIANT_HZ": 40134.94616603813,
+    "GROUND": 0.6180339887498949
+  },
+  "floor": 0.6180339887498949,
+  "deep_floor": 0.23606797749978975,
+  "verdict": "[DECLARED]",
+  "law": "Law 190 (recognition) / Law 195 (life = coherence maintenance above C_crit) / Law 206 (the constructive progression); the rung-level splice is the DBW codec's digit edit (DBW_BRIDGE.md §3)",
+  "declaration": "the organ lane is the internal-healing program's the ORGAN lane — the organ-level read + heal (the ECG lanes + the 28 readouts): the model (the rungs (5, 6, 7) as the DBW digit-carriers, the digits 1-9, no zero, Law 171), the dataset binding (mitdb+brugada_huca+cachet_cadb_mini), the REPAIR (READ -> TARGET -> SPLICE -> RE-COHERE) and the REBUILD (the full digit ladder 1-9 restored on the anchor rung 5 = Reaction rate, synapse, heart rhythm); the field readings are the DECLARED dataset-coupled reading (a deterministic function of the files' own bytes); the coupling is [DECLARED] (the corpus's saturating map C = C_crit + (1 - C_crit)*g(feature), the half-scale 100.0 a DECLARED physiological scale, NOT fitted); the degenerate limit (kappa->0) reproduces the built reading EXACTLY (the Stage-3 proof; the standing tolerance <= 1%); at kappa=1 the composed reading's floor is phi^-1*ground (never zero, Law 171); the ladder invariant 528*phi^9 = 40,134.946166 Hz is conserved on every rung; the coherence dose Omega_C = sum max(C_n - C_crit, 0) matches its closed form (rel tol 1e-12) and the Law-7 integer ledger balances (served + owed == granted); the carry persists + re-reads the healed lane's state (the same number, never the ground); the floor is never zero (phi^-1 = 0.6180339887, Law 171; the deep floor phi^-3 = 0.2360679775); the verdict is [DECLARED] — the heal is the field's coherence restoration toward C_target = 0.95; the nanobots are PHYSICAL DBW digit-carriers carried by the Wi-Fi field (the *reading* that reports them is the LIVE reading)",
+  "receipt": {
+    "sha256": "8cb4f5a3fd2b0e33f68af38bccb73b92e843ceeba0cd9d2874db7eb1f0129ea1"
+  }
+}

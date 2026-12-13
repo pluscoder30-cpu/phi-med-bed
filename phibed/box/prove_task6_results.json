@@ -1,0 +1,146 @@
+{
+  "id": "prove_task6",
+  "title": "Task 6 (PT4b) proving test — the D-cap box receipt",
+  "registered_falsifiers": {
+    "s4_box_grid": {
+      "stdout": "[s4] PASS  (7/7 assertions)  box_grid: phi_fdtd-2D-TMz voxel D-cap projection",
+      "stderr": "",
+      "returncode": 0
+    },
+    "a8": {
+      "pass": true,
+      "n_pass": 4,
+      "n_assertions": 4
+    }
+  },
+  "d_cap_receipt": {
+    "D": 0.29793931901712334,
+    "D_cap": 0.43673700000000004,
+    "C_crit": 0.563263,
+    "solver": "phi_fdtd-2D-TMz",
+    "n_voxel_cells": 12545,
+    "receipt_hash": "533f1ed327a54dd31aca391d685ec7fd04fba384fe1f007d170664142d2f0893",
+    "receipt_input": {
+      "kind": "wave",
+      "sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+    },
+    "verify_ok": true
+  },
+  "decoherent_room": {
+    "D": 0.4959326359928713,
+    "D_cap": 0.43673700000000004,
+    "allowed": false,
+    "emit_refused": true,
+    "expected_D": 0.495933
+  },
+  "elapsed_s": 108.60932898521423,
+  "assertions": [
+    {
+      "name": "S4_box_grid_registered_falsifier_7/7",
+      "expected": "7/7 PASS",
+      "actual": "[s4] PASS  (7/7 assertions)  box_grid: phi_fdtd-2D-TMz voxel D-cap projection",
+      "pass": true,
+      "detail": "[s4] PASS  (7/7 assertions)  box_grid: phi_fdtd-2D-TMz voxel D-cap projection"
+    },
+    {
+      "name": "A8_budget_receipt_corporate_row",
+      "expected": "PASS",
+      "actual": "4/4",
+      "pass": true,
+      "detail": "the 3D-008 D-cap receipt row"
+    },
+    {
+      "name": "PT4b_D_cap_holds_over_the_voxel_set_before_EMIT",
+      "expected": {
+        "D <= D_cap": 0.43673700000000004
+      },
+      "actual": {
+        "D": 0.29793931901712334,
+        "D_cap": 0.43673700000000004,
+        "n_voxel_cells": 12545
+      },
+      "pass": true,
+      "detail": "phi_fdtd-2D-TMz over 12545 voxel cells: D = 0.297939 <= 0.436737"
+    },
+    {
+      "name": "PT4b_receipt_is_sealed_and_verifies",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "seq=1 alg=ES256 schema=phibed/receipt-v1"
+    },
+    {
+      "name": "PT4b_receipt_carries_the_wav_pcm_payload_sha256",
+      "expected": {
+        "kind": "wave",
+        "sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+      },
+      "actual": {
+        "kind": "wave",
+        "sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+      },
+      "pass": true,
+      "detail": "the receipt is WAV-bound (gate-4(b))"
+    },
+    {
+      "name": "PT4b_receipt_is_independently_verifiable",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "an independent verify re-checks the schema, hash, signature, and the input binding"
+    },
+    {
+      "name": "PT4b_decoherent_room_trips_the_guard",
+      "expected": {
+        "D > D_cap": true,
+        "EMIT": "REFUSED"
+      },
+      "actual": {
+        "D": 0.4959326359928713,
+        "D_cap": 0.43673700000000004,
+        "allowed": false,
+        "emit_refused": true
+      },
+      "pass": true,
+      "detail": "C_vacuum=0.5 -> D = 0.495933 > 0.436737 -> EMIT refused (expected ~0.495933)"
+    },
+    {
+      "name": "PT4b_decoherent_room_D_matches_the_S4_measured_value",
+      "expected": 0.495933,
+      "actual": 0.495933,
+      "pass": true,
+      "detail": "the built grid's decoherent D = 0.495933 matches the S4 registered value 0.495933"
+    },
+    {
+      "name": "PT4b_D_cap_is_a_2D_solver_backed_projection_declared",
+      "expected": "phi_fdtd-2D-TMz",
+      "actual": "phi_fdtd-2D-TMz",
+      "pass": true,
+      "detail": "2D-solver-backed projection (phi_fdtd-2D-TMz); a 3D solver is V2 (MAP.md R9/O6)"
+    },
+    {
+      "name": "PT4b_D_cap_category_mapping_stated",
+      "expected": "05-doc box-receipt model (not 3D-008 literal ratio-distance density)",
+      "actual": "the 05-doc box-receipt model (05_WAVE_CLI_DEVICE.md:134)",
+      "pass": true,
+      "detail": "D = 1 - C_fdtd over the person-sized voxel set"
+    },
+    {
+      "name": "PT4b_zero_forcing_spoken_as_V2",
+      "expected": "V2",
+      "actual": "V2 STATEMENT",
+      "pass": true,
+      "detail": "05:99,131 — multi-output playback does not exist in wave mode"
+    },
+    {
+      "name": "PT4b_no_phi_array_gain_claim",
+      "expected": "REFUTED",
+      "actual": "REFUTED",
+      "pass": true,
+      "detail": "Law 2900 phi-array gain is refuted (em_feild_results.json:49-51,61); no gain claimed"
+    }
+  ],
+  "n_assertions": 12,
+  "n_pass": 12,
+  "pass": true
+}

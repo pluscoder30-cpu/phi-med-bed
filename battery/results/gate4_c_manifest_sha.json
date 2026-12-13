@@ -1,0 +1,42 @@
+{
+  "assertions": [
+    {
+      "name": "(c)_manifest_sha256_is_pcm_payload",
+      "expected": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+      "actual": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+      "pass": true,
+      "detail": "the S1 manifest's sha256 is the PCM payload hash (the data chunk, no RIFF header)"
+    },
+    {
+      "name": "(c)_file_sha256_differs",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the whole-file hash (RIFF header + payload) is a different value"
+    },
+    {
+      "name": "(c)_corrected_manifest_labels_both",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "written to gate4_c_manifest_corrected.json"
+    }
+  ],
+  "outputs": {
+    "manifest_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+    "pcm_payload_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+    "file_sha256": "627233d4ad88db07aadd35acb27eb90e3d11e2692ddc9afc46a7709b948fde4b",
+    "corrected_manifest": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\battery\\results\\gate4_c_manifest_corrected.json"
+  },
+  "findings": [
+    "(c) CLOSED: the manifest's sha256 is correctly labelled pcm_payload_sha256; the whole-file hash is labelled file_sha256; the corrected manifest carries both."
+  ],
+  "id": "gate4_c_manifest_sha",
+  "title": "(c) manifest SHA labelling",
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 3,
+  "n_pass": 3,
+  "n_fail": 0,
+  "pass": true
+}

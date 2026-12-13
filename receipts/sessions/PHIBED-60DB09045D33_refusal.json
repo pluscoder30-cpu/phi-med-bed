@@ -1,0 +1,56 @@
+{
+  "schema": "phibed/receipt-v1",
+  "seq": 1,
+  "t": 1700000004.0,
+  "t_iso": "2023-11-14T22:13:24+00:00",
+  "instrument": "phibed",
+  "provenance": "instrument",
+  "report": {
+    "schema": "phibed/refusal-v1",
+    "provenance": "instrument",
+    "model": {
+      "name": "phibed_session_wall",
+      "version": "1.0.0",
+      "calibration_id": "R2_GATE_REFUSED",
+      "physics": "classical",
+      "label": "[R2_GATE_REFUSED]"
+    },
+    "refusal": {
+      "code": "R2_GATE_REFUSED",
+      "reason": "EMIT refused: unmet gates ['BIOCOUPLE'] (all four LOCK/BOX/REGISTER/BIOCOUPLE must hold before any drive fires)",
+      "drive_compiled": 0,
+      "unmet": [
+        "BIOCOUPLE"
+      ]
+    }
+  },
+  "model": {
+    "name": "phibed_session_wall",
+    "version": "1.0.0",
+    "calibration_id": "R2_GATE_REFUSED",
+    "physics": "classical",
+    "label": "[R2_GATE_REFUSED]",
+    "method": ""
+  },
+  "engine": {
+    "name": "phibed",
+    "version": "0.1.0"
+  },
+  "input": {
+    "kind": "wave",
+    "sha256": "5246e078182a88a854ebb8cc5407901e1a77d9bf01cb43c99f5e888a99d05ba9"
+  },
+  "prev_hash": "3558849c34c41912866ba9c64ed582f610a704385113cf3fefb02a1dbf6fecb5",
+  "attestation": {
+    "alg": "ES256",
+    "signer": "field-trust-root",
+    "units": "dimensionless",
+    "one_claim": true,
+    "gapless": true,
+    "model_bound": true,
+    "note": "the signature attests to the report bytes AND to the model version / calibration id AND to the bound input hash inside the signed body; it does not attest that the model describes the world"
+  },
+  "hash": "0de859460ef500156f7dc9af87e1c7cbaf7a71267e4361dcd2dba0d0245fd172",
+  "signature": "afa3dd8fd9d85311de606c660180f3f2986cf8c39b3bb47c2bfe0367115ea6c7d687e549a03c49d8e77bc8050b71f9e8c90068ea34c4fbd25cf0697a1fe19a03",
+  "public_key": "030d1dc6168677a72bacfe181233aae134044555fb4cc420377362229bb08ca2dc"
+}

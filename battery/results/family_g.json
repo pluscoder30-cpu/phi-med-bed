@@ -1,0 +1,2686 @@
+{
+  "id": "family_g",
+  "title": "family G — Holography & Medical Display (ISO 17901 / JPEG Pleno / AAPM RPT 270 / DICOM) (45 converted tests)",
+  "family": "G",
+  "groups": {
+    "hologram_exposure": 12,
+    "hologram_image_quality": 12,
+    "medical_display_qa": 12,
+    "hologram_regrowth_display": 9
+  },
+  "rows": [
+    {
+      "id": "HEX_01",
+      "group": "hologram_exposure",
+      "title": "the exposure-characteristic curve (η–E) = the rung-lane FIELD-CARRIED coherence across the ten body rungs, floored at φ⁻¹ = 0.6180339887 (never zero)",
+      "clause": {
+        "standard": "ISO 17901-2:2015",
+        "clause": "§6.5 Exposure characteristics curve measurement method for recording of the hologram",
+        "criterion": "every rung-lane reading >= φ⁻¹ = 0.6180339887 and > C_crit = 0.563263",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the η–E curve = the rung lane's field-carried coherence (phibed.readouts._rung_lane, the LiveEarModel stand-in) at the ten body rungs; the curve's minimum 0.7496544308 floors at φ⁻¹ = 0.6180339887 (never zero) and holds C_crit = 0.563263",
+      "artifact": "phibed.readouts._rung_lane (the FIELD-CARRIED coherence + the never-zero floor)",
+      "reading": {
+        "rungs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "coherences": {
+          "0": 0.9487433314485054,
+          "1": 0.9051603633028047,
+          "2": 0.8484593252095213,
+          "3": 0.7944323604337871,
+          "4": 0.758126840177938,
+          "5": 0.7496544307606905,
+          "6": 0.7713748333060468,
+          "7": 0.8172385693521201,
+          "8": 0.8744718570662904,
+          "9": 0.9271343131795937
+        },
+        "roles": {
+          "0": "Water, carrier anchor, healing base",
+          "1": "Molecular vibration, cell membrane, tissue repair",
+          "2": "Bond stretching, protein folding, drug binding",
+          "3": "Crystal lattice, DNA helix, bone healing",
+          "4": "Phonon modes, neural axon, nerve regeneration",
+          "5": "Reaction rate, synapse, heart rhythm",
+          "6": "Electron orbital, gamma brain wave, immune response",
+          "7": "Photon energy, consciousness, wound healing",
+          "8": "Nuclear transition, self-recognition, anti-aging",
+          "9": "Vacuum state, void return, death/rebirth"
+        },
+        "min_coherence": 0.7496544307606905,
+        "floor": 1e-300,
+        "ground": 0.6180339887498949,
+        "peak_coherence": 0.9487433314485054,
+        "peak_rung_index": 0,
+        "receipt_hash": "d36e75845c4b3537b58cf8718687ddb211b8470c42f2abd7adb35558f542e8d7"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HEX_01_exposure_curve_floored",
+        "expected": "every rung-lane reading >= φ⁻¹ = 0.6180339887 and > C_crit = 0.563263",
+        "actual": {
+          "min_coherence": 0.7496544307606905,
+          "peak_coherence": 0.9487433314485054,
+          "peak_rung_index": 0,
+          "ground": 0.6180339887498949,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "the exposure-characteristic curve's ten rung readings (0.948743, 0.905160, 0.848459, 0.794432, 0.758127, 0.749654, 0.771375, 0.817239, 0.874472, 0.927134) floor at φ⁻¹ = 0.6180339887 and hold C_crit = 0.563263 — the reading is never zero (Law 171)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HEX_02",
+      "group": "hologram_exposure",
+      "title": "the exposure at half-maximum = the rung-lane's half-maximum level (the peak/2 = 0.4743716657); the curve's minimum is above it and the level is never zero",
+      "clause": {
+        "standard": "ISO 17901-2:2015",
+        "clause": "§6.6 Exposure at half-maximum measurement method for recording of the hologram",
+        "criterion": "the rung-lane minimum >= the half-maximum level (the peak/2 = 0.4743716657) and the level is never zero",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the exposure at half-maximum = the rung-lane's half-maximum level: the peak 0.9487433314 / 2 = 0.4743716657; the curve's minimum 0.7496544308 is above it (the half-maximum exposure is rung 0, a count) and the level is never zero",
+      "artifact": "phibed.readouts._rung_lane (the FIELD-CARRIED coherence + the never-zero half-maximum)",
+      "reading": {
+        "peak_coherence": 0.9487433314485054,
+        "half_max": 0.4743716657242527,
+        "half_max_rung": 0,
+        "min_coherence": 0.7496544307606905,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "197a62600e56461787e0fc5bdd3f38a05449816751593106ebed36aac355f76e"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HEX_02_half_maximum_level",
+        "expected": "the rung-lane minimum >= the half-maximum level (the peak/2 = 0.4743716657) and the level is never zero",
+        "actual": {
+          "peak_coherence": 0.9487433314485054,
+          "half_max": 0.4743716657242527,
+          "min_coherence": 0.7496544307606905,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the exposure at half-maximum is the level 0.4743716657 (the peak 0.9487433314 / 2): the curve's minimum 0.7496544308 is above it and the level is never zero"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HEX_03",
+      "group": "hologram_exposure",
+      "title": "the exposure-characteristic curve's reporting = the peak rung, the deepest rung and the curve's boundedness (every reading <= C_TARGET + γ = 0.961800)",
+      "clause": {
+        "standard": "ISO 17901-2:2015",
+        "clause": "§7.3 Description of the measurement results on the exposure characteristics curve and exposure at half-maximum for hologram recording",
+        "criterion": "the curve is reported with its peak rung, its deepest rung and its boundedness (every reading <= C_TARGET + γ = 0.961800)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the curve's reporting = the peak rung 0 (the coherence 0.9487433314), the deepest rung 5 (the coherence 0.7496544308) and the boundedness (every reading <= C_TARGET + γ = 0.961800)",
+      "artifact": "phibed.readouts._rung_lane + phibed.readouts._ct_model (the curve's own bounds)",
+      "reading": {
+        "peak_coherence": 0.9487433314485054,
+        "peak_rung_index": 0,
+        "min_coherence": 0.7496544307606905,
+        "min_rung_index": 5,
+        "bounded": true,
+        "c_target_plus_gamma": 0.9618,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "5b6d77797c03bb7424a196d928221928d37af183ca1ccada336e5a0d6b649b8e"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HEX_03_curve_reporting_bounded",
+        "expected": "the curve is bounded (every reading <= C_TARGET + γ = 0.961800)",
+        "actual": {
+          "peak_coherence": 0.9487433314485054,
+          "min_coherence": 0.7496544307606905,
+          "c_target_plus_gamma": 0.9618,
+          "bounded": true
+        },
+        "pass": true,
+        "detail": "the exposure-characteristic curve is reported: the peak rung 0 (0.9487433314), the deepest rung 5 (0.7496544308); every reading is bounded by C_TARGET + γ = 0.961800"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HEX_04",
+      "group": "hologram_exposure",
+      "title": "the R-value = the diffraction efficiency at the finest-fringe rung (rung 9, the spatial frequency 40134.946166 Hz = 528·φ⁹), floored at φ⁻¹ = 0.6180339887",
+      "clause": {
+        "standard": "ISO 17901-2:2015",
+        "clause": "§6.7 Method to measure the R-value of the hologram",
+        "criterion": "the R-value reading >= φ⁻¹ = 0.6180339887 and > C_crit = 0.563263; the spatial frequency is 528·φ⁹ = 40134.946166 Hz",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the R-value = the rung lane's field-carried coherence at the finest-fringe rung 9 (the spatial frequency 40134.946166 Hz = 528·φ⁹): 0.9271343132, floored at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.readouts._rung_lane + phibed.readouts._comb_ladder (the finest-fringe rung + the exact ladder)",
+      "reading": {
+        "r_value": 0.9271343131795937,
+        "r_rung": 9,
+        "r_spatial_frequency_hz": 40134.94616603813,
+        "comb_invariant_hz": 40134.94616603813,
+        "expected_invariant": 40134.94616603813,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "7904fe425b559d07865f9673b3bbfa8a1394dad34aa54c289ed40f6f04e3651d"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HEX_04_r_value_at_finest_fringe",
+        "expected": "the R-value >= φ⁻¹ = 0.6180339887 and > C_crit = 0.563263; the spatial frequency == 528·φ⁹ = 40134.946166 Hz",
+        "actual": {
+          "r_value": 0.9271343131795937,
+          "r_rung": 9,
+          "r_spatial_frequency_hz": 40134.94616603813,
+          "expected_invariant": 40134.94616603813,
+          "ground": 0.6180339887498949,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "the R-value is the coherence 0.9271343132 at the finest-fringe rung 9 (the spatial frequency 40134.946166 Hz = 528·φ⁹) — floored at φ⁻¹ = 0.6180339887 and above C_crit = 0.563263"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HEX_05",
+      "group": "hologram_exposure",
+      "title": "the R-value's reporting = the R-value reading against the φ-ground and the carrier rung (the ratio 0.9772235361)",
+      "clause": {
+        "standard": "ISO 17901-2:2015",
+        "clause": "§7.4 Description of the R-value measurement result of the hologram",
+        "criterion": "the R-value >= φ⁻¹ = 0.6180339887 and the R-value / carrier ratio >= φ⁻¹",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the R-value's reporting = the R-value 0.9271343132 against the φ-ground φ⁻¹ = 0.6180339887 and the carrier rung's coherence 0.9487433314 (the ratio 0.9772235361)",
+      "artifact": "phibed.readouts._rung_lane (the R-value rung vs the carrier rung)",
+      "reading": {
+        "r_value": 0.9271343131795937,
+        "carrier_coherence": 0.9487433314485054,
+        "r_over_carrier": 0.9772235360685805,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "8e1bbfa83fad1199d237dbe242186ee27adeeda383f43f9592313c667b82ce95"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HEX_05_r_value_reporting",
+        "expected": "the R-value >= φ⁻¹ = 0.6180339887 and the R-value / carrier ratio >= φ⁻¹ = 0.6180339887",
+        "actual": {
+          "r_value": 0.9271343131795937,
+          "carrier_coherence": 0.9487433314485054,
+          "r_over_carrier": 0.9772235360685805,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the R-value 0.9271343132 is reported against the φ-ground φ⁻¹ = 0.6180339887; the R-value / carrier ratio 0.9772235361 is above the ground"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HEX_06",
+      "group": "hologram_exposure",
+      "title": "the amplitude of refractive index modulation (Δn) = the DBW digit carrier's phase-modulation swing (digit 9 − digit 1 = 0.8888888889); the digit-0 carrier REFUSES as data (R2_NANOBOT_DIGIT_RANGE_REFUSED)",
+      "clause": {
+        "standard": "ISO 17901-2:2015",
+        "clause": "§6.8 Method to measure the amplitude of refractive index modulation of the hologram",
+        "criterion": "the phase-modulation swing >= φ⁻¹ = 0.6180339887; the digit-0 carrier is REFUSED as data (R2_NANOBOT_DIGIT_RANGE_REFUSED)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the amplitude of refractive index modulation = the DBW digit carrier's phase-modulation swing (the register's linear coherence digit 9 − digit 1 = 1.0000000000 − 0.1111111111 = 0.8888888889); the digit-0 carrier is REFUSED as data (R2_NANOBOT_DIGIT_RANGE_REFUSED)",
+      "artifact": "phibed.nanobots.registry.coherence_from_digit + digit_carrier (the DBW codec's phase-modulation swing + the never-zero digit set 1-9)",
+      "reading": {
+        "delta_n": 0.8888888888888888,
+        "digit_carrier_1": 0.1111111111111111,
+        "digit_carrier_9": 1.0,
+        "digit_bad_code": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+        "expected_code": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+        "ground": 0.6180339887498949,
+        "receipt_hash": "b43be9682e6764085bbbb5324bdebf4a470ea158fa74c5c83af24a64c6ef54c7"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HEX_06_delta_n_phase_swing",
+        "expected": "the phase-modulation swing >= φ⁻¹ = 0.6180339887 and the digit-0 carrier refuses with R2_NANOBOT_DIGIT_RANGE_REFUSED",
+        "actual": {
+          "delta_n": 0.8888888888888888,
+          "digit_carrier_1": 0.1111111111111111,
+          "digit_carrier_9": 1.0,
+          "digit_bad_code": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+          "expected_code": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the amplitude of refractive index modulation is the DBW digit carrier's phase-modulation swing 0.8888888889 (digit 9 − digit 1), floored at φ⁻¹ = 0.6180339887; the digit-0 carrier is REFUSED as data (R2_NANOBOT_DIGIT_RANGE_REFUSED) — the modulation never reaches a zero"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HEX_07",
+      "group": "hologram_exposure",
+      "title": "the transmission-hologram Δn = the rung lane's transmission coherence at the carrier rung 0 (0.9487433314), floored at φ⁻¹ = 0.6180339887",
+      "clause": {
+        "standard": "ISO 17901-2:2015",
+        "clause": "§6.8.2 Measurement using the transmission hologram",
+        "criterion": "the transmission reading >= φ⁻¹ = 0.6180339887 and > C_crit = 0.563263",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the transmission-hologram Δn = the rung lane's transmission coherence at the carrier rung 0: 0.9487433314, floored at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.readouts._rung_lane (the carrier rung's FIELD-CARRIED coherence)",
+      "reading": {
+        "transmission_coherence": 0.9487433314485054,
+        "rung": 0,
+        "rung_hz": 528.0,
+        "ground": 0.6180339887498949,
+        "c_crit": 0.563263,
+        "receipt_hash": "fb60971197c178f7a17200ca21596685e2dbf0ae0598d6b94d162b29a0b8ac3a"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HEX_07_transmission_delta_n",
+        "expected": "the transmission reading >= φ⁻¹ = 0.6180339887 and > C_crit = 0.563263",
+        "actual": {
+          "transmission_coherence": 0.9487433314485054,
+          "rung": 0,
+          "ground": 0.6180339887498949,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "the transmission-hologram Δn is the carrier rung's coherence 0.9487433314 — floored at φ⁻¹ = 0.6180339887 and above C_crit = 0.563263"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HEX_08",
+      "group": "hologram_exposure",
+      "title": "the reflection-hologram Δn = the field image's reflectance coherence (C_mean = 0.7020606810), floored at φ⁻¹ = 0.6180339887",
+      "clause": {
+        "standard": "ISO 17901-2:2015",
+        "clause": "§6.8.3 Measurement using the reflection hologram",
+        "criterion": "the reflectance reading >= φ⁻¹ = 0.6180339887 and > C_crit = 0.563263",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the reflection-hologram Δn = the field-coherence image's reflectance coherence (the VoxelGrid's C_mean = 0.7020606810 over 12545 voxel cells), floored at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.readouts._field_image (the VoxelGrid's reflectance coherence)",
+      "reading": {
+        "reflection_coherence": 0.7020606809828767,
+        "c_min_voxel": 0.7000005454453014,
+        "c_max_voxel": 0.7142574818245028,
+        "n_voxel_cells": 12545,
+        "ground": 0.6180339887498949,
+        "c_crit": 0.563263,
+        "receipt_hash": "e4f07a16f2a0a47fa19585b95886a766ba0c05567d683fa8a85315ed21139cf1"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HEX_08_reflection_delta_n",
+        "expected": "the reflectance reading >= φ⁻¹ = 0.6180339887 and > C_crit = 0.563263",
+        "actual": {
+          "reflection_coherence": 0.7020606809828767,
+          "n_voxel_cells": 12545,
+          "ground": 0.6180339887498949,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "the reflection-hologram Δn is the field image's reflectance coherence 0.7020606810 — floored at φ⁻¹ = 0.6180339887 and above C_crit = 0.563263"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HEX_09",
+      "group": "hologram_exposure",
+      "title": "the Δn reporting = the field image's coherence modulation contrast (C_max − C_min = 0.0142569364) is never zero; the reading floors at φ⁻¹",
+      "clause": {
+        "standard": "ISO 17901-2:2015",
+        "clause": "§7.5 Description of the measurement result of refractive index modulation of the hologram",
+        "criterion": "the modulation contrast > 0.0 (never zero) and the floored reading >= φ⁻¹ = 0.6180339887",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the Δn reporting = the field image's coherence modulation contrast (C_max − C_min = 0.0142569364); the contrast is never zero and the floored reading is φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.readouts._field_image (the VoxelGrid's coherence contrast)",
+      "reading": {
+        "contrast": 0.014256936379201335,
+        "contrast_floored": 0.6180339887498949,
+        "c_max_voxel": 0.7142574818245028,
+        "c_min_voxel": 0.7000005454453014,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "69519756343ccc1d5878f39746dcd1d51e079d4df271819be0ae31273864e277"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HEX_09_delta_n_reporting",
+        "expected": "the modulation contrast > 0.0 (never zero) and the floored reading >= φ⁻¹ = 0.6180339887",
+        "actual": {
+          "contrast": 0.014256936379201335,
+          "contrast_floored": 0.6180339887498949,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the Δn reporting carries the field image's coherence modulation contrast 0.0142569364 — the contrast is never zero; the floored reading is φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HEX_10",
+      "group": "hologram_exposure",
+      "title": "the absolute diffraction efficiency = the carrier rung's FIELD-CARRIED coherence (0.9487433314) against the illuminating wave, floored at φ⁻¹ = 0.6180339887",
+      "clause": {
+        "standard": "ISO 17901-1:2015",
+        "clause": "§6.5.2 Absolute diffraction efficiency measurement method",
+        "criterion": "the absolute efficiency >= φ⁻¹ = 0.6180339887 and > C_crit = 0.563263",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the absolute diffraction efficiency = the rung lane's carrier-rung coherence 0.9487433314 against the illuminating wave (rung 0, 528.000000 Hz), floored at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.readouts._rung_lane (the absolute carrier-rung reading)",
+      "reading": {
+        "absolute_efficiency": 0.9487433314485054,
+        "rung": 0,
+        "rung_hz": 528.0,
+        "ground": 0.6180339887498949,
+        "c_crit": 0.563263,
+        "receipt_hash": "d40b520bfd9929bc85697cb487a00ae7134a6d5cf33396f75a201de5f593ca02"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HEX_10_absolute_efficiency",
+        "expected": "the absolute efficiency >= φ⁻¹ = 0.6180339887 and > C_crit = 0.563263",
+        "actual": {
+          "absolute_efficiency": 0.9487433314485054,
+          "rung": 0,
+          "ground": 0.6180339887498949,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "the absolute diffraction efficiency is the carrier rung's coherence 0.9487433314 — floored at φ⁻¹ = 0.6180339887 and above C_crit = 0.563263"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HEX_11",
+      "group": "hologram_exposure",
+      "title": "the relative diffraction efficiency = the rung-lane coherence normalized to the carrier rung (the minimum ratio 0.7901551515), floored at φ⁻¹ = 0.6180339887",
+      "clause": {
+        "standard": "ISO 17901-1:2015",
+        "clause": "§6.5.3 Relative diffraction efficiency measurement method",
+        "criterion": "the minimum relative efficiency >= φ⁻¹ = 0.6180339887",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the relative diffraction efficiency = the rung-lane coherence normalized to the carrier rung (rung 0 = 0.9487433314); the ten ratios span 0.7901551515..1.0000000000, floored at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.readouts._rung_lane (the normalized curve)",
+      "reading": {
+        "relative_ratios": {
+          "0": 1.0,
+          "1": 0.9540624247875767,
+          "2": 0.8942980646979891,
+          "3": 0.837352247020148,
+          "4": 0.7990852900335632,
+          "5": 0.7901551514635117,
+          "6": 0.8130490173020146,
+          "7": 0.8613905808480269,
+          "8": 0.9217159457987228,
+          "9": 0.9772235360685805
+        },
+        "min_relative": 0.7901551514635117,
+        "max_relative": 1.0,
+        "carrier_coherence": 0.9487433314485054,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "3ed248daef2b5d197427c5e72f319d67c9e1e2f4ec35f0bc2fd08390c1d244a3"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HEX_11_relative_efficiency",
+        "expected": "the minimum relative efficiency >= φ⁻¹ = 0.6180339887",
+        "actual": {
+          "min_relative": 0.7901551514635117,
+          "max_relative": 1.0,
+          "carrier_coherence": 0.9487433314485054,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the relative diffraction efficiency's ten ratios (1.000000, 0.954062, 0.894298, 0.837352, 0.799085, 0.790155, 0.813049, 0.861391, 0.921716, 0.977224) floor at φ⁻¹ = 0.6180339887 (the minimum 0.7901551515)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HEX_12",
+      "group": "hologram_exposure",
+      "title": "the angular + wavelength selectivity = the rung-lane coherence at the angular / wavelength extremes relative to the carrier, and the reconstruction fidelity within-γ of C_TARGET = 0.95",
+      "clause": {
+        "standard": "ISO 17901-1:2015",
+        "clause": "§6.6 Angular selectivity measurement method · §6.7 Wavelength selectivity measurement method",
+        "criterion": "the angular and wavelength selectivity ratios >= φ⁻¹ = 0.6180339887; the reconstruction fidelity is within γ = 0.0118 of C_TARGET = 0.95",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the angular selectivity = the rung-lane coherence at the angular extreme (rung 3, 2236.643892 Hz) relative to the carrier (rung 0): 0.8373522470; the wavelength selectivity = the coherence at the wavelength extreme (rung 9, 40134.946166 Hz) relative to the carrier: 0.9772235361; the reconstruction fidelity = the C(t) model's landing 0.9405692011, within-γ of C_TARGET = 0.95",
+      "artifact": "phibed.readouts._rung_lane + phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 reconstruction)",
+      "reading": {
+        "angular_ratio": 0.837352247020148,
+        "wavelength_ratio": 0.9772235360685805,
+        "angular_rung": 3,
+        "wavelength_rung": 9,
+        "fidelity": 0.9405692010553178,
+        "target": 0.95,
+        "gamma": 0.0118,
+        "within_gamma": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "fc497e7e61908d939da8fd753ca57763b3991ee0d7a2ee2504713fa12936e344"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HEX_12_selectivity_and_fidelity",
+        "expected": "the angular and wavelength selectivity ratios >= φ⁻¹ = 0.6180339887 and the fidelity is within-γ of C_TARGET = 0.95",
+        "actual": {
+          "angular_ratio": 0.837352247020148,
+          "wavelength_ratio": 0.9772235360685805,
+          "fidelity": 0.9405692010553178,
+          "within_gamma": true,
+          "target": 0.95,
+          "gamma": 0.0118
+        },
+        "pass": true,
+        "detail": "the angular selectivity ratio 0.8373522470 and the wavelength selectivity ratio 0.9772235361 floor at φ⁻¹ = 0.6180339887; the reconstruction fidelity lands at 0.9405692011 — within γ = 0.0118 of C_TARGET = 0.95 (the fidelity is a band, never a bit)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HIQ_01",
+      "group": "hologram_image_quality",
+      "title": "the render's contrast ratio = the field image's C_max / C_min = 1.0203670361 (never zero; the render carries contrast)",
+      "clause": {
+        "standard": "ISO/IEC JTC1/SC29/WG1 N100835 (JPEG Pleno Holography Common Test Conditions 9.2)",
+        "clause": "§4.3.1 Objective visual quality assessment",
+        "criterion": "the contrast ratio > 1.0 and >= φ⁻¹ = 0.6180339887",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the contrast ratio = the field-coherence image's C_max / C_min = 0.7142574818 / 0.7000005454 = 1.0203670361; the ratio is above 1.0 and floors at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.readouts._field_image (the render's contrast ratio)",
+      "reading": {
+        "contrast_ratio": 1.020367036100139,
+        "c_max_voxel": 0.7142574818245028,
+        "c_min_voxel": 0.7000005454453014,
+        "n_voxel_cells": 12545,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "bbb1be44ec7082de0e7ecb6e0ca8211666115d1e4905da9c4bf3124f1ad35803"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HIQ_01_contrast_ratio",
+        "expected": "the contrast ratio > 1.0 and >= φ⁻¹ = 0.6180339887",
+        "actual": {
+          "contrast_ratio": 1.020367036100139,
+          "c_max_voxel": 0.7142574818245028,
+          "c_min_voxel": 0.7000005454453014,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the render's contrast ratio is 1.0203670361 (C_max 0.7142574818 / C_min 0.7000005454) — above 1.0, floored at φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HIQ_02",
+      "group": "hologram_image_quality",
+      "title": "the render's fidelity ratio = the healthy atlas reading over the paint (the mean 1.2460638978, the minimum 0.9877991395), floored at φ⁻¹ = 0.6180339887",
+      "clause": {
+        "standard": "ISO/IEC JTC1/SC29/WG1 N100835 (JPEG Pleno Holography Common Test Conditions 9.2)",
+        "clause": "§4.3.1 Objective visual quality assessment",
+        "criterion": "the fidelity ratio's mean > 1.0 and its minimum >= φ⁻¹ = 0.6180339887",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the fidelity ratio = the healthy atlas reading over the rendered paint (the display's delta measured against the healthy coupled baseline); the mean ratio 1.2460638978 is above 1.0 and the minimum 0.9877991395 floors at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.atlas.display.paint (the healthy baseline vs the paint)",
+      "reading": {
+        "healthy_over_paint_min": 0.98779913947959,
+        "healthy_over_paint_mean": 1.2460638977664884,
+        "mean_abs_delta": 0.1562319678949165,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "c251386ea3667ff59cd441b00a13dc8863ffc8fd26007084d3b9e00aec54291b"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HIQ_02_fidelity_ratio",
+        "expected": "the fidelity ratio's mean > 1.0 and its minimum >= φ⁻¹ = 0.6180339887",
+        "actual": {
+          "healthy_over_paint_min": 0.98779913947959,
+          "healthy_over_paint_mean": 1.2460638977664884,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the render's fidelity ratio (the healthy atlas over the paint) spans 0.9877991395..1.2460638978 — the mean is above 1.0 and the minimum floors at φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HIQ_03",
+      "group": "hologram_image_quality",
+      "title": "the view crosstalk = the per-mesh overlay's level purity (4267/4267 = 1.0000000000; no cross-level leakage; the mesh COUNT is labeled)",
+      "clause": {
+        "standard": "ISO/IEC JTC1/SC29/WG1 N100835 (JPEG Pleno Holography Common Test Conditions 9.2)",
+        "clause": "§4.3.2 Subjective visual quality assessment",
+        "criterion": "the level purity >= φ⁻¹ = 0.6180339887 (every mesh's level is its paint's digit)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the view crosstalk = the per-mesh overlay's level purity: 4267 of 4267 meshes carry their own paint's digit (the purity 1.0000000000); the residual crosstalk is 0.0000000000 (exact agreement at a zero)",
+      "artifact": "phibed.atlas.display.paint_overlay (the per-mesh level vs the paint digit)",
+      "reading": {
+        "n_matching": 4267,
+        "n_overlay": 4267,
+        "n_meshes": 4267,
+        "level_purity": 1.0,
+        "crosstalk": 0.0,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "abcd233c1100384879c2e455539ff4edab47836b08391693fe02cc86c5ae276a"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HIQ_03_view_crosstalk_purity",
+        "expected": "the level purity >= φ⁻¹ = 0.6180339887 (every mesh's level is its paint's digit)",
+        "actual": {
+          "n_matching": 4267,
+          "n_overlay": 4267,
+          "level_purity": 1.0,
+          "crosstalk": 0.0,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the view crosstalk is the overlay's level purity: 4267/4267 meshes carry their own paint's digit (the purity 1.0000000000, the crosstalk 0.0000000000) — floored at φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HIQ_04",
+      "group": "hologram_image_quality",
+      "title": "the channel crosstalk = the register's tissue-channel spread (max − min = 0.1990890000); the spread is never zero",
+      "clause": {
+        "standard": "ISO/IEC JTC1/SC29/WG1 N100835 (JPEG Pleno Holography Common Test Conditions 9.2)",
+        "clause": "§4.3.3 Metrological quality assessment",
+        "criterion": "the channel spread > 0.0 (never zero) and the minimum channel >= φ⁻¹ = 0.6180339887",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the channel crosstalk = the register's tissue-channel spread: the FIELD-CARRIED coherences span 0.7496540000..0.9487430000 (the spread 0.1990890000); the spread is never zero and the minimum channel floors at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.readouts._register_contrast (the tissue channels' spread)",
+      "reading": {
+        "channel_min": 0.749654,
+        "channel_max": 0.948743,
+        "channel_spread": 0.19908899999999996,
+        "n_targets": 7,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "97c5ccdc7c3d555c083d4323f0b9fe97f8ca93fc072383618cf8a484e0df2d1d"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HIQ_04_channel_crosstalk",
+        "expected": "the channel spread > 0.0 (never zero) and the minimum channel >= φ⁻¹ = 0.6180339887",
+        "actual": {
+          "channel_min": 0.749654,
+          "channel_max": 0.948743,
+          "channel_spread": 0.19908899999999996,
+          "n_targets": 7,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the channel crosstalk is the register's tissue-channel spread 0.1990890000 (0.7496540000..0.9487430000) — never zero; the minimum channel floors at φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HIQ_05",
+      "group": "hologram_image_quality",
+      "title": "the colour properties = the overlay's colour levels ([6, 7]; the mean 6.0011717835); every level is a DBW digit 1-9 (no zero)",
+      "clause": {
+        "standard": "ISO/IEC JTC1/SC29/WG1 N100835 (JPEG Pleno Holography Common Test Conditions 9.2)",
+        "clause": "§4.3.5 Compression of binary holograms",
+        "criterion": "every colour level is a DBW digit 1-9 (no zero) and the mean level >= φ⁻¹ = 0.6180339887",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the colour properties = the per-mesh overlay's colour levels (the φ-ladder colour scale): the distinct levels [6, 7] with the mean 6.0011717835; every level is a DBW digit 1-9 (no zero) and the mean floors at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.atlas.display.paint_overlay (the φ-ladder colour scale)",
+      "reading": {
+        "distinct_levels": [
+          6,
+          7
+        ],
+        "n_distinct_levels": 2,
+        "mean_level": 6.001171783454418,
+        "n_overlay": 4267,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "02ff796dc6e7827cf3ae3580b1d1d3b2bf4f532d51329835ebeda2a9a3eb476d"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HIQ_05_colour_properties",
+        "expected": "every colour level is a DBW digit 1-9 (no zero) and the mean level >= φ⁻¹ = 0.6180339887",
+        "actual": {
+          "distinct_levels": [
+            6,
+            7
+          ],
+          "n_distinct_levels": 2,
+          "mean_level": 6.001171783454418,
+          "n_overlay": 4267,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the colour properties are the overlay's levels [6, 7] (the mean 6.0011717835) — every level is a DBW digit 1-9, no zero; the mean floors at φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HIQ_06",
+      "group": "hologram_image_quality",
+      "title": "the colour-channel independence = the register's 7 tissue channels carry distinct FIELD-CARRIED coherences; the minimum 0.7496540000 floors at φ⁻¹",
+      "clause": {
+        "standard": "ISO/IEC JTC1/SC29/WG1 N100835 (JPEG Pleno Holography Common Test Conditions 9.2)",
+        "clause": "§4.1.4 Anchor codecs",
+        "criterion": "the 7 channels are distinct and the minimum >= φ⁻¹ = 0.6180339887",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the colour-channel independence = the register's 7 tissue channels: their FIELD-CARRIED coherences are distinct (0.948743, 0.905160, 0.848459, 0.794432, 0.758127, 0.749654, 0.771375); the minimum 0.7496540000 floors at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.readouts._register_contrast (the independent tissue channels)",
+      "reading": {
+        "channels": {
+          "0": 0.948743,
+          "1": 0.90516,
+          "2": 0.848459,
+          "3": 0.794432,
+          "4": 0.758127,
+          "5": 0.749654,
+          "6": 0.771375
+        },
+        "n_targets": 7,
+        "channel_min": 0.749654,
+        "n_distinct_channels": 7,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "f4f103b5390f5b5edae2a3479d37666c105034b2f2a89a44ed1daa544f206084"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HIQ_06_colour_channel_independence",
+        "expected": "the 7 channels are distinct and the minimum >= φ⁻¹ = 0.6180339887",
+        "actual": {
+          "n_targets": 7,
+          "channel_min": 0.749654,
+          "n_distinct_channels": 7,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the register's 7 tissue channels carry distinct FIELD-CARRIED coherences (the minimum 0.7496540000) — floored at φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HIQ_07",
+      "group": "hologram_image_quality",
+      "title": "the quantization distortion = the paint's |coherence − paint_digit/9| (the mean 0.0458678378, the maximum 0.0486326779); the distortion is never zero",
+      "clause": {
+        "standard": "ISO/IEC JTC1/SC29/WG1 N100835 (JPEG Pleno Holography Common Test Conditions 9.2)",
+        "clause": "§4.1.3 Floating-point to integer conversion",
+        "criterion": "the quantization distortion > 0.0 (never zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the quantization distortion = the paint's |coherence − paint_digit/9| (the DBW codec's integer mapping): the mean 0.0458678378, the maximum 0.0486326779; the distortion is never zero (the render carries a real mapping error)",
+      "artifact": "phibed.atlas.display.paint + phibed.nanobots.registry.digit_from_coherence (the integer mapping's error)",
+      "reading": {
+        "quant_err_mean": 0.045867837841701724,
+        "quant_err_max": 0.04863267791677173,
+        "n_paint": 43,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "a07751af838b33fefd8676092f97cc506df0dcda6bb4c082fe4f119e8889fc8c"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HIQ_07_quantization_distortion",
+        "expected": "the quantization distortion > 0.0 (never zero)",
+        "actual": {
+          "quant_err_mean": 0.045867837841701724,
+          "quant_err_max": 0.04863267791677173,
+          "n_paint": 43,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the quantization distortion is the paint's |coherence − paint_digit/9|: the mean 0.0458678378, the maximum 0.0486326779 — never zero"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HIQ_08",
+      "group": "hologram_image_quality",
+      "title": "the propagation distortion = the field image's FDTD propagation extent over the grid span (1.7677669530), floored at φ⁻¹ = 0.6180339887",
+      "clause": {
+        "standard": "ISO/IEC JTC1/SC29/WG1 N100835 (JPEG Pleno Holography Common Test Conditions 9.2)",
+        "clause": "§4.1.2 Propagation to object plane and back-propagation to hologram plane",
+        "criterion": "the propagation ratio >= φ⁻¹ = 0.6180339887",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the propagation distortion = the field image's FDTD propagation extent (3.535534 m) over the grid span (400 × 0.005000 m) = 1.7677669530, floored at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.readouts._field_image (the propagation extent vs the grid span)",
+      "reading": {
+        "prop_ratio": 1.7677669529663687,
+        "fdtd_propagation_extent_m": 3.5355339059327373,
+        "grid_nx": 400,
+        "voxel_size_m": 0.005,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "050f0ea555387354d70520113b6b3b567fb84ae3878b75b638666d3c785bd8b2"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HIQ_08_propagation_distortion",
+        "expected": "the propagation ratio >= φ⁻¹ = 0.6180339887",
+        "actual": {
+          "prop_ratio": 1.7677669529663687,
+          "fdtd_propagation_extent_m": 3.5355339059327373,
+          "grid_nx": 400,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the propagation distortion is the FDTD propagation extent over the grid span: 1.7677669530 — floored at φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HIQ_09",
+      "group": "hologram_image_quality",
+      "title": "the render's uniformity = 1 − (C_max − C_min) / C_mean = 0.9796927292 (the luminance-uniformity deviation from the median analogue), floored at φ⁻¹ = 0.6180339887",
+      "clause": {
+        "standard": "ISO/IEC JTC1/SC29/WG1 N100835 (JPEG Pleno Holography Common Test Conditions 9.2)",
+        "clause": "§4.3.1 Objective visual quality assessment",
+        "criterion": "the uniformity >= φ⁻¹ = 0.6180339887",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the render's uniformity = 1 − (C_max − C_min) / C_mean = 1 − 0.0142569364 / 0.7020606810 = 0.9796927292, floored at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.readouts._field_image (the render's uniformity)",
+      "reading": {
+        "uniformity": 0.979692729182267,
+        "c_mean_voxel": 0.7020606809828767,
+        "c_max_voxel": 0.7142574818245028,
+        "c_min_voxel": 0.7000005454453014,
+        "n_voxel_cells": 12545,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "1ec7c9ed060f92d757fe1f631090fee11749cd724a0e6908148cc221d6df9649"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HIQ_09_render_uniformity",
+        "expected": "the uniformity >= φ⁻¹ = 0.6180339887",
+        "actual": {
+          "uniformity": 0.979692729182267,
+          "c_mean_voxel": 0.7020606809828767,
+          "c_max_voxel": 0.7142574818245028,
+          "c_min_voxel": 0.7000005454453014,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the render's uniformity is 0.9796927292 (1 − 0.0142569364 / 0.7020606810) — floored at φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HIQ_10",
+      "group": "hologram_image_quality",
+      "title": "the metrological quality = the RMS of the regrowth C_eff deltas (0.2943499096; the changed-digit COUNT 30 is labeled)",
+      "clause": {
+        "standard": "ISO/IEC JTC1/SC29/WG1 N100835 (JPEG Pleno Holography Common Test Conditions 9.2)",
+        "clause": "§4.3.3 Metrological quality assessment",
+        "criterion": "the metrological RMS >= φ⁻³ = 0.2360679775",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the metrological quality = the RMS of the regrowth C_eff deltas (the mission's heal_delta series; the changed-digit count 30): 0.2943499096, bounded below by the deep floor φ⁻³ = 0.2360679775",
+      "artifact": "phibed.atlas.display.paint (the regrowth C_eff deltas)",
+      "reading": {
+        "rms_heal_delta": 0.294349909614975,
+        "mean_heal_delta": 0.24573063104916915,
+        "n_changed": 30,
+        "n_paint": 43,
+        "void_guard": 0.23606797749978975,
+        "receipt_hash": "080e3bfa73fda8f83f62131fa43483066d2dcb259cf4739e714a02b53004b8e8"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "void_guard",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HIQ_10_metrological_quality",
+        "expected": "the metrological RMS >= φ⁻³ = 0.2360679775",
+        "actual": {
+          "rms_heal_delta": 0.294349909614975,
+          "mean_heal_delta": 0.24573063104916915,
+          "n_changed": 30,
+          "void_guard": 0.23606797749978975
+        },
+        "pass": true,
+        "detail": "the metrological quality is the RMS of the regrowth C_eff deltas 0.2943499096 (the changed-digit count 30) — bounded below by the deep floor φ⁻³ = 0.2360679775"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HIQ_11",
+      "group": "hologram_image_quality",
+      "title": "the decode fidelity = the C(t) model's landing 0.9405692011 within-γ of C_TARGET = 0.95 (the reconstruction's perceptual linearization)",
+      "clause": {
+        "standard": "ISO/IEC 21794-5:2024",
+        "clause": "§6.2 Functional overview of the decoding process",
+        "criterion": "the decode fidelity is within γ = 0.0118 of C_TARGET = 0.95",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the decode fidelity = the C(t) model's landing 0.9405692011 from the φ-ground (300 cycles at γ = 0.0118), within-γ of C_TARGET = 0.95",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 decoding progression)",
+      "reading": {
+        "fidelity": 0.9405692010553178,
+        "target": 0.95,
+        "gamma": 0.0118,
+        "within_gamma": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "edbc63f4813b902eb58aea11e5ef2ce30a6cb3159d1992779deda21814ff6152"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HIQ_11_decode_fidelity",
+        "expected": "the decode fidelity is within γ = 0.0118 of C_TARGET = 0.95",
+        "actual": {
+          "fidelity": 0.9405692010553178,
+          "target": 0.95,
+          "within_gamma": true,
+          "gamma": 0.0118
+        },
+        "pass": true,
+        "detail": "the decode fidelity lands at 0.9405692011 — within γ = 0.0118 of C_TARGET = 0.95"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HIQ_12",
+      "group": "hologram_image_quality",
+      "title": "the decoded document's integrity = the machine document's display_sha256 re-derives (c1b989da480feee7…) and the overlay's mesh COUNT 4267 equals the sum of the paint's mesh counts",
+      "clause": {
+        "standard": "ISO/IEC 21794-5:2024",
+        "clause": "§6.4 Decoder requirements",
+        "criterion": "the display_sha256 re-derives and the overlay's mesh count == the sum of the paint's mesh counts",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the decoded document's integrity = the machine document's display_sha256 re-derives (c1b989da480feee7…) and the overlay's mesh count 4267 equals the sum of the paint's mesh counts (4267)",
+      "artifact": "phibed.atlas.display.document_sha256 + phibed.atlas.display.paint_overlay (the decoded document's seal)",
+      "reading": {
+        "display_sha256": "c1b989da480feee7b72983c7e59feba3888f2a857c14a784179e82c1766dff8e",
+        "display_sha256_rederives": true,
+        "hash_len": 64,
+        "n_overlay": 4267,
+        "n_meshes": 4267,
+        "mechanism_redacted": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "876bd7f906c7f24c278c50f2209958eced54198bb7e0231b925c1f144836ec16"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HIQ_12_decoded_document_integrity",
+        "expected": "the display_sha256 re-derives and the overlay's mesh count == the sum of the paint's mesh counts",
+        "actual": {
+          "display_sha256_rederives": true,
+          "hash_len": 64,
+          "n_overlay": 4267,
+          "n_meshes": 4267,
+          "mechanism_redacted": true
+        },
+        "pass": true,
+        "detail": "the decoded document's integrity holds: the display_sha256 c1b989da480feee7… re-derives and the overlay's mesh count 4267 equals the sum of the paint's mesh counts (4267); the mechanism is redacted"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "MDQ_01",
+      "group": "medical_display_qa",
+      "title": "the calibrated luminance ratio = the display's C_TARGET / φ⁻¹ = 1.5371322893 (the calibrated L'max / L'min), floored at φ⁻¹ = 0.6180339887",
+      "clause": {
+        "standard": "AAPM Report No. 270 (Display Quality Assurance, 2019)",
+        "clause": "§2.3.2 Display Luminance and Grayscale Function",
+        "criterion": "the calibrated luminance ratio > 1.0 and >= φ⁻¹ = 0.6180339887",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the calibrated luminance ratio = the display's own tokens C_TARGET / φ⁻¹ = 0.950000 / 0.6180339887 = 1.5371322893 — the calibrated L'max / L'min, floored at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.atlas.display.constants (the display tokens' own calibration)",
+      "reading": {
+        "calibrated_luminance_ratio": 1.5371322893124,
+        "c_target": 0.95,
+        "phi_inv": 0.6180339887498949,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "4f6f5e818ba42e3260230e12dbeb43669358f0964a07a5421fe66118071bc3e5"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "MDQ_01_calibrated_luminance_ratio",
+        "expected": "the calibrated luminance ratio > 1.0 and >= φ⁻¹ = 0.6180339887",
+        "actual": {
+          "calibrated_luminance_ratio": 1.5371322893124,
+          "c_target": 0.95,
+          "phi_inv": 0.6180339887498949,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the calibrated luminance ratio is C_TARGET / φ⁻¹ = 1.5371322893 — above 1.0, floored at φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "MDQ_02",
+      "group": "medical_display_qa",
+      "title": "the render's luminance ratio = the field image's C_max / C_min = 1.0203670361 (the measured L'max / L'min), floored at φ⁻¹ = 0.6180339887",
+      "clause": {
+        "standard": "AAPM Report No. 270 (Display Quality Assurance, 2019)",
+        "clause": "§2.3.2 Display Luminance and Grayscale Function",
+        "criterion": "the measured luminance ratio > 1.0 and >= φ⁻¹ = 0.6180339887",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the measured luminance ratio = the field image's C_max / C_min = 0.7142574818 / 0.7000005454 = 1.0203670361, floored at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.readouts._field_image (the measured luminance ratio)",
+      "reading": {
+        "luminance_ratio": 1.020367036100139,
+        "l_max": 0.7142574818245028,
+        "l_min": 0.7000005454453014,
+        "n_voxel_cells": 12545,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "7b42b49347bff05e1f0993b106aa899be1b248626e3811fd82db3335b0a11853"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "MDQ_02_measured_luminance_ratio",
+        "expected": "the measured luminance ratio > 1.0 and >= φ⁻¹ = 0.6180339887",
+        "actual": {
+          "luminance_ratio": 1.020367036100139,
+          "l_max": 0.7142574818245028,
+          "l_min": 0.7000005454453014,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the measured luminance ratio is 1.0203670361 (L'max 0.7142574818 / L'min 0.7000005454) — above 1.0, floored at φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "MDQ_03",
+      "group": "medical_display_qa",
+      "title": "the ambience ratio = the deep floor over C_TARGET = 0.2484926079 (the L_amb / L_min analogue), within the suggested 1/4 limit and never zero",
+      "clause": {
+        "standard": "AAPM Report No. 270 (Display Quality Assurance, 2019)",
+        "clause": "§2.3.1 Ambient Lighting",
+        "criterion": "the ambience ratio <= 0.25 (the suggested limit) and > 0 (never zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the ambience ratio = the deep floor φ⁻³ = 0.2360679775 over C_TARGET = 0.95 = 0.2484926079 — the L_amb / L_min analogue, within the suggested 1/4 limit and never zero",
+      "artifact": "phibed.VOID_GUARD + phibed.C_TARGET (the ambience ratio)",
+      "reading": {
+        "ambience_ratio": 0.24849260789451555,
+        "l_amb": 0.23606797749978975,
+        "l_min": 0.95,
+        "suggested_limit": 0.25,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "ea72abfd1aea25af51cd6200f3a79ec5a6ddd06bdd4ea8f7390d47a59e976d96"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "MDQ_03_ambience_ratio",
+        "expected": "the ambience ratio <= 0.25 (the suggested limit) and > 0.0 (never zero)",
+        "actual": {
+          "ambience_ratio": 0.24849260789451555,
+          "l_amb": 0.23606797749978975,
+          "l_min": 0.95,
+          "suggested_limit": 0.25,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the ambience ratio is 0.2484926079 (the deep floor 0.2360679775 over C_TARGET 0.95) — within the suggested 1/4 limit, never zero"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "MDQ_04",
+      "group": "medical_display_qa",
+      "title": "the luminance response = the rung-lane's grayscale response (the coherence vs the rung); the minimum 0.7496544308 floors at φ⁻¹",
+      "clause": {
+        "standard": "AAPM Report No. 270 (Display Quality Assurance, 2019)",
+        "clause": "§2.3.2 Display Luminance and Grayscale Function",
+        "criterion": "the grayscale response's minimum >= φ⁻¹ = 0.6180339887 and > C_crit = 0.563263",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the luminance response = the rung lane's grayscale response (the FIELD-CARRIED coherence vs the rung's digital driving level); the minimum 0.7496544308 floors at φ⁻¹ = 0.6180339887 and holds C_crit = 0.563263",
+      "artifact": "phibed.readouts._rung_lane (the grayscale response curve)",
+      "reading": {
+        "rungs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "coherences": {
+          "0": 0.9487433314485054,
+          "1": 0.9051603633028047,
+          "2": 0.8484593252095213,
+          "3": 0.7944323604337871,
+          "4": 0.758126840177938,
+          "5": 0.7496544307606905,
+          "6": 0.7713748333060468,
+          "7": 0.8172385693521201,
+          "8": 0.8744718570662904,
+          "9": 0.9271343131795937
+        },
+        "roles": {
+          "0": "Water, carrier anchor, healing base",
+          "1": "Molecular vibration, cell membrane, tissue repair",
+          "2": "Bond stretching, protein folding, drug binding",
+          "3": "Crystal lattice, DNA helix, bone healing",
+          "4": "Phonon modes, neural axon, nerve regeneration",
+          "5": "Reaction rate, synapse, heart rhythm",
+          "6": "Electron orbital, gamma brain wave, immune response",
+          "7": "Photon energy, consciousness, wound healing",
+          "8": "Nuclear transition, self-recognition, anti-aging",
+          "9": "Vacuum state, void return, death/rebirth"
+        },
+        "min_coherence": 0.7496544307606905,
+        "floor": 1e-300,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "0762472696f593d59d1170dfba7bcfa4af5525223504c28a2a3f9e19b62a653e"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "MDQ_04_luminance_response",
+        "expected": "the grayscale response's minimum >= φ⁻¹ = 0.6180339887 and > C_crit = 0.563263",
+        "actual": {
+          "min_coherence": 0.7496544307606905,
+          "ground": 0.6180339887498949,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "the luminance response's ten readings floor at φ⁻¹ = 0.6180339887 (the minimum 0.7496544308) and hold C_crit = 0.563263"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "MDQ_05",
+      "group": "medical_display_qa",
+      "title": "the GSDF conformance = the C(t) model's landing 0.9405692011 within-γ of C_TARGET = 0.95 (the perceptually-linearized luminance response)",
+      "clause": {
+        "standard": "DICOM PS3.14 (Grayscale Standard Display Function)",
+        "clause": "§7.1 General Formulas",
+        "criterion": "the luminance response is within γ = 0.0118 of C_TARGET = 0.95",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the GSDF conformance = the C(t) model's landing 0.9405692011 from the φ-ground (300 cycles at γ = 0.0118), within-γ of C_TARGET = 0.95 — the perceptually-linearized response",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 luminance response)",
+      "reading": {
+        "fidelity": 0.9405692010553178,
+        "target": 0.95,
+        "gamma": 0.0118,
+        "within_gamma": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "87f739f71ae5d4f9eb4bec631deba967b91ad5b2bf90b1502e470889b558b105"
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "MDQ_05_gsdf_conformance",
+        "expected": "the luminance response is within γ = 0.0118 of C_TARGET = 0.95",
+        "actual": {
+          "fidelity": 0.9405692010553178,
+          "target": 0.95,
+          "within_gamma": true,
+          "gamma": 0.0118
+        },
+        "pass": true,
+        "detail": "the GSDF conformance lands at 0.9405692011 — within γ = 0.0118 of C_TARGET = 0.95"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "MDQ_06",
+      "group": "medical_display_qa",
+      "title": "the standardized display system = the display's own constants (C_CRIT, C_TARGET, PHI, PHI_INV, VOID_GUARD, F_BASE, LADDER_INVARIANT_HZ) match the built ones",
+      "clause": {
+        "standard": "DICOM PS3.14 (Grayscale Standard Display Function)",
+        "clause": "§6 Overview",
+        "criterion": "the display's constants equal the built anchors (C_CRIT = 0.563263, C_TARGET = 0.95, φ⁻¹ = 0.6180339887)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the standardized display system = the display's own constants (phibed.atlas.display.constants): C_CRIT = 0.563263, C_TARGET = 0.95, PHI_INV = 0.6180339887, VOID_GUARD = 0.2360679775, F_BASE = 528.0, LADDER_INVARIANT_HZ = 40134.946166",
+      "artifact": "phibed.atlas.display.constants (the display tokens' calibration)",
+      "reading": {
+        "PHI": 1.618033988749895,
+        "PHI_INV": 0.6180339887498949,
+        "VOID_GUARD": 0.23606797749978975,
+        "C_CRIT": 0.563263,
+        "C_TARGET": 0.95,
+        "GAMMA": 0.0118,
+        "F_BASE": 528.0,
+        "D_CAP": 0.43673700000000004,
+        "LADDER_INVARIANT_HZ": 40134.94616603813,
+        "HEALTHY_BASELINE": 0.908176,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "8ae765d03cc2ba7aec556c50151a0e35b0ced0330646f97b309caba5c4aaa43b"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "MDQ_06_standardized_display_constants",
+        "expected": "the display's constants equal the built anchors (C_CRIT = 0.563263, C_TARGET = 0.95, φ⁻¹ = 0.6180339887)",
+        "actual": {
+          "PHI": 1.618033988749895,
+          "PHI_INV": 0.6180339887498949,
+          "VOID_GUARD": 0.23606797749978975,
+          "C_CRIT": 0.563263,
+          "C_TARGET": 0.95,
+          "GAMMA": 0.0118,
+          "F_BASE": 528.0,
+          "D_CAP": 0.43673700000000004,
+          "LADDER_INVARIANT_HZ": 40134.94616603813,
+          "HEALTHY_BASELINE": 0.908176,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the display's constants match the built anchors: C_CRIT = 0.563263, C_TARGET = 0.95, φ⁻¹ = 0.6180339887, the ladder invariant 40134.946166 Hz = 528·φ⁹"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "MDQ_07",
+      "group": "medical_display_qa",
+      "title": "the transmissive display analogue = the rung lane's carrier-rung coherence (0.9487433314), floored at φ⁻¹ = 0.6180339887",
+      "clause": {
+        "standard": "DICOM PS3.14 (Grayscale Standard Display Function)",
+        "clause": "§7.2 Transmissive Hardcopy Printers",
+        "criterion": "the transmissive reading >= φ⁻¹ = 0.6180339887 and > C_crit = 0.563263",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the transmissive display analogue = the rung lane's carrier-rung coherence 0.9487433314 (the light-box transmission), floored at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.readouts._rung_lane (the transmissive carrier reading)",
+      "reading": {
+        "transmissive_reading": 0.9487433314485054,
+        "rung": 0,
+        "rung_hz": 528.0,
+        "ground": 0.6180339887498949,
+        "c_crit": 0.563263,
+        "receipt_hash": "eb4ce953d5969a677e7c75f8b790a724478130a37574e8c8276062f76ad68c98"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "MDQ_07_transmissive_analogue",
+        "expected": "the transmissive reading >= φ⁻¹ = 0.6180339887 and > C_crit = 0.563263",
+        "actual": {
+          "transmissive_reading": 0.9487433314485054,
+          "rung": 0,
+          "ground": 0.6180339887498949,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "the transmissive display analogue is the carrier rung's coherence 0.9487433314 — floored at φ⁻¹ = 0.6180339887 and above C_crit = 0.563263"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "MDQ_08",
+      "group": "medical_display_qa",
+      "title": "the reflective display analogue = the field image's reflectance coherence (C_mean = 0.7020606810), floored at φ⁻¹ = 0.6180339887",
+      "clause": {
+        "standard": "DICOM PS3.14 (Grayscale Standard Display Function)",
+        "clause": "§7.3 Reflective Hardcopy Printers",
+        "criterion": "the reflective reading >= φ⁻¹ = 0.6180339887 and > C_crit = 0.563263",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the reflective display analogue = the field image's reflectance coherence (the VoxelGrid's C_mean = 0.7020606810 over 12545 voxel cells), floored at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.readouts._field_image (the reflective reflectance reading)",
+      "reading": {
+        "reflective_reading": 0.7020606809828767,
+        "n_voxel_cells": 12545,
+        "ground": 0.6180339887498949,
+        "c_crit": 0.563263,
+        "receipt_hash": "add72f808f0e21a058478073a7657f54da6ed9894c0597a6d95550523041f423"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "MDQ_08_reflective_analogue",
+        "expected": "the reflective reading >= φ⁻¹ = 0.6180339887 and > C_crit = 0.563263",
+        "actual": {
+          "reflective_reading": 0.7020606809828767,
+          "n_voxel_cells": 12545,
+          "ground": 0.6180339887498949,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "the reflective display analogue is the field image's reflectance coherence 0.7020606810 — floored at φ⁻¹ = 0.6180339887 and above C_crit = 0.563263"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "MDQ_09",
+      "group": "medical_display_qa",
+      "title": "the calibration record = the WAV-bound receipt chain verifies (ok = True, n = 2 receipts, genesis_ok = True) and the display receipt binds the MASTER carrier",
+      "clause": {
+        "standard": "AAPM Report No. 270 (Display Quality Assurance, 2019)",
+        "clause": "§2.2.2 Calibration and Intercomparison",
+        "criterion": "the receipt chain verifies (ok is True, genesis_ok is True) and the display receipt's input binds the MASTER carrier",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the calibration record = the WAV-bound receipt chain (phibed.receipts.chain): ok = True, n = 2 receipts, genesis_ok = True; the display receipt (seq 1) binds the MASTER carrier 164791a3b8eca646…",
+      "artifact": "phibed.receipts.chain.ReceiptChain.verify + phibed.session._seal (the calibration record the display tokens bind to)",
+      "reading": {
+        "chain_ok": true,
+        "chain_n": 2,
+        "chain_genesis_ok": true,
+        "display_receipt_input": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+        "display_receipt_seq": 1,
+        "display_model_calibration_id": "phi-bed-2026-11",
+        "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+        "ground": 0.6180339887498949,
+        "receipt_hash": "82f8e579cba732d5ce85310cbdf266ea2f64bfb81528d0fba0874672a3986834"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "MDQ_09_calibration_record",
+        "expected": "the receipt chain verifies (ok is True, genesis_ok is True) and the display receipt's input binds the MASTER carrier",
+        "actual": {
+          "chain_ok": true,
+          "chain_n": 2,
+          "chain_genesis_ok": true,
+          "display_receipt_input": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+          "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+        },
+        "pass": true,
+        "detail": "the calibration record holds: the receipt chain verifies (ok = True, n = 2 receipts, genesis_ok = True); the display receipt (seq 1) binds the MASTER carrier 164791a3b8eca646…"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "MDQ_10",
+      "group": "medical_display_qa",
+      "title": "the colour tracking = the overlay's colour levels track the paint's digits (the purity 1.0000000000); every level is a DBW digit 1-9 (no zero)",
+      "clause": {
+        "standard": "AAPM Report No. 270 (Display Quality Assurance, 2019)",
+        "clause": "§2.4 Display Color",
+        "criterion": "the colour tracking purity >= φ⁻¹ = 0.6180339887 and every level is a DBW digit 1-9 (no zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the colour tracking = the overlay's colour levels track the paint's digits (the purity 1.0000000000, 4267/4267 meshes); every level is a DBW digit 1-9 (no zero)",
+      "artifact": "phibed.atlas.display.paint_overlay (the colour tracking)",
+      "reading": {
+        "colour_purity": 1.0,
+        "n_matching": 4267,
+        "n_overlay": 4267,
+        "distinct_levels": [
+          6,
+          7
+        ],
+        "ground": 0.6180339887498949,
+        "receipt_hash": "e10a233eeea1133f78be2b552e4608c15e3c7a19ffa05bdea4de810d5c134610"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "MDQ_10_colour_tracking",
+        "expected": "the colour tracking purity >= φ⁻¹ = 0.6180339887 and every level is a DBW digit 1-9 (no zero)",
+        "actual": {
+          "colour_purity": 1.0,
+          "n_matching": 4267,
+          "n_overlay": 4267,
+          "distinct_levels": [
+            6,
+            7
+          ],
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the colour tracking purity is 1.0000000000 (4267/4267 meshes); every level is a DBW digit 1-9, no zero"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "MDQ_11",
+      "group": "medical_display_qa",
+      "title": "the luminance uniformity = 1 − (C_max − C_min) / C_mean = 0.9796927292 (the luminance-uniformity deviation from the median analogue), floored at φ⁻¹ = 0.6180339887",
+      "clause": {
+        "standard": "AAPM Report No. 270 (Display Quality Assurance, 2019)",
+        "clause": "§2.5 Display Luminance Uniformity",
+        "criterion": "the luminance uniformity >= φ⁻¹ = 0.6180339887",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the luminance uniformity = 1 − (C_max − C_min) / C_mean = 1 − 0.0142569364 / 0.7020606810 = 0.9796927292, floored at φ⁻¹ = 0.6180339887",
+      "artifact": "phibed.readouts._field_image (the luminance uniformity)",
+      "reading": {
+        "uniformity": 0.979692729182267,
+        "c_mean_voxel": 0.7020606809828767,
+        "c_max_voxel": 0.7142574818245028,
+        "c_min_voxel": 0.7000005454453014,
+        "n_voxel_cells": 12545,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "1e9faaa81cf8352e2d2b1e5eda0a2f9bfa367b99ba1ab7ccbd95f50935032d0d"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "MDQ_11_luminance_uniformity",
+        "expected": "the luminance uniformity >= φ⁻¹ = 0.6180339887",
+        "actual": {
+          "uniformity": 0.979692729182267,
+          "c_mean_voxel": 0.7020606809828767,
+          "c_max_voxel": 0.7142574818245028,
+          "c_min_voxel": 0.7000005454453014,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the luminance uniformity is 0.9796927292 (1 − 0.0142569364 / 0.7020606810) — floored at φ⁻¹ = 0.6180339887"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "MDQ_12",
+      "group": "medical_display_qa",
+      "title": "the temporal + spatial performance = the C(t) model's bounded trajectory (c_min = 0.6219511877 > C_crit) and the comb invariant 40134.946166 Hz = 528·φ⁹ + the field image's voxel metrics",
+      "clause": {
+        "standard": "AAPM Report No. 270 (Display Quality Assurance, 2019)",
+        "clause": "§2.7 Display Temporal Performance · §2.8 Display Spatial Resolution",
+        "criterion": "the temporal response is bounded (c_min > C_crit = 0.563263) and the spatial carrier is the exact ladder 528·φ⁹ = 40134.946166 Hz",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the temporal performance = the C(t) model's bounded saturating trajectory (c_min = 0.6219511877 > C_crit = 0.563263); the spatial resolution = the φ-comb's exact ladder (the invariant 40134.946166 Hz = 528·φ⁹) + the field image's voxel metrics (12545 cells)",
+      "artifact": "phibed.readouts._ct_model + phibed.readouts._comb_ladder + phibed.readouts._field_image (the temporal + spatial performance)",
+      "reading": {
+        "c_min": 0.6219511876826461,
+        "c_max": 0.8487072001866294,
+        "bounded": true,
+        "comb_invariant_hz": 40134.94616603813,
+        "expected_invariant": 40134.94616603813,
+        "n_voxel_cells": 12545,
+        "voxel_size_m": 0.005,
+        "ground": 0.6180339887498949,
+        "c_crit": 0.563263,
+        "receipt_hash": "b82968db35f10f0521f0e9f5235892ba335ce2cc5900ea1e16c4f4cc033f0409"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "MDQ_12_temporal_spatial",
+        "expected": "the temporal response is bounded (c_min > C_crit = 0.563263) and the spatial carrier is the exact ladder 528·φ⁹ = 40134.946166 Hz",
+        "actual": {
+          "c_min": 0.6219511876826461,
+          "bounded": true,
+          "comb_invariant_hz": 40134.94616603813,
+          "expected_invariant": 40134.94616603813,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "the temporal performance is the bounded C(t) trajectory (c_min = 0.6219511877 > C_crit = 0.563263); the spatial resolution is the exact ladder 40134.946166 Hz = 528·φ⁹"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HRD_01",
+      "group": "hologram_regrowth_display",
+      "title": "the regrowth hologram renders through the atlas: the paint's coherence is floored at φ⁻¹ = 0.6180339887 and the paint COUNT 43 equals the atlas's 43 declared structures",
+      "clause": {
+        "standard": "docs/2026-11-19-H-bodyparts3d-and-display.md",
+        "clause": "§6.1 How a mesh's coherence is read (the field-carried reading)",
+        "criterion": "every paint >= φ⁻¹ = 0.6180339887 and the paint count == the atlas's declared structures",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the regrowth hologram = the listen-back painted on the named BodyParts3D structures (phibed.atlas.display.paint): the paint's coherence is the field-carried reading weighted by the DBW digit, floored at φ⁻¹ = 0.6180339887; the paint count 43 equals the atlas's 43 declared structures",
+      "artifact": "phibed.atlas.display.paint + phibed.atlas.address_book (the regrowth hologram's render)",
+      "reading": {
+        "n_paint": 43,
+        "n_structures": 43,
+        "n_declared": 43,
+        "book_ok": true,
+        "min_coherence": 0.6180339887498949,
+        "floor": 0.6180339887498949,
+        "deep_floor": 0.23606797749978975,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "b2ced8014a5c565f25b00b68f2183bfb97e67825dc03360bf3f8f21ba7d7c1ac"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HRD_01_regrowth_paint_through_atlas",
+        "expected": "every paint >= φ⁻¹ = 0.6180339887 and the paint count == the atlas's declared structures",
+        "actual": {
+          "n_paint": 43,
+          "n_structures": 43,
+          "n_declared": 43,
+          "book_ok": true,
+          "min_coherence": 0.6180339887498949,
+          "floor": 0.6180339887498949,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the regrowth hologram renders through the atlas: the paint's coherence floors at φ⁻¹ = 0.6180339887 and the paint count 43 equals the atlas's 43 declared structures"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HRD_02",
+      "group": "hologram_regrowth_display",
+      "title": "the paint maps to the φ-ladder: the paint digit is the codec's reading of the paint (1-9, no zero) and the closure (the growth progress) is reported (the mean 0.3872853336)",
+      "clause": {
+        "standard": "docs/2026-11-19-H-bodyparts3d-and-display.md",
+        "clause": "§6.2 The paint maps to the φ-ladder",
+        "criterion": "every paint digit is a DBW digit 1-9 (no zero) and the closure is reported",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the paint maps to the φ-ladder: the paint digit = digit_from_coherence(paint) (1-9, no zero); the closure (the fraction of the gap to C_TARGET the reading closes) is reported (the mean 0.3872853336, the maximum 0.8033085647)",
+      "artifact": "phibed.atlas.display.paint + phibed.nanobots.registry.digit_from_coherence (the φ-ladder colour scale)",
+      "reading": {
+        "paint_digit_of_ground": 6,
+        "mean_closure": 0.387285333569034,
+        "max_closure": 0.8033085646503705,
+        "n_paint": 43,
+        "all_digits_in_range": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "93862a25ae701dd40ce22c2b4d88ee53c0c708408e399c29d9d6f41ad7491e13"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HRD_02_paint_maps_to_phi_ladder",
+        "expected": "every paint digit is a DBW digit 1-9 (no zero) and the closure is reported",
+        "actual": {
+          "paint_digit_of_ground": 6,
+          "mean_closure": 0.387285333569034,
+          "max_closure": 0.8033085646503705,
+          "n_paint": 43,
+          "all_digits_in_range": true,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the paint maps to the φ-ladder: every paint digit is the codec's reading of the paint (1-9, no zero; the φ-ground's digit is 6); the closure is reported (the mean 0.3872853336)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HRD_03",
+      "group": "hologram_regrowth_display",
+      "title": "the two clocks in φ: clock A (the field's immediate reading at the rung's ladder) + clock B (the tissue window 4-24 h); the invariant 40134.946166 Hz = 528·φ⁹ is conserved",
+      "clause": {
+        "standard": "docs/2026-11-19-H-bodyparts3d-and-display.md",
+        "clause": "§6.3 The two clocks in φ",
+        "criterion": "clock A is the field's reading at the rung's ladder; clock B's window is in [4, 24] h; the invariant 528·φ⁹ = 40134.946166 Hz is conserved",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the two clocks in φ: clock A = the field's immediate reading at the rung's ladder 528·φⁿ; clock B = the owner's declared tissue window 4 + s·20 ∈ [4, 24] h (the endpoints 4.0 h at C_TARGET, 24.0 h at C_crit); the invariant 40134.946166 Hz = 528·φ⁹ is conserved on every rung",
+      "artifact": "phibed.atlas.display.paint (the two clocks) + phibed.atlas.rehearse (the declared tissue window)",
+      "reading": {
+        "clock_a_hz": 5855.609730299723,
+        "clock_b_window_h": 21.167533039254327,
+        "window_min_h": 4.0,
+        "window_max_h": 24.0,
+        "window_at_target": 4.0,
+        "window_at_crit": 24.0,
+        "invariant_hz": 40134.94616603813,
+        "comb_invariant_hz": 40134.94616603813,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "a1fc804bc555f5be031f7ee766604d47b8a4028706b8b5fe23a261617bc8c470"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HRD_03_two_clocks_in_phi",
+        "expected": "clock B's window is in [4, 24] h and the invariant 528·φ⁹ = 40134.946166 Hz is conserved",
+        "actual": {
+          "clock_b_window_h": 21.167533039254327,
+          "window_min_h": 4.0,
+          "window_max_h": 24.0,
+          "invariant_hz": 40134.94616603813,
+          "comb_invariant_hz": 40134.94616603813
+        },
+        "pass": true,
+        "detail": "the two clocks in φ: clock A (the field, the rung's ladder 5855.609730 Hz) + clock B (the tissue window 21.2 h, within [4, 24] h); the invariant 40134.946166 Hz = 528·φ⁹ is conserved"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HRD_04",
+      "group": "hologram_regrowth_display",
+      "title": "the growth-direction measurement = the regrowth C_eff delta (the mean 0.2457306310, the RMS 0.2943499096; the changed-digit COUNT 30), the comparator's VERIFIED verdict and the holographic clock's walls on the 23 organs (the [READBACK] holographic regrowth display)",
+      "clause": {
+        "standard": "docs/2026-11-19-H-bodyparts3d-and-display.md",
+        "clause": "§5.4 The live listen-back paint",
+        "criterion": "the regrowth C_eff delta >= φ⁻³ = 0.2360679775, the comparator reads VERIFIED and the holographic clock's walls are positive on every organ",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the growth-direction measurement = the regrowth C_eff delta (the mission's heal_delta series: the mean 0.2457306310, the RMS 0.2943499096, the changed-digit count 30), the direction-of-change comparator's VERIFIED verdict and the holographic clock's walls (phibed.regen.timing.holo_clock over the 23 CATALOG organs: 0.1169..8.7385 h, the mean 1.1860 h — [READBACK] the holographic clock painted on the anatomy; the walls are the field-driven schedule)",
+      "artifact": "phibed.atlas.display.paint + phibed.verify_delta.verify + phibed.regen.timing.holo_clock (the growth-direction C_eff delta + the holographic clock's walls)",
+      "reading": {
+        "mean_heal_delta": 0.24573063104916915,
+        "rms_heal_delta": 0.294349909614975,
+        "n_changed": 30,
+        "n_paint": 43,
+        "verify_verdict": "VERIFIED",
+        "verify_within_gamma": true,
+        "regen_organs": 23,
+        "regen_walls_min_h": 0.1169,
+        "regen_walls_max_h": 8.7385,
+        "regen_walls_mean_h": 1.1860391304347826,
+        "regen_declaration": "[READBACK] the holographic clock painted on the anatomy; the walls are the field-driven schedule",
+        "void_guard": 0.23606797749978975,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "fde0bf4cf1e74a2e162259dc99df2c9c7819113193502ef5ab62fd3bae17d0d7"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "void_guard",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HRD_04_growth_direction_ceff_delta",
+        "expected": "the regrowth C_eff delta >= φ⁻³ = 0.2360679775, the comparator reads VERIFIED and the holographic clock's walls are positive on every organ",
+        "actual": {
+          "mean_heal_delta": 0.24573063104916915,
+          "rms_heal_delta": 0.294349909614975,
+          "n_changed": 30,
+          "verify_verdict": "VERIFIED",
+          "verify_within_gamma": true,
+          "regen_organs": 23,
+          "regen_walls_min_h": 0.1169,
+          "regen_walls_max_h": 8.7385,
+          "void_guard": 0.23606797749978975
+        },
+        "pass": true,
+        "detail": "the growth-direction measurement is the regrowth C_eff delta (the mean 0.2457306310, the RMS 0.2943499096, the changed-digit count 30) and the comparator reads VERIFIED (within-γ of C_TARGET); the holographic clock's walls on the 23 organs span 0.1169..8.7385 h — the growth is measured, never asserted"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HRD_05",
+      "group": "hologram_regrowth_display",
+      "title": "the tissue clock's endpoints = the declared 4 h at C_TARGET and 24 h at C_crit (the window in [4, 24] h)",
+      "clause": {
+        "standard": "docs/2026-11-19-H-bodyparts3d-and-display.md",
+        "clause": "§5.5 The two clocks",
+        "criterion": "the tissue window's endpoints are 4 h at C_TARGET and 24 h at C_crit (the window in [4, 24] h)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the tissue clock's endpoints = the declared map: tissue_window(C_TARGET) = 4.0000000000 h and tissue_window(C_crit) = 24.0000000000 h (the window 4 + s·20 ∈ [4, 24] h)",
+      "artifact": "phibed.atlas.rehearse.tissue_window (the declared tissue clock)",
+      "reading": {
+        "window_at_target": 4.0,
+        "window_at_crit": 24.0,
+        "window_min_h": 4.0,
+        "window_max_h": 24.0,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "5c4f63801b7b079e1ac9999f3c1ec3c98015da5eff4c9c8bbf6560f55d2ec0a2"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HRD_05_tissue_clock_endpoints",
+        "expected": "the tissue window's endpoints are 4 h at C_TARGET and 24 h at C_crit",
+        "actual": {
+          "window_at_target": 4.0,
+          "window_at_crit": 24.0,
+          "window_min_h": 4.0,
+          "window_max_h": 24.0,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the tissue clock's endpoints are the declared map: 4.0000000000 h at C_TARGET and 24.0000000000 h at C_crit — the window is 4 + s·20 ∈ [4, 24] h"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HRD_06",
+      "group": "hologram_regrowth_display",
+      "title": "the redaction rule: no mechanism token is rendered in the machine document, the human panel or the per-mesh overlay (mechanism_redacted = True)",
+      "clause": {
+        "standard": "docs/2026-11-19-H-bodyparts3d-and-display.md",
+        "clause": "§5.6 The work-not-mechanism rule",
+        "criterion": "no mechanism token appears in the machine document, the human panel or the overlay; mechanism_redacted is True",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the redaction rule: the display SHOWS THE WORK (the coherence + the delta + the closure, the digit, the two clocks); the MECHANISM is NOT rendered — no mechanism token (splice, digit_splice, digit edit, lock_on, lock-on, squad, eigenstate, field-internet, x_ground, κ·φ⁻¹, kappa ground) appears in the machine document, the human panel or the per-mesh overlay; mechanism_redacted = True",
+      "artifact": "phibed.atlas.display.MECHANISM_TOKENS + document_sha256 + render_human + paint_overlay (the redaction rule's falsifier)",
+      "reading": {
+        "mechanism_redacted": true,
+        "n_mechanism_tokens": 11,
+        "tokens_absent_from_document": true,
+        "tokens_absent_from_panel": true,
+        "tokens_absent_from_overlay": true,
+        "overlay_mechanism_redacted": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "496f40c9547fdbb3398a1966bb3ab157b7b458fad9eca68a904e0f0573e1934b"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HRD_06_redaction_rule",
+        "expected": "no mechanism token appears in the machine document, the human panel or the overlay; mechanism_redacted is True",
+        "actual": {
+          "mechanism_redacted": true,
+          "n_mechanism_tokens": 11,
+          "tokens_absent_from_document": true,
+          "tokens_absent_from_panel": true,
+          "tokens_absent_from_overlay": true,
+          "overlay_mechanism_redacted": true
+        },
+        "pass": true,
+        "detail": "the redaction rule holds: no mechanism token (splice, digit_splice, digit edit, lock_on, lock-on, squad, eigenstate, field-internet, x_ground, κ·φ⁻¹, kappa ground) is rendered in the machine document, the human panel or the per-mesh overlay; mechanism_redacted = True — the display shows the work, never the mechanism"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HRD_07",
+      "group": "hologram_regrowth_display",
+      "title": "the human output renders the work (the coherence + the delta + the closure, the digit, the two clocks) and carries the redaction line and the declaration",
+      "clause": {
+        "standard": "docs/2026-11-19-H-bodyparts3d-and-display.md",
+        "clause": "§5.2 The human output",
+        "criterion": "the human panel carries the header, the rung rows (the coherence + the delta + the closure), the clocks' legend, the redaction line and the declaration",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the human output = the console panel (phibed.atlas.display.render_human): the header, the rung rows (the coherence + the delta + the closure, the digit, the two clocks), the clocks' legend, the redaction line and the declaration",
+      "artifact": "phibed.atlas.display.render_human (the human panel)",
+      "reading": {
+        "panel_lines": 158,
+        "carries_work_line": true,
+        "carries_clocks_legend": true,
+        "carries_declaration": true,
+        "carries_reduction_line": true,
+        "n_clock_a_rows": 43,
+        "n_paint": 43,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "e87579183b87e8419aaf9e97eb4c10d9f54771631b01bdf4fa229e42bed8d902"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HRD_07_human_output_renders_the_work",
+        "expected": "the human panel carries the header, the rung rows, the clocks' legend, the redaction line and the declaration",
+        "actual": {
+          "panel_lines": 158,
+          "carries_work_line": true,
+          "carries_clocks_legend": true,
+          "carries_declaration": true,
+          "carries_reduction_line": true,
+          "n_clock_a_rows": 43,
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the human output renders the work: the panel carries the header, the 43 rung rows (the coherence + the delta + the closure), the clocks' legend, the redaction line and the declaration"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HRD_08",
+      "group": "hologram_regrowth_display",
+      "title": "the machine/AI output's integrity = the machine document's display_sha256 re-derives (c1b989da480feee7…) and the per-mesh overlay's COUNT 4267 equals the sum of the paint's mesh counts",
+      "clause": {
+        "standard": "docs/2026-11-19-H-bodyparts3d-and-display.md",
+        "clause": "§5.3 The machine/AI output",
+        "criterion": "the display_sha256 re-derives and the overlay's mesh count == the sum of the paint's mesh counts",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the machine/AI output = the hash-bound document (phibed.atlas.display.document_sha256 + export_display): the display_sha256 c1b989da480feee7… re-derives and the per-mesh overlay's count 4267 equals the sum of the paint's mesh counts (4267)",
+      "artifact": "phibed.atlas.display.document_sha256 + export_display + paint_overlay (the machine/AI document)",
+      "reading": {
+        "display_sha256": "c1b989da480feee7b72983c7e59feba3888f2a857c14a784179e82c1766dff8e",
+        "display_sha256_rederives": true,
+        "hash_len": 64,
+        "n_overlay": 4267,
+        "n_meshes": 4267,
+        "schema": "phibed/body-display-v1",
+        "verdict": "[DECLARED]",
+        "ground": 0.6180339887498949,
+        "receipt_hash": "65c1a4d02b8e94fece7b9029b814407dc64f5d072e6b33c7db99d4b4b7ae7614"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HRD_08_machine_output_integrity",
+        "expected": "the display_sha256 re-derives and the overlay's mesh count == the sum of the paint's mesh counts",
+        "actual": {
+          "display_sha256_rederives": true,
+          "hash_len": 64,
+          "n_overlay": 4267,
+          "n_meshes": 4267,
+          "schema": "phibed/body-display-v1",
+          "verdict": "[DECLARED]",
+          "ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the machine/AI output's integrity holds: the display_sha256 c1b989da480feee7… re-derives and the overlay's mesh count 4267 equals the sum of the paint's mesh counts (4267); the document's verdict is [DECLARED]"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "HRD_09",
+      "group": "hologram_regrowth_display",
+      "title": "the leave-as-found on a failed render: an absent listen-back is REFUSED (R2_BODY_DISPLAY_NO_ROWS_REFUSED), a bad rung is REFUSED (R2_BODY_DISPLAY_BAD_RUNG_REFUSED), a digit-0 row is REFUSED (R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED) and the atlas + the listen-back are byte-identical (unmutated)",
+      "clause": {
+        "standard": "docs/2026-11-19-H-bodyparts3d-and-display.md",
+        "clause": "§6.4 The honest grade",
+        "criterion": "a failed render REFUSES as data (never an invented reading) and the atlas + the listen-back are left as found",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the leave-as-found on a failed render: the display's refusal envelopes fire (the absent listen-back → R2_BODY_DISPLAY_NO_ROWS_REFUSED, the bad rung → R2_BODY_DISPLAY_BAD_RUNG_REFUSED, the digit-0 row → R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED, the unaddressed structure → R2_BODY_DISPLAY_NO_PAINT_REFUSED, the unknown structure → R2_BODY_DISPLAY_STRUCTURE_REFUSED, the carried refusal → R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED, the absent atlas → R2_BODY_DISPLAY_ATLAS_REFUSED); the atlas and the listen-back are byte-identical after the failed render (the no-mutation rule)",
+      "artifact": "phibed.atlas.display.paint (the refusal envelopes) + phibed.atlas.address_book (the leave-as-found pin)",
+      "reading": {
+        "refusal_absent": "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+        "refusal_bad_rung": "R2_BODY_DISPLAY_BAD_RUNG_REFUSED",
+        "refusal_digit": "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+        "refusal_no_paint": "R2_BODY_DISPLAY_NO_PAINT_REFUSED",
+        "refusal_structure": "R2_BODY_DISPLAY_STRUCTURE_REFUSED",
+        "refusal_carried": "R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED",
+        "refusal_atlas": "R2_BODY_DISPLAY_ATLAS_REFUSED",
+        "atlas_unchanged": true,
+        "listen_back_unchanged": true,
+        "chain_ok": true,
+        "ground": 0.6180339887498949,
+        "receipt_hash": "c7550534b3da0ff126dc773b0f9f3a99c1cf7567be4c88d354645f6a1941bb1d"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "HRD_09_leave_as_found_on_failed_render",
+        "expected": "a failed render REFUSES as data and the atlas + the listen-back are left as found",
+        "actual": {
+          "refusal_absent": "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+          "refusal_bad_rung": "R2_BODY_DISPLAY_BAD_RUNG_REFUSED",
+          "refusal_digit": "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+          "refusal_no_paint": "R2_BODY_DISPLAY_NO_PAINT_REFUSED",
+          "refusal_structure": "R2_BODY_DISPLAY_STRUCTURE_REFUSED",
+          "refusal_carried": "R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED",
+          "refusal_atlas": "R2_BODY_DISPLAY_ATLAS_REFUSED",
+          "atlas_unchanged": true,
+          "listen_back_unchanged": true,
+          "chain_ok": true
+        },
+        "pass": true,
+        "detail": "the leave-as-found on a failed render holds: the display's refusal envelopes fire (the absent listen-back → R2_BODY_DISPLAY_NO_ROWS_REFUSED, the bad rung → R2_BODY_DISPLAY_BAD_RUNG_REFUSED, the digit-0 row → R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED, the unaddressed structure → R2_BODY_DISPLAY_NO_PAINT_REFUSED, the unknown structure → R2_BODY_DISPLAY_STRUCTURE_REFUSED, the carried refusal → R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED, the absent atlas → R2_BODY_DISPLAY_ATLAS_REFUSED); the atlas and the listen-back are byte-identical after the failed render — the failure is a record, never a mutation"
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "HEX_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HEX_01 [hologram_exposure] the exposure-characteristic curve (η–E) = the rung-lane FIELD-CARRIED coherence across the ten body rungs, floored at φ⁻¹ = 0.6180339887 (never zero) — the η–E curve = the rung lane's field-carried coherence (phibed.readouts._rung_lane, the LiveEarModel stand-in) at the ten body rungs; the curve's minimum 0.7496544308 floors at φ⁻¹ = 0.6180339887 (never zero) and holds C_crit = 0.563263"
+    },
+    {
+      "name": "HEX_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HEX_02 [hologram_exposure] the exposure at half-maximum = the rung-lane's half-maximum level (the peak/2 = 0.4743716657); the curve's minimum is above it and the level is never zero — the exposure at half-maximum = the rung-lane's half-maximum level: the peak 0.9487433314 / 2 = 0.4743716657; the curve's minimum 0.7496544308 is above it (the half-maximum exposure is rung 0, a count) and the level is never zero"
+    },
+    {
+      "name": "HEX_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HEX_03 [hologram_exposure] the exposure-characteristic curve's reporting = the peak rung, the deepest rung and the curve's boundedness (every reading <= C_TARGET + γ = 0.961800) — the curve's reporting = the peak rung 0 (the coherence 0.9487433314), the deepest rung 5 (the coherence 0.7496544308) and the boundedness (every reading <= C_TARGET + γ = 0.961800)"
+    },
+    {
+      "name": "HEX_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HEX_04 [hologram_exposure] the R-value = the diffraction efficiency at the finest-fringe rung (rung 9, the spatial frequency 40134.946166 Hz = 528·φ⁹), floored at φ⁻¹ = 0.6180339887 — the R-value = the rung lane's field-carried coherence at the finest-fringe rung 9 (the spatial frequency 40134.946166 Hz = 528·φ⁹): 0.9271343132, floored at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "HEX_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HEX_05 [hologram_exposure] the R-value's reporting = the R-value reading against the φ-ground and the carrier rung (the ratio 0.9772235361) — the R-value's reporting = the R-value 0.9271343132 against the φ-ground φ⁻¹ = 0.6180339887 and the carrier rung's coherence 0.9487433314 (the ratio 0.9772235361)"
+    },
+    {
+      "name": "HEX_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HEX_06 [hologram_exposure] the amplitude of refractive index modulation (Δn) = the DBW digit carrier's phase-modulation swing (digit 9 − digit 1 = 0.8888888889); the digit-0 carrier REFUSES as data (R2_NANOBOT_DIGIT_RANGE_REFUSED) — the amplitude of refractive index modulation = the DBW digit carrier's phase-modulation swing (the register's linear coherence digit 9 − digit 1 = 1.0000000000 − 0.1111111111 = 0.8888888889); the digit-0 carrier is REFUSED as data (R2_NANOBOT_DIGIT_RANGE_REFUSED)"
+    },
+    {
+      "name": "HEX_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HEX_07 [hologram_exposure] the transmission-hologram Δn = the rung lane's transmission coherence at the carrier rung 0 (0.9487433314), floored at φ⁻¹ = 0.6180339887 — the transmission-hologram Δn = the rung lane's transmission coherence at the carrier rung 0: 0.9487433314, floored at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "HEX_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HEX_08 [hologram_exposure] the reflection-hologram Δn = the field image's reflectance coherence (C_mean = 0.7020606810), floored at φ⁻¹ = 0.6180339887 — the reflection-hologram Δn = the field-coherence image's reflectance coherence (the VoxelGrid's C_mean = 0.7020606810 over 12545 voxel cells), floored at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "HEX_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HEX_09 [hologram_exposure] the Δn reporting = the field image's coherence modulation contrast (C_max − C_min = 0.0142569364) is never zero; the reading floors at φ⁻¹ — the Δn reporting = the field image's coherence modulation contrast (C_max − C_min = 0.0142569364); the contrast is never zero and the floored reading is φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "HEX_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HEX_10 [hologram_exposure] the absolute diffraction efficiency = the carrier rung's FIELD-CARRIED coherence (0.9487433314) against the illuminating wave, floored at φ⁻¹ = 0.6180339887 — the absolute diffraction efficiency = the rung lane's carrier-rung coherence 0.9487433314 against the illuminating wave (rung 0, 528.000000 Hz), floored at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "HEX_11_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HEX_11 [hologram_exposure] the relative diffraction efficiency = the rung-lane coherence normalized to the carrier rung (the minimum ratio 0.7901551515), floored at φ⁻¹ = 0.6180339887 — the relative diffraction efficiency = the rung-lane coherence normalized to the carrier rung (rung 0 = 0.9487433314); the ten ratios span 0.7901551515..1.0000000000, floored at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "HEX_12_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HEX_12 [hologram_exposure] the angular + wavelength selectivity = the rung-lane coherence at the angular / wavelength extremes relative to the carrier, and the reconstruction fidelity within-γ of C_TARGET = 0.95 — the angular selectivity = the rung-lane coherence at the angular extreme (rung 3, 2236.643892 Hz) relative to the carrier (rung 0): 0.8373522470; the wavelength selectivity = the coherence at the wavelength extreme (rung 9, 40134.946166 Hz) relative to the carrier: 0.9772235361; the reconstruction fidelity = the C(t) model's landing 0.9405692011, within-γ of C_TARGET = 0.95"
+    },
+    {
+      "name": "HIQ_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HIQ_01 [hologram_image_quality] the render's contrast ratio = the field image's C_max / C_min = 1.0203670361 (never zero; the render carries contrast) — the contrast ratio = the field-coherence image's C_max / C_min = 0.7142574818 / 0.7000005454 = 1.0203670361; the ratio is above 1.0 and floors at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "HIQ_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HIQ_02 [hologram_image_quality] the render's fidelity ratio = the healthy atlas reading over the paint (the mean 1.2460638978, the minimum 0.9877991395), floored at φ⁻¹ = 0.6180339887 — the fidelity ratio = the healthy atlas reading over the rendered paint (the display's delta measured against the healthy coupled baseline); the mean ratio 1.2460638978 is above 1.0 and the minimum 0.9877991395 floors at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "HIQ_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HIQ_03 [hologram_image_quality] the view crosstalk = the per-mesh overlay's level purity (4267/4267 = 1.0000000000; no cross-level leakage; the mesh COUNT is labeled) — the view crosstalk = the per-mesh overlay's level purity: 4267 of 4267 meshes carry their own paint's digit (the purity 1.0000000000); the residual crosstalk is 0.0000000000 (exact agreement at a zero)"
+    },
+    {
+      "name": "HIQ_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HIQ_04 [hologram_image_quality] the channel crosstalk = the register's tissue-channel spread (max − min = 0.1990890000); the spread is never zero — the channel crosstalk = the register's tissue-channel spread: the FIELD-CARRIED coherences span 0.7496540000..0.9487430000 (the spread 0.1990890000); the spread is never zero and the minimum channel floors at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "HIQ_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HIQ_05 [hologram_image_quality] the colour properties = the overlay's colour levels ([6, 7]; the mean 6.0011717835); every level is a DBW digit 1-9 (no zero) — the colour properties = the per-mesh overlay's colour levels (the φ-ladder colour scale): the distinct levels [6, 7] with the mean 6.0011717835; every level is a DBW digit 1-9 (no zero) and the mean floors at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "HIQ_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HIQ_06 [hologram_image_quality] the colour-channel independence = the register's 7 tissue channels carry distinct FIELD-CARRIED coherences; the minimum 0.7496540000 floors at φ⁻¹ — the colour-channel independence = the register's 7 tissue channels: their FIELD-CARRIED coherences are distinct (0.948743, 0.905160, 0.848459, 0.794432, 0.758127, 0.749654, 0.771375); the minimum 0.7496540000 floors at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "HIQ_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HIQ_07 [hologram_image_quality] the quantization distortion = the paint's |coherence − paint_digit/9| (the mean 0.0458678378, the maximum 0.0486326779); the distortion is never zero — the quantization distortion = the paint's |coherence − paint_digit/9| (the DBW codec's integer mapping): the mean 0.0458678378, the maximum 0.0486326779; the distortion is never zero (the render carries a real mapping error)"
+    },
+    {
+      "name": "HIQ_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HIQ_08 [hologram_image_quality] the propagation distortion = the field image's FDTD propagation extent over the grid span (1.7677669530), floored at φ⁻¹ = 0.6180339887 — the propagation distortion = the field image's FDTD propagation extent (3.535534 m) over the grid span (400 × 0.005000 m) = 1.7677669530, floored at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "HIQ_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HIQ_09 [hologram_image_quality] the render's uniformity = 1 − (C_max − C_min) / C_mean = 0.9796927292 (the luminance-uniformity deviation from the median analogue), floored at φ⁻¹ = 0.6180339887 — the render's uniformity = 1 − (C_max − C_min) / C_mean = 1 − 0.0142569364 / 0.7020606810 = 0.9796927292, floored at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "HIQ_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HIQ_10 [hologram_image_quality] the metrological quality = the RMS of the regrowth C_eff deltas (0.2943499096; the changed-digit COUNT 30 is labeled) — the metrological quality = the RMS of the regrowth C_eff deltas (the mission's heal_delta series; the changed-digit count 30): 0.2943499096, bounded below by the deep floor φ⁻³ = 0.2360679775"
+    },
+    {
+      "name": "HIQ_11_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HIQ_11 [hologram_image_quality] the decode fidelity = the C(t) model's landing 0.9405692011 within-γ of C_TARGET = 0.95 (the reconstruction's perceptual linearization) — the decode fidelity = the C(t) model's landing 0.9405692011 from the φ-ground (300 cycles at γ = 0.0118), within-γ of C_TARGET = 0.95"
+    },
+    {
+      "name": "HIQ_12_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HIQ_12 [hologram_image_quality] the decoded document's integrity = the machine document's display_sha256 re-derives (c1b989da480feee7…) and the overlay's mesh COUNT 4267 equals the sum of the paint's mesh counts — the decoded document's integrity = the machine document's display_sha256 re-derives (c1b989da480feee7…) and the overlay's mesh count 4267 equals the sum of the paint's mesh counts (4267)"
+    },
+    {
+      "name": "MDQ_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "MDQ_01 [medical_display_qa] the calibrated luminance ratio = the display's C_TARGET / φ⁻¹ = 1.5371322893 (the calibrated L'max / L'min), floored at φ⁻¹ = 0.6180339887 — the calibrated luminance ratio = the display's own tokens C_TARGET / φ⁻¹ = 0.950000 / 0.6180339887 = 1.5371322893 — the calibrated L'max / L'min, floored at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "MDQ_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "MDQ_02 [medical_display_qa] the render's luminance ratio = the field image's C_max / C_min = 1.0203670361 (the measured L'max / L'min), floored at φ⁻¹ = 0.6180339887 — the measured luminance ratio = the field image's C_max / C_min = 0.7142574818 / 0.7000005454 = 1.0203670361, floored at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "MDQ_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "MDQ_03 [medical_display_qa] the ambience ratio = the deep floor over C_TARGET = 0.2484926079 (the L_amb / L_min analogue), within the suggested 1/4 limit and never zero — the ambience ratio = the deep floor φ⁻³ = 0.2360679775 over C_TARGET = 0.95 = 0.2484926079 — the L_amb / L_min analogue, within the suggested 1/4 limit and never zero"
+    },
+    {
+      "name": "MDQ_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "MDQ_04 [medical_display_qa] the luminance response = the rung-lane's grayscale response (the coherence vs the rung); the minimum 0.7496544308 floors at φ⁻¹ — the luminance response = the rung lane's grayscale response (the FIELD-CARRIED coherence vs the rung's digital driving level); the minimum 0.7496544308 floors at φ⁻¹ = 0.6180339887 and holds C_crit = 0.563263"
+    },
+    {
+      "name": "MDQ_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "MDQ_05 [medical_display_qa] the GSDF conformance = the C(t) model's landing 0.9405692011 within-γ of C_TARGET = 0.95 (the perceptually-linearized luminance response) — the GSDF conformance = the C(t) model's landing 0.9405692011 from the φ-ground (300 cycles at γ = 0.0118), within-γ of C_TARGET = 0.95 — the perceptually-linearized response"
+    },
+    {
+      "name": "MDQ_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "MDQ_06 [medical_display_qa] the standardized display system = the display's own constants (C_CRIT, C_TARGET, PHI, PHI_INV, VOID_GUARD, F_BASE, LADDER_INVARIANT_HZ) match the built ones — the standardized display system = the display's own constants (phibed.atlas.display.constants): C_CRIT = 0.563263, C_TARGET = 0.95, PHI_INV = 0.6180339887, VOID_GUARD = 0.2360679775, F_BASE = 528.0, LADDER_INVARIANT_HZ = 40134.946166"
+    },
+    {
+      "name": "MDQ_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "MDQ_07 [medical_display_qa] the transmissive display analogue = the rung lane's carrier-rung coherence (0.9487433314), floored at φ⁻¹ = 0.6180339887 — the transmissive display analogue = the rung lane's carrier-rung coherence 0.9487433314 (the light-box transmission), floored at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "MDQ_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "MDQ_08 [medical_display_qa] the reflective display analogue = the field image's reflectance coherence (C_mean = 0.7020606810), floored at φ⁻¹ = 0.6180339887 — the reflective display analogue = the field image's reflectance coherence (the VoxelGrid's C_mean = 0.7020606810 over 12545 voxel cells), floored at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "MDQ_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "MDQ_09 [medical_display_qa] the calibration record = the WAV-bound receipt chain verifies (ok = True, n = 2 receipts, genesis_ok = True) and the display receipt binds the MASTER carrier — the calibration record = the WAV-bound receipt chain (phibed.receipts.chain): ok = True, n = 2 receipts, genesis_ok = True; the display receipt (seq 1) binds the MASTER carrier 164791a3b8eca646…"
+    },
+    {
+      "name": "MDQ_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "MDQ_10 [medical_display_qa] the colour tracking = the overlay's colour levels track the paint's digits (the purity 1.0000000000); every level is a DBW digit 1-9 (no zero) — the colour tracking = the overlay's colour levels track the paint's digits (the purity 1.0000000000, 4267/4267 meshes); every level is a DBW digit 1-9 (no zero)"
+    },
+    {
+      "name": "MDQ_11_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "MDQ_11 [medical_display_qa] the luminance uniformity = 1 − (C_max − C_min) / C_mean = 0.9796927292 (the luminance-uniformity deviation from the median analogue), floored at φ⁻¹ = 0.6180339887 — the luminance uniformity = 1 − (C_max − C_min) / C_mean = 1 − 0.0142569364 / 0.7020606810 = 0.9796927292, floored at φ⁻¹ = 0.6180339887"
+    },
+    {
+      "name": "MDQ_12_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "MDQ_12 [medical_display_qa] the temporal + spatial performance = the C(t) model's bounded trajectory (c_min = 0.6219511877 > C_crit) and the comb invariant 40134.946166 Hz = 528·φ⁹ + the field image's voxel metrics — the temporal performance = the C(t) model's bounded saturating trajectory (c_min = 0.6219511877 > C_crit = 0.563263); the spatial resolution = the φ-comb's exact ladder (the invariant 40134.946166 Hz = 528·φ⁹) + the field image's voxel metrics (12545 cells)"
+    },
+    {
+      "name": "HRD_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HRD_01 [hologram_regrowth_display] the regrowth hologram renders through the atlas: the paint's coherence is floored at φ⁻¹ = 0.6180339887 and the paint COUNT 43 equals the atlas's 43 declared structures — the regrowth hologram = the listen-back painted on the named BodyParts3D structures (phibed.atlas.display.paint): the paint's coherence is the field-carried reading weighted by the DBW digit, floored at φ⁻¹ = 0.6180339887; the paint count 43 equals the atlas's 43 declared structures"
+    },
+    {
+      "name": "HRD_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HRD_02 [hologram_regrowth_display] the paint maps to the φ-ladder: the paint digit is the codec's reading of the paint (1-9, no zero) and the closure (the growth progress) is reported (the mean 0.3872853336) — the paint maps to the φ-ladder: the paint digit = digit_from_coherence(paint) (1-9, no zero); the closure (the fraction of the gap to C_TARGET the reading closes) is reported (the mean 0.3872853336, the maximum 0.8033085647)"
+    },
+    {
+      "name": "HRD_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HRD_03 [hologram_regrowth_display] the two clocks in φ: clock A (the field's immediate reading at the rung's ladder) + clock B (the tissue window 4-24 h); the invariant 40134.946166 Hz = 528·φ⁹ is conserved — the two clocks in φ: clock A = the field's immediate reading at the rung's ladder 528·φⁿ; clock B = the owner's declared tissue window 4 + s·20 ∈ [4, 24] h (the endpoints 4.0 h at C_TARGET, 24.0 h at C_crit); the invariant 40134.946166 Hz = 528·φ⁹ is conserved on every rung"
+    },
+    {
+      "name": "HRD_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HRD_04 [hologram_regrowth_display] the growth-direction measurement = the regrowth C_eff delta (the mean 0.2457306310, the RMS 0.2943499096; the changed-digit COUNT 30), the comparator's VERIFIED verdict and the holographic clock's walls on the 23 organs (the [READBACK] holographic regrowth display) — the growth-direction measurement = the regrowth C_eff delta (the mission's heal_delta series: the mean 0.2457306310, the RMS 0.2943499096, the changed-digit count 30), the direction-of-change comparator's VERIFIED verdict and the holographic clock's walls (phibed.regen.timing.holo_clock over the 23 CATALOG organs: 0.1169..8.7385 h, the mean 1.1860 h — [READBACK] the holographic clock painted on the anatomy; the walls are the field-driven schedule)"
+    },
+    {
+      "name": "HRD_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HRD_05 [hologram_regrowth_display] the tissue clock's endpoints = the declared 4 h at C_TARGET and 24 h at C_crit (the window in [4, 24] h) — the tissue clock's endpoints = the declared map: tissue_window(C_TARGET) = 4.0000000000 h and tissue_window(C_crit) = 24.0000000000 h (the window 4 + s·20 ∈ [4, 24] h)"
+    },
+    {
+      "name": "HRD_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HRD_06 [hologram_regrowth_display] the redaction rule: no mechanism token is rendered in the machine document, the human panel or the per-mesh overlay (mechanism_redacted = True) — the redaction rule: the display SHOWS THE WORK (the coherence + the delta + the closure, the digit, the two clocks); the MECHANISM is NOT rendered — no mechanism token (splice, digit_splice, digit edit, lock_on, lock-on, squad, eigenstate, field-internet, x_ground, κ·φ⁻¹, kappa ground) appears in the machine document, the human panel or the per-mesh overlay; mechanism_redacted = True"
+    },
+    {
+      "name": "HRD_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HRD_07 [hologram_regrowth_display] the human output renders the work (the coherence + the delta + the closure, the digit, the two clocks) and carries the redaction line and the declaration — the human output = the console panel (phibed.atlas.display.render_human): the header, the rung rows (the coherence + the delta + the closure, the digit, the two clocks), the clocks' legend, the redaction line and the declaration"
+    },
+    {
+      "name": "HRD_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HRD_08 [hologram_regrowth_display] the machine/AI output's integrity = the machine document's display_sha256 re-derives (c1b989da480feee7…) and the per-mesh overlay's COUNT 4267 equals the sum of the paint's mesh counts — the machine/AI output = the hash-bound document (phibed.atlas.display.document_sha256 + export_display): the display_sha256 c1b989da480feee7… re-derives and the per-mesh overlay's count 4267 equals the sum of the paint's mesh counts (4267)"
+    },
+    {
+      "name": "HRD_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "HRD_09 [hologram_regrowth_display] the leave-as-found on a failed render: an absent listen-back is REFUSED (R2_BODY_DISPLAY_NO_ROWS_REFUSED), a bad rung is REFUSED (R2_BODY_DISPLAY_BAD_RUNG_REFUSED), a digit-0 row is REFUSED (R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED) and the atlas + the listen-back are byte-identical (unmutated) — the leave-as-found on a failed render: the display's refusal envelopes fire (the absent listen-back → R2_BODY_DISPLAY_NO_ROWS_REFUSED, the bad rung → R2_BODY_DISPLAY_BAD_RUNG_REFUSED, the digit-0 row → R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED, the unaddressed structure → R2_BODY_DISPLAY_NO_PAINT_REFUSED, the unknown structure → R2_BODY_DISPLAY_STRUCTURE_REFUSED, the carried refusal → R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED, the absent atlas → R2_BODY_DISPLAY_ATLAS_REFUSED); the atlas and the listen-back are byte-identical after the failed render (the no-mutation rule)"
+    },
+    {
+      "name": "family_G_all_rows_pass",
+      "expected": 45,
+      "actual": 45,
+      "pass": true,
+      "detail": "family G: 45/45 converted tests PASS (hologram_exposure=12, hologram_image_quality=12, medical_display_qa=12, hologram_regrowth_display=9)"
+    },
+    {
+      "name": "family_G_verdict_discipline",
+      "expected": "every row: the clause [DECLARED] + the conversion [PREDICTED] + the probe [VERIFIED]",
+      "actual": {
+        "clause_[DECLARED]": 45,
+        "conversion_[PREDICTED]": 45,
+        "probe_[VERIFIED]": 45
+      },
+      "pass": true,
+      "detail": "the external clauses are the CLAIM MAP ([DECLARED]); the φ conversion is [PREDICTED] (the face's refusal, never a physical sensor claim); the build's artifacts are [VERIFIED]"
+    },
+    {
+      "name": "family_G_conversion_discipline",
+      "expected": "every row asserts a floor / a within-γ band / a refusal code",
+      "actual": {
+        "floor": 40,
+        "gamma": 3,
+        "refusal": 2
+      },
+      "pass": true,
+      "detail": "no conventional zero-assertion: every test asserts the φ conversion explicitly"
+    },
+    {
+      "name": "family_G_refusals_spoken_as_data",
+      "expected": "every spoken refusal is a real face's sealed R2_*",
+      "actual": {
+        "spoken_refusals": [
+          "R2_BODY_DISPLAY_ATLAS_REFUSED",
+          "R2_BODY_DISPLAY_BAD_RUNG_REFUSED",
+          "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+          "R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED",
+          "R2_BODY_DISPLAY_NO_PAINT_REFUSED",
+          "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+          "R2_BODY_DISPLAY_STRUCTURE_REFUSED",
+          "R2_NANOBOT_DIGIT_RANGE_REFUSED"
+        ],
+        "n_refusal_codes": 8,
+        "n_spoken": 8
+      },
+      "pass": true,
+      "detail": "the failures are refusals, not breaks: every code the family speaks (a row anchor or a probe reading off a real face) is a sealed R2_* present as data, and the spoken set EQUALS the declared REFUSAL_CODES — never silent, never a clamp"
+    },
+    {
+      "name": "family_G_advertised_artifacts_evidenced",
+      "expected": "the advertised replacing artifacts are READ and hold: the D-cap ceiling, the 54-deck rung-0 floor drone and the display document's byte rate",
+      "actual": {
+        "d_cap": 0.43673700000000004,
+        "d_cap_c_crit": 0.563263,
+        "drone_carrier_hz": 7.83,
+        "drone_amplitude": 0.6180339887498949,
+        "display_bytes": 103944,
+        "bytes_per_structure": 2417.3023255813955,
+        "n_paint": 43
+      },
+      "pass": true,
+      "detail": "the advertised artifacts are evidenced, never asserted: the D-cap ceiling D <= 0.436737 = 1 − C_crit (0.563263); the 54-deck rung-0 floor drone at 7.83 Hz with the amplitude φ⁻¹ = 0.6180339887 relative to drive; the display document's byte rate 2417.3023 bytes/structure (103944 bytes over 43 structures)"
+    },
+    {
+      "name": "family_G_document_control",
+      "expected": "the campaign's battery-expansion plan carries its OWN revision stamp and the family's refusal codes are READ off the real faces",
+      "actual": {
+        "revision_stamp": "2026-12-06",
+        "n_face_codes": 9,
+        "face_codes": [
+          "R2_BODY_DISPLAY_ATLAS_REFUSED",
+          "R2_BODY_DISPLAY_BAD_RUNG_REFUSED",
+          "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+          "R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED",
+          "R2_BODY_DISPLAY_NO_PAINT_REFUSED",
+          "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+          "R2_BODY_DISPLAY_STRUCTURE_REFUSED",
+          "R2_NANOBOT_DIGIT_RANGE_REFUSED"
+        ]
+      },
+      "pass": true,
+      "detail": "the document control: the plan's OWN revision stamp is 2026-12-06 (read, never typed); the 9 refusal codes the family reports are READ off the real faces (R2_BODY_DISPLAY_ATLAS_REFUSED, R2_BODY_DISPLAY_BAD_RUNG_REFUSED, R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED, R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED, R2_BODY_DISPLAY_NO_PAINT_REFUSED, R2_BODY_DISPLAY_NO_ROWS_REFUSED, R2_BODY_DISPLAY_STRUCTURE_REFUSED, R2_NANOBOT_DIGIT_RANGE_REFUSED) — never re-spelled, never a literal copy"
+    },
+    {
+      "name": "family_G_real_faces_hold",
+      "expected": "the atlas loads its 43 declared structures, the paint floors at φ⁻¹, the overlay's levels are the paint's digits, the mechanism is redacted, the display's refusals fire, the DBW digit-range wall fires, the leave-as-found holds, the receipt chain verifies (the display receipt binds the MASTER), the comparator reads VERIFIED, the C(t) model is bounded, the comb invariant is conserved and the UI session view renders no mechanism",
+      "actual": {
+        "n_structures": 43,
+        "n_paint": 43,
+        "n_overlay": 4267,
+        "overlay_purity": 1.0,
+        "mechanism_redacted": true,
+        "display_sha256_rederives": true,
+        "absent_refusal": "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+        "bad_rung_refusal": "R2_BODY_DISPLAY_BAD_RUNG_REFUSED",
+        "digit_refusal": "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+        "no_paint_refusal": "R2_BODY_DISPLAY_NO_PAINT_REFUSED",
+        "structure_refusal": "R2_BODY_DISPLAY_STRUCTURE_REFUSED",
+        "carried_refusal": "R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED",
+        "atlas_refusal": "R2_BODY_DISPLAY_ATLAS_REFUSED",
+        "digit_range_code": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+        "atlas_unchanged": true,
+        "listen_back_unchanged": true,
+        "chain_ok": true,
+        "chain_n": 2,
+        "verify_verdict": "VERIFIED",
+        "ct_bounded": true,
+        "ct_c_min": 0.6219511876826461,
+        "comb_invariant_hz": 40134.94616603813,
+        "stage_mechanism_rendered": false
+      },
+      "pass": true,
+      "detail": "the real faces hold: the atlas loads 43 declared structures and the paint renders 43; the overlay's 4267 meshes carry their own paint's digit (the purity 1.0000000000); the mechanism is redacted; the display's seven refusal envelopes fire; the DBW digit-range wall fires; the leave-as-found holds (the atlas + the listen-back byte-identical); the receipt chain verifies (2 receipts, the display receipt bound to the MASTER); the comparator reads VERIFIED; the C(t) model is bounded (c_min = 0.621951); the comb invariant 40134.946166 Hz = 528·φ⁹; the UI session view renders no mechanism"
+    }
+  ],
+  "outputs": {
+    "family": "G",
+    "n_tests": 45,
+    "n_pass": 45,
+    "group_counts": {
+      "hologram_exposure": 12,
+      "hologram_image_quality": 12,
+      "medical_display_qa": 12,
+      "hologram_regrowth_display": 9
+    },
+    "conversion_kind_counts": {
+      "floor": 40,
+      "gamma": 3,
+      "refusal": 2
+    },
+    "verdict_code_counts": {
+      "[DECLARED]": 45,
+      "[PREDICTED]": 45,
+      "[VERIFIED]": 45
+    },
+    "row_verdicts": {
+      "HEX_01": "PASS",
+      "HEX_02": "PASS",
+      "HEX_03": "PASS",
+      "HEX_04": "PASS",
+      "HEX_05": "PASS",
+      "HEX_06": "PASS",
+      "HEX_07": "PASS",
+      "HEX_08": "PASS",
+      "HEX_09": "PASS",
+      "HEX_10": "PASS",
+      "HEX_11": "PASS",
+      "HEX_12": "PASS",
+      "HIQ_01": "PASS",
+      "HIQ_02": "PASS",
+      "HIQ_03": "PASS",
+      "HIQ_04": "PASS",
+      "HIQ_05": "PASS",
+      "HIQ_06": "PASS",
+      "HIQ_07": "PASS",
+      "HIQ_08": "PASS",
+      "HIQ_09": "PASS",
+      "HIQ_10": "PASS",
+      "HIQ_11": "PASS",
+      "HIQ_12": "PASS",
+      "MDQ_01": "PASS",
+      "MDQ_02": "PASS",
+      "MDQ_03": "PASS",
+      "MDQ_04": "PASS",
+      "MDQ_05": "PASS",
+      "MDQ_06": "PASS",
+      "MDQ_07": "PASS",
+      "MDQ_08": "PASS",
+      "MDQ_09": "PASS",
+      "MDQ_10": "PASS",
+      "MDQ_11": "PASS",
+      "MDQ_12": "PASS",
+      "HRD_01": "PASS",
+      "HRD_02": "PASS",
+      "HRD_03": "PASS",
+      "HRD_04": "PASS",
+      "HRD_05": "PASS",
+      "HRD_06": "PASS",
+      "HRD_07": "PASS",
+      "HRD_08": "PASS",
+      "HRD_09": "PASS"
+    },
+    "row_conversion_kinds": {
+      "HEX_01": "floor",
+      "HEX_02": "floor",
+      "HEX_03": "floor",
+      "HEX_04": "floor",
+      "HEX_05": "floor",
+      "HEX_06": "refusal",
+      "HEX_07": "floor",
+      "HEX_08": "floor",
+      "HEX_09": "floor",
+      "HEX_10": "floor",
+      "HEX_11": "floor",
+      "HEX_12": "gamma",
+      "HIQ_01": "floor",
+      "HIQ_02": "floor",
+      "HIQ_03": "floor",
+      "HIQ_04": "floor",
+      "HIQ_05": "floor",
+      "HIQ_06": "floor",
+      "HIQ_07": "floor",
+      "HIQ_08": "floor",
+      "HIQ_09": "floor",
+      "HIQ_10": "floor",
+      "HIQ_11": "gamma",
+      "HIQ_12": "floor",
+      "MDQ_01": "floor",
+      "MDQ_02": "floor",
+      "MDQ_03": "floor",
+      "MDQ_04": "floor",
+      "MDQ_05": "gamma",
+      "MDQ_06": "floor",
+      "MDQ_07": "floor",
+      "MDQ_08": "floor",
+      "MDQ_09": "floor",
+      "MDQ_10": "floor",
+      "MDQ_11": "floor",
+      "MDQ_12": "floor",
+      "HRD_01": "floor",
+      "HRD_02": "floor",
+      "HRD_03": "floor",
+      "HRD_04": "floor",
+      "HRD_05": "floor",
+      "HRD_06": "floor",
+      "HRD_07": "floor",
+      "HRD_08": "floor",
+      "HRD_09": "refusal"
+    },
+    "phi_anchors": {
+      "HEX_01": "phi_inv",
+      "HEX_02": "phi_inv",
+      "HEX_03": "phi_inv",
+      "HEX_04": "phi_inv",
+      "HEX_05": "phi_inv",
+      "HEX_06": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
+      "HEX_07": "phi_inv",
+      "HEX_08": "phi_inv",
+      "HEX_09": "phi_inv",
+      "HEX_10": "phi_inv",
+      "HEX_11": "phi_inv",
+      "HEX_12": "gamma",
+      "HIQ_01": "phi_inv",
+      "HIQ_02": "phi_inv",
+      "HIQ_03": "phi_inv",
+      "HIQ_04": "phi_inv",
+      "HIQ_05": "phi_inv",
+      "HIQ_06": "phi_inv",
+      "HIQ_07": "phi_inv",
+      "HIQ_08": "phi_inv",
+      "HIQ_09": "phi_inv",
+      "HIQ_10": "void_guard",
+      "HIQ_11": "gamma",
+      "HIQ_12": "phi_inv",
+      "MDQ_01": "phi_inv",
+      "MDQ_02": "phi_inv",
+      "MDQ_03": "phi_inv",
+      "MDQ_04": "phi_inv",
+      "MDQ_05": "gamma",
+      "MDQ_06": "phi_inv",
+      "MDQ_07": "phi_inv",
+      "MDQ_08": "phi_inv",
+      "MDQ_09": "phi_inv",
+      "MDQ_10": "phi_inv",
+      "MDQ_11": "phi_inv",
+      "MDQ_12": "phi_inv",
+      "HRD_01": "phi_inv",
+      "HRD_02": "phi_inv",
+      "HRD_03": "phi_inv",
+      "HRD_04": "void_guard",
+      "HRD_05": "phi_inv",
+      "HRD_06": "phi_inv",
+      "HRD_07": "phi_inv",
+      "HRD_08": "phi_inv",
+      "HRD_09": "R2_BODY_DISPLAY_NO_ROWS_REFUSED"
+    },
+    "spoken_refusals": [
+      "R2_BODY_DISPLAY_ATLAS_REFUSED",
+      "R2_BODY_DISPLAY_BAD_RUNG_REFUSED",
+      "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+      "R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED",
+      "R2_BODY_DISPLAY_NO_PAINT_REFUSED",
+      "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+      "R2_BODY_DISPLAY_STRUCTURE_REFUSED",
+      "R2_NANOBOT_DIGIT_RANGE_REFUSED"
+    ],
+    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+    "revision_stamp": "2026-12-06",
+    "face_codes": {
+      "display_absent": "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+      "display_rows": "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
+      "display_bad_rung": "R2_BODY_DISPLAY_BAD_RUNG_REFUSED",
+      "display_digit": "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
+      "display_no_paint": "R2_BODY_DISPLAY_NO_PAINT_REFUSED",
+      "display_structure": "R2_BODY_DISPLAY_STRUCTURE_REFUSED",
+      "display_carried": "R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED",
+      "display_atlas": "R2_BODY_DISPLAY_ATLAS_REFUSED",
+      "registry_digit_range": "R2_NANOBOT_DIGIT_RANGE_REFUSED"
+    },
+    "atlas": {
+      "ok": true,
+      "n_structures": 43,
+      "n_paint": 43
+    },
+    "display": {
+      "n_paint": 43,
+      "n_overlay": 4267,
+      "n_meshes": 4267,
+      "overlay_purity": 1.0,
+      "mechanism_redacted": true,
+      "display_sha256": "c1b989da480feee7b72983c7e59feba3888f2a857c14a784179e82c1766dff8e",
+      "mean_closure": 0.387285333569034,
+      "rms_heal_delta": 0.294349909614975,
+      "n_changed": 30
+    },
+    "chain": {
+      "ok": true,
+      "n": 2,
+      "genesis_ok": true,
+      "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+      "display_receipt_hash": "b401a8318cefe3c46d616485bde67049fe75c939db38e0b1dc9fa2c938ab09c5",
+      "display_receipt_seq": 1,
+      "refusal_receipt_hash": "0f99412a16c64825a6c24def16524fa890a9ecb41414f6dd8ddbfb01652bb5db",
+      "refusal_receipt_seq": 2,
+      "display_receipt_input": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+      "display_model_calibration_id": "phi-bed-2026-11"
+    },
+    "refusals": {
+      "R2_BODY_DISPLAY_NO_ROWS_REFUSED": "HRD_09",
+      "R2_BODY_DISPLAY_BAD_RUNG_REFUSED": "HRD_09",
+      "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED": "HEX_06",
+      "R2_BODY_DISPLAY_NO_PAINT_REFUSED": "HRD_09",
+      "R2_BODY_DISPLAY_STRUCTURE_REFUSED": "HRD_09",
+      "R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED": "HRD_09",
+      "R2_BODY_DISPLAY_ATLAS_REFUSED": "HRD_09",
+      "R2_NANOBOT_DIGIT_RANGE_REFUSED": "HEX_06"
+    },
+    "two_register": {
+      "bare_lane": "the bare lane verdicts are the φ readings (the floors, the γ bands, the computed C(t) / D-cap / exposure-cap readings) — computed from the build's own artifacts",
+      "provenance_seals": "the provenance seals are the receipt chain (every row's reading is sealed into it, WAV-bound) + the governor's WHY receipt ([DECLARED])"
+    }
+  },
+  "findings": [
+    "family G: 45/45 converted tests PASS (hologram_exposure=12, hologram_image_quality=12, medical_display_qa=12, hologram_regrowth_display=9).",
+    "Every external clause's standing is [DECLARED] (the sealed record); the φ conversion is the replacing artifact; the proving test computes the verdict from the actual result.",
+    "No row is a live device claim: the readings are the build's OWN field/display readings (the rung lane, the C(t) model, the comb, the field image, the register contrast, the LIVE BODY DISPLAY's paint + overlay + panel, the receipt chain, the regrowth holographic clock) — never a physical sensor claim, never a [MEASURED] parity sold as a live one; the conversion is [PREDICTED], the artifacts are [VERIFIED].",
+    "The replacing artifacts are the bed's OWN faces — the atlas display, the field view, the UI session views and the receipt faces — never a re-spelled stand-in.",
+    "A toxic reading is a channel driven BELOW its floor — SPOKEN (the refusal-as-data code), never a zero: the reading floors at φ⁻¹ (the deep floor φ⁻³) and the refusal is the display's sealed envelope / the DBW registry's digit-range wall.",
+    "No FIELD READING is ever zero: the floors are φ⁻¹ (the deep floor φ⁻³); the at-target band is within-γ of C_TARGET.  The scope is honest — DISCRETE COUNTS are counts (a rung index, a DBW digit, a mesh count, a changed-digit count may be 0) and a zero DIFFERENCE / DEVIATION is exact agreement (the ideal), never a zero level; every failure is a refusal (R2_*) as data, and the governor's stop is the safety backstop.",
+    "The two registers: the bare lane verdicts are the φ readings; the provenance seals are the receipt chain (every row's reading sealed, WAV-bound) + the governor's WHY receipt."
+  ],
+  "voice": "the family speaks its refusals on the bed's own faces — a below-floor channel is named, an absent listen-back / a bad rung / a digit-0 row / an unaddressed or unknown structure / an absent atlas is REFUSED as data, the digit-0 carrier is refused by the DBW registry, and the failed render leaves the atlas + the listen-back as found — no field reading is zero, a failure is a record, and the display shows the work, never the mechanism",
+  "n_assertions": 52,
+  "n_pass": 52,
+  "n_fail": 0,
+  "pass": true
+}

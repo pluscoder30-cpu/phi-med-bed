@@ -1,0 +1,194 @@
+{
+  "refused": false,
+  "datasets": {
+    "mitdb": {
+      "refused": false,
+      "n": 48,
+      "n_with_qrs": 48,
+      "mean_rmssd_ms": 142.5906058964581,
+      "min_rmssd_ms": 14.788139971634804,
+      "max_rmssd_ms": 844.9139776507603,
+      "coupled_mean": 0.9312344807257136,
+      "cohorts": {
+        "arrhythmia": 48
+      },
+      "preview": [
+        {
+          "id": "100",
+          "cohort": "arrhythmia",
+          "rmssd_ms": 74.2125029279361,
+          "hr_bpm": 73.97260273972603,
+          "n_rr": 36
+        },
+        {
+          "id": "101",
+          "cohort": "arrhythmia",
+          "rmssd_ms": 27.769095865461395,
+          "hr_bpm": 67.5,
+          "n_rr": 33
+        },
+        {
+          "id": "102",
+          "cohort": "arrhythmia",
+          "rmssd_ms": 40.888706841026966,
+          "hr_bpm": 72.97297297297298,
+          "n_rr": 35
+        },
+        {
+          "id": "103",
+          "cohort": "arrhythmia",
+          "rmssd_ms": 60.57115296609723,
+          "hr_bpm": 69.23076923076923,
+          "n_rr": 34
+        },
+        {
+          "id": "104",
+          "cohort": "arrhythmia",
+          "rmssd_ms": 86.1699747607283,
+          "hr_bpm": 74.22680412371133,
+          "n_rr": 36
+        }
+      ]
+    },
+    "brugada_huca": {
+      "refused": false,
+      "n": 363,
+      "n_with_qrs": 363,
+      "mean_rmssd_ms": 52.31152324945783,
+      "min_rmssd_ms": 4.99999999999999,
+      "max_rmssd_ms": 354.803768702806,
+      "coupled_mean": 0.8904753322031194,
+      "cohorts": {
+        "brugada": 76,
+        "healthy_control": 287
+      },
+      "preview": [
+        {
+          "id": "188981",
+          "cohort": "brugada",
+          "rmssd_ms": 24.267032964268324,
+          "hr_bpm": 52.40174672489083,
+          "n_rr": 10
+        },
+        {
+          "id": "251972",
+          "cohort": "healthy_control",
+          "rmssd_ms": 30.600059417648747,
+          "hr_bpm": 64.1711229946524,
+          "n_rr": 12
+        },
+        {
+          "id": "265715",
+          "cohort": "healthy_control",
+          "rmssd_ms": 13.867504905630737,
+          "hr_bpm": 74.53416149068323,
+          "n_rr": 14
+        },
+        {
+          "id": "267628",
+          "cohort": "healthy_control",
+          "rmssd_ms": 17.320508075688785,
+          "hr_bpm": 70.58823529411765,
+          "n_rr": 13
+        },
+        {
+          "id": "267630",
+          "cohort": "brugada",
+          "rmssd_ms": 180.24289167675934,
+          "hr_bpm": 117.6470588235294,
+          "n_rr": 9
+        }
+      ]
+    },
+    "sph_mini": {
+      "refused": false,
+      "n": 100,
+      "n_with_qrs": 100,
+      "mean_rmssd_ms": 69.28240523665158,
+      "min_rmssd_ms": 3.295017884191659,
+      "max_rmssd_ms": 670.348831247997,
+      "coupled_mean": 0.9014553877456255,
+      "cohorts": {
+        "healthy_control": 57,
+        "arrhythmia": 43
+      },
+      "preview": [
+        {
+          "id": "A19800",
+          "cohort": "healthy_control",
+          "rmssd_ms": 109.31910476520865,
+          "hr_bpm": 62.95907660020987,
+          "n_rr": 10
+        },
+        {
+          "id": "A19801",
+          "cohort": "healthy_control",
+          "rmssd_ms": 68.26951935327558,
+          "hr_bpm": 76.72634271099744,
+          "n_rr": 12
+        },
+        {
+          "id": "A19802",
+          "cohort": "arrhythmia",
+          "rmssd_ms": 42.09513035969826,
+          "hr_bpm": 53.57142857142857,
+          "n_rr": 8
+        },
+        {
+          "id": "A19803",
+          "cohort": "arrhythmia",
+          "rmssd_ms": 7.141428428542857,
+          "hr_bpm": 85.71428571428572,
+          "n_rr": 13
+        },
+        {
+          "id": "A19804",
+          "cohort": "arrhythmia",
+          "rmssd_ms": 210.23907959329375,
+          "hr_bpm": 55.504162812210915,
+          "n_rr": 18
+        }
+      ]
+    },
+    "cachet_cadb_mini": {
+      "refused": false,
+      "n": 2,
+      "n_with_qrs": 2,
+      "mean_rmssd_ms": 247.60140778792845,
+      "min_rmssd_ms": 17.69556445348706,
+      "max_rmssd_ms": 477.50725112236984,
+      "coupled_mean": 0.9520086265136437,
+      "cohorts": {
+        "arrhythmia": 2
+      },
+      "preview": [
+        {
+          "id": "0",
+          "cohort": "arrhythmia",
+          "rmssd_ms": 477.50725112236984,
+          "hr_bpm": 97.99043062200957,
+          "n_rr": 8
+        },
+        {
+          "id": "1-last",
+          "cohort": "arrhythmia",
+          "rmssd_ms": 17.69556445348706,
+          "hr_bpm": 67.14754098360656,
+          "n_rr": 33
+        }
+      ]
+    }
+  },
+  "cohort_coupled": {
+    "arrhythmia": 0.8990509967408419,
+    "brugada": 0.8757352431994696,
+    "healthy_control": 0.8822924619015975
+  },
+  "cohort_n": {
+    "arrhythmia": 93,
+    "brugada": 76,
+    "healthy_control": 344
+  },
+  "floor": 0.6180339887498949,
+  "verdict": "[VALIDATED]"
+}

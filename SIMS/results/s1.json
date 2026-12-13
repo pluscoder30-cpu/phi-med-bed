@@ -1,0 +1,769 @@
+{
+  "id": "s1",
+  "title": "wave_synth (PT1/F1)",
+  "inputs": {
+    "sample_rate_hz": 96000,
+    "duration_s": 10.0,
+    "channels": 2,
+    "bit_depth": 16,
+    "duty_cycle": 0.1,
+    "am_steps": 8,
+    "am_step_s": 0.0125,
+    "gene_freqs_hz": [
+      528.0,
+      594.0,
+      702.0,
+      888.0,
+      943.0,
+      1056.0
+    ],
+    "ladder_freqs_hz": [
+      528.0,
+      854.3219460599445,
+      1382.3219460599446,
+      2236.643892119889,
+      3618.965838179834,
+      5855.609730299723,
+      9474.575568479559,
+      15330.18529877928,
+      24804.76086725884,
+      40134.94616603813
+    ],
+    "ladder_invariant_hz": 40134.94616603813,
+    "ladder_static_amps_fs": [
+      0.11118226907200367,
+      0.0687144212328345,
+      0.042467847839169175,
+      0.02624657339366533,
+      0.016221274445503853,
+      0.010025298948161484,
+      0.006195975497342368,
+      0.0038293234508191176,
+      0.0023666520465232513,
+      0.0014626714042958668
+    ],
+    "lsb_fs": 3.051850947599719e-05,
+    "am_interpretation": "static amplitude ladder A_k = A0*phi^-k on the 10 ladder rungs (the in-file replacement of the 8-segment coil, 05:100) PLUS a temporal phi^-k AM staircase on the gene-pair lane (the 'AM schedule' reading of 05:100)."
+  },
+  "outputs": {
+    "wav_file": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\SIMS\\results\\s1_sample.wav",
+    "wav_bytes": 3840000,
+    "sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+    "comb_max_dev_peak": 0.0018949689400376002,
+    "comb_max_dev_centroid": 0.00014736807142057273,
+    "comb_max_dev_hilbert": 8.980092705446197e-05,
+    "diagnostics": {
+      "plain_fft_peak_estimator": {
+        "max_dev": 0.0018949689400376002,
+        "within_tol": false,
+        "note": "plain argmax peak picking lands on the +-1 Hz duty-gate sideband for 8/10 rungs; the F1 battery test must use the Hilbert or centroid estimator"
+      }
+    },
+    "static_am_max_dev_fs": 1.3141873426644746e-07,
+    "temporal_am_max_dev_fs": 5.247074180009248e-07,
+    "static_realized_sum": 2.562306960147591,
+    "temporal_realized_sum": 2.562304938849548,
+    "ideal_sum": 2.5623058987490532,
+    "declared_duty": 0.1,
+    "active_sample_fraction": 0.998815625,
+    "peak_fs": {
+      "L": 0.3464156010620441,
+      "R": 0.28870509964293345
+    },
+    "comb": [
+      {
+        "k": 0,
+        "f_expected_hz": 528.0,
+        "f_peak_hz": 529.0005436003398,
+        "f_centroid_hz": 527.9963587267075,
+        "f_hilbert_hz": 528.0015334622572,
+        "ratio_peak": 1.0018949689400376,
+        "ratio_centroid": 0.9999931036490672,
+        "ratio_hilbert": 1.000002904284578,
+        "phi^k": 1.0,
+        "dev_peak": 0.0018949689400376002,
+        "dev_centroid": 6.896350932761308e-06,
+        "dev_hilbert": 2.904284577942562e-06
+      },
+      {
+        "k": 1,
+        "f_expected_hz": 854.3219460599445,
+        "f_peak_hz": 854.321747817509,
+        "f_centroid_hz": 854.2934627910512,
+        "f_hilbert_hz": 854.3084729744395,
+        "ratio_peak": 1.618033613290737,
+        "ratio_centroid": 1.6179800431648697,
+        "ratio_hilbert": 1.618008471542499,
+        "phi^k": 1.618033988749895,
+        "dev_peak": 3.7545915798631313e-07,
+        "dev_centroid": 5.3945585025250153e-05,
+        "dev_hilbert": 2.5517207395964192e-05
+      },
+      {
+        "k": 2,
+        "f_expected_hz": 1382.3219460599446,
+        "f_peak_hz": 1383.3223888296518,
+        "f_centroid_hz": 1382.3997564016545,
+        "f_hilbert_hz": 1382.3693609494292,
+        "ratio_peak": 2.6199287667228255,
+        "ratio_centroid": 2.6181813568213155,
+        "ratio_hilbert": 2.6181237896769494,
+        "phi^k": 2.618033988749895,
+        "dev_peak": 0.0018947779729305836,
+        "dev_centroid": 0.00014736807142057273,
+        "dev_hilbert": 8.980092705446197e-05
+      },
+      {
+        "k": 3,
+        "f_expected_hz": 2236.643892119889,
+        "f_peak_hz": 2237.644210478807,
+        "f_centroid_hz": 2236.6639264468818,
+        "f_hilbert_hz": 2236.6603698010854,
+        "ratio_peak": 4.237962519846225,
+        "ratio_centroid": 4.236105921300912,
+        "ratio_hilbert": 4.236099185229328,
+        "phi^k": 4.23606797749979,
+        "dev_peak": 0.0018945423464353794,
+        "dev_centroid": 3.79438011224309e-05,
+        "dev_hilbert": 3.1207729538351714e-05
+      },
+      {
+        "k": 4,
+        "f_expected_hz": 3618.965838179834,
+        "f_peak_hz": 3617.965318314388,
+        "f_centroid_hz": 3618.999877913456,
+        "f_hilbert_hz": 3618.985503185129,
+        "ratio_peak": 6.852207042262098,
+        "ratio_centroid": 6.854166435442152,
+        "ratio_hilbert": 6.8541392105778955,
+        "phi^k": 6.854101966249686,
+        "dev_peak": 0.0018949239875878376,
+        "dev_centroid": 6.446919246627658e-05,
+        "dev_hilbert": 3.724432820995105e-05
+      },
+      {
+        "k": 5,
+        "f_expected_hz": 5855.609730299723,
+        "f_peak_hz": 5854.6096344661355,
+        "f_centroid_hz": 5855.596828248676,
+        "f_hilbert_hz": 5855.60067173166,
+        "ratio_peak": 11.088275822852529,
+        "ratio_centroid": 11.090145508046733,
+        "ratio_hilbert": 11.090152787370569,
+        "phi^k": 11.090169943749476,
+        "dev_peak": 0.0018941208969476264,
+        "dev_centroid": 2.443570274301976e-05,
+        "dev_hilbert": 1.7156378907756675e-05
+      },
+      {
+        "k": 6,
+        "f_expected_hz": 9474.575568479559,
+        "f_peak_hz": 9475.575947281406,
+        "f_centroid_hz": 9474.575811818815,
+        "f_hilbert_hz": 9474.580292954754,
+        "ratio_peak": 17.946166566820846,
+        "ratio_centroid": 17.94427237086897,
+        "ratio_hilbert": 17.94428085786885,
+        "phi^k": 17.944271909999163,
+        "dev_peak": 0.001894656821683327,
+        "dev_centroid": 4.6086980631798724e-07,
+        "dev_hilbert": 8.947869687858656e-06
+      },
+      {
+        "k": 7,
+        "f_expected_hz": 15330.18529877928,
+        "f_peak_hz": 15330.185434443505,
+        "f_centroid_hz": 15330.18342875524,
+        "f_hilbert_hz": 15330.184492372693,
+        "ratio_peak": 29.034442110688456,
+        "ratio_centroid": 29.03443831203644,
+        "ratio_hilbert": 29.034440326463432,
+        "phi^k": 29.03444185374864,
+        "dev_peak": 2.569398169782744e-07,
+        "dev_centroid": 3.5417121999614665e-06,
+        "dev_hilbert": 1.5272852067482745e-06
+      },
+      {
+        "k": 8,
+        "f_expected_hz": 24804.76086725884,
+        "f_peak_hz": 24805.761235812282,
+        "f_centroid_hz": 24804.773423195893,
+        "f_hilbert_hz": 24804.771283238682,
+        "ratio_peak": 46.98060840115963,
+        "ratio_centroid": 46.978737543931615,
+        "ratio_hilbert": 46.97873349098235,
+        "phi^k": 46.978713763747805,
+        "dev_peak": 0.0018946374118229414,
+        "dev_centroid": 2.3780183809662958e-05,
+        "dev_hilbert": 1.9727234544575367e-05
+      },
+      {
+        "k": 9,
+        "f_expected_hz": 40134.94616603813,
+        "f_peak_hz": 40135.94654287515,
+        "f_centroid_hz": 40134.892657498865,
+        "f_hilbert_hz": 40134.9236987932,
+        "ratio_peak": 76.01505027059687,
+        "ratio_centroid": 76.01305427556603,
+        "ratio_hilbert": 76.01311306589622,
+        "phi^k": 76.01315561749645,
+        "dev_peak": 0.001894653100421806,
+        "dev_centroid": 0.00010134193041722028,
+        "dev_hilbert": 4.2551600230922304e-05
+      }
+    ],
+    "static_am_rows": [
+      {
+        "k": 0,
+        "declared_fs": 0.11118226907200367,
+        "measured_fs": 0.11118228679145516,
+        "dev_fs": 1.771945148942855e-08,
+        "ratio_to_k0": 1.0,
+        "phi^-k": 1.0
+      },
+      {
+        "k": 1,
+        "declared_fs": 0.0687144212328345,
+        "measured_fs": 0.06871435558980067,
+        "dev_fs": 6.564303382805559e-08,
+        "ratio_to_k0": 0.6180332998428817,
+        "phi^-k": 0.6180339887498949
+      },
+      {
+        "k": 2,
+        "declared_fs": 0.042467847839169175,
+        "measured_fs": 0.042467835582351975,
+        "dev_fs": 1.2256817200073655e-08,
+        "ratio_to_k0": 0.38196584013431006,
+        "phi^-k": 0.3819660112501052
+      },
+      {
+        "k": 3,
+        "declared_fs": 0.02624657339366533,
+        "measured_fs": 0.026246548257072046,
+        "dev_fs": 2.5136593286012587e-08,
+        "ratio_to_k0": 0.23606771379242045,
+        "phi^-k": 0.23606797749978975
+      },
+      {
+        "k": 4,
+        "declared_fs": 0.016221274445503853,
+        "measured_fs": 0.01622140586423812,
+        "dev_fs": 1.3141873426644746e-07,
+        "ratio_to_k0": 0.14589919250954644,
+        "phi^-k": 0.14589803375031551
+      },
+      {
+        "k": 5,
+        "declared_fs": 0.010025298948161484,
+        "measured_fs": 0.01002531422429444,
+        "dev_fs": 1.527613295582153e-08,
+        "ratio_to_k0": 0.0901700667760049,
+        "phi^-k": 0.09016994374947428
+      },
+      {
+        "k": 6,
+        "declared_fs": 0.006195975497342368,
+        "measured_fs": 0.006196049918557314,
+        "dev_fs": 7.442121494581622e-08,
+        "ratio_to_k0": 0.05572875048144366,
+        "phi^-k": 0.055728090000841245
+      },
+      {
+        "k": 7,
+        "declared_fs": 0.0038293234508191176,
+        "measured_fs": 0.003829351063101427,
+        "dev_fs": 2.7612282309154995e-08,
+        "ratio_to_k0": 0.034442096610983984,
+        "phi^-k": 0.034441853748633046
+      },
+      {
+        "k": 8,
+        "declared_fs": 0.0023666520465232513,
+        "measured_fs": 0.0023666609791007927,
+        "dev_fs": 8.932577541358178e-09,
+        "ratio_to_k0": 0.02128631320148994,
+        "phi^-k": 0.021286236252208202
+      },
+      {
+        "k": 9,
+        "declared_fs": 0.0014626714042958668,
+        "measured_fs": 0.0014626359322593792,
+        "dev_fs": 3.54720364875976e-08,
+        "ratio_to_k0": 0.013155296355820136,
+        "phi^-k": 0.013155617496424849
+      }
+    ],
+    "temporal_am_rows": [
+      {
+        "k": 0,
+        "declared_fs": 0.05773502691896258,
+        "measured_fs": 0.057734649418951255,
+        "dev_fs": 3.7750001132680344e-07,
+        "ratio_to_k0": 1.0,
+        "phi^-k": 1.0
+      },
+      {
+        "k": 1,
+        "declared_fs": 0.035682208977309,
+        "measured_fs": 0.0356821941501354,
+        "dev_fs": 1.4827173600018284e-08,
+        "ratio_to_k0": 0.6180377729707458,
+        "phi^-k": 0.6180339887498949
+      },
+      {
+        "k": 2,
+        "declared_fs": 0.022052817941653587,
+        "measured_fs": 0.022052293234235586,
+        "dev_fs": 5.247074180009248e-07,
+        "ratio_to_k0": 0.38195942048964754,
+        "phi^-k": 0.3819660112501052
+      },
+      {
+        "k": 3,
+        "declared_fs": 0.013629391035655414,
+        "measured_fs": 0.013629069142396253,
+        "dev_fs": 3.2189325916039124e-07,
+        "ratio_to_k0": 0.2360639456472138,
+        "phi^-k": 0.23606797749978975
+      },
+      {
+        "k": 4,
+        "declared_fs": 0.008423426905998177,
+        "measured_fs": 0.008422930843611417,
+        "dev_fs": 4.960623867598241e-07,
+        "ratio_to_k0": 0.14589039560092334,
+        "phi^-k": 0.14589803375031551
+      },
+      {
+        "k": 5,
+        "declared_fs": 0.005205964129657239,
+        "measured_fs": 0.0052060256744937625,
+        "dev_fs": 6.154483652310444e-08,
+        "ratio_to_k0": 0.09017159932359263,
+        "phi^-k": 0.09016994374947428
+      },
+      {
+        "k": 6,
+        "declared_fs": 0.003217462776340939,
+        "measured_fs": 0.0032177330364686852,
+        "dev_fs": 2.702601277462975e-07,
+        "ratio_to_k0": 0.05573313545422642,
+        "phi^-k": 0.055728090000841245
+      },
+      {
+        "k": 7,
+        "declared_fs": 0.0019885013533163013,
+        "measured_fs": 0.0019888818486336235,
+        "dev_fs": 3.804953173222256e-07,
+        "ratio_to_k0": 0.03444866936319835,
+        "phi^-k": 0.034441853748633046
+      }
+    ],
+    "manifest": {
+      "schema": "phibed/wave-manifest-v1",
+      "file": "s1_sample.wav",
+      "sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+      "sample_rate_hz": 96000,
+      "channels": 2,
+      "bit_depth": 16,
+      "duration_s": 10.0,
+      "source_chapter": 3,
+      "offset_s": 577.2868437273418,
+      "lanes": {
+        "L_room_field": {
+          "carriers_hz": [
+            528.0,
+            594.0,
+            702.0,
+            888.0,
+            943.0,
+            1056.0
+          ],
+          "pairs": {
+            "66": [
+              594.0,
+              528.0
+            ],
+            "174": [
+              702.0,
+              528.0
+            ],
+            "360": [
+              888.0,
+              528.0
+            ],
+            "415": [
+              943.0,
+              528.0
+            ],
+            "528": [
+              1056.0,
+              528.0
+            ]
+          },
+          "am": "temporal phi^-k staircase, 8 steps of 12.5 ms"
+        },
+        "R_contact_bone": {
+          "carriers_hz": [
+            528.0,
+            854.3219460599445,
+            1382.3219460599446,
+            2236.643892119889,
+            3618.965838179834,
+            5855.609730299723,
+            9474.575568479559,
+            15330.18529877928,
+            24804.76086725884,
+            40134.94616603813
+          ],
+          "ladder_invariant_hz": 40134.94616603813,
+          "am": "static amplitude ladder A_k = A0*phi^-k"
+        }
+      },
+      "am_ladder": {
+        "steps": 8,
+        "weights": [
+          1.0,
+          0.6180339887498949,
+          0.3819660112501052,
+          0.23606797749978975,
+          0.14589803375031551,
+          0.09016994374947428,
+          0.055728090000841245,
+          0.034441853748633046
+        ],
+        "static_realized_sum": 2.562306960147591,
+        "temporal_realized_sum": 2.562304938849548,
+        "ideal_sum": 2.5623058987490532
+      },
+      "duty": {
+        "cycle_s": 1.0,
+        "burst_s": 0.1,
+        "fraction": 0.1
+      },
+      "silence_encoding": {
+        "scheme": "phi^-1 floor drone (the Z1/D3 fix: the emitted field never rests at zero)",
+        "window": "the 900 ms read sub-window of every 1 s cycle",
+        "carrier_hz": 7.83,
+        "amplitude_relative_to_drive": 0.6180339887498949,
+        "amplitude_L_fs": 0.035682208977309,
+        "amplitude_R_fs": 0.0687144212328345,
+        "drive_reference_L_fs": 0.05773502691896258,
+        "drive_reference_R_fs": 0.11118226907200367,
+        "ramp_s": 0.02
+      },
+      "chapter_map": {
+        "duration_min": 60.0,
+        "weights_exact": [
+          0.06125109806824876,
+          0.0991063585226795,
+          0.16035745659092823,
+          0.2594638151136077,
+          0.4198212717045359
+        ],
+        "weights_percent_1dp": [
+          6.1,
+          9.9,
+          16.0,
+          25.9,
+          42.0
+        ],
+        "weights_rounded_sum_pct": 99.9,
+        "chapters": [
+          {
+            "index": 1,
+            "name": "ch1 rung-0 / standby",
+            "k": 4,
+            "weight_exact": 0.06125109806824876,
+            "weight_percent_1dp": 6.1,
+            "start_min": 0.0,
+            "end_min": 3.6750658840949253
+          },
+          {
+            "index": 2,
+            "name": "ch2 biocouple ceremony",
+            "k": 3,
+            "weight_exact": 0.0991063585226795,
+            "weight_percent_1dp": 9.9,
+            "start_min": 3.6750658840949253,
+            "end_min": 9.621447395455696
+          },
+          {
+            "index": 3,
+            "name": "ch3 micro band",
+            "k": 2,
+            "weight_exact": 0.16035745659092823,
+            "weight_percent_1dp": 16.0,
+            "start_min": 9.621447395455696,
+            "end_min": 19.242894790911393
+          },
+          {
+            "index": 4,
+            "name": "ch4 macro band",
+            "k": 1,
+            "weight_exact": 0.2594638151136077,
+            "weight_percent_1dp": 25.9,
+            "start_min": 19.242894790911393,
+            "end_min": 34.81072369772785
+          },
+          {
+            "index": 5,
+            "name": "ch5 release / return",
+            "k": 0,
+            "weight_exact": 0.4198212717045359,
+            "weight_percent_1dp": 42.0,
+            "start_min": 34.81072369772785,
+            "end_min": 60.0
+          }
+        ],
+        "golden_point_min": 37.082039324993694,
+        "golden_point_chapter": 5,
+        "climax_event": {
+          "name": "CLIMAX reprise (golden point)",
+          "t_min": 37.082039324993694,
+          "chapter": 5
+        },
+        "ch3_silence_windows": {
+          "start_min": 9.621447395455696,
+          "end_min": 19.242894790911393,
+          "duty": 0.1
+        }
+      },
+      "comb": [
+        {
+          "k": 0,
+          "f_expected_hz": 528.0,
+          "f_peak_hz": 529.0005436003398,
+          "f_centroid_hz": 527.9963587267075,
+          "f_hilbert_hz": 528.0015334622572,
+          "ratio_peak": 1.0018949689400376,
+          "ratio_centroid": 0.9999931036490672,
+          "ratio_hilbert": 1.000002904284578,
+          "phi^k": 1.0,
+          "dev_peak": 0.0018949689400376002,
+          "dev_centroid": 6.896350932761308e-06,
+          "dev_hilbert": 2.904284577942562e-06
+        },
+        {
+          "k": 1,
+          "f_expected_hz": 854.3219460599445,
+          "f_peak_hz": 854.321747817509,
+          "f_centroid_hz": 854.2934627910512,
+          "f_hilbert_hz": 854.3084729744395,
+          "ratio_peak": 1.618033613290737,
+          "ratio_centroid": 1.6179800431648697,
+          "ratio_hilbert": 1.618008471542499,
+          "phi^k": 1.618033988749895,
+          "dev_peak": 3.7545915798631313e-07,
+          "dev_centroid": 5.3945585025250153e-05,
+          "dev_hilbert": 2.5517207395964192e-05
+        },
+        {
+          "k": 2,
+          "f_expected_hz": 1382.3219460599446,
+          "f_peak_hz": 1383.3223888296518,
+          "f_centroid_hz": 1382.3997564016545,
+          "f_hilbert_hz": 1382.3693609494292,
+          "ratio_peak": 2.6199287667228255,
+          "ratio_centroid": 2.6181813568213155,
+          "ratio_hilbert": 2.6181237896769494,
+          "phi^k": 2.618033988749895,
+          "dev_peak": 0.0018947779729305836,
+          "dev_centroid": 0.00014736807142057273,
+          "dev_hilbert": 8.980092705446197e-05
+        },
+        {
+          "k": 3,
+          "f_expected_hz": 2236.643892119889,
+          "f_peak_hz": 2237.644210478807,
+          "f_centroid_hz": 2236.6639264468818,
+          "f_hilbert_hz": 2236.6603698010854,
+          "ratio_peak": 4.237962519846225,
+          "ratio_centroid": 4.236105921300912,
+          "ratio_hilbert": 4.236099185229328,
+          "phi^k": 4.23606797749979,
+          "dev_peak": 0.0018945423464353794,
+          "dev_centroid": 3.79438011224309e-05,
+          "dev_hilbert": 3.1207729538351714e-05
+        },
+        {
+          "k": 4,
+          "f_expected_hz": 3618.965838179834,
+          "f_peak_hz": 3617.965318314388,
+          "f_centroid_hz": 3618.999877913456,
+          "f_hilbert_hz": 3618.985503185129,
+          "ratio_peak": 6.852207042262098,
+          "ratio_centroid": 6.854166435442152,
+          "ratio_hilbert": 6.8541392105778955,
+          "phi^k": 6.854101966249686,
+          "dev_peak": 0.0018949239875878376,
+          "dev_centroid": 6.446919246627658e-05,
+          "dev_hilbert": 3.724432820995105e-05
+        },
+        {
+          "k": 5,
+          "f_expected_hz": 5855.609730299723,
+          "f_peak_hz": 5854.6096344661355,
+          "f_centroid_hz": 5855.596828248676,
+          "f_hilbert_hz": 5855.60067173166,
+          "ratio_peak": 11.088275822852529,
+          "ratio_centroid": 11.090145508046733,
+          "ratio_hilbert": 11.090152787370569,
+          "phi^k": 11.090169943749476,
+          "dev_peak": 0.0018941208969476264,
+          "dev_centroid": 2.443570274301976e-05,
+          "dev_hilbert": 1.7156378907756675e-05
+        },
+        {
+          "k": 6,
+          "f_expected_hz": 9474.575568479559,
+          "f_peak_hz": 9475.575947281406,
+          "f_centroid_hz": 9474.575811818815,
+          "f_hilbert_hz": 9474.580292954754,
+          "ratio_peak": 17.946166566820846,
+          "ratio_centroid": 17.94427237086897,
+          "ratio_hilbert": 17.94428085786885,
+          "phi^k": 17.944271909999163,
+          "dev_peak": 0.001894656821683327,
+          "dev_centroid": 4.6086980631798724e-07,
+          "dev_hilbert": 8.947869687858656e-06
+        },
+        {
+          "k": 7,
+          "f_expected_hz": 15330.18529877928,
+          "f_peak_hz": 15330.185434443505,
+          "f_centroid_hz": 15330.18342875524,
+          "f_hilbert_hz": 15330.184492372693,
+          "ratio_peak": 29.034442110688456,
+          "ratio_centroid": 29.03443831203644,
+          "ratio_hilbert": 29.034440326463432,
+          "phi^k": 29.03444185374864,
+          "dev_peak": 2.569398169782744e-07,
+          "dev_centroid": 3.5417121999614665e-06,
+          "dev_hilbert": 1.5272852067482745e-06
+        },
+        {
+          "k": 8,
+          "f_expected_hz": 24804.76086725884,
+          "f_peak_hz": 24805.761235812282,
+          "f_centroid_hz": 24804.773423195893,
+          "f_hilbert_hz": 24804.771283238682,
+          "ratio_peak": 46.98060840115963,
+          "ratio_centroid": 46.978737543931615,
+          "ratio_hilbert": 46.97873349098235,
+          "phi^k": 46.978713763747805,
+          "dev_peak": 0.0018946374118229414,
+          "dev_centroid": 2.3780183809662958e-05,
+          "dev_hilbert": 1.9727234544575367e-05
+        },
+        {
+          "k": 9,
+          "f_expected_hz": 40134.94616603813,
+          "f_peak_hz": 40135.94654287515,
+          "f_centroid_hz": 40134.892657498865,
+          "f_hilbert_hz": 40134.9236987932,
+          "ratio_peak": 76.01505027059687,
+          "ratio_centroid": 76.01305427556603,
+          "ratio_hilbert": 76.01311306589622,
+          "phi^k": 76.01315561749645,
+          "dev_peak": 0.001894653100421806,
+          "dev_centroid": 0.00010134193041722028,
+          "dev_hilbert": 4.2551600230922304e-05
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "name": "sha256_deterministic_two_runs",
+      "expected": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+      "actual": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+      "pass": true,
+      "detail": "two independent renders -> identical WAV bytes"
+    },
+    {
+      "name": "comb_ratios_hilbert_max_dev <= 1e-3",
+      "expected": 0.001,
+      "actual": 8.980092705446197e-05,
+      "pass": true,
+      "detail": "max |f_hilbert/528 - phi^k| over the 10 rungs"
+    },
+    {
+      "name": "comb_ratios_centroid_max_dev <= 1e-3",
+      "expected": 0.001,
+      "actual": 0.00014736807142057273,
+      "pass": true,
+      "detail": "max |f_centroid/528 - phi^k| (power centroid)"
+    },
+    {
+      "name": "static_am_ladder_max_dev <= 1 LSB",
+      "expected": 3.051850947599719e-05,
+      "actual": 1.3141873426644746e-07,
+      "pass": true,
+      "detail": "max |measured - A0*phi^-k| over the 10 ladder rungs"
+    },
+    {
+      "name": "static_am_ladder_realized_sum(k=0..7) == 2.5623058987490532",
+      "expected": 2.5623058987490532,
+      "actual": 2.562306960147591,
+      "pass": true,
+      "detail": "sum of the realized 8-segment ladder vs the em-feild value"
+    },
+    {
+      "name": "temporal_am_step_max_dev <= 1 LSB",
+      "expected": 3.051850947599719e-05,
+      "actual": 5.247074180009248e-07,
+      "pass": true,
+      "detail": "max |measured - A_L*phi^-k| over the 8 staircase steps"
+    },
+    {
+      "name": "temporal_am_realized_sum(k=0..7) == 2.5623058987490532",
+      "expected": 2.5623058987490532,
+      "actual": 2.562304938849548,
+      "pass": true,
+      "detail": "sum of the realized temporal staircase vs the em-feild value"
+    },
+    {
+      "name": "declared_duty_cycle == 10%",
+      "expected": 0.1,
+      "actual": 0.1,
+      "pass": true,
+      "detail": "burst windows cover 100 ms of every 1 s cycle"
+    },
+    {
+      "name": "read_window_carries_floor_drone_L <= 1 LSB",
+      "expected": 3.051850947599719e-05,
+      "actual": 6.0713998682807024e-06,
+      "pass": true,
+      "detail": "the read window's L peak 0.035676138 FS equals the declared phi^-1 floor drone 0.035682209 FS to <= 1 LSB — a floor, never zero"
+    },
+    {
+      "name": "read_window_carries_floor_drone_R <= 1 LSB",
+      "expected": 3.051850947599719e-05,
+      "actual": 1.3262107111181032e-05,
+      "pass": true,
+      "detail": "the read window's R peak 0.068727683 FS equals the declared phi^-1 floor drone 0.068714421 FS to <= 1 LSB — a floor, never zero"
+    },
+    {
+      "name": "no_clipping_both_channels",
+      "expected": "<= 1.0 FS",
+      "actual": "L=0.346416 R=0.288705",
+      "pass": true,
+      "detail": "peak sample within int16 full scale"
+    }
+  ],
+  "physics_findings": [
+    "The 10-rung 528*phi^k comb is realized exactly: the Hilbert (amplitude-weighted instantaneous-frequency) estimator's max dev is 8.980e-05 (tol 1e-3), and the power centroid's is 1.474e-04.",
+    "PLAIN FFT PEAK PICKING IS CONFOUNDED BY THE DUTY-GATE SIDEBANDS: the 10% gate puts a sideband at +-1 Hz with amplitude 0.9836 of the carrier, and the FFT bin alignment makes the sideband's peak bin taller than the carrier's (max dev 1.895e-03 > 1e-3). The F1 comb test in the battery MUST use the Hilbert or centroid estimator, not a bare argmax.",
+    "The static amplitude ladder A_k = A0*phi^-k is realized to 1.314e-07 FS (< 1 LSB = 3.052e-05); the temporal staircase to 5.247e-07 FS.",
+    "Realized 8-segment ladder sums: static 2.5623069601476, temporal 2.5623049388495 vs ideal 2.5623058987491.",
+    "The read windows carry the phi^-1 floor drone (7.83 Hz) at the declared amplitude — a floor, never zero (the Z1/D3 fix)."
+  ],
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 11,
+  "n_pass": 11,
+  "n_fail": 0,
+  "pass": true
+}

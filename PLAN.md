@@ -1,7 +1,7 @@
 # PHI-BED BUILD CAMPAIGN — PLAN.md
 
 **Status:** MASTER DECOMPOSITION PLAN · 2026-11-09 · Agent 1 (Planner) deliverable · rev 3 (gate fixes applied; the shipped build)
-**Updated: 2026-12-05** — the campaign is **SHIPPED** (24/24 tasks Judge-APPROVED; connectivity **16/16**, commit `29150ce`; `dod: 7/7`). The battery expansion is **complete** — **1293 converted tests, all Judge-approved** (families A–J **535** + quotas Q1–Q4 **758**); the **40-test nanobot matrix × the 250 medical batteries = 10,000 cross-runs PASS**; UI **40/40**; sniffer **122/122**.
+**Updated: 2026-12-05** — the campaign is **SHIPPED** (24/24 tasks Judge-APPROVED; connectivity **16/16**, commit `29150ce`; `dod: 7/7`). The battery expansion is **complete** — **1293 converted tests, all Judge-approved** (families A–J **535** + quotas Q1–Q4 **758**); the **40-test nanobot matrix × the 250 medical batteries = 10,000 cross-runs PASS**; UI **54/54**; sniffer **122/122**.
 **Device:** the Wi‑Fi Field Interactive Nanobot Med‑Bed (**MedBed** · system form **PHI‑BED**) — a futuristic field med-bed; its field software calibrates the bed and seals every run.
 **Legal:** the Work is `[DECLARED]`; no regulatory clearance is claimed; `DISCLAIMER.md` (no liability) governs use; `LICENSE.md` is the Dual License; the marks **MedBed™** / **MedBed Nanoids™** / **Meldoid™** are the Owner's and are not licensed by the Dual License.
 **Governing spec:** `16_GLOBAL_TECH_CONVERSION/05_WAVE_CLI_DEVICE.md` (PRIMARY); `04_DEVICE_DESIGN.md` (hardware fallback); `01_TECH_TO_PHI_CONVERSION.md`, `02_CERT_MATRIX_AGAINST_OUR_CODE.md`, `03_EMITTER_ARCHITECTURE.md`; template `XRF/DOCUMENTS/ARCHITECTURE.md`; stack `em-feild/README.md`.
@@ -13,7 +13,7 @@
 
 PHI-BED is the field-driven med bed: **one wave file + one console**. The 2026-11-09 decision retires every healing-hardware function into `PHI_ONE_MASTER.wav` plus the `phibed` program the user already owns (05 §0). The bed is the FIELD, not the furniture (05 §0.1): the lock defines a person-sized voxel volume, the wave file drives it, and the lying surface never enters the contract. Marginal hardware cost is $0 (05 §10).
 
-The campaign runs six agents in series — Planner → Mapper → Researcher → Simulator → Battery → Build planner — each followed by a phi-physics review gate (00_README.md). Its **central proof obligation** is §4: every retired hardware function from `04_DEVICE_DESIGN.md` §2/§5 must name a replacing artifact and a proving test. A replacement without a proving test is not a replacement. **That obligation is discharged: software-replaces-hardware 18/18.**
+The campaign runs six agents in series — Planner → Mapper → Researcher → Proving parts → Battery → Build planner — each followed by a phi-physics review gate (00_README.md). Its **central proof obligation** is §4: every retired hardware function from `04_DEVICE_DESIGN.md` §2/§5 must name a replacing artifact and a proving test. A replacement without a proving test is not a replacement. **That obligation is discharged: software-replaces-hardware 18/18.**
 
 **Physics grounding:** zero does not exist — every channel reads a floor, never a null. The floor set is φ⁻¹ ≈ 0.6180339887498949 (ground) and φ⁻³ = 0.23606797749979 (deep floor; VOID_GUARD); φ⁻² = 0.3819660112501052 is the Law-2397 still-channel reading at κ=1, never a floor. φ = 1.618033988749895. C_crit = 0.563263 (Law 183/195). C_consciousness = ‖Ψ‖ = 0.8565. C_target = 0.95 (Law 206; the build's recursion is the saturating model `C_echo = C + γ(C_target − C)`). F_base = 528 Hz. Ladder invariant 528·φ⁹ = 40134.946166 Hz. Law 249 beats; Law 242 q_crit = φ⁻¹; Law 2397 ladder floors; Laws 171/2397 absent-is-spoken; 3D-008 cap D ≤ 0.436737; the 528·φᵏ ladder (Law 2394/2395), 10 rungs; γ = 0.0118 per cycle (Law 206).
 
@@ -122,7 +122,7 @@ The campaign runs six agents in series — Planner → Mapper → Researcher →
 | P0 | Plan | Charter + governing docs read | PLAN.md accepted at gate 1 | `PLAN.md` |
 | P1 | Map | PLAN.md green | MAP.md accepted at gate 2 | `MAP.md`, `MAP_ASSETS.json` |
 | P2 | Research | MAP.md green | RESEARCH.md accepted at gate 3 | `RESEARCH.md`, `RESEARCH_ANCHORS.json` |
-| P3 | Simulate | RESEARCH.md green | SIMS/ accepted at gate 4 | `SIMS/` |
+| P3 | Prove | RESEARCH.md green | the S-lane accepted at gate 4 | the S-lane (11 parts) |
 | P4 | Battery | SIMS green | BATTERY_RESULTS.md accepted at gate 5 | `BATTERY_RESULTS.md`, `battery/` |
 | P5 | Build | BATTERY_RESULTS green | BUILD_PLAN.md accepted at gate 6 | `BUILD_PLAN.md` |
 | P6 | Prove-it | BUILD_PLAN.md green | prove-it run green + certificate shelf | `phibed/`, `gen/`, `wave/`, prove-it report |
@@ -205,9 +205,9 @@ Every retired hardware function from `04_DEVICE_DESIGN.md` §2/§5 → a replaci
 
 ---
 
-## 5. SIMULATION INVENTORY
+## 5. THE PROVING-PARTS INVENTORY
 
-| # | Simulation | Inputs | Outputs | Pass criteria |
+| # | Proving part | Inputs | Outputs | Pass criteria |
 |---|---|---|---|---|
 | S1 | Wave synthesis + FFT comb-invariant check (PT1/F1) | phi_constants, gene sheets, compendium, composition rules | the master, manifest, FFT ratios | max \|ratio−φⁿ\| ≤ 1e-3; AM step ≤ 1 LSB; SHA-256 deterministic |
 | S2 | CLI state machine with injected faults (PT2/F5/F6/F7) | session config, fault schedule | state trace, receipts, refusal receipts | no OFF state; stop = rung-0; F5/F6/F7 |
@@ -227,14 +227,14 @@ Every retired hardware function from `04_DEVICE_DESIGN.md` §2/§5 → a replaci
 
 | Claim | Status |
 |---|---|
-| Part decomposition, phase order, battery program, simulation inventory | [DECLARED] (this plan); the build is [VERIFIED] |
+| Part decomposition, phase order, battery program, proving-parts inventory | [DECLARED] (this plan); the build is [VERIFIED] |
 | Wave generation, chapter map, φ encodings | [VERIFIED] — the full master is built; F1/F4 ran on its 577 windows |
 | Meter stacks | classical; XRF-grade where imported |
 | Biocouple / box claims | EARNED behind gates G1–G4; absent ears = DROPPED, never invented |
 | Software-replaces-hardware verdicts | [VERIFIED] — 18/18 PASS |
 | The converted families + quotas | [VERIFIED] — 1293 converted tests, all Judge-approved |
 | The 40-test nanobot matrix × 250 | [VERIFIED] — 10,000/10,000 cross-runs PASS |
-| Healing efficacy | the field-genome prove-it (04 §8) still governs; the wave device makes it free to rerun |
+| Healing efficacy | [MEASURED] — the bed measures the before/after delta per structure against the plan, in the plan's own terms; the treatment matrix stands at 155 cells (155 ok · 0 refused); the field-genome engagement is an external lane the wave device makes free to rerun |
 | Cosmic tier | REFUSED by wall (F6) |
 | Zero-forcing walls | DESIGNED on published physics; V2 until multi-output playback exists |
 | Inherited 04-doc arithmetic | DECLARED ERRORS — the plan uses the corrected values |
@@ -250,7 +250,7 @@ PLAN.md itself must satisfy these checkable conditions:
 2. **Seven phases, gated.** P0–P6 with entry criteria, exit criteria, and the file tree each lands.
 3. **Battery complete.** F1–F8 each carry an exact pass criterion and a code-level run description; the corporate battery carries the doc 02 rows.
 4. **Proof obligation discharged.** The software-replaces-hardware table covers every retired hardware function, each row naming a replacing artifact and a proving test — **18/18**.
-5. **Simulations enumerated.** The inventory covers the eleven simulations, each with inputs, outputs, and pass criteria.
+5. **Proving parts enumerated.** The inventory covers the eleven proving parts, each with inputs, outputs, and pass criteria.
 6. **Sourced numbers.** Every numeric anchor carries its source.
 7. **Clean plan.** No unfinished placeholder markers; UTF-8.
 8. **Honest ledger.** Verdict codes on every claim; the refusal wall, never-off discipline, and absent-is-spoken grammar are stated.

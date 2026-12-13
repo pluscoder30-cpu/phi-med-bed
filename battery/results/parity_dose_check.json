@@ -1,0 +1,659 @@
+{
+  "id": "parity_dose_check",
+  "title": "row 23 — NEMA XR-25 dose-check notification + cumulative alert",
+  "assertions": [
+    {
+      "name": "PARITY_dose_check_notification_and_alert",
+      "expected": "per-minute D <= 0.436737 and cumulative_D <= 26.20422; the decoherent burst refused",
+      "actual": {
+        "session_A_refusal": null,
+        "session_B_refusal": null,
+        "session_C_refusal": {
+          "minute": 1,
+          "ceiling": "notification",
+          "reason": "per-minute D=0.495932636 > D_cap=0.436737000",
+          "D": 0.4959326359928713
+        },
+        "worst_admitted_D": 0.43673700000000004,
+        "worst_cumulative_D": 26.204220000000003
+      },
+      "pass": true,
+      "detail": "A8 D=0.297939/min -> cumulative 17.87636 (admitted); D_cap=0.436737/min -> cumulative 26.20422 (admitted at the alert ceiling); decoherent D=0.495933/min -> refused at minute 1/60"
+    },
+    {
+      "name": "PARITY_per_minute_D_within_notification_ceiling",
+      "expected": 0.43673700000000004,
+      "actual": 0.43673700000000004,
+      "pass": true,
+      "detail": "every admitted per-minute D <= 0.436737; worst 0.436737"
+    },
+    {
+      "name": "PARITY_cumulative_D_within_alert_ceiling",
+      "expected": 26.204220000000003,
+      "actual": 26.204220000000003,
+      "pass": true,
+      "detail": "every admitted cumulative D <= 26.204220000 (= 60 x D_cap; the spec's 26.20422 is the 5-dp rounding, delta 3e-15); worst 26.204220000"
+    },
+    {
+      "name": "PARITY_worst_admitted_burst_D_within_cap",
+      "expected": 0.43673700000000004,
+      "actual": 0.43673700000000004,
+      "pass": true,
+      "detail": "the worst admitted burst D = 0.436737000 <= 0.436737000"
+    },
+    {
+      "name": "PARITY_decoherent_burst_refused",
+      "expected": "refused at the first minute",
+      "actual": {
+        "minute": 1,
+        "ceiling": "notification",
+        "reason": "per-minute D=0.495932636 > D_cap=0.436737000",
+        "D": 0.4959326359928713
+      },
+      "pass": true,
+      "detail": "D=0.495933 > D_cap=0.436737 -> EMIT refused"
+    },
+    {
+      "name": "PARITY_dose_check_uses_the_real_compiler_gate",
+      "expected": "compile_burst refuses D > D_cap at the D_cap gate",
+      "actual": {
+        "D_cap": "SERVE",
+        "D_kappa1": "SERVE",
+        "D_decoherent": "REFUSE",
+        "failing_gate": "D_cap"
+      },
+      "pass": true,
+      "detail": "the refusal is the build's own prescription_compiler D_cap gate, not a console message"
+    },
+    {
+      "name": "PARITY_omega_C_coherence_dose",
+      "expected": 9.041371121,
+      "actual": 9.041371121,
+      "pass": true,
+      "detail": "the build's coherence dose Ω_C = ∫(C − C_crit)⁺ dt accrues 9.041371 over 60 cycles (closed form 9.041371); the INTEGER ledger (served+owed==granted) balances: True; the float matches its closed form: True"
+    }
+  ],
+  "outputs": {
+    "D_kappa1": 0.29793931901712334,
+    "D_kappa0": 0.30000000000000004,
+    "D_decoherent": 0.4959326359928713,
+    "D_cap": 0.43673700000000004,
+    "alert_ceiling": 26.204220000000003,
+    "alert_ceiling_spec": 26.20422,
+    "session_A": {
+      "per_minute_D": 0.29793931901712334,
+      "cumulative_D": 17.8763591410274,
+      "n_admitted": 60,
+      "refusal": null
+    },
+    "session_B": {
+      "per_minute_D": 0.43673700000000004,
+      "cumulative_D": 26.204220000000003,
+      "n_admitted": 60,
+      "refusal": null
+    },
+    "session_C": {
+      "per_minute_D": 0.4959326359928713,
+      "cumulative_D": 0.0,
+      "n_admitted": 0,
+      "refusal": {
+        "minute": 1,
+        "ceiling": "notification",
+        "reason": "per-minute D=0.495932636 > D_cap=0.436737000",
+        "D": 0.4959326359928713
+      }
+    },
+    "worst_admitted_D": 0.43673700000000004,
+    "worst_cumulative_D": 26.204220000000003,
+    "compiler_gate": {
+      "D_cap": "SERVE",
+      "D_kappa1": "SERVE",
+      "D_decoherent": "REFUSE",
+      "failing_gate": "D_cap"
+    },
+    "omega_C_after_60_cycles": 9.041371120941461,
+    "dose_ledger": {
+      "units_per_cycle": 1,
+      "granted": 60,
+      "served": 60,
+      "owed": 0,
+      "cycles": 60,
+      "history": [
+        {
+          "op": "grant",
+          "cycles": 60,
+          "granted": 60,
+          "served": 0,
+          "owed": 60
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 1,
+          "owed": 59
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 2,
+          "owed": 58
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 3,
+          "owed": 57
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 4,
+          "owed": 56
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 5,
+          "owed": 55
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 6,
+          "owed": 54
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 7,
+          "owed": 53
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 8,
+          "owed": 52
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 9,
+          "owed": 51
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 10,
+          "owed": 50
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 11,
+          "owed": 49
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 12,
+          "owed": 48
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 13,
+          "owed": 47
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 14,
+          "owed": 46
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 15,
+          "owed": 45
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 16,
+          "owed": 44
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 17,
+          "owed": 43
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 18,
+          "owed": 42
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 19,
+          "owed": 41
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 20,
+          "owed": 40
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 21,
+          "owed": 39
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 22,
+          "owed": 38
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 23,
+          "owed": 37
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 24,
+          "owed": 36
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 25,
+          "owed": 35
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 26,
+          "owed": 34
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 27,
+          "owed": 33
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 28,
+          "owed": 32
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 29,
+          "owed": 31
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 30,
+          "owed": 30
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 31,
+          "owed": 29
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 32,
+          "owed": 28
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 33,
+          "owed": 27
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 34,
+          "owed": 26
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 35,
+          "owed": 25
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 36,
+          "owed": 24
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 37,
+          "owed": 23
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 38,
+          "owed": 22
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 39,
+          "owed": 21
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 40,
+          "owed": 20
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 41,
+          "owed": 19
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 42,
+          "owed": 18
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 43,
+          "owed": 17
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 44,
+          "owed": 16
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 45,
+          "owed": 15
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 46,
+          "owed": 14
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 47,
+          "owed": 13
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 48,
+          "owed": 12
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 49,
+          "owed": 11
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 50,
+          "owed": 10
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 51,
+          "owed": 9
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 52,
+          "owed": 8
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 53,
+          "owed": 7
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 54,
+          "owed": 6
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 55,
+          "owed": 5
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 56,
+          "owed": 4
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 57,
+          "owed": 3
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 58,
+          "owed": 2
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 59,
+          "owed": 1
+        },
+        {
+          "op": "draw",
+          "cycles": 1,
+          "take": 1,
+          "granted": 60,
+          "served": 60,
+          "owed": 0
+        }
+      ],
+      "balanced": true,
+      "law": "served + owed == granted"
+    },
+    "dose_ledger_verify": {
+      "ok": true,
+      "checks": {
+        "integer": true,
+        "non_negative": true,
+        "served_le_granted": true,
+        "balance": true,
+        "history_balanced": true
+      },
+      "granted": 60,
+      "served": 60,
+      "owed": 0,
+      "cycles": 60,
+      "law": "served + owed == granted"
+    },
+    "dose_ledger_cross_check": {
+      "ok": true,
+      "omega_C": 9.041371120941461,
+      "expected": 9.041371120941433,
+      "delta": 2.842170943040401e-14,
+      "tolerance": 9.041371120941433e-12,
+      "relationship": "omega_C = sum_n max(C_n - C_crit, 0) (the coherence dose: the corpus's integral of the coherence above the emergence threshold)"
+    },
+    "dose_ledger_ok": true
+  },
+  "findings": [
+    "Row 23 (NEMA XR-25): the D-cap 0.436737 is the per-minute notification ceiling; 60 × D_cap = 26.204220 is the cumulative alert ceiling.",
+    "The A8 measured D 0.297939/min accumulates 17.87636 over 60 min (admitted); the decoherent-room D 0.495933/min is refused at minute 1.",
+    "The refusal is exercised through the build's real prescription_compiler D_cap gate (failing_gate='D_cap').",
+    "The build's coherence dose Ω_C = ∫(C − C_crit)⁺ dt accrues 9.041371 over 60 cycles (closed form 9.041371).",
+    "Law 7's INTEGER ledger balances over the 60 cycles (served=60 owed=0 granted=60); the float Ω_C is the coherence dose, cross-checked against its closed form (ok=True)."
+  ],
+  "inputs": {
+    "D_kappa1": 0.29793931901712334,
+    "D_decoherent": 0.4959326359928713,
+    "D_cap": 0.43673700000000004,
+    "n_minutes": 60
+  },
+  "n_assertions": 7,
+  "n_pass": 7,
+  "n_fail": 0,
+  "pass": true,
+  "row": "23",
+  "module": "battery/corporate_parity/dose_check.py",
+  "function": "run_dose_check",
+  "elapsed_s": 28.471
+}

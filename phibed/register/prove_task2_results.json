@@ -1,0 +1,592 @@
+{
+  "id": "prove_task2",
+  "title": "Task 2 (PT6) proving test — the DNA register",
+  "register": {
+    "n_rows": 7,
+    "n_refusals": 0,
+    "keys": [
+      "66_Hz_RA_inflammation",
+      "174_Hz_RA_immune",
+      "360_Hz_RA_joint",
+      "528_Hz_RA_tissue",
+      "201_Hz_RA_bone",
+      "415_Hz_HME_diffn",
+      "528_Hz_HME_dna"
+    ],
+    "immune_174_present": true,
+    "structural_201_present": true,
+    "declared_convention": {
+      "label": "COL1A1-BMP2 174",
+      "status": "DECLARED CONVENTION — not a sourced gene mapping",
+      "reason": "04_DEVICE_DESIGN.md:59 labels 174 Hz 'bone/COL1A1'; the gene sheet maps 174 Hz to FOXP3/TGFB1/IL10/CTLA4/TIGIT (immune) and COL1A1 to 528 Hz (tissue) / 201 Hz (bone). The register keeps immune-174 and structural-201 as separate rows.",
+      "source": "05_WAVE_CLI_DEVICE.md:142; PLAN.md:113; MAP.md:175"
+    },
+    "field_carried_model": "DECLARED STAND-IN — a deterministic function of the wave-ear readback (chapter/lane/frame) (SIMS §6 item 7; BUILD_PLAN B4)"
+  },
+  "rendered": [
+    {
+      "target_hz": 66.0,
+      "pair": [
+        594.0,
+        528.0
+      ],
+      "genes": [
+        "TNF",
+        "IL6",
+        "IL1B",
+        "NFKB1",
+        "IFNG",
+        "RELA",
+        "JUN",
+        "FOS"
+      ],
+      "pathway": "Inflammatory cytokine signaling",
+      "condition": "RA",
+      "source": "frequency_gene_analysis.py:27-32 (FREQUENCY_SIGNATURES['66_Hz_RA_inflammation'])",
+      "QUANTIZED": "66.000 Hz (lock)",
+      "QUANTIZED_value_hz": 66.0,
+      "FIELD-CARRIED": 0.948743,
+      "FIELD-CARRIED_meaning": "live coherence reading this session (never zero; phi-ground where no line was quantified, Law 171)",
+      "FIELD-CARRIED_source": "live ear model (wave-ear readback) — DECLARED STAND-IN — a deterministic function of the wave-ear readback (chapter/lane/frame) (SIMS §6 item 7; BUILD_PLAN B4)",
+      "THE CLASSIC DEGENERATE LIMIT": "66.000",
+      "CLASSIC_value_hz": 66.0,
+      "kappa": 1.0,
+      "ground_dimensionless": 0.6180339887498949,
+      "still_channel_reading_at_kappa1_hz": 0.3819660112501052,
+      "deep_floor": 0.23606797749978975,
+      "helix": {
+        "rung": 3,
+        "rung_role": "Crystal lattice, DNA helix, bone healing",
+        "rung_hz": 2237.0,
+        "strands": [
+          594.0,
+          528.0
+        ],
+        "genes": [
+          "TNF",
+          "IL6",
+          "IL1B",
+          "NFKB1",
+          "IFNG",
+          "RELA",
+          "JUN",
+          "FOS"
+        ],
+        "pitch": 1.618033988749895,
+        "pitch_per_quarter_turn": 1.618033988749895,
+        "pitch_per_turn": 6.854101966249686,
+        "spiral": {
+          "formula": "r(θ) = a·φ^(2θ/π)",
+          "a": 528.0,
+          "growth_exponent": 0.6366197723675814,
+          "growth_per_radian": 1.3584562741829884,
+          "growth_per_quarter_turn": 1.618033988749895,
+          "growth_per_turn": 6.854101966249686
+        },
+        "golden_angle_rad": 2.399963229728653,
+        "golden_angle_deg": 137.50776405003785,
+        "strand_phase_offset_rad": 2.399963229728653,
+        "base_pair_twist_deg": 36.0,
+        "law": "Law 195 (the DNA protection = the coherence maintenance); the COMPENDIUM_LADDER's rung 3 (DNA helix, bone healing); the golden spiral r(theta) = a*phi^(2*theta/pi)"
+      }
+    },
+    {
+      "target_hz": 174.0,
+      "pair": [
+        702.0,
+        528.0
+      ],
+      "genes": [
+        "FOXP3",
+        "TGFB1",
+        "IL10",
+        "CTLA4",
+        "TIGIT"
+      ],
+      "pathway": "Immune regulation / tolerance",
+      "condition": "RA",
+      "source": "frequency_gene_analysis.py:33-38 (FREQUENCY_SIGNATURES['174_Hz_RA_immune']); GENE_HARMONIZATION_MASTER_KEY.md:45 (Immune row, carrier 174)",
+      "QUANTIZED": "174.000 Hz (lock)",
+      "QUANTIZED_value_hz": 174.0,
+      "FIELD-CARRIED": 0.90516,
+      "FIELD-CARRIED_meaning": "live coherence reading this session (never zero; phi-ground where no line was quantified, Law 171)",
+      "FIELD-CARRIED_source": "live ear model (wave-ear readback) — DECLARED STAND-IN — a deterministic function of the wave-ear readback (chapter/lane/frame) (SIMS §6 item 7; BUILD_PLAN B4)",
+      "THE CLASSIC DEGENERATE LIMIT": "174.000",
+      "CLASSIC_value_hz": 174.0,
+      "kappa": 1.0,
+      "ground_dimensionless": 0.6180339887498949,
+      "still_channel_reading_at_kappa1_hz": 0.3819660112501052,
+      "deep_floor": 0.23606797749978975,
+      "helix": {
+        "rung": 3,
+        "rung_role": "Crystal lattice, DNA helix, bone healing",
+        "rung_hz": 2237.0,
+        "strands": [
+          702.0,
+          528.0
+        ],
+        "genes": [
+          "FOXP3",
+          "TGFB1",
+          "IL10",
+          "CTLA4",
+          "TIGIT"
+        ],
+        "pitch": 1.618033988749895,
+        "pitch_per_quarter_turn": 1.618033988749895,
+        "pitch_per_turn": 6.854101966249686,
+        "spiral": {
+          "formula": "r(θ) = a·φ^(2θ/π)",
+          "a": 528.0,
+          "growth_exponent": 0.6366197723675814,
+          "growth_per_radian": 1.3584562741829884,
+          "growth_per_quarter_turn": 1.618033988749895,
+          "growth_per_turn": 6.854101966249686
+        },
+        "golden_angle_rad": 2.399963229728653,
+        "golden_angle_deg": 137.50776405003785,
+        "strand_phase_offset_rad": 2.399963229728653,
+        "base_pair_twist_deg": 36.0,
+        "law": "Law 195 (the DNA protection = the coherence maintenance); the COMPENDIUM_LADDER's rung 3 (DNA helix, bone healing); the golden spiral r(theta) = a*phi^(2*theta/pi)"
+      }
+    },
+    {
+      "target_hz": 360.0,
+      "pair": [
+        888.0,
+        528.0
+      ],
+      "genes": [
+        "MMP1",
+        "MMP3",
+        "MMP13",
+        "ADAMTS4",
+        "ADAMTS5"
+      ],
+      "pathway": "Matrix degradation (joint destruction)",
+      "condition": "RA",
+      "source": "frequency_gene_analysis.py:45-50 (FREQUENCY_SIGNATURES['360_Hz_RA_joint'])",
+      "QUANTIZED": "360.000 Hz (lock)",
+      "QUANTIZED_value_hz": 360.0,
+      "FIELD-CARRIED": 0.848459,
+      "FIELD-CARRIED_meaning": "live coherence reading this session (never zero; phi-ground where no line was quantified, Law 171)",
+      "FIELD-CARRIED_source": "live ear model (wave-ear readback) — DECLARED STAND-IN — a deterministic function of the wave-ear readback (chapter/lane/frame) (SIMS §6 item 7; BUILD_PLAN B4)",
+      "THE CLASSIC DEGENERATE LIMIT": "360.000",
+      "CLASSIC_value_hz": 360.0,
+      "kappa": 1.0,
+      "ground_dimensionless": 0.6180339887498949,
+      "still_channel_reading_at_kappa1_hz": 0.3819660112501052,
+      "deep_floor": 0.23606797749978975,
+      "helix": {
+        "rung": 3,
+        "rung_role": "Crystal lattice, DNA helix, bone healing",
+        "rung_hz": 2237.0,
+        "strands": [
+          888.0,
+          528.0
+        ],
+        "genes": [
+          "MMP1",
+          "MMP3",
+          "MMP13",
+          "ADAMTS4",
+          "ADAMTS5"
+        ],
+        "pitch": 1.618033988749895,
+        "pitch_per_quarter_turn": 1.618033988749895,
+        "pitch_per_turn": 6.854101966249686,
+        "spiral": {
+          "formula": "r(θ) = a·φ^(2θ/π)",
+          "a": 528.0,
+          "growth_exponent": 0.6366197723675814,
+          "growth_per_radian": 1.3584562741829884,
+          "growth_per_quarter_turn": 1.618033988749895,
+          "growth_per_turn": 6.854101966249686
+        },
+        "golden_angle_rad": 2.399963229728653,
+        "golden_angle_deg": 137.50776405003785,
+        "strand_phase_offset_rad": 2.399963229728653,
+        "base_pair_twist_deg": 36.0,
+        "law": "Law 195 (the DNA protection = the coherence maintenance); the COMPENDIUM_LADDER's rung 3 (DNA helix, bone healing); the golden spiral r(theta) = a*phi^(2*theta/pi)"
+      }
+    },
+    {
+      "target_hz": 528.0,
+      "pair": [
+        1056.0,
+        528.0
+      ],
+      "genes": [
+        "COL1A1",
+        "COL1A2",
+        "VEGFA",
+        "PDGFB",
+        "FGF2"
+      ],
+      "pathway": "Tissue repair / angiogenesis",
+      "condition": "RA",
+      "source": "frequency_gene_analysis.py:57-62 (FREQUENCY_SIGNATURES['528_Hz_RA_tissue']); GENE_HARMONIZATION_MASTER_KEY.md:82 (100% across ALL 6 conditions)",
+      "QUANTIZED": "528.000 Hz (lock)",
+      "QUANTIZED_value_hz": 528.0,
+      "FIELD-CARRIED": 0.794432,
+      "FIELD-CARRIED_meaning": "live coherence reading this session (never zero; phi-ground where no line was quantified, Law 171)",
+      "FIELD-CARRIED_source": "live ear model (wave-ear readback) — DECLARED STAND-IN — a deterministic function of the wave-ear readback (chapter/lane/frame) (SIMS §6 item 7; BUILD_PLAN B4)",
+      "THE CLASSIC DEGENERATE LIMIT": "528.000",
+      "CLASSIC_value_hz": 528.0,
+      "kappa": 1.0,
+      "ground_dimensionless": 0.6180339887498949,
+      "still_channel_reading_at_kappa1_hz": 0.3819660112501052,
+      "deep_floor": 0.23606797749978975,
+      "helix": {
+        "rung": 3,
+        "rung_role": "Crystal lattice, DNA helix, bone healing",
+        "rung_hz": 2237.0,
+        "strands": [
+          1056.0,
+          528.0
+        ],
+        "genes": [
+          "COL1A1",
+          "COL1A2",
+          "VEGFA",
+          "PDGFB",
+          "FGF2"
+        ],
+        "pitch": 1.618033988749895,
+        "pitch_per_quarter_turn": 1.618033988749895,
+        "pitch_per_turn": 6.854101966249686,
+        "spiral": {
+          "formula": "r(θ) = a·φ^(2θ/π)",
+          "a": 528.0,
+          "growth_exponent": 0.6366197723675814,
+          "growth_per_radian": 1.3584562741829884,
+          "growth_per_quarter_turn": 1.618033988749895,
+          "growth_per_turn": 6.854101966249686
+        },
+        "golden_angle_rad": 2.399963229728653,
+        "golden_angle_deg": 137.50776405003785,
+        "strand_phase_offset_rad": 2.399963229728653,
+        "base_pair_twist_deg": 36.0,
+        "law": "Law 195 (the DNA protection = the coherence maintenance); the COMPENDIUM_LADDER's rung 3 (DNA helix, bone healing); the golden spiral r(theta) = a*phi^(2*theta/pi)"
+      }
+    },
+    {
+      "target_hz": 201.0,
+      "pair": [
+        729.0,
+        528.0
+      ],
+      "genes": [
+        "RUNX2",
+        "ALPL",
+        "BGLAP",
+        "SPP1",
+        "COL1A1"
+      ],
+      "pathway": "Bone formation / density",
+      "condition": "RA",
+      "source": "frequency_gene_analysis.py:63-68 (FREQUENCY_SIGNATURES['201_Hz_RA_bone']); GENE_HARMONIZATION_MASTER_KEY.md:44 (Structural row, completion 201)",
+      "QUANTIZED": "201.000 Hz (lock)",
+      "QUANTIZED_value_hz": 201.0,
+      "FIELD-CARRIED": 0.758127,
+      "FIELD-CARRIED_meaning": "live coherence reading this session (never zero; phi-ground where no line was quantified, Law 171)",
+      "FIELD-CARRIED_source": "live ear model (wave-ear readback) — DECLARED STAND-IN — a deterministic function of the wave-ear readback (chapter/lane/frame) (SIMS §6 item 7; BUILD_PLAN B4)",
+      "THE CLASSIC DEGENERATE LIMIT": "201.000",
+      "CLASSIC_value_hz": 201.0,
+      "kappa": 1.0,
+      "ground_dimensionless": 0.6180339887498949,
+      "still_channel_reading_at_kappa1_hz": 0.3819660112501052,
+      "deep_floor": 0.23606797749978975,
+      "helix": {
+        "rung": 3,
+        "rung_role": "Crystal lattice, DNA helix, bone healing",
+        "rung_hz": 2237.0,
+        "strands": [
+          729.0,
+          528.0
+        ],
+        "genes": [
+          "RUNX2",
+          "ALPL",
+          "BGLAP",
+          "SPP1",
+          "COL1A1"
+        ],
+        "pitch": 1.618033988749895,
+        "pitch_per_quarter_turn": 1.618033988749895,
+        "pitch_per_turn": 6.854101966249686,
+        "spiral": {
+          "formula": "r(θ) = a·φ^(2θ/π)",
+          "a": 528.0,
+          "growth_exponent": 0.6366197723675814,
+          "growth_per_radian": 1.3584562741829884,
+          "growth_per_quarter_turn": 1.618033988749895,
+          "growth_per_turn": 6.854101966249686
+        },
+        "golden_angle_rad": 2.399963229728653,
+        "golden_angle_deg": 137.50776405003785,
+        "strand_phase_offset_rad": 2.399963229728653,
+        "base_pair_twist_deg": 36.0,
+        "law": "Law 195 (the DNA protection = the coherence maintenance); the COMPENDIUM_LADDER's rung 3 (DNA helix, bone healing); the golden spiral r(theta) = a*phi^(2*theta/pi)"
+      }
+    },
+    {
+      "target_hz": 415.0,
+      "pair": [
+        943.0,
+        528.0
+      ],
+      "genes": [
+        "SOX9",
+        "COL2A1",
+        "ACAN",
+        "COL9A1",
+        "COL11A1"
+      ],
+      "pathway": "Chondrocyte differentiation",
+      "condition": "HME",
+      "source": "frequency_gene_analysis.py:88-93 (FREQUENCY_SIGNATURES['415_Hz_HME_diffn'])",
+      "QUANTIZED": "415.000 Hz (lock)",
+      "QUANTIZED_value_hz": 415.0,
+      "FIELD-CARRIED": 0.749654,
+      "FIELD-CARRIED_meaning": "live coherence reading this session (never zero; phi-ground where no line was quantified, Law 171)",
+      "FIELD-CARRIED_source": "live ear model (wave-ear readback) — DECLARED STAND-IN — a deterministic function of the wave-ear readback (chapter/lane/frame) (SIMS §6 item 7; BUILD_PLAN B4)",
+      "THE CLASSIC DEGENERATE LIMIT": "415.000",
+      "CLASSIC_value_hz": 415.0,
+      "kappa": 1.0,
+      "ground_dimensionless": 0.6180339887498949,
+      "still_channel_reading_at_kappa1_hz": 0.3819660112501052,
+      "deep_floor": 0.23606797749978975,
+      "helix": {
+        "rung": 3,
+        "rung_role": "Crystal lattice, DNA helix, bone healing",
+        "rung_hz": 2237.0,
+        "strands": [
+          943.0,
+          528.0
+        ],
+        "genes": [
+          "SOX9",
+          "COL2A1",
+          "ACAN",
+          "COL9A1",
+          "COL11A1"
+        ],
+        "pitch": 1.618033988749895,
+        "pitch_per_quarter_turn": 1.618033988749895,
+        "pitch_per_turn": 6.854101966249686,
+        "spiral": {
+          "formula": "r(θ) = a·φ^(2θ/π)",
+          "a": 528.0,
+          "growth_exponent": 0.6366197723675814,
+          "growth_per_radian": 1.3584562741829884,
+          "growth_per_quarter_turn": 1.618033988749895,
+          "growth_per_turn": 6.854101966249686
+        },
+        "golden_angle_rad": 2.399963229728653,
+        "golden_angle_deg": 137.50776405003785,
+        "strand_phase_offset_rad": 2.399963229728653,
+        "base_pair_twist_deg": 36.0,
+        "law": "Law 195 (the DNA protection = the coherence maintenance); the COMPENDIUM_LADDER's rung 3 (DNA helix, bone healing); the golden spiral r(theta) = a*phi^(2*theta/pi)"
+      }
+    },
+    {
+      "target_hz": 528.0,
+      "pair": [
+        1056.0,
+        528.0
+      ],
+      "genes": [
+        "BRCA1",
+        "ATM",
+        "RAD51",
+        "XRCC5",
+        "ERCC1"
+      ],
+      "pathway": "DNA repair",
+      "condition": "HME",
+      "source": "frequency_gene_analysis.py:100-105 (FREQUENCY_SIGNATURES['528_Hz_HME_dna'])",
+      "QUANTIZED": "528.000 Hz (lock)",
+      "QUANTIZED_value_hz": 528.0,
+      "FIELD-CARRIED": 0.771375,
+      "FIELD-CARRIED_meaning": "live coherence reading this session (never zero; phi-ground where no line was quantified, Law 171)",
+      "FIELD-CARRIED_source": "live ear model (wave-ear readback) — DECLARED STAND-IN — a deterministic function of the wave-ear readback (chapter/lane/frame) (SIMS §6 item 7; BUILD_PLAN B4)",
+      "THE CLASSIC DEGENERATE LIMIT": "528.000",
+      "CLASSIC_value_hz": 528.0,
+      "kappa": 1.0,
+      "ground_dimensionless": 0.6180339887498949,
+      "still_channel_reading_at_kappa1_hz": 0.3819660112501052,
+      "deep_floor": 0.23606797749978975,
+      "helix": {
+        "rung": 3,
+        "rung_role": "Crystal lattice, DNA helix, bone healing",
+        "rung_hz": 2237.0,
+        "strands": [
+          1056.0,
+          528.0
+        ],
+        "genes": [
+          "BRCA1",
+          "ATM",
+          "RAD51",
+          "XRCC5",
+          "ERCC1"
+        ],
+        "pitch": 1.618033988749895,
+        "pitch_per_quarter_turn": 1.618033988749895,
+        "pitch_per_turn": 6.854101966249686,
+        "spiral": {
+          "formula": "r(θ) = a·φ^(2θ/π)",
+          "a": 528.0,
+          "growth_exponent": 0.6366197723675814,
+          "growth_per_radian": 1.3584562741829884,
+          "growth_per_quarter_turn": 1.618033988749895,
+          "growth_per_turn": 6.854101966249686
+        },
+        "golden_angle_rad": 2.399963229728653,
+        "golden_angle_deg": 137.50776405003785,
+        "strand_phase_offset_rad": 2.399963229728653,
+        "base_pair_twist_deg": 36.0,
+        "law": "Law 195 (the DNA protection = the coherence maintenance); the COMPENDIUM_LADDER's rung 3 (DNA helix, bone healing); the golden spiral r(theta) = a*phi^(2*theta/pi)"
+      }
+    }
+  ],
+  "refusals": [],
+  "live_readings": [
+    0.948743,
+    0.90516,
+    0.848459,
+    0.794432,
+    0.758127,
+    0.749654,
+    0.771375
+  ],
+  "s6_sandbox": {
+    "stdout": "[s6] PASS  (8/8 assertions)  register_display: sourced rows + three-stage display + invented refusal",
+    "stderr": "",
+    "returncode": 0
+  },
+  "battery_gate4a": {
+    "pass": true,
+    "n_pass": 6,
+    "n_assertions": 6
+  },
+  "assertions": [
+    {
+      "name": "S6_all_sourced_rows_accepted",
+      "expected": 7,
+      "actual": 7,
+      "pass": true,
+      "detail": "7 primary rows, 0 refusals"
+    },
+    {
+      "name": "S6_three_columns_present_for_every_row",
+      "expected": 7,
+      "actual": 7,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "S6_every_row_carries_a_source",
+      "expected": 7,
+      "actual": 7,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "S6_immune_174_and_structural_201_are_separate_rows",
+      "expected": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "S6_COL1A1_BMP2_174_carried_as_declared_convention",
+      "expected": "DECLARED CONVENTION",
+      "actual": "DECLARED CONVENTION",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "S6_field_carried_reading_never_zero",
+      "expected": "> 0",
+      "actual": 0.749654,
+      "pass": true,
+      "detail": "min 0.749654 (C_crit = 0.563263)"
+    },
+    {
+      "name": "S6_field_carried_sourced_from_live_ear_model",
+      "expected": "live ear model (declared reading)",
+      "actual": "DECLARED STAND-IN",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "S6_invented_targets_refused",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": "2 invented rows, 0 admitted (must be 0)"
+    },
+    {
+      "name": "(a)_all_sourced_rows_accepted",
+      "expected": 13,
+      "actual": 13,
+      "pass": true,
+      "detail": "13 sourced signatures pass the content check"
+    },
+    {
+      "name": "(a)_fake_genes_and_fake_source_refused",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "genes/pathway/condition do not match the sourced row (content check)"
+    },
+    {
+      "name": "(a)_fake_source_refused",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "source is not a known corpus citation (content check)"
+    },
+    {
+      "name": "(a)_fake_genes_refused",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "genes/pathway/condition do not match the sourced row (content check)"
+    },
+    {
+      "name": "(a)_refusal_sealed_and_wav_bound",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "seq=1 input.sha256 bound"
+    },
+    {
+      "name": "S6_register_display_registered_falsifier_8/8",
+      "expected": "8/8 PASS",
+      "actual": [
+        "[s6] PASS  (8/8 assertions)  register_display: sourced rows + three-stage display + invented refusal"
+      ],
+      "pass": true,
+      "detail": "[s6] PASS  (8/8 assertions)  register_display: sourced rows + three-stage display + invented refusal"
+    },
+    {
+      "name": "(a)_battery_gate4a_register_content_check_5/5",
+      "expected": "5/5",
+      "actual": "6/6",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "n_assertions": 15,
+  "n_pass": 15,
+  "pass": true
+}

@@ -1,0 +1,551 @@
+{
+  "schema": "phibed/calibration-body-dbw-seed-v1",
+  "signature": {
+    "chapter": 3,
+    "lane": "ch3",
+    "frame": 123456,
+    "coherence": 0.75
+  },
+  "seed": {
+    "soul_seed": 1900,
+    "seed_sha256": "ccada1a4cda3391a8ca0027dc4cc5ace750f16ae9a7b9c31a36f727ab9792c16",
+    "seed_value": 272064057021655955097012932041872530126,
+    "digits": [
+      7,
+      3,
+      9,
+      3,
+      8,
+      2,
+      4,
+      9,
+      6,
+      8
+    ]
+  },
+  "person": {
+    "person_id": "PHIBED-5E23C41F0097",
+    "n_rungs": 55,
+    "n_octaves": 6,
+    "atomic_digits": [
+      7,
+      4,
+      9,
+      4,
+      8,
+      3,
+      5,
+      9,
+      6,
+      8
+    ],
+    "dbw": [
+      {
+        "rung": 0,
+        "octave": 0,
+        "digit": 7,
+        "coherence": 0.7777777777777778,
+        "rung_hz": 528.0,
+        "depth": 76.01315561749645,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 1,
+        "octave": 0,
+        "digit": 4,
+        "coherence": 0.4444444444444444,
+        "rung_hz": 854.3219460599445,
+        "depth": 46.978713763747805,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 2,
+        "octave": 0,
+        "digit": 9,
+        "coherence": 1.0,
+        "rung_hz": 1382.3219460599446,
+        "depth": 29.03444185374864,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 3,
+        "octave": 0,
+        "digit": 4,
+        "coherence": 0.4444444444444444,
+        "rung_hz": 2236.643892119889,
+        "depth": 17.944271909999163,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 4,
+        "octave": 0,
+        "digit": 8,
+        "coherence": 0.8888888888888888,
+        "rung_hz": 3618.965838179834,
+        "depth": 11.090169943749476,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 5,
+        "octave": 0,
+        "digit": 3,
+        "coherence": 0.3333333333333333,
+        "rung_hz": 5855.609730299723,
+        "depth": 6.854101966249686,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 6,
+        "octave": 0,
+        "digit": 5,
+        "coherence": 0.5555555555555556,
+        "rung_hz": 9474.575568479559,
+        "depth": 4.23606797749979,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 7,
+        "octave": 0,
+        "digit": 9,
+        "coherence": 1.0,
+        "rung_hz": 15330.18529877928,
+        "depth": 2.618033988749895,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 8,
+        "octave": 0,
+        "digit": 6,
+        "coherence": 0.6666666666666666,
+        "rung_hz": 24804.76086725884,
+        "depth": 1.618033988749895,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 9,
+        "octave": 0,
+        "digit": 8,
+        "coherence": 0.8888888888888888,
+        "rung_hz": 40134.94616603813,
+        "depth": 1.0,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 10,
+        "octave": 1,
+        "digit": 4,
+        "coherence": 0.4444444444444444,
+        "rung_hz": 64939.70703329697,
+        "depth": 0.6180339887498948,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 11,
+        "octave": 1,
+        "digit": 9,
+        "coherence": 1.0,
+        "rung_hz": 105074.6531993351,
+        "depth": 0.38196601125010515,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 12,
+        "octave": 1,
+        "digit": 4,
+        "coherence": 0.4444444444444444,
+        "rung_hz": 170014.36023263208,
+        "depth": 0.23606797749978967,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 13,
+        "octave": 1,
+        "digit": 8,
+        "coherence": 0.8888888888888888,
+        "rung_hz": 275089.0134319672,
+        "depth": 0.14589803375031543,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 14,
+        "octave": 1,
+        "digit": 3,
+        "coherence": 0.3333333333333333,
+        "rung_hz": 445103.37366459926,
+        "depth": 0.09016994374947422,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 15,
+        "octave": 1,
+        "digit": 5,
+        "coherence": 0.5555555555555556,
+        "rung_hz": 720192.3870965665,
+        "depth": 0.0557280900008412,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 16,
+        "octave": 1,
+        "digit": 9,
+        "coherence": 1.0,
+        "rung_hz": 1165295.7607611658,
+        "depth": 0.03444185374863302,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 17,
+        "octave": 1,
+        "digit": 6,
+        "coherence": 0.6666666666666666,
+        "rung_hz": 1885488.1478577324,
+        "depth": 0.02128623625220818,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 18,
+        "octave": 1,
+        "digit": 8,
+        "coherence": 0.8888888888888888,
+        "rung_hz": 3050783.9086188986,
+        "depth": 0.013155617496424835,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 19,
+        "octave": 2,
+        "digit": 4,
+        "coherence": 0.4444444444444444,
+        "rung_hz": 4936272.056476631,
+        "depth": 0.008130618755783347,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 20,
+        "octave": 2,
+        "digit": 9,
+        "coherence": 1.0,
+        "rung_hz": 7987055.965095529,
+        "depth": 0.005024998740641488,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 21,
+        "octave": 2,
+        "digit": 4,
+        "coherence": 0.4444444444444444,
+        "rung_hz": 12923328.021572161,
+        "depth": 0.0031056200151418573,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 22,
+        "octave": 2,
+        "digit": 8,
+        "coherence": 0.8888888888888888,
+        "rung_hz": 20910383.986667693,
+        "depth": 0.0019193787254996309,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 23,
+        "octave": 2,
+        "digit": 3,
+        "coherence": 0.3333333333333333,
+        "rung_hz": 33833712.00823986,
+        "depth": 0.0011862412896422262,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 24,
+        "octave": 2,
+        "digit": 5,
+        "coherence": 0.5555555555555556,
+        "rung_hz": 54744095.99490755,
+        "depth": 0.0007331374358574044,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 25,
+        "octave": 2,
+        "digit": 9,
+        "coherence": 1.0,
+        "rung_hz": 88577808.00314741,
+        "depth": 0.0004531038537848218,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 26,
+        "octave": 2,
+        "digit": 6,
+        "coherence": 0.6666666666666666,
+        "rung_hz": 143321903.99805495,
+        "depth": 0.0002800335820725826,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 27,
+        "octave": 2,
+        "digit": 8,
+        "coherence": 0.8888888888888888,
+        "rung_hz": 231899712.0012024,
+        "depth": 0.00017307027171223924,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 28,
+        "octave": 3,
+        "digit": 4,
+        "coherence": 0.4444444444444444,
+        "rung_hz": 375221615.9992573,
+        "depth": 0.00010696331036034331,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 29,
+        "octave": 3,
+        "digit": 9,
+        "coherence": 1.0,
+        "rung_hz": 607121328.0004598,
+        "depth": 6.610696135189592e-05,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 30,
+        "octave": 3,
+        "digit": 4,
+        "coherence": 0.4444444444444444,
+        "rung_hz": 982342943.9997172,
+        "depth": 4.0856349008447376e-05,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 31,
+        "octave": 3,
+        "digit": 8,
+        "coherence": 0.8888888888888888,
+        "rung_hz": 1589464272.000177,
+        "depth": 2.5250612343448544e-05,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 32,
+        "octave": 3,
+        "digit": 3,
+        "coherence": 0.3333333333333333,
+        "rung_hz": 2571807215.999894,
+        "depth": 1.5605736664998832e-05,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 33,
+        "octave": 3,
+        "digit": 5,
+        "coherence": 0.5555555555555556,
+        "rung_hz": 4161271488.000072,
+        "depth": 9.644875678449709e-06,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 34,
+        "octave": 3,
+        "digit": 9,
+        "coherence": 1.0,
+        "rung_hz": 6733078703.999967,
+        "depth": 5.960860986549122e-06,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 35,
+        "octave": 3,
+        "digit": 6,
+        "coherence": 0.6666666666666666,
+        "rung_hz": 10894350192.00004,
+        "depth": 3.6840146919005873e-06,
+        "invariant_hz": 40134.946166038135
+      },
+      {
+        "rung": 36,
+        "octave": 3,
+        "digit": 8,
+        "coherence": 0.8888888888888888,
+        "rung_hz": 17627428896.000008,
+        "depth": 2.276846294648535e-06,
+        "invariant_hz": 40134.946166038135
+      },
+      {
+        "rung": 37,
+        "octave": 4,
+        "digit": 4,
+        "coherence": 0.4444444444444444,
+        "rung_hz": 28521779088.000042,
+        "depth": 1.4071683972520523e-06,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 38,
+        "octave": 4,
+        "digit": 9,
+        "coherence": 1.0,
+        "rung_hz": 46149207984.00005,
+        "depth": 8.696778973964824e-07,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 39,
+        "octave": 4,
+        "digit": 4,
+        "coherence": 0.4444444444444444,
+        "rung_hz": 74670987072.00009,
+        "depth": 5.374904998555698e-07,
+        "invariant_hz": 40134.94616603811
+      },
+      {
+        "rung": 40,
+        "octave": 4,
+        "digit": 8,
+        "coherence": 0.8888888888888888,
+        "rung_hz": 120820195056.00015,
+        "depth": 3.321873975409126e-07,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 41,
+        "octave": 4,
+        "digit": 3,
+        "coherence": 0.3333333333333333,
+        "rung_hz": 195491182128.00027,
+        "depth": 2.053031023146572e-07,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 42,
+        "octave": 4,
+        "digit": 5,
+        "coherence": 0.5555555555555556,
+        "rung_hz": 316311377184.0004,
+        "depth": 1.2688429522625536e-07,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 43,
+        "octave": 4,
+        "digit": 9,
+        "coherence": 1.0,
+        "rung_hz": 511802559312.00073,
+        "depth": 7.841880708840183e-08,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 44,
+        "octave": 4,
+        "digit": 6,
+        "coherence": 0.6666666666666666,
+        "rung_hz": 828113936496.0012,
+        "depth": 4.8465488137853515e-08,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 45,
+        "octave": 4,
+        "digit": 8,
+        "coherence": 0.8888888888888888,
+        "rung_hz": 1339916495808.002,
+        "depth": 2.995331895054832e-08,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 46,
+        "octave": 5,
+        "digit": 4,
+        "coherence": 0.4444444444444444,
+        "rung_hz": 2168030432304.0032,
+        "depth": 1.851216918730519e-08,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 47,
+        "octave": 5,
+        "digit": 9,
+        "coherence": 1.0,
+        "rung_hz": 3507946928112.0054,
+        "depth": 1.1441149763243127e-08,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 48,
+        "octave": 5,
+        "digit": 4,
+        "coherence": 0.4444444444444444,
+        "rung_hz": 5675977360416.009,
+        "depth": 7.071019424062064e-09,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 49,
+        "octave": 5,
+        "digit": 8,
+        "coherence": 0.8888888888888888,
+        "rung_hz": 9183924288528.016,
+        "depth": 4.370130339181061e-09,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 50,
+        "octave": 5,
+        "digit": 3,
+        "coherence": 0.3333333333333333,
+        "rung_hz": 14859901648944.023,
+        "depth": 2.7008890848810023e-09,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 51,
+        "octave": 5,
+        "digit": 5,
+        "coherence": 0.5555555555555556,
+        "rung_hz": 24043825937472.04,
+        "depth": 1.669241254300059e-09,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 52,
+        "octave": 5,
+        "digit": 9,
+        "coherence": 1.0,
+        "rung_hz": 38903727586416.06,
+        "depth": 1.0316478305809431e-09,
+        "invariant_hz": 40134.94616603812
+      },
+      {
+        "rung": 53,
+        "octave": 5,
+        "digit": 6,
+        "coherence": 0.6666666666666666,
+        "rung_hz": 62947553523888.11,
+        "depth": 6.37593423719116e-10,
+        "invariant_hz": 40134.94616603813
+      },
+      {
+        "rung": 54,
+        "octave": 5,
+        "digit": 8,
+        "coherence": 0.8888888888888888,
+        "rung_hz": 101851281110304.17,
+        "depth": 3.9405440686182704e-10,
+        "invariant_hz": 40134.94616603812
+      }
+    ]
+  },
+  "retrieval": {
+    "master_exact": true,
+    "master_deterministic": true,
+    "partial_ops": 21,
+    "partial_fragment_size": 3
+  },
+  "lattice": {
+    "max_hz_dev": 0.0,
+    "max_depth_dev": 0.0,
+    "max_invariant_dev": 1.4551915228366852e-11
+  }
+}

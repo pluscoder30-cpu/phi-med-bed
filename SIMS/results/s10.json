@@ -1,0 +1,203 @@
+{
+  "id": "s10",
+  "title": "spectral_compliance (A2/A6/A21)",
+  "inputs": {
+    "sample": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\SIMS\\results\\s1_sample.wav",
+    "sample_rate_hz": 96000,
+    "nyquist_hz": 48000.0,
+    "declared_lanes": {
+      "L_gene": [
+        528.0,
+        594.0,
+        702.0,
+        888.0,
+        943.0,
+        1056.0
+      ],
+      "R_ladder": [
+        528.0,
+        854.3219460599445,
+        1382.3219460599446,
+        2236.643892119889,
+        3618.965838179834,
+        5855.609730299723,
+        9474.575568479559,
+        15330.18529877928,
+        24804.76086725884,
+        40134.94616603813
+      ]
+    },
+    "lane_half_width_hz": 200.0,
+    "skirt_bound_db": -15.0,
+    "oob_band_hz": [
+      45000.0,
+      48000.0
+    ],
+    "oob_bound_db": -45.0
+  },
+  "outputs": {
+    "L_analysis": {
+      "global_peak": 898.2509147876056,
+      "skirt_peak": 85.28492826225367,
+      "skirt_hz": 1279.998779296875,
+      "skirt_db": -20.450507593647316,
+      "oob_peak": 1.951313974066115,
+      "oob_hz": 45679.00085449219,
+      "oob_db": -53.261410269307554,
+      "per_carrier": [
+        {
+          "carrier_hz": 528.0,
+          "lane_peak": 887.3210983086608,
+          "lane_peak_db": -0.10633720145309467
+        },
+        {
+          "carrier_hz": 594.0,
+          "lane_peak": 887.3210983086608,
+          "lane_peak_db": -0.10633720145309467
+        },
+        {
+          "carrier_hz": 702.0,
+          "lane_peak": 887.3210983086608,
+          "lane_peak_db": -0.10633720145309467
+        },
+        {
+          "carrier_hz": 888.0,
+          "lane_peak": 898.2509147876056,
+          "lane_peak_db": 0.0
+        },
+        {
+          "carrier_hz": 943.0,
+          "lane_peak": 898.2509147876056,
+          "lane_peak_db": 0.0
+        },
+        {
+          "carrier_hz": 1056.0,
+          "lane_peak": 898.2509147876056,
+          "lane_peak_db": 0.0
+        }
+      ]
+    },
+    "R_analysis": {
+      "global_peak": 5189.175372031427,
+      "skirt_peak": 81.50122801896121,
+      "skirt_hz": 322.998046875,
+      "skirt_db": -36.07868391459991,
+      "oob_peak": 0.7946687632936721,
+      "oob_hz": 47085.98327636719,
+      "oob_db": -76.29824412138673,
+      "per_carrier": [
+        {
+          "carrier_hz": 528.0,
+          "lane_peak": 5189.175372031427,
+          "lane_peak_db": 0.0
+        },
+        {
+          "carrier_hz": 854.3219460599445,
+          "lane_peak": 3290.0997828029867,
+          "lane_peak_db": -3.9577855745541024
+        },
+        {
+          "carrier_hz": 1382.3219460599446,
+          "lane_peak": 1990.4831011165177,
+          "lane_peak_db": -8.322797068042945
+        },
+        {
+          "carrier_hz": 2236.643892119889,
+          "lane_peak": 1239.1130276167617,
+          "lane_peak_db": -12.439748504388643
+        },
+        {
+          "carrier_hz": 3618.965838179834,
+          "lane_peak": 740.4548300291244,
+          "lane_peak_db": -16.911995557020386
+        },
+        {
+          "carrier_hz": 5855.609730299723,
+          "lane_peak": 472.3685511834748,
+          "lane_peak_db": -20.816347446152722
+        },
+        {
+          "carrier_hz": 9474.575568479559,
+          "lane_peak": 291.60463229482133,
+          "lane_peak_db": -25.006078590947563
+        },
+        {
+          "carrier_hz": 15330.18529877928,
+          "lane_peak": 183.96889086701032,
+          "lane_peak_db": -29.007079164213767
+        },
+        {
+          "carrier_hz": 24804.76086725884,
+          "lane_peak": 111.3997679838144,
+          "lane_peak_db": -33.364281238575664
+        },
+        {
+          "carrier_hz": 40134.94616603813,
+          "lane_peak": 68.82743789278516,
+          "lane_peak_db": -37.54673490082926
+        }
+      ]
+    },
+    "max_skirt_db": -20.450507593647316,
+    "max_oob_db": -53.261410269307554,
+    "envelope_definition": {
+      "lane_half_width_hz": 200.0,
+      "skirt_bound_db": -15.0,
+      "oob_band_hz": [
+        45000.0,
+        48000.0
+      ],
+      "oob_bound_db": -45.0,
+      "source": "A2/A21 substitute (05:210,216); the retired CISPR/SAR apparatus rows go quiet in wave mode. The skirt bound accommodates the INTENTIONAL 10% duty-gate sideband comb (|G_n| ~ 1/n), which is part of the prescription."
+    }
+  },
+  "assertions": [
+    {
+      "name": "per_carrier_skirt_within_envelope",
+      "expected": -15.0,
+      "actual": -20.45,
+      "pass": true,
+      "detail": "L skirt -20.45 dB @ 1280 Hz; R skirt -36.08 dB @ 323 Hz"
+    },
+    {
+      "name": "ladder_carriers_all_below_nyquist",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "highest carrier 40134.95 Hz < 48000 Hz"
+    },
+    {
+      "name": "no_energy_above_48kHz_nyquist",
+      "expected": -45.0,
+      "actual": -53.26,
+      "pass": true,
+      "detail": "L OOB -53.26 dB @ 45679 Hz; R OOB -76.30 dB @ 47086 Hz"
+    },
+    {
+      "name": "highest_carrier_is_528_phi_9",
+      "expected": 40134.94616603813,
+      "actual": 40134.94616603813,
+      "pass": true,
+      "detail": "528*phi^9 = 40134.946166 Hz (Law 2394/2395)"
+    },
+    {
+      "name": "gene_pair_carriers_all_below_nyquist",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "highest gene carrier 1056 Hz"
+    }
+  ],
+  "physics_findings": [
+    "The per-carrier skirt is -20.45 dB (L) / -36.08 dB (R) relative to the global peak; the bound is -15.0 dB. The skirt is dominated by the intentional duty-gate sideband comb, not by spurious leakage.",
+    "No energy above the 48 kHz Nyquist: the [45,48] kHz band is -53.26 dB (L) / -76.30 dB (R) relative to the peak (bound -45.0 dB).",
+    "The highest declared carrier is 528*phi^9 = 40134.946 Hz, still 7.865 kHz below the 48 kHz Nyquist — the R-channel piezo rungs fit.",
+    "The retired apparatus rows (CISPR Class B, SAR, 27.12 MHz ISM) are replaced by this in-file spectral-compliance check (05:210,216)."
+  ],
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 5,
+  "n_pass": 5,
+  "n_fail": 0,
+  "pass": true
+}

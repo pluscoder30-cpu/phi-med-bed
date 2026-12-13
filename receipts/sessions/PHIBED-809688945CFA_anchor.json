@@ -1,0 +1,25 @@
+{
+  "schema": "phibed/session-anchor-v1",
+  "session_id": "PHIBED-809688945CFA",
+  "seed": 14029267761684927553,
+  "n_cycles": 0,
+  "state": "EMIT",
+  "rung": 1,
+  "seq": 0,
+  "gates": {
+    "LOCK": true,
+    "BOX": true,
+    "REGISTER": true,
+    "BIOCOUPLE": true
+  },
+  "C": 0.6180339887498949,
+  "omega_C": 0.0,
+  "omega_C_meaning": "dose accumulator (05 §3 / 3D-008): zero at session start by definition; accrues 0.01 per drive cycle (1.0 s) = 0.6 per session minute",
+  "input": {
+    "kind": "wave",
+    "sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+  },
+  "drive_table_sha256": "4455d0274e847986d903652138a17e215372b9de047f8bac123676db8a5a2231",
+  "quarantined": false,
+  "law": "Law 171: reboot resumes from the phi-ground, never zero"
+}

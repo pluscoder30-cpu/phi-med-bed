@@ -1,0 +1,272 @@
+{
+  "refused": false,
+  "schema": "phibed/electro-carcinogen-binding-v1",
+  "lane": "carcinogen",
+  "declaration": "NO dedicated IARC carcinogen list exists on disk (spoken, never invented).  The carcinogen lane binds the REAL disease-agent registers that ARE on disk: the 7 oral pathogens (the HOMD 16S rRNA reference's real counts), the ClinVar pathogenic variants (the real VCF's CLNSIG), and the φ-lung model's declared carcinogen (benzo[a]pyrene, named in phi_lung_clearance.py).  The cancer-gene panel (14 genes) is the TISSUE's OWN register (protected, Law 195) — NOT a carcinogen list.  The IARC-style naming is [DECLARED]; every entry's count is [VALIDATED] from a file read this session",
+  "sources": {
+    "oral_pathogens": {
+      "refused": false,
+      "source": "06_TOOTH_FREQUENCY_RESEARCH/03_open_source_datasets/downloads/HOMD_16S_rRNA_RefSeq_V16.03_full.fasta (6600 sequences, 802 species)",
+      "n_seq": 6600,
+      "n_species": 802,
+      "entries": [
+        {
+          "name": "Porphyromonas gingivalis",
+          "count": 64,
+          "fraction": 0.009696969696969697,
+          "load": 0.009696969696969697,
+          "half_scale": 0.01,
+          "present": true,
+          "absent_note": null
+        },
+        {
+          "name": "Tannerella forsythia",
+          "count": 6,
+          "fraction": 0.0009090909090909091,
+          "load": 0.0009090909090909091,
+          "half_scale": 0.01,
+          "present": true,
+          "absent_note": null
+        },
+        {
+          "name": "Treponema denticola",
+          "count": 16,
+          "fraction": 0.0024242424242424242,
+          "load": 0.0024242424242424242,
+          "half_scale": 0.01,
+          "present": true,
+          "absent_note": null
+        },
+        {
+          "name": "Aggregatibacter actinomycetemcomitans",
+          "count": 25,
+          "fraction": 0.003787878787878788,
+          "load": 0.003787878787878788,
+          "half_scale": 0.01,
+          "present": true,
+          "absent_note": null
+        },
+        {
+          "name": "Prevotella intermedia",
+          "count": 54,
+          "fraction": 0.008181818181818182,
+          "load": 0.008181818181818182,
+          "half_scale": 0.01,
+          "present": true,
+          "absent_note": null
+        },
+        {
+          "name": "Fusobacterium nucleatum",
+          "count": 0,
+          "fraction": 0.0,
+          "load": 0.0,
+          "half_scale": 0.01,
+          "present": false,
+          "absent_note": "the species has NO sequence in the reference (count 0 — absent is spoken, never invented)"
+        },
+        {
+          "name": "Streptococcus mutans",
+          "count": 30,
+          "fraction": 0.004545454545454545,
+          "load": 0.004545454545454545,
+          "half_scale": 0.01,
+          "present": true,
+          "absent_note": null
+        }
+      ],
+      "n_present": 6,
+      "n_absent": 1,
+      "verdict": "[VALIDATED]"
+    },
+    "clinvar_pathogenic": {
+      "refused": false,
+      "source": "datasets/genomes/clinvar.vcf.gz (the NCBI ClinVar GRCh38 release)",
+      "n_variants_scored": 200000,
+      "n_pathogenic": 10817,
+      "n_benign": 57825,
+      "pathogenic_fraction": 0.054085,
+      "mean_pathogenicity": 0.4272449999996902,
+      "load": 0.4272449999996902,
+      "half_scale": 0.5,
+      "entries": [
+        {
+          "name": "Clinvar pathogenic register",
+          "count": 10817,
+          "fraction": 0.054085,
+          "load": 0.4272449999996902,
+          "half_scale": 0.5,
+          "present": true,
+          "absent_note": null
+        }
+      ],
+      "verdict": "[VALIDATED]"
+    },
+    "lung_carcinogen": {
+      "refused": false,
+      "entries": [
+        {
+          "name": "benzo[a]pyrene",
+          "load": 1.0,
+          "half_scale": 0.5,
+          "present": true,
+          "absent_note": null
+        }
+      ],
+      "source": "06_TOOTH_FREQUENCY_RESEARCH/05_mouth_simulation/phi_lung_clearance.py (the phase-I benzo[a]pyrene metabolism; CYP1A1/AHR)",
+      "verdict": "[DECLARED]"
+    }
+  },
+  "n_entries": 9,
+  "n_sources": 3,
+  "floor": 0.6180339887498949,
+  "verdict": "[VALIDATED]",
+  "cancer_genes": {
+    "refused": false,
+    "source": "05_CURATIVE_DESIGN_PRECISION_MEDICINE/per_disease/sg8_cancer/cancer_frequencies.json",
+    "n_entries": 14,
+    "entries": [
+      {
+        "gene": "APC",
+        "chr": 5,
+        "type": "TSG",
+        "action": "UP",
+        "function": "WNT pathway",
+        "correction_hz": 21.18,
+        "harmony_hz": 326.32,
+        "protected": true
+      },
+      {
+        "gene": "ATM",
+        "chr": 11,
+        "type": "TSG",
+        "action": "UP",
+        "function": "DNA damage",
+        "correction_hz": 46.6,
+        "harmony_hz": 5855.61,
+        "protected": true
+      },
+      {
+        "gene": "BRCA1",
+        "chr": 17,
+        "type": "TSG",
+        "action": "UP",
+        "function": "HR repair",
+        "correction_hz": 72.01,
+        "harmony_hz": 326.32,
+        "protected": true
+      },
+      {
+        "gene": "BRCA2",
+        "chr": 13,
+        "type": "TSG",
+        "action": "UP",
+        "function": "HR repair",
+        "correction_hz": 55.07,
+        "harmony_hz": 47.61,
+        "protected": true
+      },
+      {
+        "gene": "CDKN2A",
+        "chr": 9,
+        "type": "TSG",
+        "action": "UP",
+        "function": "p16/p14ARF",
+        "correction_hz": 38.12,
+        "harmony_hz": 2236.64,
+        "protected": true
+      },
+      {
+        "gene": "CHEK2",
+        "chr": 22,
+        "type": "oncogene",
+        "action": "DOWN",
+        "function": "Checkpoint kinase",
+        "correction_hz": 5.19,
+        "harmony_hz": 3618.97,
+        "protected": true
+      },
+      {
+        "gene": "EGFR",
+        "chr": 7,
+        "type": "oncogene",
+        "action": "DOWN",
+        "function": "RTK",
+        "correction_hz": 1.65,
+        "harmony_hz": 854.32,
+        "protected": true
+      },
+      {
+        "gene": "KRAS",
+        "chr": 12,
+        "type": "oncogene",
+        "action": "DOWN",
+        "function": "GTPase",
+        "correction_hz": 2.83,
+        "harmony_hz": 29.42,
+        "protected": true
+      },
+      {
+        "gene": "MLH1",
+        "chr": 3,
+        "type": "TSG",
+        "action": "UP",
+        "function": "MMR",
+        "correction_hz": 12.71,
+        "harmony_hz": 124.64,
+        "protected": true
+      },
+      {
+        "gene": "MSH2",
+        "chr": 2,
+        "type": "TSG",
+        "action": "UP",
+        "function": "MMR",
+        "correction_hz": 8.47,
+        "harmony_hz": 77.03,
+        "protected": true
+      },
+      {
+        "gene": "MYC",
+        "chr": 8,
+        "type": "oncogene",
+        "action": "DOWN",
+        "function": "Transcription factor",
+        "correction_hz": 1.89,
+        "harmony_hz": 1382.32,
+        "protected": true
+      },
+      {
+        "gene": "PTEN",
+        "chr": 10,
+        "type": "TSG",
+        "action": "UP",
+        "function": "PI3K pathway",
+        "correction_hz": 42.36,
+        "harmony_hz": 3618.97,
+        "protected": true
+      },
+      {
+        "gene": "RB1",
+        "chr": 13,
+        "type": "TSG",
+        "action": "UP",
+        "function": "Cell cycle",
+        "correction_hz": 55.07,
+        "harmony_hz": 47.61,
+        "protected": true
+      },
+      {
+        "gene": "TP53",
+        "chr": 17,
+        "type": "TSG",
+        "action": "UP",
+        "function": "Genome guardian",
+        "correction_hz": 72.01,
+        "harmony_hz": 326.32,
+        "protected": true
+      }
+    ],
+    "verdict": "[VALIDATED]"
+  },
+  "n_cancer_genes": 14
+}

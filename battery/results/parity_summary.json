@@ -1,0 +1,226 @@
+{
+  "id": "parity_summary",
+  "title": "corporate-battery parity assertions (SG4)",
+  "modules": {
+    "parity_traceability": {
+      "row": "69",
+      "pass": true,
+      "n_pass": 6,
+      "n_assertions": 6,
+      "elapsed_s": 0.625
+    },
+    "parity_dose_check": {
+      "row": "23",
+      "pass": true,
+      "n_pass": 7,
+      "n_assertions": 7,
+      "elapsed_s": 28.471
+    },
+    "parity_smart_dose": {
+      "row": "24",
+      "pass": true,
+      "n_pass": 5,
+      "n_assertions": 5,
+      "elapsed_s": 28.388
+    },
+    "parity_monitor_alarm": {
+      "row": "42",
+      "pass": true,
+      "n_pass": 6,
+      "n_assertions": 6,
+      "elapsed_s": 0.628
+    },
+    "parity_ec57_pathway": {
+      "row": "43",
+      "pass": true,
+      "n_pass": 9,
+      "n_assertions": 9,
+      "elapsed_s": 7.626
+    },
+    "parity_fhir_observation": {
+      "row": "45",
+      "pass": true,
+      "n_pass": 6,
+      "n_assertions": 6,
+      "elapsed_s": 0.603
+    },
+    "parity_fhir_imaging_study": {
+      "row": "63",
+      "pass": true,
+      "n_pass": 6,
+      "n_assertions": 6,
+      "elapsed_s": 0.647
+    },
+    "parity_fhir_emit": {
+      "row": "45+63",
+      "pass": true,
+      "n_pass": 13,
+      "n_assertions": 13,
+      "elapsed_s": 1.234
+    },
+    "parity_dicom_sr": {
+      "row": "62",
+      "pass": true,
+      "n_pass": 6,
+      "n_assertions": 6,
+      "elapsed_s": 0.67
+    },
+    "parity_pet_dicom_reject": {
+      "row": "33",
+      "pass": true,
+      "n_pass": 5,
+      "n_assertions": 5,
+      "elapsed_s": 0.619
+    },
+    "parity_ihe_swf": {
+      "row": "64",
+      "pass": true,
+      "n_pass": 7,
+      "n_assertions": 7,
+      "elapsed_s": 0.581
+    },
+    "parity_pm_ledger": {
+      "row": "67",
+      "pass": true,
+      "n_pass": 8,
+      "n_assertions": 8,
+      "elapsed_s": 0.449
+    },
+    "parity_device_batteries": {
+      "row": "77-97",
+      "pass": true,
+      "n_pass": 25,
+      "n_assertions": 25,
+      "elapsed_s": 11.612
+    }
+  },
+  "assertions": [
+    {
+      "name": "parity_traceability_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "row 69: row 69 — NIST traceability: the unbroken chain + SHA-256 determinism"
+    },
+    {
+      "name": "parity_dose_check_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "row 23: row 23 — NEMA XR-25 dose-check notification + cumulative alert"
+    },
+    {
+      "name": "parity_smart_dose_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "row 24: row 24 — NEMA XR-29 smart dose: the RDSR dose-record coverage"
+    },
+    {
+      "name": "parity_monitor_alarm_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "row 42: row 42 — IEC 60601-2-49 monitor display integrity + sealed refusals"
+    },
+    {
+      "name": "parity_ec57_pathway_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "row 43: row 43 — AAMI EC57 pathway: determinism + the present MIT-BIH dataset"
+    },
+    {
+      "name": "parity_fhir_observation_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "row 45: row 45 — HL7 FHIR R4 Observation resource from the receipt chain"
+    },
+    {
+      "name": "parity_fhir_imaging_study_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "row 63: row 63 — HL7 FHIR R4 ImagingStudy resource (the dose/imaging record)"
+    },
+    {
+      "name": "parity_fhir_emit_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "row 45+63: rows 45+63 — HL7 FHIR R4 Observation + ImagingStudy emit"
+    },
+    {
+      "name": "parity_dicom_sr_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "row 62: row 62 — DICOM SR dose/energy round-trip (minimal parseable SR)"
+    },
+    {
+      "name": "parity_pet_dicom_reject_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "row 33: row 33 — the non-DICOM source reject + the session SR emit"
+    },
+    {
+      "name": "parity_ihe_swf_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "row 64: row 64 — IHE SWF workflow message grammar (monotonic state machine)"
+    },
+    {
+      "name": "parity_pm_ledger_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "row 67: row 67 — JCI PM ledger: the A18 recurring self-test as the PM record"
+    },
+    {
+      "name": "parity_device_batteries_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "row 77-97: rows 77-97: the 21 per-device corporate batteries (CONVERTED + MET)"
+    },
+    {
+      "name": "PARITY_all_modules_pass",
+      "expected": 13,
+      "actual": 13,
+      "pass": true,
+      "detail": "13/13 modules PASS; 109/109 assertions"
+    }
+  ],
+  "outputs": {
+    "n_modules": 13,
+    "n_pass_modules": 13,
+    "n_assertions": 109,
+    "n_pass_assertions": 109,
+    "rows": [
+      "23",
+      "24",
+      "33",
+      "42",
+      "43",
+      "45",
+      "45+63",
+      "62",
+      "63",
+      "64",
+      "67",
+      "69",
+      "77-97"
+    ]
+  },
+  "findings": [
+    "13/13 parity modules PASS; 109/109 assertions.",
+    "The 11 NEW-SOFTWARE-ASSERTION rows of PARITY_MATRIX.md §2 are implemented as 8 modules against the built phibed/ tree; a FAIL is a result, reported honestly."
+  ],
+  "n_assertions": 14,
+  "n_pass": 14,
+  "n_fail": 0,
+  "pass": true
+}

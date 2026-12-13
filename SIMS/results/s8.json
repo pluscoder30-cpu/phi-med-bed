@@ -1,0 +1,262 @@
+{
+  "id": "s8",
+  "title": "caps_guard (PT5/A5/A7/A8/A19)",
+  "inputs": {
+    "exposure_cap_uT": {
+      "default": 190.0,
+      "supervised": 250.0
+    },
+    "q_crit": 0.6180339887498949,
+    "D_cap": 0.43673700000000004,
+    "duty_max": 0.1,
+    "gate_order": [
+      "q_guard",
+      "cap",
+      "D_cap",
+      "duty",
+      "serve"
+    ],
+    "sources": {
+      "cap": "04:79-81,157; 02:23",
+      "q_crit": "Law 242:17,49",
+      "D_cap": "3D-008:16",
+      "duty": "04:144,159; 02:50-55"
+    }
+  },
+  "outputs": {
+    "exposure_cap_uT": {
+      "default": 190.0,
+      "supervised": 250.0
+    },
+    "q_cases": [
+      {
+        "q": 0.5,
+        "expected_refuse": false,
+        "actual_refuse": false,
+        "failing_gate": null,
+        "pass": true,
+        "label": "q < phi^-1 -> pass"
+      },
+      {
+        "q": 0.6180339887498949,
+        "expected_refuse": true,
+        "actual_refuse": true,
+        "failing_gate": "q_guard",
+        "pass": true,
+        "label": "q == phi^-1 -> refuse (strict q < phi^-1)"
+      },
+      {
+        "q": 0.62,
+        "expected_refuse": true,
+        "actual_refuse": true,
+        "failing_gate": "q_guard",
+        "pass": true,
+        "label": "q > phi^-1 -> refuse"
+      },
+      {
+        "q": 0.999,
+        "expected_refuse": true,
+        "actual_refuse": true,
+        "failing_gate": "q_guard",
+        "pass": true,
+        "label": "q near 1 -> refuse"
+      }
+    ],
+    "D_cases": [
+      {
+        "D": 0.3,
+        "expected_refuse": false,
+        "actual_refuse": false,
+        "failing_gate": null,
+        "pass": true,
+        "label": "D < cap -> pass"
+      },
+      {
+        "D": 0.43673700000000004,
+        "expected_refuse": false,
+        "actual_refuse": false,
+        "failing_gate": null,
+        "pass": true,
+        "label": "D == cap -> pass (<=)"
+      },
+      {
+        "D": 0.45,
+        "expected_refuse": true,
+        "actual_refuse": true,
+        "failing_gate": "D_cap",
+        "pass": true,
+        "label": "D > cap -> refuse"
+      },
+      {
+        "D": 0.9,
+        "expected_refuse": true,
+        "actual_refuse": true,
+        "failing_gate": "D_cap",
+        "pass": true,
+        "label": "D near 1 -> refuse"
+      }
+    ],
+    "cap_cases": [
+      {
+        "amplitude_ut": 150.0,
+        "mode": "default",
+        "expected_refuse": false,
+        "actual_refuse": false,
+        "failing_gate": null,
+        "pass": true,
+        "label": "150 uT default -> pass"
+      },
+      {
+        "amplitude_ut": 200.0,
+        "mode": "default",
+        "expected_refuse": true,
+        "actual_refuse": true,
+        "failing_gate": "cap",
+        "pass": true,
+        "label": "200 uT default -> refuse (cap 190)"
+      },
+      {
+        "amplitude_ut": 200.0,
+        "mode": "supervised",
+        "expected_refuse": false,
+        "actual_refuse": false,
+        "failing_gate": null,
+        "pass": true,
+        "label": "200 uT supervised -> pass (cap 250)"
+      },
+      {
+        "amplitude_ut": 250.0,
+        "mode": "supervised",
+        "expected_refuse": false,
+        "actual_refuse": false,
+        "failing_gate": null,
+        "pass": true,
+        "label": "250 uT supervised -> pass (== cap)"
+      },
+      {
+        "amplitude_ut": 260.0,
+        "mode": "supervised",
+        "expected_refuse": true,
+        "actual_refuse": true,
+        "failing_gate": "cap",
+        "pass": true,
+        "label": "260 uT supervised -> refuse"
+      }
+    ],
+    "duty_cases": [
+      {
+        "duty": 0.1,
+        "expected_refuse": false,
+        "actual_refuse": false,
+        "failing_gate": null,
+        "pass": true,
+        "label": "10% -> pass"
+      },
+      {
+        "duty": 0.15,
+        "expected_refuse": true,
+        "actual_refuse": true,
+        "failing_gate": "duty",
+        "pass": true,
+        "label": "15% -> refuse"
+      }
+    ],
+    "gate_order_check": {
+      "verdict": "REFUSE",
+      "failing_gate": "q_guard",
+      "reason": "q=0.900000000 >= q_crit=0.618033989 (Law 242)",
+      "gates_checked": [
+        "q_guard"
+      ]
+    },
+    "super_field_check": {
+      "B_target": 0.00025,
+      "B_check": 0.00025,
+      "ladder_sum": 2.5623058987490532,
+      "segment_currents": [
+        1.0,
+        0.6180339887498948,
+        0.38196601125010515,
+        0.23606797749978967,
+        0.14589803375031543,
+        0.09016994374947422,
+        0.0557280900008412,
+        0.03444185374863302
+      ]
+    },
+    "amplitude_ladder": {
+      "ladder_sum": 2.5623058987490532
+    }
+  },
+  "assertions": [
+    {
+      "name": "q_guard_refuses_q_geq_phi_inv",
+      "expected": 3,
+      "actual": 3,
+      "pass": true,
+      "detail": "every q >= phi^-1 is refused at the q_guard"
+    },
+    {
+      "name": "D_cap_refuses_D_above_0.436737",
+      "expected": 2,
+      "actual": 2,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exposure_cap_table_enforced",
+      "expected": 5,
+      "actual": 5,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "duty_gate_enforced",
+      "expected": 2,
+      "actual": 2,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gate_order_first_failure_named",
+      "expected": "q_guard",
+      "actual": "q_guard",
+      "pass": true,
+      "detail": "q-guard -> cap -> D-cap -> duty -> serve (04:152-161)"
+    },
+    {
+      "name": "super_field_250uT_design_verifies",
+      "expected": 0.00025,
+      "actual": 0.00025,
+      "pass": true,
+      "detail": "ladder_sum=2.5623058987491, B=250.0000 uT"
+    },
+    {
+      "name": "190_over_250_is_76_percent",
+      "expected": 76.0,
+      "actual": 76.0,
+      "pass": true,
+      "detail": "the corrected arithmetic (PLAN.md:177); the 04-doc value 72% is a declared error"
+    },
+    {
+      "name": "amplitude_ladder_sum_matches_em_feild",
+      "expected": 2.5623058987490532,
+      "actual": 2.5623058987490532,
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "physics_findings": [
+    "The compiler gate order is q-guard -> cap -> D-cap -> duty -> serve; the first failing gate is named, so a burst failing several gates is refused at the q-guard.",
+    "q_crit = phi^-1 = 0.6180339887499; every burst with q >= q_crit is refused (Law 242).",
+    "D_cap = 1 - C_crit = 0.436737; every burst with D > D_cap is refused (3D-008).",
+    "The cap table (190/250 uT) matches the em-feild super_field design: the 8-segment ladder reaches 250.0000 uT with ladder_sum=2.5623058987491.",
+    "190/250 = 76 % (the corrected arithmetic; the 04-doc 72 % is a declared error)."
+  ],
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 8,
+  "n_pass": 8,
+  "n_fail": 0,
+  "pass": true
+}

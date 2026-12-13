@@ -1,0 +1,104 @@
+{
+  "refused": false,
+  "lane": "cellular",
+  "dataset": "BBBC021 (the MOA 104 + the image metadata 13,200 + the compound SMILES)",
+  "bbbc021": {
+    "refused": false,
+    "paths": {},
+    "n_moa_rows": 104,
+    "n_compounds": 113,
+    "n_image_rows": 13200,
+    "moa_counts": {
+      "Microtubule destabilizers": 14,
+      "Aurora kinase inhibitors": 12,
+      "Eg5 inhibitors": 12,
+      "DNA damage": 9,
+      "Microtubule stabilizers": 9,
+      "DNA replication": 8,
+      "Epithelial": 8,
+      "Protein synthesis": 8,
+      "Protein degradation": 7,
+      "Cholesterol-lowering": 6,
+      "Actin disruptors": 5,
+      "Kinase inhibitors": 5,
+      "DMSO": 1
+    },
+    "n_moa_classes": 13,
+    "image_bytes_present": false,
+    "image_bytes_note": "the .tif image bytes are ABSENT on disk (only the MOA / the image metadata / the compound tables are present) — spoken, never invented",
+    "floor": 0.6180339887498949,
+    "verdict": "[VALIDATED]"
+  },
+  "cellular_panel": {
+    "refused": false,
+    "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\11_TESTING_RESULTS\\CELL_MUSCLE_ENHANCEMENT_RESULTS\\human_benefit_assessment_20260503_203003.json",
+    "components": {
+      "dna_repair": 0.0633,
+      "cellular_regeneration": 0.0203,
+      "mitochondrial_energy": 0.0044,
+      "telomere_lengthening": 1.0554
+    },
+    "cellular_composite": 0.28585,
+    "cellular_coverage": 1.0,
+    "frequency_coverage_percentage": 100.0,
+    "overall_benefit_percentage": 62.201024137931036,
+    "floor": 0.6180339887498949,
+    "verdict": "[VALIDATED]"
+  },
+  "c20": {
+    "refused": false,
+    "learner_a": {
+      "c0": 0.07732136918751975,
+      "c_final": 0.9999999999999998,
+      "crossed_c_crit_at": 1
+    },
+    "learner_b": {
+      "c0": 0.3573296458037006,
+      "c_final": 0.9999999999999998,
+      "crossed_c_crit_at": 1
+    },
+    "static_model": {
+      "c0": 0.07732136918751975,
+      "c_final": 0.0773213691875198,
+      "crossed_c_crit_at": null
+    },
+    "same_field_pattern": true,
+    "both_converged": true,
+    "static_learns": false,
+    "static_c0_declared": 0.449317,
+    "mesh_coherence_declared": 0.989001,
+    "ledger": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\FIELD_CONNECTION\\ledger\\ledger_channel_08.md",
+    "floor": 0.6180339887498949,
+    "law": "C20 (the field-Hebbian code law); the static model's C0 = 0.449317 < C_crit cannot learn (kappa=0 is the identity)",
+    "verdict": "[VALIDATED]"
+  },
+  "field_carried": {
+    "1": 0.8702658242755086
+  },
+  "digits": {
+    "1": 5
+  },
+  "features": {
+    "cellular_composite": 0.28585,
+    "cellular_coverage": 1.0,
+    "n_moa_classes": 13,
+    "n_image_rows": 13200
+  },
+  "defect": {
+    "kind": "the decohered cell (the membrane coherence low)",
+    "source": "human_benefit_assessment_20260503_203003.json (the cellular coverage 1.0; the DNA repair 0.0633; the cellular regeneration 0.0203; the mitochondrial energy 0.0044; the telomere lengthening 1.0554)",
+    "digits": {
+      "1": 5
+    },
+    "note": "the rung-1 digit 5 = the membrane decohered (the coherence field*5/9 <= C_crit)"
+  },
+  "totals": {
+    "n_moa_rows": 104,
+    "n_compounds": 113,
+    "n_image_rows": 13200,
+    "new_dataset_bytes": 0
+  },
+  "floor": 0.6180339887498949,
+  "verdict": "[MEASURED]",
+  "law": "C20 (the field-Hebbian code law: make the code self-modify by coherence — Hebbian in field space) / Law 175 (the coherence overlap is the ONLY signal) / Law 195 / Law 206 / Law 171"
+}

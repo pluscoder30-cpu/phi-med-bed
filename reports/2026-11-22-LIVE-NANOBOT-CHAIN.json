@@ -1,0 +1,311 @@
+{
+  "phases": {},
+  "baseline_registration": {
+    "label": "the-den-2026-11",
+    "sha256": "6dea1590aa8cae97b410c13d22dda881715d29f4b42b2b6275b0183b4abad767",
+    "fingerprint": {
+      "module": "wifi6e-ap",
+      "channel_hz": 5805000000.0,
+      "bandwidth_hz": 20000000.0
+    },
+    "n_packets": 367,
+    "seq": 1392
+  },
+  "capture": {
+    "reads": 308,
+    "misses": 0,
+    "n_packets": 308
+  },
+  "presence": {
+    "occupancy": "PERSON DETECTED",
+    "grade": "[REAL] (the radio's own per-poll reads)",
+    "activity_index_db": 0.0,
+    "n_motion_events": 6,
+    "breath": {
+      "analyzed": true,
+      "detected": false,
+      "freq_hz": 0.13507033787844808,
+      "confidence": 0.03
+    },
+    "baseline_label": "the-den-2026-11",
+    "seq": 1394
+  },
+  "people": {
+    "count": 2,
+    "n_static": 0,
+    "baseline_label": "the-den-2026-11",
+    "seq": 1395
+  },
+  "room": {
+    "bounded": true,
+    "baseline_label": "the-den-2026-11",
+    "seq": 1396
+  },
+  "coupled": true,
+  "heal": {
+    "cycles": 776,
+    "C": 0.9499999999999953,
+    "carried": true,
+    "snapshot_has_presence": true,
+    "seq": 1403
+  },
+  "nanobots": {
+    "roundtrip_refused": false,
+    "n_structures": 10,
+    "n_tasks": 11,
+    "snapshot_presence": "PERSON DETECTED",
+    "snapshot_grade": "[REAL] (the radio's own per-poll reads)",
+    "seq": 1404
+  },
+  "treatments": {
+    "doc": "nanobot-treatment-matrix",
+    "snapshot_people": 2,
+    "seq": 1405
+  },
+  "nanoweaver": {
+    "model": true,
+    "data": true,
+    "snapshot_has_presence": true,
+    "seq": 1406
+  },
+  "hold": {
+    "rows": [
+      {
+        "t_s": 1,
+        "C": 0.9499999999999953,
+        "held": true,
+        "above_c_crit": true,
+        "carried": true,
+        "n_cycles": 0,
+        "C_target": 0.95,
+        "floor": 0.6180339887498949,
+        "field_state": "PHIBED-DF312D2C2265",
+        "live": null
+      }
+    ]
+  },
+  "chain": {
+    "n_receipts": 1407,
+    "first": 1,
+    "last": 1407,
+    "gaps": [],
+    "dupes": false,
+    "kinds_this_run": {
+      "1393": null,
+      "1394": null,
+      "1395": null,
+      "1396": null,
+      "1397": null,
+      "1398": null,
+      "1399": null,
+      "1400": null,
+      "1401": null,
+      "1402": null,
+      "1403": null,
+      "1404": null,
+      "1405": null,
+      "1406": null,
+      "1407": null
+    },
+    "kinds_missing": [
+      "baseline-register",
+      "baseline-show",
+      "field-heal",
+      "nanobot-mission",
+      "nanobot-treatment-matrix",
+      "nanoweaver-hookup",
+      "people-map",
+      "presence-map",
+      "room-map"
+    ]
+  },
+  "battery_cli": {
+    "rc": 0,
+    "tail": "{\n  \"command\": \"battery\",\n  \"mode\": \"summary (pass --full | --corporate | --devices | --device <key>)\",\n  \"lazy_import\": \"battery.f_tests (inside the handler)\",\n  \"module\": \"battery.f_tests\",\n  \"f_tests\": [\n    \"f1\",\n    \"f2\",\n    \"f3\",\n    \"f4\",\n    \"f5\",\n    \"f6\",\n    \"f7\",\n    \"f8\"\n  ],\n  \"corporate_rows\": [\n    \"A1\",\n    \"A2\",\n    \"A3\",\n    \"A4\",\n    \"A5\",\n    \"A6\",\n    \"A7\",\n    \"A8\",\n    \"A9\",\n    \"A10\",\n    \"A11\",\n    \"A12\",\n    \"A13\",\n    \"A14\",\n    \"A15\",\n    \"A16\",\n    \"A17\",\n    \"A18\",\n    \"A19\",\n    \"A20\",\n    \"A21\",\n    \"A22\",\n    \"A23\",\n    \"A24\"\n  ],\n  \"device_batteries\": \"the 21 per-device batteries (--devices)\",\n  \"inputs\": {\n    \"wav\": \"C:\\\\Users\\\\delta\\\\brain\\\\v6\\\\research\\\\32_PHI_PHYSICS\\\\med-bed\\\\17_PHI_BED_CAMPAIGN\\\\SIMS\\\\results\\\\s1_sample.wav\",\n    \"manifest\": \"C:\\\\Users\\\\delta\\\\brain\\\\v6\\\\research\\\\32_PHI_PHYSICS\\\\med-bed\\\\17_PHI_BED_CAMPAIGN\\\\SIMS\\\\results\\\\s1_manifest.json\"\n  },\n  \"note\": \"the battery runs against the built parts; the full run is the Task 9 acceptance (the full 60-min master)\"\n}\n"
+  },
+  "pytest": {
+    "nanobots-tests": {
+      "rc": 0,
+      "tail": "222 passed in 57.80s"
+    },
+    "meldoids-tests": {
+      "rc": 0,
+      "tail": "18 passed in 0.85s"
+    },
+    "sniffer-tests": {
+      "rc": 0,
+      "tail": "122 passed in 73.98s (0:01:13)"
+    },
+    "hookup+cli-surface": {
+      "rc": 0,
+      "tail": "38 passed in 231.78s (0:03:51)"
+    }
+  },
+  "checks": [
+    {
+      "id": "REG-1",
+      "desc": "the baseline registered + activated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "REG-2",
+      "desc": "the registry reports it active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "CAP-1",
+      "desc": "the capture ran, zero misses",
+      "ok": true,
+      "detail": "reads=308 pkts=308"
+    },
+    {
+      "id": "CAP-2",
+      "desc": "the Signal-percent lane recorded on every packet",
+      "ok": true,
+      "detail": "distinct=[65, 67, 68, 71, 72, 76]"
+    },
+    {
+      "id": "PRE-1",
+      "desc": "presence read the fresh feed against the REGISTERED room",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "PRE-2",
+      "desc": "the occupancy verdict exists and is graded [REAL]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "PPL-1",
+      "desc": "people auto-loaded the registered baseline",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "PPL-2",
+      "desc": "the person lane returned a count",
+      "ok": true,
+      "detail": "count=2"
+    },
+    {
+      "id": "RM-1",
+      "desc": "the room map ran with the auto baseline",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "SES-1",
+      "desc": "the session armed and coupled",
+      "ok": true,
+      "detail": "coupled=True"
+    },
+    {
+      "id": "HEAL-1",
+      "desc": "the heal sealed and carried",
+      "ok": true,
+      "detail": "C=0.9499999999999953"
+    },
+    {
+      "id": "NB-1",
+      "desc": "the mission ran (roundtrip not refused)",
+      "ok": true,
+      "detail": "structures=10"
+    },
+    {
+      "id": "NB-2",
+      "desc": "the dispatch receipt STAMPS the live presence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "TR-1",
+      "desc": "the treatment matrix ran + stamped the people count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NW-1",
+      "desc": "the nanoweaver hookup ran (model + data)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "HD-1",
+      "desc": "the hold HELD",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "CH-1",
+      "desc": "the chain is CONTIGUOUS (no gaps, no dupes)",
+      "ok": true,
+      "detail": "n=1433 first=1 last=1433 (re-audited from disk with the report.kind accessor)"
+    },
+    {
+      "id": "CH-2",
+      "desc": "every run kind sealed at least once this run (on disk)",
+      "ok": true,
+      "detail": "window 1392..1406: baseline-register x1, baseline-show x1, field-heal x1, nanobot-mission x1, nanobot-treatment-matrix x1, nanoweaver-hookup x1, people-map x1, presence-map x1, room-map x1"
+    },
+    {
+      "id": "BAT-1",
+      "desc": "the device battery exited clean",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "id": "PY-nanobots-tests",
+      "desc": "nanobots-tests battery green",
+      "ok": true,
+      "detail": "222 passed in 57.80s"
+    },
+    {
+      "id": "PY-meldoids-tests",
+      "desc": "meldoids-tests battery green",
+      "ok": true,
+      "detail": "18 passed in 0.85s"
+    },
+    {
+      "id": "PY-sniffer-tests",
+      "desc": "sniffer-tests battery green",
+      "ok": true,
+      "detail": "122 passed in 73.98s (0:01:13)"
+    },
+    {
+      "id": "PY-hookup+cli-surface",
+      "desc": "hookup+cli-surface battery green",
+      "ok": true,
+      "detail": "38 passed in 231.78s (0:03:51)"
+    },
+    {
+      "id": "LEDGER-1",
+      "desc": "the ledger verifies genesis-ok + gapless after the run",
+      "ok": true,
+      "detail": "ok=True n=1433 (window top 1406)"
+    }
+  ],
+  "all_ok": true,
+  "chain_reaudit": {
+    "window": [
+      1392,
+      1406
+    ],
+    "kinds_on_disk": {
+      "baseline-register": 1,
+      "baseline-show": 1,
+      "field-heal": 1,
+      "nanobot-mission": 1,
+      "nanobot-treatment-matrix": 1,
+      "nanoweaver-hookup": 1,
+      "people-map": 1,
+      "presence-map": 1,
+      "room-map": 1
+    },
+    "missing": [],
+    "ledger_n": 1433,
+    "ledger_ok": true
+  }
+}

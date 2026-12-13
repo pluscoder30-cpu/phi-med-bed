@@ -1,0 +1,241 @@
+{
+  "g42_corrected": {
+    "floor_to_unity_cycles": 0,
+    "monotone_drop_integral": true
+  },
+  "calibration": [
+    {
+      "key": "skin",
+      "sex": "any",
+      "r_nominal": 0.9,
+      "std_hours": 0.8,
+      "walls_hours": 2.007,
+      "tower": false,
+      "cal_exact": 0.987847,
+      "calibrated": true
+    },
+    {
+      "key": "enamel",
+      "sex": "any",
+      "r_nominal": 0.02,
+      "std_hours": 8.7385,
+      "walls_hours": 9.9452,
+      "tower": true,
+      "cal_exact": 0.992521,
+      "calibrated": true
+    },
+    {
+      "key": "gingiva",
+      "sex": "any",
+      "r_nominal": 0.8,
+      "std_hours": 0.8511,
+      "walls_hours": 2.0579,
+      "tower": false,
+      "cal_exact": 1.0,
+      "calibrated": true
+    },
+    {
+      "key": "liver",
+      "sex": "any",
+      "r_nominal": 0.85,
+      "std_hours": 1.7773,
+      "walls_hours": 2.9957,
+      "tower": false,
+      "cal_exact": 1.0,
+      "calibrated": true
+    },
+    {
+      "key": "kidney",
+      "sex": "any",
+      "r_nominal": 0.9,
+      "std_hours": 0.8,
+      "walls_hours": 2.0168,
+      "tower": false,
+      "cal_exact": 0.994213,
+      "calibrated": true
+    },
+    {
+      "key": "heart",
+      "sex": "any",
+      "r_nominal": 0.92,
+      "std_hours": 0.6485,
+      "walls_hours": 1.8636,
+      "tower": false,
+      "cal_exact": 0.999811,
+      "calibrated": true
+    },
+    {
+      "key": "lung",
+      "sex": "any",
+      "r_nominal": 0.9,
+      "std_hours": 0.8148,
+      "walls_hours": 2.0284,
+      "tower": false,
+      "cal_exact": 1.0,
+      "calibrated": true
+    },
+    {
+      "key": "pancreas",
+      "sex": "any",
+      "r_nominal": 0.9,
+      "std_hours": 0.4445,
+      "walls_hours": 1.6646,
+      "tower": false,
+      "cal_exact": 0.993056,
+      "calibrated": true
+    },
+    {
+      "key": "stomach",
+      "sex": "any",
+      "r_nominal": 0.85,
+      "std_hours": 0.914,
+      "walls_hours": 2.1245,
+      "tower": false,
+      "cal_exact": 0.994856,
+      "calibrated": true
+    },
+    {
+      "key": "intestine",
+      "sex": "any",
+      "r_nominal": 0.9,
+      "std_hours": 0.7,
+      "walls_hours": 1.912,
+      "tower": false,
+      "cal_exact": 1.0,
+      "calibrated": true
+    },
+    {
+      "key": "spleen",
+      "sex": "any",
+      "r_nominal": 0.9,
+      "std_hours": 0.4741,
+      "walls_hours": 1.6892,
+      "tower": false,
+      "cal_exact": 0.996745,
+      "calibrated": true
+    },
+    {
+      "key": "brain",
+      "sex": "any",
+      "r_nominal": 0.98,
+      "std_hours": 0.2424,
+      "walls_hours": 1.466,
+      "tower": false,
+      "cal_exact": 1.0,
+      "calibrated": true
+    },
+    {
+      "key": "spinal_cord",
+      "sex": "any",
+      "r_nominal": 0.97,
+      "std_hours": 0.1169,
+      "walls_hours": 1.337,
+      "tower": false,
+      "cal_exact": 1.0,
+      "calibrated": true
+    },
+    {
+      "key": "femur",
+      "sex": "any",
+      "r_nominal": 0.95,
+      "std_hours": 0.3063,
+      "walls_hours": 1.5281,
+      "tower": false,
+      "cal_exact": 1.0,
+      "calibrated": true
+    },
+    {
+      "key": "bladder",
+      "sex": "any",
+      "r_nominal": 0.85,
+      "std_hours": 0.8125,
+      "walls_hours": 2.0245,
+      "tower": false,
+      "cal_exact": 0.993056,
+      "calibrated": true
+    },
+    {
+      "key": "thyroid",
+      "sex": "any",
+      "r_nominal": 0.9,
+      "std_hours": 0.363,
+      "walls_hours": 1.5726,
+      "tower": false,
+      "cal_exact": 1.0,
+      "calibrated": true
+    },
+    {
+      "key": "uterus_myometrium",
+      "sex": "female",
+      "r_nominal": 0.9,
+      "std_hours": 0.6667,
+      "walls_hours": 1.8803,
+      "tower": false,
+      "cal_exact": 0.993056,
+      "calibrated": true
+    },
+    {
+      "key": "endometrium",
+      "sex": "female",
+      "r_nominal": 0.02,
+      "std_hours": 5.2381,
+      "walls_hours": 6.4501,
+      "tower": true,
+      "cal_exact": 0.999702,
+      "calibrated": true
+    },
+    {
+      "key": "ovary",
+      "sex": "female",
+      "r_nominal": 0.9,
+      "std_hours": 0.4445,
+      "walls_hours": 1.6596,
+      "tower": false,
+      "cal_exact": 0.993056,
+      "calibrated": true
+    },
+    {
+      "key": "clitore nevus_voidguard",
+      "sex": "female",
+      "r_nominal": 0.85,
+      "std_hours": 0.4739,
+      "walls_hours": 1.6829,
+      "tower": false,
+      "cal_exact": 0.986111,
+      "calibrated": true
+    },
+    {
+      "key": "prostate",
+      "sex": "male",
+      "r_nominal": 0.85,
+      "std_hours": 0.8125,
+      "walls_hours": 2.0293,
+      "tower": false,
+      "cal_exact": 0.996528,
+      "calibrated": true
+    },
+    {
+      "key": "corpus_cavernosum",
+      "sex": "male",
+      "r_nominal": 0.9,
+      "std_hours": 0.4148,
+      "walls_hours": 1.6268,
+      "tower": false,
+      "cal_exact": 0.988095,
+      "calibrated": true
+    },
+    {
+      "key": "testis",
+      "sex": "male",
+      "r_nominal": 0.92,
+      "std_hours": 0.4245,
+      "walls_hours": 1.6396,
+      "tower": false,
+      "cal_exact": 0.996528,
+      "calibrated": true
+    }
+  ],
+  "all_calibrated": true,
+  "worst_walls_hours": 9.9452,
+  "gate4_recheck_ok": true
+}

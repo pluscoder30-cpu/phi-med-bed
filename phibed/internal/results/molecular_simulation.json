@@ -1,0 +1,639 @@
+{
+  "refused": false,
+  "id": "molecular_simulation",
+  "title": "the molecular lane — the model, the binding, the heal",
+  "lane": "molecular",
+  "lane_name": "the MOLECULAR lane — the bond / the fold / the drug binding",
+  "person_id": "PHIBED-MOLECULAR",
+  "binding": {
+    "refused": false,
+    "lane": "molecular",
+    "dataset": "the food-frequency table (the corpus's I⁺-ladder f(n) = 528·φ^(n/12)) + the COD HAP CIF + the PDB collagen",
+    "food_table": {
+      "n_entries": 70,
+      "mean_phi_harmonic_hz": 624.7475714285712,
+      "min_phi_harmonic_hz": 572.09,
+      "max_phi_harmonic_hz": 727.71,
+      "mean_rel_dev_from_ladder": 4.781382482712314e-06,
+      "max_rel_dev_from_ladder": 6.579325030480696e-06
+    },
+    "structures": {
+      "refused": false,
+      "hap": {
+        "a": 9.424,
+        "c": 6.879,
+        "ac_ratio": 1.36996656490769,
+        "density": 3.153,
+        "z": 2,
+        "n_atom_sites": 8,
+        "spacegroup_it": "176"
+      },
+      "collagen": {
+        "n_chains": 3,
+        "n_residues": 88,
+        "mean_ca_rise_a": 3.7998250532869,
+        "chains": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "floor": 0.6180339887498949,
+      "verdict": "[VALIDATED]"
+    },
+    "field_carried": {
+      "1": 0.9182760462252202,
+      "2": 0.9165896372500035
+    },
+    "digits": {
+      "1": 5,
+      "2": 6
+    },
+    "features": {
+      "mean_phi_harmonic_hz": 624.7475714285712,
+      "hap_ac_ratio": 1.36996656490769,
+      "collagen_rise_a": 3.7998250532869
+    },
+    "defect": {
+      "kind": "the bond decoherence (the folded structure destabilised)",
+      "source": "the corpus's molecular research (the I⁺-ladder + the HAP/collagen structures)",
+      "digits": {
+        "1": 5,
+        "2": 6
+      },
+      "note": "the rung-1 digit 5 = the bond decohered; the rung-2 digit 6 = the fold partially decohered"
+    },
+    "totals": {
+      "n_food_entries": 70,
+      "new_dataset_bytes": 0
+    },
+    "floor": 0.6180339887498949,
+    "verdict": "[DECLARED]",
+    "law": "Law 190 (recognition = the ligand's carrier vs the target's rung — the coherence matching, not the key-in-lock) / Law 195 / Law 206 / Law 171 (the never-zero floor)"
+  },
+  "dbw": {
+    "refused": false,
+    "lane": "molecular",
+    "n_rungs": 2,
+    "rungs": [
+      {
+        "rung": 1,
+        "role": "Molecular vibration, cell membrane, tissue repair",
+        "rung_hz": 854.3219460599445,
+        "depth": 46.978713763747805,
+        "digit": 5,
+        "digit_frequency_hz": 3618.965838179834,
+        "carrier": 0.5555555555555556,
+        "field_carried": 0.9182760462252202,
+        "coherence": 0.5101533590140113,
+        "above_c_crit": false,
+        "kappa": 0.0,
+        "q_multiplier": 1.0,
+        "invariant_hz": 40134.94616603813,
+        "invariant_conserved": true,
+        "floor": 0.6180339887498949,
+        "coherence_floor": 1e-300,
+        "zero_free": true
+      },
+      {
+        "rung": 2,
+        "role": "Bond stretching, protein folding, drug binding",
+        "rung_hz": 1382.3219460599446,
+        "depth": 29.03444185374864,
+        "digit": 6,
+        "digit_frequency_hz": 5855.609730299723,
+        "carrier": 0.6666666666666666,
+        "field_carried": 0.9165896372500035,
+        "coherence": 0.611059758166669,
+        "above_c_crit": true,
+        "kappa": 0.0,
+        "q_multiplier": 1.0,
+        "invariant_hz": 40134.94616603813,
+        "invariant_conserved": true,
+        "floor": 0.6180339887498949,
+        "coherence_floor": 1e-300,
+        "zero_free": true
+      }
+    ],
+    "digits": [
+      5,
+      6
+    ],
+    "coherences": [
+      0.5101533590140113,
+      0.611059758166669
+    ],
+    "field_carried": [
+      0.9182760462252202,
+      0.9165896372500035
+    ],
+    "mean_coherence": 0.5606065585903401,
+    "mean_field": 0.9174328417376119,
+    "n_targeted": 1,
+    "all_invariant_conserved": true,
+    "all_zero_free": true,
+    "kappa": 0.0,
+    "floor": 0.6180339887498949,
+    "anchor_rung": 2,
+    "law": "Law 190 (recognition = the ligand's carrier vs the target's rung — the coherence matching, not the key-in-lock) / Law 195 / Law 206 / Law 171 (the never-zero floor)"
+  },
+  "repair": {
+    "refused": false,
+    "lane": "molecular",
+    "n_rungs": 2,
+    "n_targeted": 1,
+    "n_refused": 0,
+    "rungs": [
+      {
+        "rung": 1,
+        "role": "Molecular vibration, cell membrane, tissue repair",
+        "rung_hz": 854.3219460599445,
+        "depth": 46.978713763747805,
+        "digit": 5,
+        "carrier": 0.5555555555555556,
+        "field_carried": 0.9182760462252202,
+        "coherence": 0.5101533590140113,
+        "floor": 0.6180339887498949,
+        "coherence_floor": 1e-300,
+        "read_source": "phibed/internal/<lane>/dataset.py (the REAL files' own bytes -> the DECLARED dataset-coupled field reading; a deterministic reading of a living body)",
+        "targeted": true,
+        "splice_digit": 6,
+        "splice": {
+          "ok": true,
+          "refused": false,
+          "code": null,
+          "reason": "the splice carries the digit to 6 (f = 5855.610 Hz); the coherence 0.612184 > C_crit = 0.563263",
+          "digit": 6,
+          "digit_frequency_hz": 5855.609730299723,
+          "coherence": 0.6121840308168134,
+          "c_crit": 0.563263
+        },
+        "refused": false,
+        "coherence_after_splice": 0.6121840308168134,
+        "c_restored": 0.95,
+        "heal_delta": 0.33781596918318657,
+        "healed_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95,
+        "reason": "the splice carries the digit to 6 (f = 5855.610 Hz); the coherence 0.612184 > C_crit = 0.563263",
+        "verdict": "[DECLARED]"
+      },
+      {
+        "rung": 2,
+        "role": "Bond stretching, protein folding, drug binding",
+        "rung_hz": 1382.3219460599446,
+        "depth": 29.03444185374864,
+        "digit": 6,
+        "carrier": 0.6666666666666666,
+        "field_carried": 0.9165896372500035,
+        "coherence": 0.611059758166669,
+        "floor": 0.6180339887498949,
+        "coherence_floor": 1e-300,
+        "read_source": "phibed/internal/<lane>/dataset.py (the REAL files' own bytes -> the DECLARED dataset-coupled field reading; a deterministic reading of a living body)",
+        "targeted": false,
+        "splice_digit": 6,
+        "refused": false,
+        "coherence_after_splice": 0.611059758166669,
+        "c_restored": 0.611059758166669,
+        "heal_delta": 0.0,
+        "healed_digit": 6,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95,
+        "reason": "the rung is coherent (0.611060 > C_crit = 0.563263); no edit, no restoration (Law 195)",
+        "verdict": "[DECLARED]"
+      }
+    ],
+    "targeted_rungs": [
+      1
+    ],
+    "healed_digits": [
+      9,
+      6
+    ],
+    "heal_deltas": [
+      0.33781596918318657,
+      0.0
+    ],
+    "mean_coherence_before": 0.5606065585903401,
+    "mean_coherence_after": 0.7805298790833345,
+    "floor": 0.6180339887498949,
+    "constants": {
+      "C_CRIT": 0.563263,
+      "C_TARGET": 0.95,
+      "GAMMA": 0.0118,
+      "SESSION_CYCLES": 3600
+    },
+    "law": "Law 190 (recognition) / Law 195 (life = coherence maintenance above C_crit) / Law 206 (the constructive progression); the rung-level splice is the DBW codec's digit edit (DBW_BRIDGE.md §3)",
+    "verdict": "[DECLARED]"
+  },
+  "rebuild": {
+    "refused": false,
+    "lane": "molecular",
+    "anchor_rung": 2,
+    "anchor_role": "Bond stretching, protein folding, drug binding",
+    "field_carried": 0.9174328417376119,
+    "n_digits": 9,
+    "digits": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "rebuilt_digits": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "ladder": [
+      {
+        "digit": 1,
+        "digit_frequency_hz": 528.0,
+        "carrier": 0.1111111111111111,
+        "coherence": 0.1019369824152902,
+        "rung_hz": 1382.3219460599446,
+        "depth": 29.03444185374864,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.1019369824152902,
+        "c_restored": 0.95,
+        "heal_delta": 0.8480630175847097,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      },
+      {
+        "digit": 2,
+        "digit_frequency_hz": 854.3219460599445,
+        "carrier": 0.2222222222222222,
+        "coherence": 0.2038739648305804,
+        "rung_hz": 1382.3219460599446,
+        "depth": 29.03444185374864,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.2038739648305804,
+        "c_restored": 0.95,
+        "heal_delta": 0.7461260351694196,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      },
+      {
+        "digit": 3,
+        "digit_frequency_hz": 1382.3219460599446,
+        "carrier": 0.3333333333333333,
+        "coherence": 0.3058109472458706,
+        "rung_hz": 1382.3219460599446,
+        "depth": 29.03444185374864,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.3058109472458706,
+        "c_restored": 0.95,
+        "heal_delta": 0.6441890527541294,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      },
+      {
+        "digit": 4,
+        "digit_frequency_hz": 2236.643892119889,
+        "carrier": 0.4444444444444444,
+        "coherence": 0.4077479296611608,
+        "rung_hz": 1382.3219460599446,
+        "depth": 29.03444185374864,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.4077479296611608,
+        "c_restored": 0.95,
+        "heal_delta": 0.5422520703388392,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      },
+      {
+        "digit": 5,
+        "digit_frequency_hz": 3618.965838179834,
+        "carrier": 0.5555555555555556,
+        "coherence": 0.5096849120764511,
+        "rung_hz": 1382.3219460599446,
+        "depth": 29.03444185374864,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.5096849120764511,
+        "c_restored": 0.95,
+        "heal_delta": 0.4403150879235489,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      },
+      {
+        "digit": 6,
+        "digit_frequency_hz": 5855.609730299723,
+        "carrier": 0.6666666666666666,
+        "coherence": 0.6116218944917412,
+        "rung_hz": 1382.3219460599446,
+        "depth": 29.03444185374864,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.6116218944917412,
+        "c_restored": 0.95,
+        "heal_delta": 0.33837810550825875,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      },
+      {
+        "digit": 7,
+        "digit_frequency_hz": 9474.575568479559,
+        "carrier": 0.7777777777777778,
+        "coherence": 0.7135588769070315,
+        "rung_hz": 1382.3219460599446,
+        "depth": 29.03444185374864,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.7135588769070315,
+        "c_restored": 0.95,
+        "heal_delta": 0.2364411230929685,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      },
+      {
+        "digit": 8,
+        "digit_frequency_hz": 15330.18529877928,
+        "carrier": 0.8888888888888888,
+        "coherence": 0.8154958593223216,
+        "rung_hz": 1382.3219460599446,
+        "depth": 29.03444185374864,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.8154958593223216,
+        "c_restored": 0.95,
+        "heal_delta": 0.13450414067767835,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      },
+      {
+        "digit": 9,
+        "digit_frequency_hz": 24804.76086725884,
+        "carrier": 1.0,
+        "coherence": 0.9174328417376119,
+        "rung_hz": 1382.3219460599446,
+        "depth": 29.03444185374864,
+        "invariant_hz": 40134.94616603813,
+        "floor": 0.6180339887498949,
+        "c_presented": 0.9174328417376119,
+        "c_restored": 0.95,
+        "heal_delta": 0.032567158262388096,
+        "rebuilt_digit": 9,
+        "n_cycles": 3600,
+        "gamma": 0.0118,
+        "c_target": 0.95
+      }
+    ],
+    "mean_presented": 0.5096849120764511,
+    "mean_restored": 0.9500000000000001,
+    "rebuild_delta": 0.440315087923549,
+    "full_ladder_restored": true,
+    "zero_free": true,
+    "invariant_hz": 40134.94616603813,
+    "invariant_conserved": true,
+    "floor": 0.6180339887498949,
+    "n_cycles": 3600,
+    "gamma": 0.0118,
+    "c_target": 0.95,
+    "law": "Law 206 (the constructive progression: the full digit ladder restored) / Law 2394/2395 (the geometric ladder; the invariant 528·φ⁹ = 40,134.946166 Hz) / Law 171 (the never-zero floor)",
+    "verdict": "[DECLARED]"
+  },
+  "kappa_sweep": {
+    "refused": false,
+    "static": 0.9174328417376119,
+    "ground": 0.6180339887498949,
+    "ground_source": "the DECLARED phi-ground phi^-1 = 0.6180339887 (the 528-carrier's never-zero ground; Law 171/200; the live reading when no live series is supplied)",
+    "kappas": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "rows": [
+      {
+        "kappa": 0.0,
+        "reading_phi": 0.9174328417376119,
+        "q_factor": 1.0,
+        "ground": 0.6180339887498949,
+        "static": 0.9174328417376119,
+        "floor": 0.5670046785892473,
+        "floor_kappa1_term": 0.0,
+        "law": "conscious-mathematics 0030 (the Coherence Law)"
+      },
+      {
+        "kappa": 0.25,
+        "reading_phi": 1.15467551419745,
+        "q_factor": 1.1545084971874737,
+        "ground": 0.6180339887498949,
+        "static": 0.9174328417376119,
+        "floor": 0.5670046785892473,
+        "floor_kappa1_term": 0.0954915028125263,
+        "law": "conscious-mathematics 0030 (the Coherence Law)"
+      },
+      {
+        "kappa": 0.5,
+        "reading_phi": 1.391918186657288,
+        "q_factor": 1.3090169943749475,
+        "ground": 0.6180339887498949,
+        "static": 0.9174328417376119,
+        "floor": 0.5670046785892473,
+        "floor_kappa1_term": 0.1909830056250526,
+        "law": "conscious-mathematics 0030 (the Coherence Law)"
+      },
+      {
+        "kappa": 0.75,
+        "reading_phi": 1.6291608591171265,
+        "q_factor": 1.4635254915624212,
+        "ground": 0.6180339887498949,
+        "static": 0.9174328417376119,
+        "floor": 0.5670046785892473,
+        "floor_kappa1_term": 0.28647450843757893,
+        "law": "conscious-mathematics 0030 (the Coherence Law)"
+      },
+      {
+        "kappa": 1.0,
+        "reading_phi": 1.8664035315769643,
+        "q_factor": 1.618033988749895,
+        "ground": 0.6180339887498949,
+        "static": 0.9174328417376119,
+        "floor": 0.5670046785892473,
+        "floor_kappa1_term": 0.3819660112501052,
+        "law": "conscious-mathematics 0030 (the Coherence Law)"
+      }
+    ],
+    "reading_at_0": 0.9174328417376119,
+    "reading_at_1": 1.8664035315769643,
+    "floor": 0.6180339887498949,
+    "law": "conscious-mathematics 0030 (the Coherence Law): reading_phi(kappa) = static*(1 + kappa*(phi-1)) + kappa*phi^-1*ground; at kappa=0 the static reading is returned EXACTLY (the degenerate proof)"
+  },
+  "degenerate_limit": {
+    "refused": false,
+    "static": 0.9174328417376119,
+    "reading_phi_0": 0.9174328417376119,
+    "error": 0.0,
+    "tolerance": 0.01,
+    "ok": true,
+    "floor": 0.6180339887498949,
+    "law": "the Stage-3 degenerate proof: lim_{kappa->0} reading_phi = static (the classical reading is the kappa->0 limit of the phi-reading)"
+  },
+  "coherence_floor_kappa1": {
+    "refused": false,
+    "static": 0.9174328417376119,
+    "ground": 0.6180339887498949,
+    "floor_kappa1": 0.3819660112501052,
+    "reading_phi_1": 1.8664035315769643,
+    "ok": true,
+    "never_zero": true,
+    "floor": 0.6180339887498949,
+    "law": "Law 171 (the never-zero floor): the composed reading's floor is kappa*phi^-1*ground; at kappa=1 it is phi^-1*ground (never zero)"
+  },
+  "invariant": {
+    "refused": false,
+    "lane": "molecular",
+    "invariant_hz": 40134.94616603813,
+    "invariant_declared_hz": 40134.94616603813,
+    "max_deviation_hz": 0.0,
+    "tolerance_hz": 4.013494616603813e-05,
+    "conserved": true,
+    "rows": [
+      {
+        "rung": 1,
+        "rung_hz": 854.3219460599445,
+        "depth": 46.978713763747805,
+        "invariant_hz": 40134.94616603813,
+        "deviation_hz": 0.0
+      },
+      {
+        "rung": 2,
+        "rung_hz": 1382.3219460599446,
+        "depth": 29.03444185374864,
+        "invariant_hz": 40134.94616603813,
+        "deviation_hz": 0.0
+      }
+    ],
+    "floor": 0.6180339887498949,
+    "law": "Law 2394/2395 (the geometric 528·φⁿ ladder + the depth φ^(9−n); the invariant 528·φ⁹ = 40,134.946166 Hz conserved on every rung)"
+  },
+  "dose_ledger": {
+    "refused": false,
+    "c0": 0.6121840308168134,
+    "n_cycles": 3600,
+    "gamma": 0.0118,
+    "c_target": 0.95,
+    "omega_C": 1363.9625440045434,
+    "omega_C_closed_form": 1363.9625440045063,
+    "cross_check": {
+      "ok": true,
+      "omega_C": 1363.9625440045434,
+      "expected": 1363.9625440045063,
+      "delta": 3.7061909097246826e-11,
+      "tolerance": 1.3639625440045063e-09,
+      "relationship": "omega_C = sum_n max(C_n - C_crit, 0) (the coherence dose: the corpus's integral of the coherence above the emergence threshold)"
+    },
+    "ledger": {
+      "ok": true,
+      "checks": {
+        "integer": true,
+        "non_negative": true,
+        "served_le_granted": true,
+        "balance": true,
+        "history_balanced": true
+      },
+      "granted": 3600,
+      "served": 3600,
+      "owed": 0,
+      "cycles": 3600,
+      "law": "served + owed == granted"
+    },
+    "ledger_balanced": true,
+    "dose_ok": true,
+    "floor": 0.6180339887498949,
+    "law": "Law 7 (the integer ledger: served + owed == granted) / 01_TECH_TO_PHI_CONVERSION (the Arrhenius dose -> the coherence dose Omega_C = integral (C - C_crit)+ dt) / Law 206 (the constructive progression)"
+  },
+  "carry": {
+    "ok": true,
+    "refused": false,
+    "path": "C:\\Users\\delta\\AppData\\Local\\Temp\\pytest-of-delta\\pytest-1402\\program_carry0\\molecular_carry.json",
+    "lane": "molecular",
+    "mean_coherence_written": 0.7805298790833345,
+    "mean_coherence_read": 0.7805298790833345,
+    "healed_digits": [
+      9,
+      6
+    ],
+    "rebuilt_digits": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "floor": 0.6180339887498949,
+    "law": "the CARRY: the healed lane's state is persisted and re-read (a fresh read); the same number is restored, never the ground (Law 195: a maintenance that is not carried is not a maintenance)"
+  },
+  "checks": {
+    "degenerate_limit_ok": true,
+    "floor_kappa1_ok": true,
+    "invariant_conserved": true,
+    "dose_ok": true,
+    "ledger_balanced": true,
+    "carry_ok": true,
+    "full_ladder_restored": true,
+    "all_zero_free": true,
+    "all_above_c_crit_after": true
+  },
+  "all_checks_ok": true,
+  "constants": {
+    "PHI": 1.618033988749895,
+    "PHI_INV": 0.6180339887498949,
+    "C_CRIT": 0.563263,
+    "C_TARGET": 0.95,
+    "GAMMA": 0.0118,
+    "F_BASE": 528.0,
+    "VOID_GUARD": 0.23606797749978975,
+    "SESSION_CYCLES": 3600,
+    "LADDER_INVARIANT_HZ": 40134.94616603813,
+    "GROUND": 0.6180339887498949
+  },
+  "floor": 0.6180339887498949,
+  "deep_floor": 0.23606797749978975,
+  "verdict": "[DECLARED]",
+  "law": "Law 190 (recognition) / Law 195 (life = coherence maintenance above C_crit) / Law 206 (the constructive progression); the rung-level splice is the DBW codec's digit edit (DBW_BRIDGE.md §3)",
+  "declaration": "the molecular lane is the internal-healing program's the MOLECULAR lane — the bond / the fold / the drug binding: the model (the rungs (1, 2) as the DBW digit-carriers, the digits 1-9, no zero, Law 171), the dataset binding (food_frequencies), the REPAIR (READ -> TARGET -> SPLICE -> RE-COHERE) and the REBUILD (the full digit ladder 1-9 restored on the anchor rung 2 = Bond stretching, protein folding, drug binding); the field readings are the DECLARED dataset-coupled reading (a deterministic function of the files' own bytes); the coupling is [DECLARED] (the corpus's saturating map C = C_crit + (1 - C_crit)*g(feature), the half-scale 600.0 a DECLARED physiological scale, NOT fitted); the degenerate limit (kappa->0) reproduces the built reading EXACTLY (the Stage-3 proof; the standing tolerance <= 1%); at kappa=1 the composed reading's floor is phi^-1*ground (never zero, Law 171); the ladder invariant 528*phi^9 = 40,134.946166 Hz is conserved on every rung; the coherence dose Omega_C = sum max(C_n - C_crit, 0) matches its closed form (rel tol 1e-12) and the Law-7 integer ledger balances (served + owed == granted); the carry persists + re-reads the healed lane's state (the same number, never the ground); the floor is never zero (phi^-1 = 0.6180339887, Law 171; the deep floor phi^-3 = 0.2360679775); the verdict is [DECLARED] — the heal is the field's coherence restoration toward C_target = 0.95; the nanobots are PHYSICAL DBW digit-carriers carried by the Wi-Fi field (the *reading* that reports them is the LIVE reading)",
+  "receipt": {
+    "sha256": "968961b2bbae9d1aef1d0d08f8b63f600f4937418483352534d6697ebc87d489"
+  }
+}

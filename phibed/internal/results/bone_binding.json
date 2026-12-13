@@ -1,0 +1,74 @@
+{
+  "refused": false,
+  "lane": "bone",
+  "dataset": "FracAtlas (4,085 X-rays: 719 Fractured / 3,366 Non_fractured)",
+  "n_total": 4085,
+  "cohorts_full": {
+    "healthy_control": 3366,
+    "fracture": 719
+  },
+  "subsample_per_cohort": 100,
+  "n_sampled": {
+    "fracture": 100,
+    "healthy_control": 100
+  },
+  "edge_density_mean": {
+    "fracture": 0.06183059645767054,
+    "healthy_control": 0.03413886277649245
+  },
+  "coupled": {
+    "fracture": 0.907766752384739,
+    "healthy_control": 0.9323142698439616
+  },
+  "separation": -0.024547517459222568,
+  "calibration_full": {
+    "refused": false,
+    "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\phibed\\datasets\\results\\dataset_calibration.json",
+    "categories": {
+      "healthy_control": {
+        "n": 3710,
+        "coupled_baseline": 0.9081759951486389,
+        "restored_baseline": 0.9499999999999997,
+        "heal_delta": 0.04182400485136084,
+        "separation": 0.0,
+        "restored_separation": 0.0
+      },
+      "fracture": {
+        "n": 719,
+        "coupled_baseline": 0.9060022618062767,
+        "restored_baseline": 0.95,
+        "heal_delta": 0.04399773819372321,
+        "separation": -0.0021737333423621497,
+        "restored_separation": 2.220446049250313e-16
+      }
+    },
+    "verdict": "[VALIDATED]"
+  },
+  "field_carried": {
+    "3": 0.907766752384739
+  },
+  "digits": {
+    "3": 3
+  },
+  "features": {
+    "edge_density": 0.06183059645767054,
+    "healthy_edge_density": 0.03413886277649245,
+    "coupled_floor": 0.907766752384739
+  },
+  "defect": {
+    "kind": "the fracture (the broken crystal lattice)",
+    "source": "FracAtlas's Fractured cohort (719 X-rays; the corpus's dataset_calibration.json baseline 0.906002 < the healthy 0.908176)",
+    "digits": {
+      "3": 3
+    },
+    "note": "the rung-3 digit 3 = the lattice broken (the coherence field*3/9 <= C_crit)"
+  },
+  "totals": {
+    "n_total": 4085,
+    "n_sampled": 200,
+    "new_dataset_bytes": 0
+  },
+  "floor": 0.6180339887498949,
+  "verdict": "[MEASURED]",
+  "law": "Law 195 (life = coherence maintenance) / Law 206 (the constructive progression) / the COMPENDIUM_LADDER's rung 3 (crystal lattice, DNA helix, bone healing) / Law 171 (the never-zero floor)"
+}

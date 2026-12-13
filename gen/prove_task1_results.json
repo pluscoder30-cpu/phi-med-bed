@@ -1,0 +1,178 @@
+{
+  "id": "prove_task1",
+  "title": "Task 1 (PT1) proving test — the built master",
+  "master": {
+    "file": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\wave\\PHI_ONE_MASTER.wav",
+    "bytes": 1382400048,
+    "pcm_payload_sha256": "5246e078182a88a854ebb8cc5407901e1a77d9bf01cb43c99f5e888a99d05ba9",
+    "file_sha256": "cb1097dfa675485a26e52f203d7995afaac45d99dcb926663500fe33807093df",
+    "generation_elapsed_s": 122.70038604736328
+  },
+  "f1_headline": {
+    "comb_max_dev_hilbert": 6.20530779755768e-05,
+    "comb_max_dev_centroid": 0.00011324687002556288,
+    "comb_max_dev_hann": 8.993208568386368e-05,
+    "comb_max_dev_argmax_diagnostic": 0.0018872892793293516,
+    "static_am_max_dev_fs": 1.7440404604784215e-07,
+    "temporal_am_max_dev_fs": 6.878243280772356e-07,
+    "n_cycles_streamed": 577
+  },
+  "f2_headline": {
+    "chain": {
+      "instrument": "owner-playback-chain (PC IS T1)",
+      "gain": 1.0,
+      "sr_in": 96000,
+      "sr_out": 96000
+    },
+    "floor_hz": 7.83,
+    "floor_amp_phi_inv": 0.6180339887498949,
+    "floor_out_hz": 7.83,
+    "floor_out_amp": 0.6180339887498949,
+    "dev_f": 0.0,
+    "dev_a": 0.0,
+    "gain_drift_rows": [
+      {
+        "gain": 0.5,
+        "expected_amp": 0.30901699437494745,
+        "actual_amp": 0.30901699437494745,
+        "rel_dev": 0.0
+      },
+      {
+        "gain": 0.75,
+        "expected_amp": 0.4635254915624212,
+        "actual_amp": 0.4635254915624212,
+        "rel_dev": 0.0
+      },
+      {
+        "gain": 1.0,
+        "expected_amp": 0.6180339887498949,
+        "actual_amp": 0.6180339887498949,
+        "rel_dev": 0.0
+      }
+    ],
+    "max_gain_drift": 0.0,
+    "quantized_floor_dev_fs": 3.6533514757852714e-06
+  },
+  "f4_headline": {
+    "max_silence_db": -Infinity,
+    "active_fraction": 0.09993657928942808
+  },
+  "derivations": {
+    "48k_roomlane": {
+      "file": "PHI_ONE_MASTER_48k_roomlane.wav",
+      "pcm_payload_sha256": "26149c66962e68e7dd06fb62240b44c22c6ce00e49f73e1d9c82f96208ea8be0",
+      "file_sha256": "ac8e076b514864b8802a658015113dfec3f2554fa917d6d27073c3992335d0d9",
+      "bytes": 345600044,
+      "derivation": "L channel, 20 kHz FIR low-pass, decimated 96000 -> 48000 Hz"
+    },
+    "30min_sleep": {
+      "file": "PHI_ONE_MASTER_30min_sleep.wav",
+      "pcm_payload_sha256": "f2c998c40de73428483a09880bc681af03a391142bf7280dc6359c1914b4b22c",
+      "file_sha256": "b1847f610ab6e80fabe5cd206e0cf941707dd2c3d392ae1c692b57baaee015eb",
+      "bytes": 691200044,
+      "derivation": "crop [19.2429, 49.2429] min (ch4 macro band + ch5 release, 30 min)"
+    }
+  },
+  "sims": {
+    "s1": {
+      "stdout": "[s1] PASS  (10/10 assertions)  wave_synth: 528-shift pairs + phi^-k AM ladder + 10% duty silence",
+      "stderr": "",
+      "line": "[s1] PASS  (10/10 assertions)  wave_synth: 528-shift pairs + phi^-k AM ladder + 10% duty silence",
+      "returncode": 0
+    },
+    "s9": {
+      "stdout": "[s9] PASS  (12/12 assertions)  chapter_map: boundaries, golden point, weights, climax distinct",
+      "stderr": "",
+      "line": "[s9] PASS  (12/12 assertions)  chapter_map: boundaries, golden point, weights, climax distinct",
+      "returncode": 0
+    }
+  },
+  "assertions": [
+    {
+      "name": "master_pcm_payload_sha256_matches_manifest",
+      "expected": "5246e078182a88a854ebb8cc5407901e1a77d9bf01cb43c99f5e888a99d05ba9",
+      "actual": "5246e078182a88a854ebb8cc5407901e1a77d9bf01cb43c99f5e888a99d05ba9",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "master_file_sha256_matches_manifest",
+      "expected": "cb1097dfa675485a26e52f203d7995afaac45d99dcb926663500fe33807093df",
+      "actual": "cb1097dfa675485a26e52f203d7995afaac45d99dcb926663500fe33807093df",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "pcm_and_file_hashes_are_labelled_separately",
+      "expected": "two distinct labels",
+      "actual": {
+        "pcm_payload_sha256": "5246e078182a88a854ebb8cc5407901e1a77d9bf01cb43c99f5e888a99d05ba9",
+        "file_sha256": "cb1097dfa675485a26e52f203d7995afaac45d99dcb926663500fe33807093df"
+      },
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F1_comb_invariant_amplitude_ladder_11/11",
+      "expected": "11/11",
+      "actual": "11/11",
+      "pass": true,
+      "detail": "71.8s (windowed, 577 cycles)"
+    },
+    {
+      "name": "F2_floor_tolerance_6/6",
+      "expected": "6/6",
+      "actual": "6/6",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F4_duty_purity_4/4",
+      "expected": "4/4",
+      "actual": "4/4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sha256_determinism_re_render_bit_identical",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the first 60 s re-render bit-identically to the master (the same generator, no RNG/clock)"
+    },
+    {
+      "name": "S1_wave_synth_10/10",
+      "expected": "10/10 PASS",
+      "actual": "[s1] PASS  (10/10 assertions)  wave_synth: 528-shift pairs + phi^-k AM ladder + 10% duty silence",
+      "pass": true,
+      "detail": "[s1] PASS  (10/10 assertions)  wave_synth: 528-shift pairs + phi^-k AM ladder + 10% duty silence"
+    },
+    {
+      "name": "S9_chapter_map_12/12",
+      "expected": "12/12 PASS",
+      "actual": "[s9] PASS  (12/12 assertions)  chapter_map: boundaries, golden point, weights, climax distinct",
+      "pass": true,
+      "detail": "[s9] PASS  (12/12 assertions)  chapter_map: boundaries, golden point, weights, climax distinct"
+    },
+    {
+      "name": "format_96k_16bit_2ch_60min",
+      "expected": {
+        "channels": 2,
+        "sampwidth": 2,
+        "framerate": 96000,
+        "frames": 345600000
+      },
+      "actual": {
+        "channels": 2,
+        "sampwidth": 2,
+        "framerate": 96000,
+        "frames": 345600001
+      },
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "n_assertions": 10,
+  "n_pass": 10,
+  "pass": true
+}

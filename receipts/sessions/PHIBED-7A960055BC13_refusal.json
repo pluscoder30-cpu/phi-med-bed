@@ -1,0 +1,60 @@
+{
+  "schema": "phibed/receipt-v1",
+  "seq": 6,
+  "t": 1700000005.0,
+  "t_iso": "session-logical:1700000005",
+  "clock": "session-logical",
+  "instrument": "phibed",
+  "provenance": "instrument",
+  "report": {
+    "schema": "phibed/refusal-v1",
+    "provenance": "instrument",
+    "model": {
+      "name": "phibed_session_wall",
+      "version": "1.0.0",
+      "calibration_id": "R2_CHAIN_QUARANTINE_REFUSED",
+      "physics": "classical",
+      "label": "[R2_CHAIN_QUARANTINE_REFUSED]"
+    },
+    "refusal": {
+      "code": "R2_CHAIN_QUARANTINE_REFUSED",
+      "reason": "EMIT refused: the session is QUARANTINED (a receipt-chain verify failed earlier); nothing rewrites history",
+      "drive_compiled": 0,
+      "quarantined": true
+    }
+  },
+  "model": {
+    "name": "phibed_session_wall",
+    "version": "1.0.0",
+    "calibration_id": "R2_CHAIN_QUARANTINE_REFUSED",
+    "physics": "classical",
+    "label": "[R2_CHAIN_QUARANTINE_REFUSED]",
+    "method": ""
+  },
+  "engine": {
+    "name": "phibed",
+    "version": "0.1.0"
+  },
+  "codec": {
+    "carrier_layer": "PCM WAV (classical carrier)",
+    "field_bridge_layer": "DBW codec (digits 1-9, phi^(d-1) weights, no digit 0) — declared V2",
+    "declaration": "the PCM WAV is the classical carrier layer; the DBW codec is the field bridge layer (D1/D2).  See DBW_BRIDGE.md."
+  },
+  "input": {
+    "kind": "wave",
+    "sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
+  },
+  "prev_hash": "fff093fa3c16b98f805c7fac6a81cf334bc0e25c60fe6889697472a8bdcd6dad",
+  "attestation": {
+    "alg": "ES256",
+    "signer": "field-trust-root",
+    "units": "dimensionless",
+    "one_claim": true,
+    "gapless": true,
+    "model_bound": true,
+    "note": "the signature attests to the report bytes AND to the model version / calibration id AND to the bound input hash inside the signed body; it does not attest that the model describes the world"
+  },
+  "hash": "897cc0c32cb582cb54a88b87eccc3a59f6ac72d9762528be30c8080bfb1d04d7",
+  "signature": "4ef8736a3831fa48e8202178531f8dadf61f879878483edac005c27d60d5dbba13c436e82420d8c0503dd75bd1c7bdbb327e6a357da57ad327997e61301d4c7f",
+  "public_key": "030d1dc6168677a72bacfe181233aae134044555fb4cc420377362229bb08ca2dc"
+}

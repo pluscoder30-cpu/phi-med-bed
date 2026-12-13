@@ -1,0 +1,208 @@
+{
+  "schema": "phibed-campaign/map-assets-v1",
+  "campaign": "PHI-BED",
+  "deliverable": "P1 Map (companion to MAP.md)",
+  "date": "2026-11-09",
+  "agent": "Mapper (Agent 2)",
+  "governing": [
+    "17_PHI_BED_CAMPAIGN/PLAN.md",
+    "16_GLOBAL_TECH_CONVERSION/05_WAVE_CLI_DEVICE.md",
+    "XRF/DOCUMENTS/ARCHITECTURE.md",
+    "em-feild/README.md"
+  ],
+  "verdict_codes": ["VERIFIED", "INFERENCE", "DECLARED", "GAP"],
+  "evidence_convention": "every asset row was produced by reading the named file; citations are file:line or function names",
+  "parts": {
+    "PT1": {
+      "name": "Wave generator",
+      "lands": ["gen/gen_phi_one.py", "wave/PHI_ONE_MASTER.wav", "gen/PHI_ONE_MANIFEST.md"],
+      "assets": [
+        {"path": "32_PHI_PHYSICS/em-feild/phi_constants.py", "decision": "IMPORT_AS_IS", "calls": ["PHI", "PHI_INV", "PHI_SQ", "C_EMERGENCE", "BASE_FREQUENCY", "phi_ladder"], "gets": "floats / list", "cite": "phi_constants.py:8-27"},
+        {"path": "32_PHI_PHYSICS/XRF/engine/phi_laws.py", "decision": "IMPORT_AS_IS", "calls": ["ladder_frequencies(528.0, 10)", "LADDER_INVARIANT_HZ"], "gets": "10 rungs with invariant asserted; 40134.946166", "cite": "phi_laws.py:87-101,74"},
+        {"path": "32_PHI_PHYSICS/XRF/FIRMWARE/xrf_portable/tools/gen_metal_table.py", "decision": "WRAP_PATTERN", "calls": ["sys.path bootstrap", "register import", "main()->int"], "gets": "deterministic generated artifact", "cite": "gen_metal_table.py:15-82"},
+        {"path": "32_PHI_PHYSICS/med-bed/04_GENOME_DATA/frequency_gene_mapping/frequency_gene_analysis.py", "decision": "ADAPT_DATA_ONLY", "calls": ["FREQUENCY_SIGNATURES"], "gets": "gene-to-Hz dict", "cite": "frequency_gene_analysis.py:25-106", "hazard": "script; module-level prints 181-187; hardcoded path 192; do not import"},
+        {"path": "32_PHI_PHYSICS/med-bed/05_CURATIVE_DESIGN_PRECISION_MEDICINE/master/GENE_HARMONIZATION_MASTER_KEY.md", "decision": "ADAPT_DATA", "calls": ["4-class table", "20-frequency table"], "gets": "gene classes + Hz rows", "cite": "GENE_HARMONIZATION_MASTER_KEY.md:39-45,68-90"},
+        {"path": "32_PHI_PHYSICS/med-bed/02_CORE_FREQUENCY_PROTOCOLS/root_docs/19_COMPLETE_COMPENDIUM.md", "decision": "ADAPT_DATA", "calls": ["phi-ladder table", "ALL-HEALING ladder", "disease table"], "gets": "rungs, amplitude ladder, condition-to-Hz", "cite": "19_COMPLETE_COMPENDIUM.md:68-79,284-295,256-272"},
+        {"path": "32_PHI_PHYSICS/med-bed/03_DICTIONARY_MEDICINE/phi_sound_music/48_PHI_MUSIC/01_PHI_COMPOSITION_RULES.md", "decision": "ADAPT_RULES", "calls": ["climax 61.8%", "cadence", "verification"], "gets": "composition constraints", "cite": "01_PHI_COMPOSITION_RULES.md:16,58-72,263-290"},
+        {"path": "32_PHI_PHYSICS/med-bed/12_AUDIO_ASSETS/frequency_audio/", "decision": "PRIOR_ART_ONLY", "calls": [], "gets": "prior WAVs + results JSON", "cite": "phi_final_v5_results.json:30-43"}
+      ],
+      "gaps": ["gen/gen_phi_one.py", "wave/PHI_ONE_MASTER.wav", "gen/PHI_ONE_MANIFEST.md"]
+    },
+    "PT2": {
+      "name": "phibed CLI core",
+      "lands": ["phibed/cli.py", "phibed/receipts/chain.py"],
+      "assets": [
+        {"path": "32_PHI_PHYSICS/XRF/sniffer/session.py", "decision": "WRAP", "calls": ["payload schema/model/provenance/honesty pattern"], "gets": "lifecycle pattern", "cite": "session.py:290-341", "stays_behind": "full_session (feed+XRF bound) :144-341"},
+        {"path": "32_PHI_PHYSICS/XRF/sniffer/cli.py", "decision": "WRAP", "calls": ["argparse sub-commands", "three-stage printer", "seal/verify wiring"], "gets": "command-surface pattern", "cite": "cli.py:574-682,400-470,378-389"},
+        {"path": "32_PHI_PHYSICS/XRF/engine/biochannel.py", "decision": "IMPORT_AS_IS", "calls": ["TissueFeedRow", "read_tissue_channel", "phi_motion"], "gets": "TissueChannelReport.rows/.gates (G1_never_zero..G4_adjacent_class)", "cite": "biochannel.py:60-125,84-124"},
+        {"path": "32_PHI_PHYSICS/XRF/sniffer/receipt.py", "decision": "EXTEND", "calls": ["Signer", "seal", "verify_receipt", "verify_chain", "ReceiptChain"], "gets": "signed JSONL chain", "cite": "receipt.py:117-503", "hazard": "schema/instrument hardcoded :54,282,352; physics must be classical :242-245"}
+      ],
+      "gaps": ["phibed/cli.py", "phibed/receipts/chain.py"],
+      "notes": ["battery command must import phibed/battery/f_tests.py lazily inside the command handler, else PT2 <-> PT7b is cyclic"]
+    },
+    "PT3": {
+      "name": "Ears",
+      "lands": ["phibed/ears/wifi_ear.py", "phibed/ears/telemetry_ear.py", "phibed/ears/xrf_ear.py", "phibed/ears/mag_ear.py", "phibed/ears/wave_ear.py"],
+      "assets": [
+        {"path": "32_PHI_PHYSICS/XRF/engine/biochannel.py", "decision": "IMPORT_AS_IS", "calls": ["read_tissue_channel"], "gets": "tissue gates", "cite": "biochannel.py:60-125"},
+        {"path": "32_PHI_PHYSICS/XRF/engine/metals.py", "decision": "IMPORT_AS_IS", "calls": ["registry", "metal", "dropped_from_registry", "NONMETAL_EXCLUSIONS"], "gets": "Metal rows + spoken drops", "cite": "metals.py:192-249"},
+        {"path": "32_PHI_PHYSICS/XRF/sniffer/session.py", "decision": "WRAP", "calls": ["wifi_witness", "wifi_witness_expected_path"], "gets": "{sha256,frames,channels} or None", "cite": "session.py:76-118", "hazard": "transitive imports session.py:46-58 pull engine.* + .air (air_from_feed) + .sniffer (sniff) + network fetchers; copy the two functions or accept the transitive import"},
+        {"path": "32_PHI_PHYSICS/XRF/sniffer/air.py", "decision": "WRAP_PATTERN_ONLY", "calls": ["AirReading shape", "drop-record grammar"], "gets": "status/notes/never-invent pattern", "cite": "air.py:65-116,518-643", "stays_behind": "network fetchers _fetch_open_meteo/_fetch_airnow/_fetch_openaq :335,358,387"},
+        {"path": "32_PHI_PHYSICS/med-bed/07_ANNIKA_ARCHIVE_SALVAGE/scanners/frequency_scan.py", "decision": "ADAPT_ONE_MODULE", "calls": ["_infer_dt", "_fft_peaks"], "gets": "phi-free numpy DSP peaks", "cite": "frequency_scan.py:58-118"},
+        {"path": "gen/PHI_ONE_MANIFEST.md", "decision": "CONSUMES_PT1", "calls": ["chapter map"], "gets": "wave-ear readback reference", "cite": "05_WAVE_CLI_DEVICE.md:113"}
+      ],
+      "gaps": ["phibed/ears/wifi_ear.py", "phibed/ears/telemetry_ear.py", "phibed/ears/xrf_ear.py", "phibed/ears/mag_ear.py", "phibed/ears/wave_ear.py"]
+    },
+    "PT4": {
+      "name": "Box / lock / grid",
+      "lands": ["phibed/box/lock.py", "phibed/box/grid.py", "phibed/box/zf_walls.py", "phibed/box/mag_floor.py", "phibed/box/phi_sheet.py"],
+      "assets": [
+        {"path": "32_PHI_PHYSICS/em-feild/phi_fdtd.py", "decision": "WRAP", "calls": ["PhiFDTD", "step", "inject_soft_source", "inject_plane_source", "coherence_field_speed", "energy"], "gets": "2D TMz field + coherence substrate", "cite": "phi_fdtd.py:36-138", "hazard": "2D only; no 3D room volume"},
+        {"path": "32_PHI_PHYSICS/em-feild/phi_antenna.py", "decision": "IMPORT_AS_IS", "calls": ["array_factor", "phi_spacings", "uniform_spacings", "array_gain_comparison"], "gets": "array factor (lock sim)", "cite": "phi_antenna.py:23-62", "hazard": "Law 2900 DEVIATION ratio 0.9999999999999998 vs 1.618"},
+        {"path": "32_PHI_PHYSICS/med-bed/16_GLOBAL_TECH_CONVERSION/03_EMITTER_ARCHITECTURE.md", "decision": "ADAPT_MATH_V2_DEFERRED", "calls": ["zero-forcing w = H^H(eI+HH^H)^-1", "N >= U+1 DoF", "phi-quantized phase sheet"], "gets": "box math", "cite": "03_EMITTER_ARCHITECTURE.md:4,37,98,102-104"}
+      ],
+      "gaps": ["phibed/box/lock.py", "phibed/box/grid.py"],
+      "deferred_v2": ["phibed/box/zf_walls.py", "phibed/box/mag_floor.py", "phibed/box/phi_sheet.py"],
+      "deferral_reason": "PLAN.md §6 + R9: zero-forcing stays V2 until multi-output playback exists (05_WAVE_CLI_DEVICE.md:99,131)"
+    },
+    "PT5": {
+      "name": "Drive + rung law",
+      "lands": ["phibed/drive/rung_law.py", "phibed/drive/play_scheduler.py", "phibed/drive/chapter_map.py", "phibed/drive/exposure_cap_table.py", "phibed/drive/prescription_compiler.py", "phibed/drive/waveform_synth.py"],
+      "assets": [
+        {"path": "32_PHI_PHYSICS/em-feild/phi_coil.py", "decision": "IMPORT_AS_IS", "calls": ["phi_ladder_field", "solenoid_field", "coupled_chain_amplification"], "gets": "ladder B + ladder_sum (generator source of truth)", "cite": "phi_coil.py:30-61"},
+        {"path": "32_PHI_PHYSICS/em-feild/super_field.py", "decision": "IMPORT_AS_IS", "calls": ["ladder_design", "target_field", "single_coil_design"], "gets": "segment_currents, ladder_sum, turns_per_m (250 uT verified)", "cite": "super_field.py:39-53"},
+        {"path": "32_PHI_PHYSICS/XRF/engine/coil.py", "decision": "IMPORT_AS_IS", "calls": ["channels", "Channel", "sweep_coin", "coin_response_ppm_phi"], "gets": "10 rungs with drive_scale=phi^-k", "cite": "coil.py:224-240"},
+        {"path": "32_PHI_PHYSICS/med-bed/16_GLOBAL_TECH_CONVERSION/04_DEVICE_DESIGN.md", "decision": "ADAPT", "calls": ["compiler gate order: q-guard -> cap -> D-cap -> duty -> serve"], "gets": "gate order", "cite": "04_DEVICE_DESIGN.md:152-161"},
+        {"path": "32_PHI_PHYSICS/med-bed/10_AGENT_HEALING_PROTOCOLS/gaia_unity/healing_transmission.py", "decision": "ADAPT_CONSTANT", "calls": ["COHERENCE_TARGET=0.95", "C_THRESHOLD=0.563263"], "gets": "target constants", "cite": "healing_transmission.py:17-18", "hazard": "not importable from this path; ionic_cavity + prosperity_abundance absent"}
+      ],
+      "gaps": ["phibed/drive/rung_law.py", "phibed/drive/play_scheduler.py", "phibed/drive/chapter_map.py", "phibed/drive/exposure_cap_table.py", "phibed/drive/prescription_compiler.py", "phibed/drive/waveform_synth.py"]
+    },
+    "PT6": {
+      "name": "DNA register",
+      "lands": ["phibed/register/dna_register.py"],
+      "assets": [
+        {"path": "32_PHI_PHYSICS/med-bed/04_GENOME_DATA/frequency_gene_mapping/frequency_gene_analysis.py", "decision": "ADAPT_DATA_ONLY", "calls": ["FREQUENCY_SIGNATURES"], "gets": "gene-to-Hz rows", "cite": "frequency_gene_analysis.py:25-106"},
+        {"path": "32_PHI_PHYSICS/med-bed/05_CURATIVE_DESIGN_PRECISION_MEDICINE/master/GENE_HARMONIZATION_MASTER_KEY.md", "decision": "ADAPT_DATA", "calls": ["Immune row 174 Hz", "Structural row 201 Hz", "20-frequency table"], "gets": "register rows", "cite": "GENE_HARMONIZATION_MASTER_KEY.md:39-45,68-90"},
+        {"path": "32_PHI_PHYSICS/med-bed/02_CORE_FREQUENCY_PROTOCOLS/root_docs/19_COMPLETE_COMPENDIUM.md", "decision": "ADAPT_DATA", "calls": ["disease-to-Hz table"], "gets": "condition rows", "cite": "19_COMPLETE_COMPENDIUM.md:256-272"},
+        {"path": "32_PHI_PHYSICS/XRF/engine/metals.py", "decision": "WRAP_PATTERN", "calls": ["registry", "dropped_from_registry", "NONMETAL_EXCLUSIONS", "FERROUS_ZS"], "gets": "register pattern: matched rows + spoken drops", "cite": "metals.py:159-249"},
+        {"path": "32_PHI_PHYSICS/XRF/engine/phi_laws.py", "decision": "IMPORT_AS_IS", "calls": ["ppm_of", "concentration_phi", "phi_motion", "KAPPA_FULL"], "gets": "Law-2396 reading block", "cite": "phi_laws.py:104-173"},
+        {"path": "32_PHI_PHYSICS/XRF/engine/floor_register.py", "decision": "IMPORT_AS_IS", "calls": ["register", "element_row", "floor_ppm"], "gets": "three-stage rows (stage/quantized_ug_cm2/degenerate_limit_ug_cm2)", "cite": "floor_register.py:188-263"},
+        {"path": "32_PHI_PHYSICS/XRF/sniffer/cli.py", "decision": "WRAP", "calls": ["three-stage display printer"], "gets": "display grammar", "cite": "cli.py:434-451"}
+      ],
+      "gaps": ["phibed/register/dna_register.py"]
+    },
+    "PT7": {
+      "name": "Batteries + receipts",
+      "lands": ["phibed/receipts/chain.py", "phibed/battery/f_tests.py"],
+      "assets": [
+        {"path": "32_PHI_PHYSICS/XRF/sniffer/receipt.py", "decision": "EXTEND", "calls": ["seal", "verify_receipt", "verify_chain", "ReceiptChain", "Signer", "receipt_hash", "body_bytes"], "gets": "ES256 canonical chain", "cite": "receipt.py:117-503"},
+        {"path": "32_PHI_PHYSICS/XRF/sniffer/qcbattery.py", "decision": "WRAP_PATTERN", "calls": ["b1..b10 item functions", "run_battery"], "gets": "battery item shape {ok,item,vendor_analog,rows}", "cite": "qcbattery.py:240-582"},
+        {"path": "32_PHI_PHYSICS/XRF/sniffer/selfcheck.py", "decision": "WRAP_PATTERN", "calls": ["run_selfcheck"], "gets": "{ok,checks,trust_mode,trust_alg}", "cite": "selfcheck.py:98-260"}
+      ],
+      "gaps": ["phibed/receipts/chain.py", "phibed/battery/f_tests.py"]
+    }
+  },
+  "xrf_reuse_block": {
+    "imported": [
+      {"module": "XRF/engine/biochannel.py", "as": "engine.biochannel", "decision": "IMPORT_AS_IS"},
+      {"module": "XRF/engine/metals.py", "as": "engine.metals", "decision": "IMPORT_AS_IS"},
+      {"module": "XRF/engine/phi_laws.py", "as": "engine.phi_laws", "decision": "IMPORT_AS_IS"},
+      {"module": "XRF/engine/coil.py", "as": "engine.coil", "decision": "IMPORT_AS_IS"},
+      {"module": "XRF/engine/floor_register.py", "as": "engine.floor_register", "decision": "IMPORT_AS_IS"},
+      {"module": "XRF/sniffer/receipt.py", "as": "sniffer.receipt", "decision": "EXTEND"},
+      {"module": "XRF/sniffer/session.py", "as": "sniffer.session", "decision": "WRAP"},
+      {"module": "XRF/sniffer/qcbattery.py", "as": "sniffer.qcbattery", "decision": "WRAP"},
+      {"module": "XRF/sniffer/air.py", "as": "sniffer.air", "decision": "WRAP"},
+      {"module": "XRF/sniffer/selfcheck.py", "as": "sniffer.selfcheck", "decision": "WRAP"},
+      {"module": "XRF/FIRMWARE/xrf_portable/tools/gen_metal_table.py", "as": null, "decision": "PATTERN_ONLY"}
+    ],
+    "stays_behind": [
+      "sniffer/air.py::air_from_feed and the network fetchers (_fetch_open_meteo, _fetch_airnow, _fetch_openaq) - the wave file replaces the feed",
+      "sniffer/session.py::full_session - bound to air feed + XRF sniff",
+      "sniffer/cli.py command bodies cmd_sniff/cmd_air/cmd_feed/cmd_excite",
+      "sniffer/qcbattery.py B1-B10 XRF detector internals (DET=SDD_25, engine line-table anchors)",
+      "sniffer/air.py::_stoichiometric_minerals / _feed_to_minerals"
+    ]
+  },
+  "em_feild_reuse_block": {
+    "phi_constants": {"decision": "IMPORT_AS_IS", "cite": "phi_constants.py:8-27"},
+    "phi_fdtd": {"decision": "WRAP", "role": "box/grid solver", "cite": "phi_fdtd.py:36-138", "validated": "classical limit 0.7569% error (validation/em_feild_results.json:9,42)"},
+    "phi_coil": {"decision": "IMPORT_AS_IS", "role": "validated ladder math - generator source of truth for the amplitude ladder", "cite": "phi_coil.py:30-61"},
+    "super_field": {"decision": "IMPORT_AS_IS", "role": "validated ladder math (250 uT verified)", "cite": "super_field.py:39-53", "validated": "validation/em_feild_results.json:74-95"},
+    "phi_antenna": {"decision": "IMPORT_AS_IS", "role": "array factor for the lock sim", "cite": "phi_antenna.py:23-62", "deviation": "Law 2900 ratio 0.9999999999999998 vs 1.618; law2900_pass false"},
+    "run_all": {"decision": "WRAP_PATTERN", "cite": "run_all.py:27-113"},
+    "sys_path_prerequisite": {
+      "requirement": "phibed must put 32_PHI_PHYSICS/em-feild/ and 32_PHI_PHYSICS/XRF/ on sys.path before importing",
+      "collision_risk": "generic top-level package names 'engine' and 'sniffer' (XRF/), plus flat phi_constants/phi_fdtd/phi_coil/phi_antenna/super_field modules (em-feild/)",
+      "avoid": "import via importlib file-location under private names (pattern receipt.py:95-100) or rename phibed-side packages; assert resolved __file__ paths"
+    },
+    "anchor_bindings": [
+      {"anchor": "C_CRIT", "value": 0.563263, "cite": "Law 183/195; field-OS-operating-systems/field-os/core/constants.py:14; XRF/engine/constants.py:56"},
+      {"anchor": "ground", "value": "phi^-1 = 0.618033988749895", "cite": "em-feild/phi_constants.py:9; XRF/engine/phi_laws.py:64"},
+      {"anchor": "deep_floor_VOID_GUARD", "value": "phi^-3 = 0.23606797749979", "cite": "field-OS-operating-systems/field-os/core/constants.py:25"},
+      {"anchor": "C_consciousness", "value": 0.8565, "cite": "19_COMPLETE_COMPENDIUM.md:50,532; field-internet-physics/simulations/phi_field.py:31"},
+      {"anchor": "gamma_Law206", "value": 0.0118, "cite": "field-internet-physics/simulations/phi_field.py:42"},
+      {"anchor": "D_cap", "value": "D <= 0.436737", "cite": "3D-008"},
+      {"anchor": "q_crit", "value": "phi^-1 = 0.618033988749895", "cite": "Law 242"},
+      {"anchor": "ladder_invariant", "value": "528*phi^9 = 40134.946166 Hz", "cite": "XRF/engine/phi_laws.py:74; 19_COMPLETE_COMPENDIUM.md:81"}
+    ],
+    "c_crit_binding": {
+      "binding": "C_CRIT := 0.563263 (Law 183/195)",
+      "assert": "phi_constants.C_EMERGENCE == engine.constants.C_CRIT == field_os.core.constants.C_CRIT == 0.563263",
+      "never_import": "phi_constants.C_CRIT (it is PHI_INV = 0.618)"
+    }
+  },
+  "register_sourcing": [
+    {"source": "04_GENOME_DATA/frequency_gene_mapping/frequency_gene_analysis.py", "cite": "FREQUENCY_SIGNATURES :25-106", "rows": {"66 Hz": "TNF/IL6/IL1B/NFKB1/IFNG/RELA/JUN/FOS (:27-32)", "174 Hz": "FOXP3/TGFB1/IL10/CTLA4/TIGIT (:33-38)", "360 Hz": "MMP1/MMP3/MMP13/ADAMTS4/ADAMTS5 (:45-50)", "528 Hz": "COL1A1/COL1A2/VEGFA/PDGFB/FGF2 (:57-62)", "201 Hz": "RUNX2/ALPL/BGLAP/SPP1/COL1A1 (:63-68)", "415 Hz": "SOX9/COL2A1/ACAN/COL9A1/COL11A1 (:88-93)"}},
+    {"source": "05_CURATIVE_DESIGN_PRECISION_MEDICINE/master/GENE_HARMONIZATION_MASTER_KEY.md", "cite": "4-class table :39-45", "rows": {"Immune": "carrier 174 Hz, correction N x phi^2, completion 528 Hz, FOXP3/IL10/TNF (:45)", "Structural": "carrier 528 Hz, correction N x phi, completion 201 Hz, COL1A1/ACAN/COMP (:44)"}},
+    {"source": "05_CURATIVE_DESIGN_PRECISION_MEDICINE/master/GENE_HARMONIZATION_MASTER_KEY.md", "cite": "20-frequency table :68-90", "rows": {"66 Hz": ":72", "174 Hz": ":74", "201 Hz": ":75", "415 Hz": ":80", "528 Hz": ":82"}},
+    {"source": "02_CORE_FREQUENCY_PROTOCOLS/root_docs/19_COMPLETE_COMPENDIUM.md", "cite": "disease table :256-272", "rows": {"Arthritis": "4588 Hz", "Osteoporosis": "2237 Hz", "Insomnia": "2867 Hz", "Aging": "24805 Hz"}},
+    {"source": "02_CORE_FREQUENCY_PROTOCOLS/root_docs/19_COMPLETE_COMPENDIUM.md", "cite": "phi-ladder :68-79, invariant :81", "rows": {"rungs": "528/854/1382/2237/3619/5856/9475/15330/24805/40135", "invariant": "528*phi^9 = 40134.946"}},
+    {"source": "02_CORE_FREQUENCY_PROTOCOLS/root_docs/19_COMPLETE_COMPENDIUM.md", "cite": "ALL-HEALING ladder :284-295", "rows": {"amplitude": "100/61.8/38.2/23.6/14.6/9.0/5.6/3.4/2.1/1.3 %"}},
+    {"source": "16_GLOBAL_TECH_CONVERSION/04_DEVICE_DESIGN.md", "cite": ":58-62", "rows": {"528-shift pairs": "66=|594-528|, 174=|702-528|, 360=|888-528|, 415=|943-528|, 528=|1056-528|"}}
+  ],
+  "flagged_convention": {
+    "label": "04_DEVICE_DESIGN.md:59 '174 Hz bone/COL1A1'",
+    "finding": "gene sheet maps 174 Hz to immune genes and COL1A1 to 528 Hz (tissue) and 201 Hz (bone)",
+    "rule": "register carries immune-174 and structural-201 as separate rows; the 05 §6 label is recorded as a declared convention, never merged"
+  },
+  "build_order": {
+    "plan_gate": "PT1 -> PT6 -> PT3 -> PT4a -> PT5 -> PT4b -> PT2 -> PT7",
+    "verdict": "valid linearization except at the PT2/PT7 boundary",
+    "corrected": "PT1 -> PT6 -> PT3 -> PT4a -> PT5 -> PT4b -> PT7a(receipts/chain) -> PT2 -> PT7b(battery/F1-F7)",
+    "notes": [
+      "PT6 is parallelizable with PT1 and PT3 (no shared interface)",
+      "PT3's dependency on PT2 is an interface dependency; the ear contract must land inside PT3",
+      "PT2 imports PT7's chain (it seals receipts); PT7's battery runs against PT2 - a cycle at part granularity, resolved by splitting PT7",
+      "PT2's battery command imports phibed/battery/f_tests.py lazily inside the handler, else PT2 <-> PT7b is cyclic"
+    ]
+  },
+  "build_fresh": {
+    "core_tree": ["phibed/cli.py", "phibed/ears/wifi_ear.py", "phibed/ears/telemetry_ear.py", "phibed/ears/xrf_ear.py", "phibed/ears/mag_ear.py", "phibed/ears/wave_ear.py", "phibed/box/lock.py", "phibed/box/grid.py", "phibed/drive/rung_law.py", "phibed/drive/play_scheduler.py", "phibed/drive/chapter_map.py", "phibed/drive/exposure_cap_table.py", "phibed/drive/prescription_compiler.py", "phibed/drive/waveform_synth.py", "phibed/register/dna_register.py", "phibed/receipts/chain.py", "phibed/battery/f_tests.py", "gen/gen_phi_one.py", "gen/PHI_ONE_MANIFEST.md", "wave/PHI_ONE_MASTER.wav"],
+    "deferred_v2": ["phibed/box/zf_walls.py", "phibed/box/mag_floor.py", "phibed/box/phi_sheet.py"],
+    "corporate_battery": ["leakage_netlist.py", "spectral_compliance.py", "q_threshold_guard.py", "budget_receipt.py", "reboot_floor.py", "allowlist_guard.py"],
+    "sense_gateway": ["scan/box_lock.py", "scan/csi_sniffer.py", "telemetry/coherence_pipeline.py", "telemetry/omega_ledger.py", "gateway/eigenstate_client.py"],
+    "notes": [
+      "exposure_cap_table.py is ONE module (phibed/drive/), serving the drive compiler AND corporate rows A5/A19; do not duplicate under phibed/battery/",
+      "duty_cycle_gate.py is correctly absent: duty is encoded in the file (chapter-3 silence windows), not a module (05:99; PLAN.md §4)",
+      "allowlist_guard.py has no 04_DEVICE_DESIGN.md §7 anchor - plan-only (PLAN.md §3.2, A20/A4)"
+    ],
+    "verified_absent": "no phibed/, gen/, or wave/ tree exists under 32_PHI_PHYSICS/med-bed/"
+  },
+  "risks": [
+    {"id": "R1", "hazard": "annika scanners print at import", "evidence": "universal_frequency_scanner.py:42-50; universal_frequency_scanner-1.py:42-50; consciousness_frequency_translator.py:45-49", "mitigation": "do not import; extract frequency_scan.py::_infer_dt/_fft_peaks only"},
+    {"id": "R2", "hazard": "C_CRIT is bound, not picked - phi_constants.C_CRIT is the wrong number", "evidence": "em-feild/phi_constants.py:11 (PHI_INV=0.618); :12 C_EMERGENCE=0.563263; XRF/engine/constants.py:56; field-OS-operating-systems/field-os/core/constants.py:14; field-internet-physics/simulations/phi_field.py:30", "mitigation": "bind C_CRIT := 0.563263 (Law 183/195) and assert phi_constants.C_EMERGENCE == engine.constants.C_CRIT == field_os.core.constants.C_CRIT; never import phi_constants.C_CRIT"},
+    {"id": "R3", "hazard": "healing_transmission.py not importable from med-bed path", "evidence": ":10-11 imports ionic_cavity + prosperity_abundance; neither exists in 10_AGENT_HEALING_PROTOCOLS/gaia_unity/", "mitigation": "use AGENTS/gaia-unity/ copy or vendor the two modules; only the constants are needed"},
+    {"id": "R4", "hazard": "receipt EXTEND must override 9 hardcodes, not wrap one function", "evidence": "receipt.py:54 RECEIPT_SCHEMA; :282 instrument; :242-245 physics; :299 units=ug_cm2; :120 Signer.entity_id; :478 ReceiptChain.entity_id; :58 GENESIS_HASH; :140,:154,:388 fallback prefix; verify_chain :438 re-checks against module-level RECEIPT_SCHEMA :352", "mitigation": "extend: reuse Signer/receipt_hash/body_bytes/verify_chain primitives but override schema constant + genesis/entity/units stamps; keep physics=classical"},
+    {"id": "R5", "hazard": "hardcoded XRF-relative paths", "evidence": "session.py:84; qcbattery.py:576-581; gen_metal_table.py:18", "mitigation": "copy pattern, pass explicit paths"},
+    {"id": "R6", "hazard": "master-key formula column inconsistent", "evidence": "GENE_HARMONIZATION_MASTER_KEY.md:74 (174 Hz as 528/phi^2=201.68), :75 and :80 (528*phi=854.0)", "mitigation": "cite Hz + Verified By columns; log as declared doc error"},
+    {"id": "R7", "hazard": "gene-mapping scripts not importable", "evidence": "frequency_gene_analysis.py:181-187,192,419-421", "mitigation": "extract FREQUENCY_SIGNATURES into a static data table"},
+    {"id": "R8", "hazard": "Law 2900 deviation is a live falsification", "evidence": "em-feild/validation/em_feild_results.json:49-51,61", "mitigation": "lock sim must not claim phi-array gain"},
+    {"id": "R9", "hazard": "PhiFDTD is 2D TMz only", "evidence": "phi_fdtd.py:1-21,36-74; em-feild/README.md:60", "mitigation": "declare voxel D-cap a 2D-solver-backed projection; zero-forcing walls stay V2"},
+    {"id": "R10", "hazard": "biochannel gate namespace collision", "evidence": "biochannel.py:84-124 G1_never_zero..G4_adjacent_class", "mitigation": "phibed session gates named LOCK/BOX/REGISTER/BIOCOUPLE; both sets coexist"},
+    {"id": "R11", "hazard": "EXPOSURE_CAP has no implementation", "evidence": "04_DEVICE_DESIGN.md:157,235 (declared symbol only)", "mitigation": "build phibed/drive/exposure_cap_table.py fresh; leave em-feild untouched"},
+    {"id": "R12", "hazard": "empty/duplicate files in scanners dir", "evidence": "trainheal.py 0 lines; universal_frequency_scanner-1.py; frequency_scan_(1).py", "mitigation": "do not glob-import; name the one module used"},
+    {"id": "R13", "hazard": "np.random.seed global-state pollution", "evidence": "pure_software_frequency_scanner.py:105", "mitigation": "re-implement with np.random.default_rng(seed) (pattern: engine/forward_response.py:35)"},
+    {"id": "R14", "hazard": "generic top-level package collision (engine, sniffer) plus flat phi_* modules", "evidence": "XRF/engine/__init__.py:36; XRF/sniffer/__init__.py:39; em-feild/phi_constants.py:1; phi_fdtd.py:1; phi_coil.py:1; phi_antenna.py:1; super_field.py:1", "mitigation": "bootstrap sys.path in one place; import via importlib file-location under private names (pattern receipt.py:95-100) or rename phibed-side packages; assert resolved __file__ paths"}
+  ]
+}

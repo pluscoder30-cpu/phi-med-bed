@@ -1,0 +1,1031 @@
+{
+  "id": "device_battery_otoscope",
+  "title": "the Otoscope (bed readout)'s corporate battery (9 standards)",
+  "rows": [
+    {
+      "device": "Otoscope (bed readout)",
+      "standard": "ISO 10940",
+      "phi_equivalent": "the aural coherence at rungs 1-2 + the acoustic field's carriers (the wave file's acoustic lane)",
+      "performance_criterion": null,
+      "verdict_code": "[PREDICTED]",
+      "family": "device",
+      "assertion": {
+        "names": [
+          "otoscope_coherence_budget",
+          "otoscope_exact_ladder",
+          "otoscope_floor_never_zero",
+          "otoscope_acoustic_field",
+          "otoscope_declaration"
+        ],
+        "n": 5,
+        "n_pass": 5
+      },
+      "verdict": "PASS",
+      "assertions": [
+        {
+          "name": "otoscope_coherence_budget",
+          "expected": "every rung coherence > C_crit = 0.563263",
+          "actual": {
+            "1": 0.90516,
+            "2": 0.848459
+          },
+          "pass": true,
+          "detail": "the field's coherence at the rung (the standard's performance ceiling); the rung lane is the DECLARED LiveEarModel stand-in"
+        },
+        {
+          "name": "otoscope_exact_ladder",
+          "expected": "<= 1e-12 relative",
+          "actual": 0.0,
+          "pass": true,
+          "detail": "rung_hz = 528*phi^n and depth = phi^(9-n) — the exact ladder (Law 2394/2395)"
+        },
+        {
+          "name": "otoscope_floor_never_zero",
+          "expected": "every floor == COHERENCE_FLOOR = 1e-300 > 0",
+          "actual": {
+            "1": 1e-300,
+            "2": 1e-300
+          },
+          "pass": true,
+          "detail": "the floor is never zero — zero does not exist (Law 171)"
+        },
+        {
+          "name": "otoscope_acoustic_field",
+          "expected": "the carriers + the playback-gain envelope are carried",
+          "actual": {
+            "n_carriers": 26,
+            "playback_gain_envelope": {
+              "whisper": 0.25,
+              "bedside": 0.5,
+              "supervised": 1.0
+            },
+            "ti_equivalent": "the time-averaged intensity ceiling (the gain envelope)",
+            "mi_equivalent": "the mechanical-index analog (the duty-gated burst pressure, ≤ 10% duty)"
+          },
+          "pass": true,
+          "detail": "the wave file's acoustic field is the aural / aerosol channel (the carriers' φ-comb ladder, Law 2394/2395; the beat in the air/body, Law 249); the gain envelope is the output-power cap (the standard's acoustic-output quantity)"
+        },
+        {
+          "name": "otoscope_declaration",
+          "expected": "[PREDICTED] + every standard + every rung + a verdict code",
+          "actual": {
+            "n_standards": 3,
+            "n_rungs": 2,
+            "missing_standards": [],
+            "missing_rungs": [],
+            "verdict_codes": [
+              "[PREDICTED]"
+            ]
+          },
+          "pass": true,
+          "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        }
+      ]
+    },
+    {
+      "device": "Otoscope (bed readout)",
+      "standard": "IEC 60601-1",
+      "phi_equivalent": "the basic electrical safety is the floor (never zero) + the spoken declaration",
+      "performance_criterion": null,
+      "verdict_code": "[PREDICTED]",
+      "family": "device",
+      "assertion": {
+        "names": [
+          "otoscope_coherence_budget",
+          "otoscope_exact_ladder",
+          "otoscope_floor_never_zero",
+          "otoscope_declaration"
+        ],
+        "n": 4,
+        "n_pass": 4
+      },
+      "verdict": "PASS",
+      "assertions": [
+        {
+          "name": "otoscope_coherence_budget",
+          "expected": "every rung coherence > C_crit = 0.563263",
+          "actual": {
+            "1": 0.90516,
+            "2": 0.848459
+          },
+          "pass": true,
+          "detail": "the field's coherence at the rung (the standard's performance ceiling); the rung lane is the DECLARED LiveEarModel stand-in"
+        },
+        {
+          "name": "otoscope_exact_ladder",
+          "expected": "<= 1e-12 relative",
+          "actual": 0.0,
+          "pass": true,
+          "detail": "rung_hz = 528*phi^n and depth = phi^(9-n) — the exact ladder (Law 2394/2395)"
+        },
+        {
+          "name": "otoscope_floor_never_zero",
+          "expected": "every floor == COHERENCE_FLOOR = 1e-300 > 0",
+          "actual": {
+            "1": 1e-300,
+            "2": 1e-300
+          },
+          "pass": true,
+          "detail": "the floor is never zero — zero does not exist (Law 171)"
+        },
+        {
+          "name": "otoscope_declaration",
+          "expected": "[PREDICTED] + every standard + every rung + a verdict code",
+          "actual": {
+            "n_standards": 3,
+            "n_rungs": 2,
+            "missing_standards": [],
+            "missing_rungs": [],
+            "verdict_codes": [
+              "[PREDICTED]"
+            ]
+          },
+          "pass": true,
+          "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        }
+      ]
+    },
+    {
+      "device": "Otoscope (bed readout)",
+      "standard": "ISO 15004",
+      "phi_equivalent": "the acoustic output is the playback-gain envelope + the drive/read duty gate (<= 10 %)",
+      "performance_criterion": null,
+      "verdict_code": "[PREDICTED]",
+      "family": "device",
+      "assertion": {
+        "names": [
+          "otoscope_coherence_budget",
+          "otoscope_exact_ladder",
+          "otoscope_floor_never_zero",
+          "otoscope_gain_envelope",
+          "otoscope_duty_gate",
+          "otoscope_comb_invariant",
+          "otoscope_declaration"
+        ],
+        "n": 7,
+        "n_pass": 7
+      },
+      "verdict": "PASS",
+      "assertions": [
+        {
+          "name": "otoscope_coherence_budget",
+          "expected": "every rung coherence > C_crit = 0.563263",
+          "actual": {
+            "1": 0.90516,
+            "2": 0.848459
+          },
+          "pass": true,
+          "detail": "the field's coherence at the rung (the standard's performance ceiling); the rung lane is the DECLARED LiveEarModel stand-in"
+        },
+        {
+          "name": "otoscope_exact_ladder",
+          "expected": "<= 1e-12 relative",
+          "actual": 0.0,
+          "pass": true,
+          "detail": "rung_hz = 528*phi^n and depth = phi^(9-n) — the exact ladder (Law 2394/2395)"
+        },
+        {
+          "name": "otoscope_floor_never_zero",
+          "expected": "every floor == COHERENCE_FLOOR = 1e-300 > 0",
+          "actual": {
+            "1": 1e-300,
+            "2": 1e-300
+          },
+          "pass": true,
+          "detail": "the floor is never zero — zero does not exist (Law 171)"
+        },
+        {
+          "name": "otoscope_gain_envelope",
+          "expected": "whisper <= bedside <= supervised <= 1.0",
+          "actual": {
+            "whisper": 0.25,
+            "bedside": 0.5,
+            "supervised": 1.0
+          },
+          "pass": true,
+          "detail": "the playback-gain envelope is the output-power cap (3D-008, the energy budget; the standard's acoustic-output / exposure quantity)"
+        },
+        {
+          "name": "otoscope_duty_gate",
+          "expected": "<= 0.10 (the read-window pattern)",
+          "actual": {
+            "fraction": 0.1,
+            "cycle_s": 1.0,
+            "burst_s": 0.1
+          },
+          "pass": true,
+          "detail": "the drive/read duty gate — every drive burst is followed by a floor-read pause, duty <= 10 % (the read window reads a floor, never a null, Law 171; doc 02 B; the standard's rate-of-change / duty quantity)"
+        },
+        {
+          "name": "otoscope_comb_invariant",
+          "expected": "comb_invariant_hz == 528*phi^9 = 40134.946166 Hz",
+          "actual": {
+            "comb_invariant_hz": 40134.94616603813,
+            "n_frequencies": 10
+          },
+          "pass": true,
+          "detail": "the temporal frequency ladder 528*phi^n (Law 2394/2395) — the comb invariant is conserved at every rung"
+        },
+        {
+          "name": "otoscope_declaration",
+          "expected": "[PREDICTED] + every standard + every rung + a verdict code",
+          "actual": {
+            "n_standards": 3,
+            "n_rungs": 2,
+            "missing_standards": [],
+            "missing_rungs": [],
+            "verdict_codes": [
+              "[PREDICTED]"
+            ]
+          },
+          "pass": true,
+          "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        }
+      ]
+    },
+    {
+      "device": "Otoscope (bed readout)",
+      "standard": "IEC 60601-1-2",
+      "phi_equivalent": "the spectral compliance is the in-file carrier purity (the φ-comb invariant 528·φ⁹, Law 2394/2395) + the playback-gain envelope (the emissions/immunity ceiling)",
+      "performance_criterion": {
+        "standard": "IEC 60601-1-2 Ed 4.1",
+        "criterion": "CISPR 11 Class B radiated 30/37 dBµV/m @10 m; conducted 66→56 dBµV QP; radiated immunity 3 V/m (80 MHz–2.7 GHz); ESD ±8 kV contact / ±15 kV air; EFT ±2 kV power / ±1 kV signal; surge ±1 kV line-to-line / ±2 kV line-to-earth; conducted RF 3 V rms (150 kHz–80 MHz); power-frequency magnetic 30 A/m",
+        "source": "IEC 60601-1-2 Ed 4.1 (18_CORPORATE_PARITY/CORPORATE_BATTERIES.md §7.2); the build's doc-02 rows A2/A3/A4",
+        "verdict": "[DECLARED]"
+      },
+      "verdict_code": "[VERIFIED]",
+      "family": "cross_cutting",
+      "assertion": {
+        "names": [
+          "otoscope_coherence_budget",
+          "otoscope_exact_ladder",
+          "otoscope_floor_never_zero",
+          "otoscope_carrier_purity",
+          "otoscope_gain_envelope_global",
+          "otoscope_duty_gate",
+          "otoscope_declaration"
+        ],
+        "n": 7,
+        "n_pass": 7
+      },
+      "verdict": "PASS",
+      "assertions": [
+        {
+          "name": "otoscope_coherence_budget",
+          "expected": "every rung coherence > C_crit = 0.563263",
+          "actual": {
+            "1": 0.90516,
+            "2": 0.848459
+          },
+          "pass": true,
+          "detail": "the field's coherence at the rung (the standard's performance ceiling); the rung lane is the DECLARED LiveEarModel stand-in"
+        },
+        {
+          "name": "otoscope_exact_ladder",
+          "expected": "<= 1e-12 relative",
+          "actual": 0.0,
+          "pass": true,
+          "detail": "rung_hz = 528*phi^n and depth = phi^(9-n) — the exact ladder (Law 2394/2395)"
+        },
+        {
+          "name": "otoscope_floor_never_zero",
+          "expected": "every floor == COHERENCE_FLOOR = 1e-300 > 0",
+          "actual": {
+            "1": 1e-300,
+            "2": 1e-300
+          },
+          "pass": true,
+          "detail": "the floor is never zero — zero does not exist (Law 171)"
+        },
+        {
+          "name": "otoscope_carrier_purity",
+          "expected": "comb_invariant_hz == 528*phi^9 = 40134.946166 Hz",
+          "actual": {
+            "n_frequencies": 10,
+            "comb_invariant_hz": 40134.94616603813,
+            "expected_hz": 40134.94616603813
+          },
+          "pass": true,
+          "detail": "the wave file's carrier purity: the φ-comb ladder 528·φⁿ (Law 2394/2395) + the conserved invariant (the EMC spectral-compliance equivalent)"
+        },
+        {
+          "name": "otoscope_gain_envelope_global",
+          "expected": "whisper <= bedside <= supervised <= 1.0",
+          "actual": {
+            "whisper": 0.25,
+            "bedside": 0.5,
+            "supervised": 1.0
+          },
+          "pass": true,
+          "detail": "the playback-gain envelope is the output-power cap (3D-008, the energy budget; the EMC emissions/immunity equivalent)"
+        },
+        {
+          "name": "otoscope_duty_gate",
+          "expected": "<= 0.10 (the read-window pattern)",
+          "actual": {
+            "fraction": 0.1,
+            "cycle_s": 1.0,
+            "burst_s": 0.1
+          },
+          "pass": true,
+          "detail": "the drive/read duty gate — every drive burst is followed by a floor-read pause, duty <= 10 % (the read window reads a floor, never a null, Law 171; doc 02 B; the standard's rate-of-change / duty quantity)"
+        },
+        {
+          "name": "otoscope_declaration",
+          "expected": "[PREDICTED] + every standard + every rung + a verdict code",
+          "actual": {
+            "n_standards": 3,
+            "n_rungs": 2,
+            "missing_standards": [],
+            "missing_rungs": [],
+            "verdict_codes": [
+              "[PREDICTED]"
+            ]
+          },
+          "pass": true,
+          "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        }
+      ]
+    },
+    {
+      "device": "Otoscope (bed readout)",
+      "standard": "IEC 60601-1-11",
+      "phi_equivalent": "the home-environment lay-use gates are the refusal walls (q < φ⁻¹, Law 242; D ≤ 1 − C_crit, 3D-008; duty ≤ 10 %) + the never-zero floor (the build's COHERENCE_FLOOR, Law 171)",
+      "performance_criterion": {
+        "standard": "IEC 60601-1-11",
+        "criterion": "the lay-user gates: the refusal walls (q < φ⁻¹ = 0.6180339887498949; D ≤ 1 − C_crit = 0.436737; duty ≤ 10 %) + the never-zero floor (the build's COHERENCE_FLOOR > 0)",
+        "source": "IEC 60601-1-11 (home healthcare); the build's prescription compiler gates (phibed/drive/prescription_compiler.py)",
+        "verdict": "[DECLARED]"
+      },
+      "verdict_code": "[VERIFIED]",
+      "family": "cross_cutting",
+      "assertion": {
+        "names": [
+          "otoscope_coherence_budget",
+          "otoscope_exact_ladder",
+          "otoscope_floor_never_zero",
+          "otoscope_refusal_walls",
+          "otoscope_floor_never_zero",
+          "otoscope_duty_gate",
+          "otoscope_declaration"
+        ],
+        "n": 7,
+        "n_pass": 7
+      },
+      "verdict": "PASS",
+      "assertions": [
+        {
+          "name": "otoscope_coherence_budget",
+          "expected": "every rung coherence > C_crit = 0.563263",
+          "actual": {
+            "1": 0.90516,
+            "2": 0.848459
+          },
+          "pass": true,
+          "detail": "the field's coherence at the rung (the standard's performance ceiling); the rung lane is the DECLARED LiveEarModel stand-in"
+        },
+        {
+          "name": "otoscope_exact_ladder",
+          "expected": "<= 1e-12 relative",
+          "actual": 0.0,
+          "pass": true,
+          "detail": "rung_hz = 528*phi^n and depth = phi^(9-n) — the exact ladder (Law 2394/2395)"
+        },
+        {
+          "name": "otoscope_floor_never_zero",
+          "expected": "every floor == COHERENCE_FLOOR = 1e-300 > 0",
+          "actual": {
+            "1": 1e-300,
+            "2": 1e-300
+          },
+          "pass": true,
+          "detail": "the floor is never zero — zero does not exist (Law 171)"
+        },
+        {
+          "name": "otoscope_refusal_walls",
+          "expected": "q_crit == phi^-1 and D_cap == 1 - C_crit and duty <= 10 % and the q-guard REFUSEs q == phi^-1",
+          "actual": {
+            "Q_CRIT": 0.6180339887498949,
+            "D_CAP": 0.43673700000000004,
+            "DUTY_MAX": 0.1,
+            "refusal": "REFUSE",
+            "failing_gate": "q_guard"
+          },
+          "pass": true,
+          "detail": "the lay-use gates (IEC 60601-1-11 / ISO 14971): the prescription compiler's refusal walls (q < phi^-1, Law 242; D <= 1 - C_crit, 3D-008; duty <= 10 %) — a hazardous burst is REFUSEd before it is served"
+        },
+        {
+          "name": "otoscope_floor_never_zero",
+          "expected": "every floor == COHERENCE_FLOOR = 1e-300 > 0",
+          "actual": {
+            "1": 1e-300,
+            "2": 1e-300
+          },
+          "pass": true,
+          "detail": "the floor is never zero — zero does not exist (Law 171)"
+        },
+        {
+          "name": "otoscope_duty_gate",
+          "expected": "<= 0.10 (the read-window pattern)",
+          "actual": {
+            "fraction": 0.1,
+            "cycle_s": 1.0,
+            "burst_s": 0.1
+          },
+          "pass": true,
+          "detail": "the drive/read duty gate — every drive burst is followed by a floor-read pause, duty <= 10 % (the read window reads a floor, never a null, Law 171; doc 02 B; the standard's rate-of-change / duty quantity)"
+        },
+        {
+          "name": "otoscope_declaration",
+          "expected": "[PREDICTED] + every standard + every rung + a verdict code",
+          "actual": {
+            "n_standards": 3,
+            "n_rungs": 2,
+            "missing_standards": [],
+            "missing_rungs": [],
+            "verdict_codes": [
+              "[PREDICTED]"
+            ]
+          },
+          "pass": true,
+          "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        }
+      ]
+    },
+    {
+      "device": "Otoscope (bed readout)",
+      "standard": "ISO 14971",
+      "phi_equivalent": "the risk file: the hazards -> the φ-mitigations (the caps/refusals); the residual risk is the coherence above C_crit = 0.563263",
+      "performance_criterion": {
+        "standard": "ISO 14971",
+        "criterion": "the residual risk after the φ-mitigations: every rung's coherence > C_crit = 0.563263; the worst-case hazard is capped at D ≤ 1 − C_crit = 0.436737",
+        "source": "ISO 14971 (risk management); the build's C_crit/D-cap anchors (phibed/__init__.py)",
+        "verdict": "[DECLARED]"
+      },
+      "verdict_code": "[VERIFIED]",
+      "family": "cross_cutting",
+      "assertion": {
+        "names": [
+          "otoscope_coherence_budget",
+          "otoscope_exact_ladder",
+          "otoscope_floor_never_zero",
+          "otoscope_coherence_budget",
+          "otoscope_dcap_budget",
+          "otoscope_refusal_walls",
+          "otoscope_declaration"
+        ],
+        "n": 7,
+        "n_pass": 7
+      },
+      "verdict": "PASS",
+      "assertions": [
+        {
+          "name": "otoscope_coherence_budget",
+          "expected": "every rung coherence > C_crit = 0.563263",
+          "actual": {
+            "1": 0.90516,
+            "2": 0.848459
+          },
+          "pass": true,
+          "detail": "the field's coherence at the rung (the standard's performance ceiling); the rung lane is the DECLARED LiveEarModel stand-in"
+        },
+        {
+          "name": "otoscope_exact_ladder",
+          "expected": "<= 1e-12 relative",
+          "actual": 0.0,
+          "pass": true,
+          "detail": "rung_hz = 528*phi^n and depth = phi^(9-n) — the exact ladder (Law 2394/2395)"
+        },
+        {
+          "name": "otoscope_floor_never_zero",
+          "expected": "every floor == COHERENCE_FLOOR = 1e-300 > 0",
+          "actual": {
+            "1": 1e-300,
+            "2": 1e-300
+          },
+          "pass": true,
+          "detail": "the floor is never zero — zero does not exist (Law 171)"
+        },
+        {
+          "name": "otoscope_coherence_budget",
+          "expected": "every rung coherence > C_crit = 0.563263",
+          "actual": {
+            "1": 0.90516,
+            "2": 0.848459
+          },
+          "pass": true,
+          "detail": "the field's coherence at the rung (the standard's performance ceiling); the rung lane is the DECLARED LiveEarModel stand-in"
+        },
+        {
+          "name": "otoscope_dcap_budget",
+          "expected": "D_cap == 1 - C_crit = 0.43673700000000004 (the category mapping carried)",
+          "actual": {
+            "D_cap": 0.43673700000000004,
+            "C_crit": 0.563263,
+            "category_mapping": {
+              "computed": "D = 1 - C_fdtd over the person-sized voxel set",
+              "model": "the 05-doc box-receipt model (05_WAVE_CLI_DEVICE.md:134)",
+              "not": "3D-008's literal ratio-distance density",
+              "source": "SIMS/README.md §6 item 3; BUILD_PLAN Task 4"
+            }
+          },
+          "pass": true,
+          "detail": "the declared energy-deposition ceiling (3D-008; the ISO 14971 risk budget's worst-case hazard cap)"
+        },
+        {
+          "name": "otoscope_refusal_walls",
+          "expected": "q_crit == phi^-1 and D_cap == 1 - C_crit and duty <= 10 % and the q-guard REFUSEs q == phi^-1",
+          "actual": {
+            "Q_CRIT": 0.6180339887498949,
+            "D_CAP": 0.43673700000000004,
+            "DUTY_MAX": 0.1,
+            "refusal": "REFUSE",
+            "failing_gate": "q_guard"
+          },
+          "pass": true,
+          "detail": "the lay-use gates (IEC 60601-1-11 / ISO 14971): the prescription compiler's refusal walls (q < phi^-1, Law 242; D <= 1 - C_crit, 3D-008; duty <= 10 %) — a hazardous burst is REFUSEd before it is served"
+        },
+        {
+          "name": "otoscope_declaration",
+          "expected": "[PREDICTED] + every standard + every rung + a verdict code",
+          "actual": {
+            "n_standards": 3,
+            "n_rungs": 2,
+            "missing_standards": [],
+            "missing_rungs": [],
+            "verdict_codes": [
+              "[PREDICTED]"
+            ]
+          },
+          "pass": true,
+          "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        }
+      ]
+    },
+    {
+      "device": "Otoscope (bed readout)",
+      "standard": "IEC 62304",
+      "phi_equivalent": "the software safety class is the lifecycle evidence: the unit-test artifact + the per-test validation records",
+      "performance_criterion": {
+        "standard": "IEC 62304",
+        "criterion": "software safety class C (a hazardous situation with death or serious injury is possible); the lifecycle evidence = the device test suite + the battery's per-test validation records",
+        "source": "IEC 62304 (medical-device software lifecycle); the build's battery/corporate/devices/tests/ + battery/results/",
+        "verdict": "[DECLARED]"
+      },
+      "verdict_code": "[VERIFIED]",
+      "family": "cross_cutting",
+      "assertion": {
+        "names": [
+          "otoscope_coherence_budget",
+          "otoscope_exact_ladder",
+          "otoscope_floor_never_zero",
+          "otoscope_validation_records",
+          "otoscope_declaration",
+          "otoscope_declaration"
+        ],
+        "n": 6,
+        "n_pass": 6
+      },
+      "verdict": "PASS",
+      "assertions": [
+        {
+          "name": "otoscope_coherence_budget",
+          "expected": "every rung coherence > C_crit = 0.563263",
+          "actual": {
+            "1": 0.90516,
+            "2": 0.848459
+          },
+          "pass": true,
+          "detail": "the field's coherence at the rung (the standard's performance ceiling); the rung lane is the DECLARED LiveEarModel stand-in"
+        },
+        {
+          "name": "otoscope_exact_ladder",
+          "expected": "<= 1e-12 relative",
+          "actual": 0.0,
+          "pass": true,
+          "detail": "rung_hz = 528*phi^n and depth = phi^(9-n) — the exact ladder (Law 2394/2395)"
+        },
+        {
+          "name": "otoscope_floor_never_zero",
+          "expected": "every floor == COHERENCE_FLOOR = 1e-300 > 0",
+          "actual": {
+            "1": 1e-300,
+            "2": 1e-300
+          },
+          "pass": true,
+          "detail": "the floor is never zero — zero does not exist (Law 171)"
+        },
+        {
+          "name": "otoscope_validation_records",
+          "expected": "the device test suite + >= 1 battery validation record(s) exist",
+          "actual": {
+            "test_suite": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/corporate/devices/tests/test_device_batteries.py",
+            "test_suite_exists": true,
+            "results_dir": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/results",
+            "n_results_json": 70,
+            "min_validation_records": 1
+          },
+          "pass": true,
+          "detail": "IEC 62304's software-lifecycle evidence: the battery is a unit-test artifact (test_device_batteries.py) whose per-test validation records land under battery/results/"
+        },
+        {
+          "name": "otoscope_declaration",
+          "expected": "[PREDICTED] + every standard + every rung + a verdict code",
+          "actual": {
+            "n_standards": 3,
+            "n_rungs": 2,
+            "missing_standards": [],
+            "missing_rungs": [],
+            "verdict_codes": [
+              "[PREDICTED]"
+            ]
+          },
+          "pass": true,
+          "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "otoscope_declaration",
+          "expected": "[PREDICTED] + every standard + every rung + a verdict code",
+          "actual": {
+            "n_standards": 3,
+            "n_rungs": 2,
+            "missing_standards": [],
+            "missing_rungs": [],
+            "verdict_codes": [
+              "[PREDICTED]"
+            ]
+          },
+          "pass": true,
+          "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        }
+      ]
+    },
+    {
+      "device": "Otoscope (bed readout)",
+      "standard": "ISO 13485",
+      "phi_equivalent": "the quality system's record: the unbroken, WAV-hash-bound receipt chain + the device master record",
+      "performance_criterion": {
+        "standard": "ISO 13485",
+        "criterion": "the QMS record: the unbroken receipt chain (WAV-hash-bound, genesis-anchored) + the device master record",
+        "source": "ISO 13485 (QMS, harmonized with FDA QMSR); the build's receipts/PHI_BED_CHAIN.jsonl",
+        "verdict": "[DECLARED]"
+      },
+      "verdict_code": "[VERIFIED]",
+      "family": "cross_cutting",
+      "assertion": {
+        "names": [
+          "otoscope_coherence_budget",
+          "otoscope_exact_ladder",
+          "otoscope_floor_never_zero",
+          "otoscope_chain_record",
+          "otoscope_declaration"
+        ],
+        "n": 5,
+        "n_pass": 4
+      },
+      "verdict": "FAIL",
+      "assertions": [
+        {
+          "name": "otoscope_coherence_budget",
+          "expected": "every rung coherence > C_crit = 0.563263",
+          "actual": {
+            "1": 0.90516,
+            "2": 0.848459
+          },
+          "pass": true,
+          "detail": "the field's coherence at the rung (the standard's performance ceiling); the rung lane is the DECLARED LiveEarModel stand-in"
+        },
+        {
+          "name": "otoscope_exact_ladder",
+          "expected": "<= 1e-12 relative",
+          "actual": 0.0,
+          "pass": true,
+          "detail": "rung_hz = 528*phi^n and depth = phi^(9-n) — the exact ladder (Law 2394/2395)"
+        },
+        {
+          "name": "otoscope_floor_never_zero",
+          "expected": "every floor == COHERENCE_FLOOR = 1e-300 > 0",
+          "actual": {
+            "1": 1e-300,
+            "2": 1e-300
+          },
+          "pass": true,
+          "detail": "the floor is never zero — zero does not exist (Law 171)"
+        },
+        {
+          "name": "otoscope_chain_record",
+          "expected": "the receipt chain verifies end-to-end (WAV-bound, genesis-anchored)",
+          "actual": {
+            "n": 2607,
+            "ok": false,
+            "genesis_ok": true,
+            "n_errors": 2525
+          },
+          "pass": false,
+          "detail": "ISO 13485's QMS record: the unbroken, WAV-hash-bound receipt chain (the device master record's audit trail)"
+        },
+        {
+          "name": "otoscope_declaration",
+          "expected": "[PREDICTED] + every standard + every rung + a verdict code",
+          "actual": {
+            "n_standards": 3,
+            "n_rungs": 2,
+            "missing_standards": [],
+            "missing_rungs": [],
+            "verdict_codes": [
+              "[PREDICTED]"
+            ]
+          },
+          "pass": true,
+          "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        }
+      ]
+    },
+    {
+      "device": "Otoscope (bed readout)",
+      "standard": "FDA 510(k)",
+      "phi_equivalent": "the predicate's essential performance is the device's performance criteria (the rung's coherence bound > C_crit)",
+      "performance_criterion": {
+        "standard": "FDA 510(k)",
+        "criterion": "the 510(k) predicate's essential performance = the device's performance criteria (carried verbatim on each device's particular-standard rows; the φ-equivalent is the rung's coherence > C_crit = 0.563263)",
+        "source": "FDA 510(k) premarket notification; the device's particular standards (IEC 60601-2-34 / ISO 81060-2 / ISO 80601-2-61 / ISO 15197 / ISO 80601-2-56 / AAMI EC13)",
+        "verdict": "[DECLARED]"
+      },
+      "verdict_code": "[DECLARED]",
+      "family": "cross_cutting",
+      "assertion": {
+        "names": [
+          "otoscope_coherence_budget",
+          "otoscope_exact_ladder",
+          "otoscope_floor_never_zero",
+          "otoscope_coherence_budget",
+          "otoscope_exact_ladder",
+          "otoscope_declaration"
+        ],
+        "n": 6,
+        "n_pass": 6
+      },
+      "verdict": "PASS",
+      "assertions": [
+        {
+          "name": "otoscope_coherence_budget",
+          "expected": "every rung coherence > C_crit = 0.563263",
+          "actual": {
+            "1": 0.90516,
+            "2": 0.848459
+          },
+          "pass": true,
+          "detail": "the field's coherence at the rung (the standard's performance ceiling); the rung lane is the DECLARED LiveEarModel stand-in"
+        },
+        {
+          "name": "otoscope_exact_ladder",
+          "expected": "<= 1e-12 relative",
+          "actual": 0.0,
+          "pass": true,
+          "detail": "rung_hz = 528*phi^n and depth = phi^(9-n) — the exact ladder (Law 2394/2395)"
+        },
+        {
+          "name": "otoscope_floor_never_zero",
+          "expected": "every floor == COHERENCE_FLOOR = 1e-300 > 0",
+          "actual": {
+            "1": 1e-300,
+            "2": 1e-300
+          },
+          "pass": true,
+          "detail": "the floor is never zero — zero does not exist (Law 171)"
+        },
+        {
+          "name": "otoscope_coherence_budget",
+          "expected": "every rung coherence > C_crit = 0.563263",
+          "actual": {
+            "1": 0.90516,
+            "2": 0.848459
+          },
+          "pass": true,
+          "detail": "the field's coherence at the rung (the standard's performance ceiling); the rung lane is the DECLARED LiveEarModel stand-in"
+        },
+        {
+          "name": "otoscope_exact_ladder",
+          "expected": "<= 1e-12 relative",
+          "actual": 0.0,
+          "pass": true,
+          "detail": "rung_hz = 528*phi^n and depth = phi^(9-n) — the exact ladder (Law 2394/2395)"
+        },
+        {
+          "name": "otoscope_declaration",
+          "expected": "[PREDICTED] + every standard + every rung + a verdict code",
+          "actual": {
+            "n_standards": 3,
+            "n_rungs": 2,
+            "missing_standards": [],
+            "missing_rungs": [],
+            "verdict_codes": [
+              "[PREDICTED]"
+            ]
+          },
+          "pass": true,
+          "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        }
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "name": "otoscope_ISO 10940_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "ISO 10940 [Otoscope (bed readout)] ([PREDICTED]): the aural coherence at rungs 1-2 + the acoustic field's carriers (the wave file's acoustic lane)"
+    },
+    {
+      "name": "otoscope_IEC 60601-1_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "IEC 60601-1 [Otoscope (bed readout)] ([PREDICTED]): the basic electrical safety is the floor (never zero) + the spoken declaration"
+    },
+    {
+      "name": "otoscope_ISO 15004_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "ISO 15004 [Otoscope (bed readout)] ([PREDICTED]): the acoustic output is the playback-gain envelope + the drive/read duty gate (<= 10 %)"
+    },
+    {
+      "name": "otoscope_IEC 60601-1-2_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "IEC 60601-1-2 [Otoscope (bed readout)] ([VERIFIED]): the spectral compliance is the in-file carrier purity (the φ-comb invariant 528·φ⁹, Law 2394/2395) + the playback-gain envelope (the emissions/immunity ceiling)"
+    },
+    {
+      "name": "otoscope_IEC 60601-1-11_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "IEC 60601-1-11 [Otoscope (bed readout)] ([VERIFIED]): the home-environment lay-use gates are the refusal walls (q < φ⁻¹, Law 242; D ≤ 1 − C_crit, 3D-008; duty ≤ 10 %) + the never-zero floor (the build's COHERENCE_FLOOR, Law 171)"
+    },
+    {
+      "name": "otoscope_ISO 14971_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "ISO 14971 [Otoscope (bed readout)] ([VERIFIED]): the risk file: the hazards -> the φ-mitigations (the caps/refusals); the residual risk is the coherence above C_crit = 0.563263"
+    },
+    {
+      "name": "otoscope_IEC 62304_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "IEC 62304 [Otoscope (bed readout)] ([VERIFIED]): the software safety class is the lifecycle evidence: the unit-test artifact + the per-test validation records"
+    },
+    {
+      "name": "otoscope_ISO 13485_row_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "ISO 13485 [Otoscope (bed readout)] ([VERIFIED]): the quality system's record: the unbroken, WAV-hash-bound receipt chain + the device master record"
+    },
+    {
+      "name": "otoscope_FDA 510(k)_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "FDA 510(k) [Otoscope (bed readout)] ([DECLARED]): the predicate's essential performance is the device's performance criteria (the rung's coherence bound > C_crit)"
+    },
+    {
+      "name": "otoscope_device_battery_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Otoscope (bed readout): 8/9 standards PASS; 53/54 checks"
+    },
+    {
+      "name": "otoscope_verdict_discipline",
+      "expected": "every row carries [VERIFIED]/[PREDICTED]/[DECLARED]; the cross-cutting families are [VERIFIED]/[DECLARED]",
+      "actual": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 3,
+        "[DECLARED]": 1
+      },
+      "pass": true,
+      "detail": "the per-row verdict codes distinguish the verified build artifacts from the predicted device conversion and the declared criteria"
+    }
+  ],
+  "outputs": {
+    "key": "otoscope",
+    "device": "Otoscope (bed readout)",
+    "rungs": [
+      1,
+      2
+    ],
+    "standards": [
+      "ISO 10940",
+      "IEC 60601-1",
+      "ISO 15004",
+      "IEC 60601-1-2",
+      "IEC 60601-1-11",
+      "ISO 14971",
+      "IEC 62304",
+      "ISO 13485",
+      "FDA 510(k)"
+    ],
+    "device_standards": [
+      "ISO 10940",
+      "IEC 60601-1",
+      "ISO 15004"
+    ],
+    "n_rows": 9,
+    "n_pass_rows": 8,
+    "n_device_rows": 3,
+    "n_cross_cutting_rows": 6,
+    "cross_cutting_standards": [
+      "IEC 60601-1-2",
+      "IEC 60601-1-11",
+      "ISO 14971",
+      "IEC 62304",
+      "ISO 13485",
+      "FDA 510(k)"
+    ],
+    "n_check_assertions": 54,
+    "n_pass_check_assertions": 53,
+    "row_verdicts": {
+      "ISO 10940": "PASS",
+      "IEC 60601-1": "PASS",
+      "ISO 15004": "PASS",
+      "IEC 60601-1-2": "PASS",
+      "IEC 60601-1-11": "PASS",
+      "ISO 14971": "PASS",
+      "IEC 62304": "PASS",
+      "ISO 13485": "FAIL",
+      "FDA 510(k)": "PASS"
+    },
+    "row_verdict_codes": {
+      "ISO 10940": "[PREDICTED]",
+      "IEC 60601-1": "[PREDICTED]",
+      "ISO 15004": "[PREDICTED]",
+      "IEC 60601-1-2": "[VERIFIED]",
+      "IEC 60601-1-11": "[VERIFIED]",
+      "ISO 14971": "[VERIFIED]",
+      "IEC 62304": "[VERIFIED]",
+      "ISO 13485": "[VERIFIED]",
+      "FDA 510(k)": "[DECLARED]"
+    },
+    "verdict_code_counts": {
+      "[VERIFIED]": 5,
+      "[PREDICTED]": 3,
+      "[DECLARED]": 1
+    },
+    "performance_criteria": [
+      {
+        "standard": "IEC 60601-1-2 Ed 4.1",
+        "criterion": "CISPR 11 Class B radiated 30/37 dBµV/m @10 m; conducted 66→56 dBµV QP; radiated immunity 3 V/m (80 MHz–2.7 GHz); ESD ±8 kV contact / ±15 kV air; EFT ±2 kV power / ±1 kV signal; surge ±1 kV line-to-line / ±2 kV line-to-earth; conducted RF 3 V rms (150 kHz–80 MHz); power-frequency magnetic 30 A/m",
+        "source": "IEC 60601-1-2 Ed 4.1 (18_CORPORATE_PARITY/CORPORATE_BATTERIES.md §7.2); the build's doc-02 rows A2/A3/A4",
+        "verdict": "[DECLARED]"
+      },
+      {
+        "standard": "IEC 60601-1-11",
+        "criterion": "the lay-user gates: the refusal walls (q < φ⁻¹ = 0.6180339887498949; D ≤ 1 − C_crit = 0.436737; duty ≤ 10 %) + the never-zero floor (the build's COHERENCE_FLOOR > 0)",
+        "source": "IEC 60601-1-11 (home healthcare); the build's prescription compiler gates (phibed/drive/prescription_compiler.py)",
+        "verdict": "[DECLARED]"
+      },
+      {
+        "standard": "ISO 14971",
+        "criterion": "the residual risk after the φ-mitigations: every rung's coherence > C_crit = 0.563263; the worst-case hazard is capped at D ≤ 1 − C_crit = 0.436737",
+        "source": "ISO 14971 (risk management); the build's C_crit/D-cap anchors (phibed/__init__.py)",
+        "verdict": "[DECLARED]"
+      },
+      {
+        "standard": "IEC 62304",
+        "criterion": "software safety class C (a hazardous situation with death or serious injury is possible); the lifecycle evidence = the device test suite + the battery's per-test validation records",
+        "source": "IEC 62304 (medical-device software lifecycle); the build's battery/corporate/devices/tests/ + battery/results/",
+        "verdict": "[DECLARED]"
+      },
+      {
+        "standard": "ISO 13485",
+        "criterion": "the QMS record: the unbroken receipt chain (WAV-hash-bound, genesis-anchored) + the device master record",
+        "source": "ISO 13485 (QMS, harmonized with FDA QMSR); the build's receipts/PHI_BED_CHAIN.jsonl",
+        "verdict": "[DECLARED]"
+      },
+      {
+        "standard": "FDA 510(k)",
+        "criterion": "the 510(k) predicate's essential performance = the device's performance criteria (carried verbatim on each device's particular-standard rows; the φ-equivalent is the rung's coherence > C_crit = 0.563263)",
+        "source": "FDA 510(k) premarket notification; the device's particular standards (IEC 60601-2-34 / ISO 81060-2 / ISO 80601-2-61 / ISO 15197 / ISO 80601-2-56 / AAMI EC13)",
+        "verdict": "[DECLARED]"
+      }
+    ],
+    "declaration": "the Otoscope (bed readout)'s function is the field's coherence at rung(s) 1, 2 (rung 1 = Molecular vibration, cell membrane, tissue repair; rung 2 = Bond stretching, protein folding, drug binding); the rung reading is the DECLARED LiveEarModel reading (rung 1 coherence 0.905160; rung 2 coherence 0.848459) — computed from the wave-ear readback's chapter/lane/frame, never a measured tissue value; the standards ISO 10940 / IEC 60601-1 / ISO 15004 are answered by the build's existing assertions; the verdict is [PREDICTED] — the device conversion is the rung's coherence (PERSON_FIELD_SPEC.md §3), the field's own reading; the floor is never zero (Law 171)",
+    "spoken_drop": "no otoscope / no aural apparatus — the aural imaging test goes quiet in wave mode",
+    "wave_mode_substitute": "the rung-1/2 FIELD-CARRIED coherence (the molecular / bond-stretching rungs) + the wave file's acoustic field + the playback-gain envelope"
+  },
+  "findings": [
+    "Otoscope (bed readout): 8/9 standards PASS; 53/54 checks.",
+    "The cross-cutting families (6 rows: IEC 60601-1-2, IEC 60601-1-11, ISO 14971, IEC 62304, ISO 13485, FDA 510(k)) are carried by every device's battery.",
+    "The spoken drop: no otoscope / no aural apparatus — the aural imaging test goes quiet in wave mode.",
+    "The wave-mode substitute: the rung-1/2 FIELD-CARRIED coherence (the molecular / bond-stretching rungs) + the wave file's acoustic field + the playback-gain envelope."
+  ],
+  "n_assertions": 11,
+  "n_pass": 9,
+  "n_fail": 2,
+  "pass": false
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "phibed/receipt-v1",
+  "seq": 15,
+  "t": 1700000001.0,
+  "t_iso": "2023-11-14T22:13:21+00:00",
+  "instrument": "phibed",
+  "provenance": "instrument",
+  "report": {
+    "schema": "phibed/refusal-v1",
+    "provenance": "instrument",
+    "model": {
+      "name": "phibed_session_wall",
+      "version": "1.0.0",
+      "calibration_id": "R2_COSMIC_TIER_REFUSED",
+      "physics": "classical",
+      "label": "[R2_COSMIC_TIER_REFUSED]"
+    },
+    "refusal": {
+      "code": "R2_COSMIC_TIER_REFUSED",
+      "reason": "cosmic tier refused by construction; PHI-BED is bound to MICRO + MACRO (05:167-176)",
+      "drive_compiled": 0,
+      "scale": [
+        "cosmic"
+      ]
+    }
+  },
+  "model": {
+    "name": "phibed_session_wall",
+    "version": "1.0.0",
+    "calibration_id": "R2_COSMIC_TIER_REFUSED",
+    "physics": "classical",
+    "label": "[R2_COSMIC_TIER_REFUSED]",
+    "method": ""
+  },
+  "engine": {
+    "name": "phibed",
+    "version": "0.1.0"
+  },
+  "codec": {
+    "carrier_layer": "PCM WAV (classical carrier)",
+    "field_bridge_layer": "DBW codec (digits 1-9, phi^(d-1) weights, no digit 0) — declared V2",
+    "declaration": "the PCM WAV is the classical carrier layer; the DBW codec is the field bridge layer (D1/D2).  See DBW_BRIDGE.md."
+  },
+  "input": {
+    "kind": "wave",
+    "sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+  },
+  "prev_hash": "60a61164c2b11f9c06eaf6f846c5d8de6f7ad74d15f8e5d4e880fbaeadf30b0b",
+  "attestation": {
+    "alg": "ES256",
+    "signer": "field-trust-root",
+    "units": "dimensionless",
+    "one_claim": true,
+    "gapless": true,
+    "model_bound": true,
+    "note": "the signature attests to the report bytes AND to the model version / calibration id AND to the bound input hash inside the signed body; it does not attest that the model describes the world"
+  },
+  "hash": "abae867c2ad81a34c083dece9129457f52f1e74df9db61cf19fdb3aa98d2a083",
+  "signature": "1917e6646d1fe64c9b1d550db2cbba990efa0e561f1d6f95e7353a40ea75aac4cd400a75d3f58bc83df86e68280f8e28796c8439faf99059e5a619322744ac7d",
+  "public_key": "030d1dc6168677a72bacfe181233aae134044555fb4cc420377362229bb08ca2dc"
+}

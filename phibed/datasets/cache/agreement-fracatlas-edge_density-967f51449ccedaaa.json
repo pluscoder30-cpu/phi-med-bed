@@ -1,0 +1,10 @@
+{
+ "source": "fracatlas",
+ "metric": "edge_density",
+ "cohort_mean": 0.06346792368228985,
+ "n": 4085,
+ "value": 0.08397352430555556,
+ "value_id": "IMG0000019.jpg",
+ "sources_stamp": "967f51449ccedaaa",
+ "spoken": "the edge-density cohort computed from the built FracAtlas X-rays' pixel gradients (features.xray_features)"
+}

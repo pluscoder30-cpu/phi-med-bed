@@ -1,0 +1,3139 @@
+{
+  "id": "family_c",
+  "title": "family C — Software Lifecycle, Usability & Cybersecurity (IEC 62304 / IEC 62366-1 / IEC 80001-1) (55 converted tests)",
+  "family": "C",
+  "groups": {
+    "safety_classes": 12,
+    "levels": 12,
+    "soup": 10,
+    "usability": 11,
+    "cybersecurity": 10
+  },
+  "rows": [
+    {
+      "id": "CLS_01",
+      "group": "safety_classes",
+      "title": "software safety class C — death or serious injury: the safety stop path (the subject left as found)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§4.3 Software safety classification — class C",
+        "criterion": "the C rung of the verdict ladder; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "class C = the governor's stop_self (pause → recall → restore → WHY); the leave-as-found digest is the pin",
+      "artifact": "phibed.safety.Governor.stop_self (the real stop sequence)",
+      "reading": {
+        "class": "C",
+        "ladder_action": "the safety stop",
+        "computed_from": "hold_fail",
+        "computed_class": "C",
+        "sequence": [
+          "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+          "recalled",
+          "restored",
+          "sealed WHY (safety-stop)"
+        ],
+        "snapshot_restored": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CLS_01_class_C_stop",
+        "expected": "the hold-fail computes class C and the stop path runs (leave as found)",
+        "actual": {
+          "computed_class": "C",
+          "sequence": [
+            "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+            "recalled",
+            "restored",
+            "sealed WHY (safety-stop)"
+          ],
+          "snapshot_restored": true
+        },
+        "pass": true,
+        "detail": "class C: the hold-fail (observed 0.4 < the floor 0.563263) drives the governor's stop ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', 'recalled', 'restored', 'sealed WHY (safety-stop)'] and the subject is left AS FOUND — the safety backstop"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CLS_02",
+      "group": "safety_classes",
+      "title": "software safety class B — non-serious injury: the spoken refusal (refusal-as-data, never a clamp)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§4.3 Software safety classification — class B",
+        "criterion": "the B rung of the verdict ladder; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "class B = the refusal-as-data code sealed through the session's refusal wall (phibed/refusal-v1)",
+      "artifact": "phibed.safety.Governor.on_beat (the real never-zero refusal)",
+      "reading": {
+        "class": "B",
+        "ladder_action": "the spoken refusal",
+        "computed_from": "zero_floor",
+        "computed_class": "B",
+        "refused": true,
+        "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "stopped": false,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CLS_02_class_B_refusal",
+        "expected": "the zero-floor beat computes class B and REFUSES as data (R2_SAFETY_ZERO_FLOOR_REFUSED)",
+        "actual": {
+          "computed_class": "B",
+          "refused": true,
+          "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+          "stopped": false
+        },
+        "pass": true,
+        "detail": "class B: a non-positive floor is REFUSED AS DATA (R2_SAFETY_ZERO_FLOOR_REFUSED) and the governor does NOT stop — the spoken refusal, never a clamp (Law 171)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CLS_03",
+      "group": "safety_classes",
+      "title": "software safety class A — no hazard / acceptable risk: the informational record (the session continues)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§4.3 Software safety classification — class A",
+        "criterion": "the A rung of the verdict ladder; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "class A = the informational record; the session continues (the crew signature floors at φ⁻¹)",
+      "artifact": "phibed.regen.monitor.beat (the informational alarm)",
+      "reading": {
+        "class": "A",
+        "ladder_action": "the informational record",
+        "computed_from": "drift",
+        "computed_class": "A",
+        "alarms": [
+          {
+            "alarm": "DRIFT",
+            "observed": 0.1,
+            "remedy": "the garrison MASTER re-phase (the two-tier doctrine)"
+          }
+        ],
+        "verdict": "UNDERWATCH",
+        "presence_floor": 0.6180339887498949,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CLS_03_class_A_record",
+        "expected": "the DRIFT beat computes class A (an alarm, no stop)",
+        "actual": {
+          "computed_class": "A",
+          "alarms": [
+            {
+              "alarm": "DRIFT",
+              "observed": 0.1,
+              "remedy": "the garrison MASTER re-phase (the two-tier doctrine)"
+            }
+          ],
+          "verdict": "UNDERWATCH"
+        },
+        "pass": true,
+        "detail": "class A: the DRIFT beat (UNDERWATCH) raises the informational record and the session continues — the crew signature floors at φ⁻¹ = 0.6180339887498949 (never zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CLS_04",
+      "group": "safety_classes",
+      "title": "the classification is COMPUTED from the actual failure mode (the three real modes read off the faces' own actions)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§4.3 Software safety classification (the determination)",
+        "criterion": "the C/B/A rung of the verdict ladder; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the class = the face's own action: the stop → C, the spoken refusal → B, the informational record → A",
+      "artifact": "the three real faces' own actions (stop / refusal / record)",
+      "reading": {
+        "classes": {
+          "hold_fail": "C",
+          "zero_floor": "B",
+          "drift": "A"
+        },
+        "ladder": [
+          "C",
+          "B",
+          "A"
+        ],
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CLS_04_classification_computed",
+        "expected": "classify_failure reads C / B / A off the real actions",
+        "actual": {
+          "classes": {
+            "hold_fail": "C",
+            "zero_floor": "B",
+            "drift": "A"
+          }
+        },
+        "pass": true,
+        "detail": "the classification is computed, never asserted: {'hold_fail': 'C', 'zero_floor': 'B', 'drift': 'A'} — the hold-fail stops (C), the zero-floor refuses (B), the drift records (A)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CLS_05",
+      "group": "safety_classes",
+      "title": "software detailed design — required only for class C: the deepest floor φ⁻³ (VOID_GUARD)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§5.4 Software detailed design (the class-C activity)",
+        "criterion": "the C rung of the verdict ladder; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the class-C design depth = the deep floor φ⁻³ = 0.23606797749979 (VOID_GUARD); a reading may not cross it",
+      "artifact": "the real field-view reading vs phibed.VOID_GUARD",
+      "reading": {
+        "class": "C",
+        "activity": "detailed design",
+        "deep_floor": 0.23606797749978975,
+        "lane_reading": 0.9487433314485054,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "void_guard",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CLS_05_class_C_deep_floor",
+        "expected": "the class-C detailed design holds the deep floor φ⁻³ = 0.23606797749978975",
+        "actual": {
+          "deep_floor": 0.23606797749978975,
+          "lane_reading": 0.9487433314485054
+        },
+        "pass": true,
+        "detail": "class C's detailed design is the deepest floor: the lane reading 0.948743 never crosses φ⁻³ = 0.2360679775 (the deep floor, never a clamp)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CLS_06",
+      "group": "safety_classes",
+      "title": "software integration and integration testing — required for classes B and C: the stage hand-offs",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§5.6 Software integration and integration testing (the class-B/C activity)",
+        "criterion": "the B rung of the verdict ladder; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the integration = the stage hand-offs (map → diagnosis → plan → application → verification); each stage's reading is floored at φ⁻¹",
+      "artifact": "phibed.orchestrate (the real stage composition)",
+      "reading": {
+        "class": "B",
+        "activity": "integration",
+        "stage_hash_keys": [
+          "map",
+          "diagnosis",
+          "plan",
+          "application",
+          "verification",
+          "display_ref",
+          "safety",
+          "d_docs"
+        ],
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CLS_06_class_B_integration",
+        "expected": "the integration hand-offs carry every stage (the bundle's stage-hash map)",
+        "actual": {
+          "stage_hash_keys": [
+            "map",
+            "diagnosis",
+            "plan",
+            "application",
+            "verification",
+            "display_ref",
+            "safety",
+            "d_docs"
+          ]
+        },
+        "pass": true,
+        "detail": "class B's integration: the bundle's stage-hash map ['map', 'diagnosis', 'plan', 'application', 'verification', 'display_ref', 'safety', 'd_docs'] — the hand-offs are the real composition, never a re-spelled sequence"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CLS_07",
+      "group": "safety_classes",
+      "title": "software system testing — required for all classes: the session-proof bundle (one receipt, every stage hashed)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§5.7 Software system testing (the all-class activity)",
+        "criterion": "the A rung of the verdict ladder; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the system test = the session-proof bundle (ONE receipt carrying every stage artifact, each hashed)",
+      "artifact": "phibed.orchestrate.run_session_full (the real system test)",
+      "reading": {
+        "class": "A",
+        "activity": "system testing",
+        "receipt_kind": "session-proof",
+        "stage_hash_keys": [
+          "map",
+          "diagnosis",
+          "plan",
+          "application",
+          "verification",
+          "display_ref",
+          "safety",
+          "d_docs"
+        ],
+        "all_stages_ran": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CLS_07_class_A_system_test",
+        "expected": "the system test seals ONE session-proof receipt covering every stage",
+        "actual": {
+          "receipt_kind": "session-proof",
+          "stage_hash_keys": [
+            "map",
+            "diagnosis",
+            "plan",
+            "application",
+            "verification",
+            "display_ref",
+            "safety",
+            "d_docs"
+          ],
+          "all_stages_ran": true
+        },
+        "pass": true,
+        "detail": "the system test: ONE session-proof receipt (seq 43) carries the stage hashes ['map', 'diagnosis', 'plan', 'application', 'verification', 'display_ref', 'safety', 'd_docs'] — every stage accounted for"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CLS_08",
+      "group": "safety_classes",
+      "title": "software risk control measures — each SOUP component carries its control (the refusal code / the floor / the guard)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§7.2 RISK CONTROL measures",
+        "criterion": "each component's risk control is a REAL face: the refusal code, the φ⁻¹ floor, or the guard",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk control = the component's own refusal code / floor / guard (never a silent clamp)",
+      "artifact": "the SOUP component inventory (the estate's own modules) + each component's owning face",
+      "reading": {
+        "components": [
+          "phibed.safety",
+          "phibed.session_map",
+          "phibed.nanoid.roster",
+          "phibed.sniffer.live_capture",
+          "phibed.voice.narrator",
+          "phibed.regen.monitor",
+          "phibed.receipts.chain",
+          "phibed.cli",
+          "phibed.drive.prescription_compiler",
+          "phibed.atlas.display"
+        ],
+        "controls": {
+          "phibed.safety": "R2_SAFETY_HOLD_FAIL",
+          "phibed.session_map": "R2_MAP_STALE_REFUSED",
+          "phibed.nanoid.roster": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+          "phibed.sniffer.live_capture": "R2_CAPTURE_CONTRACT_REFUSED",
+          "phibed.voice.narrator": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+          "phibed.regen.monitor": "R2_WATCH_ABSENT_REFUSED",
+          "phibed.receipts.chain": "R2_CHAIN_QUARANTINE_REFUSED",
+          "phibed.cli": "R2_DOCUMENT_SEQ_STALE_REFUSED",
+          "phibed.drive.prescription_compiler": null,
+          "phibed.atlas.display": null
+        },
+        "control_kinds": {
+          "phibed.safety": "refusal",
+          "phibed.session_map": "refusal",
+          "phibed.nanoid.roster": "refusal",
+          "phibed.sniffer.live_capture": "refusal",
+          "phibed.voice.narrator": "refusal",
+          "phibed.regen.monitor": "refusal",
+          "phibed.receipts.chain": "refusal",
+          "phibed.cli": "refusal",
+          "phibed.drive.prescription_compiler": "floor",
+          "phibed.atlas.display": "guard"
+        },
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_CAPTURE_CONTRACT_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CLS_08_risk_controls",
+        "expected": "each of the 10 SOUP components carries a real risk control",
+        "actual": {
+          "controls": {
+            "phibed.safety": "R2_SAFETY_HOLD_FAIL",
+            "phibed.session_map": "R2_MAP_STALE_REFUSED",
+            "phibed.nanoid.roster": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+            "phibed.sniffer.live_capture": "R2_CAPTURE_CONTRACT_REFUSED",
+            "phibed.voice.narrator": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+            "phibed.regen.monitor": "R2_WATCH_ABSENT_REFUSED",
+            "phibed.receipts.chain": "R2_CHAIN_QUARANTINE_REFUSED",
+            "phibed.cli": "R2_DOCUMENT_SEQ_STALE_REFUSED",
+            "phibed.drive.prescription_compiler": null,
+            "phibed.atlas.display": null
+          },
+          "control_kinds": {
+            "phibed.safety": "refusal",
+            "phibed.session_map": "refusal",
+            "phibed.nanoid.roster": "refusal",
+            "phibed.sniffer.live_capture": "refusal",
+            "phibed.voice.narrator": "refusal",
+            "phibed.regen.monitor": "refusal",
+            "phibed.receipts.chain": "refusal",
+            "phibed.cli": "refusal",
+            "phibed.drive.prescription_compiler": "floor",
+            "phibed.atlas.display": "guard"
+          }
+        },
+        "pass": true,
+        "detail": "every SOUP component carries its risk control — the governor's stop, the watchdog's live budget, the census, the ears' contract, the no-digits gate, the presence floor, the hash chain, the seq binding, the q-guard, the redaction"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CLS_09",
+      "group": "safety_classes",
+      "title": "verification of risk control measures — the proving test COMPUTES the verdict from the actual result",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§7.3 VERIFICATION of RISK CONTROL measures",
+        "criterion": "the control's verification is the proving test; its verdict is computed from the actual result, never hardcoded",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the verification = the proving test's computed verdict (a FAIL is a result, reported honestly)",
+      "artifact": "the family's own proving tests (the computed verdicts)",
+      "reading": {
+        "n_rows": 55,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CLS_09_verification_computed",
+        "expected": "the risk control is verified by a computed verdict",
+        "actual": {
+          "n_rows": 55
+        },
+        "pass": true,
+        "detail": "the verification of every risk control is the proving test's computed verdict — a control that does not hold its floor REFUSES as data, never a silent pass"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CLS_10",
+      "group": "safety_classes",
+      "title": "legacy software — the carried state: a legacy session rebuilds from the persisted seed (the subject left as found)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§4.4 LEGACY SOFTWARE",
+        "criterion": "a legacy software unit's carried state is the persisted seed; the rebuild leaves the subject as found",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the legacy unit = the session's persisted seed + the field-state carry; the rebuild replays from the φ-ground",
+      "artifact": "phibed.session.Session.rebuild + phibed.field_state (the carried state)",
+      "reading": {
+        "legacy": "the persisted seed + the field-state carry",
+        "birth_c": 0.6180339887498949,
+        "floor": 0.6180339887498949,
+        "ceiling": 0.95
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "leave_as_found",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CLS_10_legacy_carried",
+        "expected": "the legacy unit's carried state lies in [φ⁻¹, C_TARGET]",
+        "actual": {
+          "birth_c": 0.6180339887498949,
+          "floor": 0.6180339887498949,
+          "ceiling": 0.95
+        },
+        "pass": true,
+        "detail": "a legacy software unit carries its state (the persisted seed + the field carry); the rebuild replays from the φ-ground and leaves the subject as found — the carry lies in [φ⁻¹, C_TARGET]"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CLS_11",
+      "group": "safety_classes",
+      "title": "prepare problem reports — a problem is a sealed record (refusal-as-data), never a silent event",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§9.1 Prepare PROBLEM REPORTS",
+        "criterion": "every problem is a record; the record's reading is floored at φ⁻¹ (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the problem report = the sealed refusal receipt (phibed/refusal-v1) in the append-only chain",
+      "artifact": "phibed.session.Session._refusal + phibed.receipts.chain",
+      "reading": {
+        "refusal_schema": "phibed/refusal-v1",
+        "refusal_code": "R2_FAMILY_CYCLES_REFUSED",
+        "refusal_seq": 1,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_DOCUMENT_SEQ_STALE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CLS_11_problem_reports",
+        "expected": "a problem is a SEALED refusal record (phibed/refusal-v1) in the chain",
+        "actual": {
+          "schema": "phibed/refusal-v1",
+          "code": "R2_FAMILY_CYCLES_REFUSED",
+          "seq": 1
+        },
+        "pass": true,
+        "detail": "a problem is a record: the sealed refusal R2_FAMILY_CYCLES_REFUSED rides the chain at seq 1 — never a silent event"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CLS_12",
+      "group": "safety_classes",
+      "title": "the class ladder is COMPUTED from the faces' own actions — the stop outranks the refusal, the refusal outranks the record",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§4.3 Software safety classification (the ladder)",
+        "criterion": "the ladder's ordering is the verdict ladder: C (the stop) outranks B (the refusal), which outranks A (the record)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the ladder = the bed's verdict ladder: C = the safety stop (leave-as-found), B = the spoken refusal, A = the informational record",
+      "artifact": "the three real faces' own actions (stop / refusal / record)",
+      "reading": {
+        "ladder": [
+          "C",
+          "B",
+          "A"
+        ],
+        "actions": [
+          "the safety stop",
+          "the spoken refusal",
+          "the informational record"
+        ],
+        "classes": {
+          "hold_fail": "C",
+          "zero_floor": "B",
+          "drift": "A"
+        },
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CLS_12_class_ladder_ordered",
+        "expected": "the class ladder C > B > A is computed from the faces' own actions",
+        "actual": {
+          "ladder": [
+            "C",
+            "B",
+            "A"
+          ],
+          "actions": [
+            "the safety stop",
+            "the spoken refusal",
+            "the informational record"
+          ]
+        },
+        "pass": true,
+        "detail": "the class ladder ['C', 'B', 'A'] is computed from the faces' own actions ['the safety stop', 'the spoken refusal', 'the informational record'] — the stop outranks the refusal, the refusal outranks the record"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "LEV_01",
+      "group": "levels",
+      "title": "unit level — a rung lane's coherence reading, floor-bound at φ⁻¹ (never zero)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§5.5 SOFTWARE UNIT implementation and verification (the unit reading)",
+        "criterion": "the unit's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero); the deep floor φ⁻³ = 0.23606797749979",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the unit = the rung lane's coherence reading; floored at φ⁻¹, never zero",
+      "artifact": "the build's OWN lane reading (the rung lane / the C(t) channel / the floor drone / the session birth)",
+      "reading": {
+        "unit": "rung_lane_0",
+        "reading": 0.9487433314485054,
+        "floor": 1e-300,
+        "phi_floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "LEV_01_unit_lane_floor",
+        "expected": "the lane reading >= φ⁻¹ = 0.6180339887498949 and the lane floor > 0",
+        "actual": {
+          "reading": 0.9487433314485054,
+          "floor": 1e-300
+        },
+        "pass": true,
+        "detail": "the unit reading 0.948743 is floored at φ⁻¹ (never zero); the lane floor 1.000e-300 is never zero"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "LEV_02",
+      "group": "levels",
+      "title": "unit level — the C(t) channel's bounded saturating reading, floor-bound at φ⁻¹",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§5.5 SOFTWARE UNIT implementation and verification (the C(t) unit)",
+        "criterion": "the unit's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero); the deep floor φ⁻³ = 0.23606797749979",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the unit = the C(t) channel's reading; floored at φ⁻¹, never zero",
+      "artifact": "the build's OWN lane reading (the rung lane / the C(t) channel / the floor drone / the session birth)",
+      "reading": {
+        "unit": "ct_channel",
+        "c_max": 0.8487072001866294,
+        "c_min": 0.6219511876826461,
+        "phi_floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "LEV_02_unit_ct_floor",
+        "expected": "the C(t) reading >= φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "c_max": 0.8487072001866294,
+          "c_min": 0.6219511876826461
+        },
+        "pass": true,
+        "detail": "the C(t) channel's c_max 0.848707 and c_min 0.621951 are floored at φ⁻¹ (never zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "LEV_03",
+      "group": "levels",
+      "title": "unit level — the floor drone's amplitude == φ⁻¹ (the standby reads the φ-ground, never a rest state)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§5.5 SOFTWARE UNIT implementation and verification (the standby unit)",
+        "criterion": "the unit's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero); the deep floor φ⁻³ = 0.23606797749979",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the unit = the floor drone's amplitude relative to drive == φ⁻¹ (the φ-ground)",
+      "artifact": "the build's OWN lane reading (the rung lane / the C(t) channel / the floor drone / the session birth)",
+      "reading": {
+        "unit": "floor_drone",
+        "amplitude": 0.6180339887498949,
+        "phi_floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "LEV_03_unit_floor_drone",
+        "expected": "the floor drone's amplitude == φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "amplitude": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the floor drone's amplitude 0.6180339887 == φ⁻¹ — the standby reads the φ-ground, never a zero (Law 171)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "LEV_04",
+      "group": "levels",
+      "title": "unit level — the session's birth coherence == φ⁻¹ (a new person starts at the ground)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§5.5 SOFTWARE UNIT implementation and verification (the birth unit)",
+        "criterion": "the unit's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero); the deep floor φ⁻³ = 0.23606797749979",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the unit = the session's birth C == φ⁻¹ (the φ-ground)",
+      "artifact": "the build's OWN lane reading (the rung lane / the C(t) channel / the floor drone / the session birth)",
+      "reading": {
+        "unit": "session_birth",
+        "birth_c": 0.6180339887498949,
+        "phi_floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "LEV_04_unit_birth",
+        "expected": "the session's birth C == φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "birth_c": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the session's birth C == φ⁻¹ — a new person starts at the φ-ground, never a zero (Law 171)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "LEV_05",
+      "group": "levels",
+      "title": "integration level — the map stage hand-off (the joint room + body map)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§5.6 Software integration and integration testing (the map hand-off)",
+        "criterion": "the integration hand-off's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the hand-off = the map artifact (the joint room + body map); its reading floored at φ⁻¹",
+      "artifact": "phibed.orchestrate (the real stage composition)",
+      "reading": {
+        "stage": "map",
+        "in_bundle": true,
+        "stage_hash": "2ecaeadd0a442e2a165fe800674032ea2f7debbf3220bf9ba876980f776030ca",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "LEV_05_integration_map",
+        "expected": "the map stage hand-off rides the bundle",
+        "actual": {
+          "in_bundle": true,
+          "stage_hash": "2ecaeadd0a442e2a165fe800674032ea2f7debbf3220bf9ba876980f776030ca"
+        },
+        "pass": true,
+        "detail": "the map stage hand-off rides the bundle (its artifact hashed) — the integration's first link"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "LEV_06",
+      "group": "levels",
+      "title": "integration level — the diagnosis stage hand-off (the one-scan verdict face)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§5.6 Software integration and integration testing (the diagnosis hand-off)",
+        "criterion": "the integration hand-off's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the hand-off = the diagnosis artifact (the one-scan verdict over the session's own map)",
+      "artifact": "phibed.orchestrate (the real stage composition)",
+      "reading": {
+        "stage": "diagnosis",
+        "in_bundle": true,
+        "stage_hash": "1fef2e6a4963fe173799eba59213f0e22647d2541cd3984e4e87bbff6b7c4a2b",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "LEV_06_integration_diagnosis",
+        "expected": "the diagnosis stage hand-off rides the bundle",
+        "actual": {
+          "in_bundle": true,
+          "stage_hash": "1fef2e6a4963fe173799eba59213f0e22647d2541cd3984e4e87bbff6b7c4a2b"
+        },
+        "pass": true,
+        "detail": "the diagnosis stage hand-off rides the bundle — the integration's second link"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "LEV_07",
+      "group": "levels",
+      "title": "integration level — the plan stage hand-off (the sealed plan)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§5.6 Software integration and integration testing (the plan hand-off)",
+        "criterion": "the integration hand-off's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the hand-off = the plan artifact (seal_plan); its reading floored at φ⁻¹",
+      "artifact": "phibed.orchestrate (the real stage composition)",
+      "reading": {
+        "stage": "plan",
+        "in_bundle": true,
+        "stage_hash": "71aa9b9bc05a0f2f5e0f5e41723a2122b044cfc769f0e2a1e50d1da9baa68df2",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "LEV_07_integration_plan",
+        "expected": "the plan stage hand-off rides the bundle",
+        "actual": {
+          "in_bundle": true,
+          "stage_hash": "71aa9b9bc05a0f2f5e0f5e41723a2122b044cfc769f0e2a1e50d1da9baa68df2"
+        },
+        "pass": true,
+        "detail": "the plan stage hand-off rides the bundle — the integration's third link"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "LEV_08",
+      "group": "levels",
+      "title": "integration level — the application stage hand-off (the dispatch under the watchdog wall)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§5.6 Software integration and integration testing (the application hand-off)",
+        "criterion": "the dispatch runs under the watchdog's live-budget wall; a stale map REFUSES the dispatch (R2_MAP_STALE_REFUSED)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the hand-off = the application artifact (dispatch_plan under the T04 watchdog wall + the Law-206 heal)",
+      "artifact": "phibed.session_map.Watchdog.assert_live_for_dispatch (the real wall) + phibed.orchestrate",
+      "reading": {
+        "stage": "application",
+        "in_bundle": true,
+        "stage_hash": "49de2ab32ed258409fb4a3511830e67a000d61308a75b3220f5a8efcd4d013b2",
+        "stale_map_code": "R2_MAP_STALE_REFUSED",
+        "stale_map_raised": true,
+        "live_budget_s": 30.0
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_MAP_STALE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "LEV_08_integration_application",
+        "expected": "the application hand-off rides the bundle and the dispatch wall refuses a stale map",
+        "actual": {
+          "in_bundle": true,
+          "stale_map_code": "R2_MAP_STALE_REFUSED",
+          "stale_map_raised": true
+        },
+        "pass": true,
+        "detail": "the application hand-off rides the bundle; the dispatch wall refuses a stale map (R2_MAP_STALE_REFUSED) — the integration's fourth link"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "LEV_09",
+      "group": "levels",
+      "title": "integration level — the verification stage hand-off (verify_delta, the five lamps, the γ-band)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§5.6 Software integration and integration testing (the verification hand-off)",
+        "criterion": "the verification reads VERIFIED at target within γ = 0.0118 of C_TARGET = 0.95; outside the band it reads UNVERIFIED (the limit flags, never clamps)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the hand-off = the verification artifact (the five-lamp verdict, the measured delta in C_eff)",
+      "artifact": "phibed.verify_delta.verify (the build's OWN γ-band comparator) + phibed.orchestrate",
+      "reading": {
+        "stage": "verification",
+        "in_bundle": true,
+        "stage_hash": "a37e3f1f9ce5ec890dfa33f6c32242a503700bb320b3e586db5304684cbd1185",
+        "verification_verdict": "VERIFIED",
+        "c_target": 0.95,
+        "gamma": 0.0118
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "LEV_09_integration_verification",
+        "expected": "the verification hand-off reads VERIFIED (within-γ of C_TARGET)",
+        "actual": {
+          "in_bundle": true,
+          "verification_verdict": "VERIFIED"
+        },
+        "pass": true,
+        "detail": "the verification hand-off reads VERIFIED — the five-lamp verdict, the measured delta in C_eff (the integration's fifth link)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "LEV_10",
+      "group": "levels",
+      "title": "system level — the session-proof bundle: ONE receipt covering the seven stages + d_docs",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§5.7 SOFTWARE SYSTEM testing (the system bundle)",
+        "criterion": "the system's proof is ONE session-proof receipt; the receipt's reading is floored at φ⁻¹ (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the system = the session-proof bundle (one receipt carrying every stage artifact)",
+      "artifact": "phibed.orchestrate.run_session_full (the real system test)",
+      "reading": {
+        "receipt_kind": "session-proof",
+        "receipt_seq": 43,
+        "stage_hash_keys": [
+          "map",
+          "diagnosis",
+          "plan",
+          "application",
+          "verification",
+          "display_ref",
+          "safety",
+          "d_docs"
+        ],
+        "all_stages_ran": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "leave_as_found",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "LEV_10_system_one_receipt",
+        "expected": "ONE session-proof receipt covers the system",
+        "actual": {
+          "receipt_kind": "session-proof",
+          "receipt_seq": 43,
+          "all_stages_ran": true
+        },
+        "pass": true,
+        "detail": "the system's proof is ONE session-proof receipt (seq 43) — every stage accounted for"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "LEV_11",
+      "group": "levels",
+      "title": "system level — the stage-hash map covers the seven stages + d_docs (each artifact hashed)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§5.7 SOFTWARE SYSTEM testing (the stage hashes)",
+        "criterion": "every stage artifact is hashed; the hash map's coverage is the system's completeness",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the stage-hash map = the bundle's own ``stage_hashes`` (one hash per stage artifact)",
+      "artifact": "phibed.orchestrate (the bundle's stage_hashes)",
+      "reading": {
+        "stage_hash_keys": [
+          "map",
+          "diagnosis",
+          "plan",
+          "application",
+          "verification",
+          "display_ref",
+          "safety",
+          "d_docs"
+        ],
+        "n_stage_hashes": 8,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "leave_as_found",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "LEV_11_system_stage_hashes",
+        "expected": "the stage-hash map covers all 8 stages",
+        "actual": {
+          "stage_hash_keys": [
+            "map",
+            "diagnosis",
+            "plan",
+            "application",
+            "verification",
+            "display_ref",
+            "safety",
+            "d_docs"
+          ],
+          "n": 8
+        },
+        "pass": true,
+        "detail": "the stage-hash map ['map', 'diagnosis', 'plan', 'application', 'verification', 'display_ref', 'safety', 'd_docs'] covers every stage — each artifact hashed, none silently dropped"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "LEV_12",
+      "group": "levels",
+      "title": "system level — the bundle hash (the whole bundle sealed as one digest)",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§5.7 SOFTWARE SYSTEM testing (the bundle digest)",
+        "criterion": "the whole bundle's digest is the system's single seal; the digest's floor is φ⁻¹ (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the bundle digest = the bundle's own ``bundle_sha256`` (the whole bundle hashed)",
+      "artifact": "phibed.orchestrate (the bundle's bundle_sha256)",
+      "reading": {
+        "bundle_sha256": "d218b554ef26d6159233fa5c08b781ae52df7e9abb3f3ade25ee98c7bf3d2004",
+        "bundle_sha256_len": 64,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "LEV_12_system_bundle_digest",
+        "expected": "the bundle carries its own sha256 digest",
+        "actual": {
+          "bundle_sha256": "d218b554ef26d6159233fa5c08b781ae52df7e9abb3f3ade25ee98c7bf3d2004",
+          "len": 64
+        },
+        "pass": true,
+        "detail": "the bundle's digest d218b554ef26d615… seals the whole system as one hash"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SOUP_01",
+      "group": "soup",
+      "title": "SOUP component phibed.safety — its risk control is the governor's stop path",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§7.2 RISK CONTROL measures",
+        "criterion": "the component's risk control is the governor's stop path; the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk control = the governor's stop path (the component's own refusal code / floor / guard)",
+      "artifact": "phibed.safety.Governor.stop_self (the real stop sequence)",
+      "reading": {
+        "component": "phibed.safety",
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "sequence": [
+          "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+          "recalled",
+          "restored",
+          "sealed WHY (safety-stop)"
+        ],
+        "snapshot_restored": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SOUP_01_safety_control",
+        "expected": "the governor's control is R2_SAFETY_HOLD_FAIL",
+        "actual": {
+          "code": "R2_SAFETY_HOLD_FAIL",
+          "snapshot_restored": true
+        },
+        "pass": true,
+        "detail": "phibed.safety carries its control: the hold-fail (R2_SAFETY_HOLD_FAIL) drives the stop path and the subject is left as found"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SOUP_02",
+      "group": "soup",
+      "title": "SOUP component phibed.session_map — its risk control is the watchdog's live-budget wall",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§7.2 RISK CONTROL measures",
+        "criterion": "the component's risk control is the watchdog's live-budget wall; the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk control = the watchdog's live-budget wall (the component's own refusal code / floor / guard)",
+      "artifact": "phibed.session_map.Watchdog.assert_live_for_dispatch",
+      "reading": {
+        "component": "phibed.session_map",
+        "code": "R2_MAP_STALE_REFUSED",
+        "raised": true,
+        "staleness_s": 40.0,
+        "budget_s": 30.0,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_MAP_STALE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SOUP_02_session_map_control",
+        "expected": "the watchdog's control is R2_MAP_STALE_REFUSED",
+        "actual": {
+          "code": "R2_MAP_STALE_REFUSED",
+          "raised": true,
+          "staleness_s": 40.0,
+          "budget_s": 30.0
+        },
+        "pass": true,
+        "detail": "phibed.session_map carries its control: a map 40.0s past the 30.0s budget REFUSES the dispatch (R2_MAP_STALE_REFUSED)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SOUP_03",
+      "group": "soup",
+      "title": "SOUP component phibed.nanoid.roster — its risk control is the census close",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§7.2 RISK CONTROL measures",
+        "criterion": "the component's risk control is the census close; the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk control = the census close (the component's own refusal code / floor / guard)",
+      "artifact": "phibed.nanoid.roster.Roster.close",
+      "reading": {
+        "component": "phibed.nanoid.roster",
+        "code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+        "raised": true,
+        "counts": {
+          "out": 1,
+          "in": 0
+        },
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SOUP_03_roster_control",
+        "expected": "the roster's control is R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+        "actual": {
+          "code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+          "raised": true,
+          "counts": {
+            "out": 1,
+            "in": 0
+          }
+        },
+        "pass": true,
+        "detail": "phibed.nanoid.roster carries its control: the unbalanced census ({'out': 1, 'in': 0}) REFUSES the close (R2_NANOID_CENSUS_UNBALANCED_REFUSED) — Law 7"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SOUP_04",
+      "group": "soup",
+      "title": "SOUP component phibed.sniffer.live_capture — its risk control is the ears' contract at the seal boundary",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§7.2 RISK CONTROL measures",
+        "criterion": "the component's risk control is the ears' contract at the seal boundary; the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk control = the ears' contract at the seal boundary (the component's own refusal code / floor / guard)",
+      "artifact": "phibed.sniffer.live_capture.ear_contract_refusal",
+      "reading": {
+        "component": "phibed.sniffer.live_capture",
+        "code": "R2_CAPTURE_CONTRACT_REFUSED",
+        "refused": true,
+        "violations": [
+          "wifi6e-ap: no spoken reason",
+          "wifi6e-ap: a LIVE ear carries no reading"
+        ],
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_CAPTURE_CONTRACT_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SOUP_04_capture_control",
+        "expected": "the capture boundary's control is R2_CAPTURE_CONTRACT_REFUSED",
+        "actual": {
+          "code": "R2_CAPTURE_CONTRACT_REFUSED",
+          "refused": true,
+          "violations": [
+            "wifi6e-ap: no spoken reason",
+            "wifi6e-ap: a LIVE ear carries no reading"
+          ]
+        },
+        "pass": true,
+        "detail": "phibed.sniffer.live_capture carries its control: the contract-violating CSI REFUSES the seal (R2_CAPTURE_CONTRACT_REFUSED) — ['wifi6e-ap: no spoken reason', 'wifi6e-ap: a LIVE ear carries no reading']"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SOUP_05",
+      "group": "soup",
+      "title": "SOUP component phibed.voice.narrator — its risk control is the no-digits gate + the unknown-kind refusal",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§7.2 RISK CONTROL measures",
+        "criterion": "the component's risk control is the no-digits gate + the unknown-kind refusal; the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk control = the no-digits gate + the unknown-kind refusal (the component's own refusal code / floor / guard)",
+      "artifact": "phibed.voice.narrator.scrub_digits + narrate",
+      "reading": {
+        "component": "phibed.voice.narrator",
+        "code": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+        "bare_digits": false,
+        "scrubbed": true,
+        "spoken": "the alarm is R two _SAFETY_HOLD_FAIL; the channel read  zero . four  against the floor  zero . five hundred and sixty-three thousand two hundred and sixty-three ",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SOUP_05_voice_control",
+        "expected": "the narrator's control is R2_VOICE_KIND_UNKNOWN_REFUSED and the no-digits gate holds",
+        "actual": {
+          "code": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+          "bare_digits": false
+        },
+        "pass": true,
+        "detail": "phibed.voice.narrator carries its control: an unknown kind REFUSES as data (R2_VOICE_KIND_UNKNOWN_REFUSED) and the no-digits gate leaves ZERO bare digits"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SOUP_06",
+      "group": "soup",
+      "title": "SOUP component phibed.regen.monitor — its risk control is the crew presence floor",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§7.2 RISK CONTROL measures",
+        "criterion": "the component's risk control is the crew presence floor; the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk control = the crew presence floor (the component's own refusal code / floor / guard)",
+      "artifact": "phibed.regen.monitor.beat",
+      "reading": {
+        "component": "phibed.regen.monitor",
+        "code": "R2_WATCH_ABSENT_REFUSED",
+        "signature": 0.617416,
+        "presence_floor": 0.6180339887498949,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_WATCH_ABSENT_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SOUP_06_monitor_control",
+        "expected": "the overseer's control is R2_WATCH_ABSENT_REFUSED at the φ⁻¹ presence floor",
+        "actual": {
+          "code": "R2_WATCH_ABSENT_REFUSED",
+          "signature": 0.617416,
+          "presence_floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "phibed.regen.monitor carries its control: the signature 0.617416 is below the φ⁻¹ presence floor 0.6180339887498949 → ABSENT (R2_WATCH_ABSENT_REFUSED)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SOUP_07",
+      "group": "soup",
+      "title": "SOUP component phibed.receipts.chain — its risk control is the WAV-bound hash chain",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§7.2 RISK CONTROL measures",
+        "criterion": "the component's risk control is the WAV-bound hash chain; the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk control = the WAV-bound hash chain (the component's own refusal code / floor / guard)",
+      "artifact": "phibed.receipts.chain.verify_chain",
+      "reading": {
+        "component": "phibed.receipts.chain",
+        "code": "R2_CHAIN_QUARANTINE_REFUSED",
+        "chain_ok": true,
+        "chain_genesis_ok": true,
+        "tamper_ok": false,
+        "tamper_errors": [
+          "receipt[0] seq=1: hash, signature"
+        ],
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_CHAIN_QUARANTINE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SOUP_07_chain_control",
+        "expected": "the chain's control is the prev_hash verification (a failed verify quarantines the session)",
+        "actual": {
+          "chain_ok": true,
+          "tamper_ok": false,
+          "quarantine_code": "R2_CHAIN_QUARANTINE_REFUSED",
+          "quarantine_raised": true
+        },
+        "pass": true,
+        "detail": "phibed.receipts.chain carries its control: the clean chain verifies (genesis_ok=True); a tampered receipt FILE FAILS (['receipt[0] seq=1: hash, signature']) and the session QUARANTINES for real (R2_CHAIN_QUARANTINE_REFUSED)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SOUP_08",
+      "group": "soup",
+      "title": "SOUP component phibed.cli — its risk control is the documents' seq binding",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§7.2 RISK CONTROL measures",
+        "criterion": "the component's risk control is the documents' seq binding; the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk control = the documents' seq binding (the component's own refusal code / floor / guard)",
+      "artifact": "phibed.cli.PhibedCLI._check_seq",
+      "reading": {
+        "component": "phibed.cli",
+        "code": "R2_DOCUMENT_SEQ_STALE_REFUSED",
+        "predicted_seq": 1,
+        "actual_seq": 2,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_DOCUMENT_SEQ_STALE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SOUP_08_cli_control",
+        "expected": "the document suite's control is R2_DOCUMENT_SEQ_STALE_REFUSED",
+        "actual": {
+          "code": "R2_DOCUMENT_SEQ_STALE_REFUSED",
+          "predicted_seq": 1,
+          "actual_seq": 2
+        },
+        "pass": true,
+        "detail": "phibed.cli carries its control: the documents bound to seq 1 REFUSE when the chain carries 2 (R2_DOCUMENT_SEQ_STALE_REFUSED)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SOUP_09",
+      "group": "soup",
+      "title": "SOUP component phibed.drive.prescription_compiler — its risk control is the q-guard floor",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§7.2 RISK CONTROL measures",
+        "criterion": "the component's risk control is the q-guard floor; the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk control = the q-guard floor (the component's own refusal code / floor / guard)",
+      "artifact": "phibed.drive.prescription_compiler.Q_CRIT",
+      "reading": {
+        "component": "phibed.drive.prescription_compiler",
+        "Q_CRIT": 0.6180339887498949,
+        "phi_inv": 0.6180339887498949,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SOUP_09_q_guard_control",
+        "expected": "the q-guard's control is the φ⁻¹ floor (Q_CRIT == φ⁻¹)",
+        "actual": {
+          "Q_CRIT": 0.6180339887498949,
+          "phi_inv": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "phibed.drive.prescription_compiler carries its control: Q_CRIT = 0.6180339887 == φ⁻¹ — the prescription compiler's refusal wall, never a zero (Law 242)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "SOUP_10",
+      "group": "soup",
+      "title": "SOUP component phibed.atlas.display — its risk control is the redaction rule",
+      "clause": {
+        "standard": "IEC 62304:2006+AMD1:2015",
+        "clause": "§7.2 RISK CONTROL measures",
+        "criterion": "the component's risk control is the redaction rule; the control's standing is the sealed record ([DECLARED])",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk control = the redaction rule (the component's own refusal code / floor / guard)",
+      "artifact": "phibed.atlas.display.MECHANISM_TOKENS",
+      "reading": {
+        "component": "phibed.atlas.display",
+        "mechanism_tokens": [
+          "splice",
+          "digit_splice",
+          "digit edit",
+          "lock_on",
+          "lock-on",
+          "squad",
+          "eigenstate",
+          "field-internet",
+          "x_ground",
+          "κ·φ⁻¹",
+          "kappa ground"
+        ],
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "SOUP_10_display_control",
+        "expected": "the renderer's control is the MECHANISM_TOKENS redaction (the mechanism never rendered)",
+        "actual": {
+          "n_tokens": 11
+        },
+        "pass": true,
+        "detail": "phibed.atlas.display carries its control: the MECHANISM_TOKENS redaction — the display shows the WORK, never the mechanism"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "USE_01",
+      "group": "usability",
+      "title": "use specification — the manual (T21): the rendered, hashed use specification the bed itself serves",
+      "clause": {
+        "standard": "IEC 62366-1:2015",
+        "clause": "§5.1 Prepare USE SPECIFICATION",
+        "criterion": "the use-error path's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero); the use error is a refusal as data, never a crash",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the use specification = the manual face (the operator quickstart + the public overview + the patient letter, hashed)",
+      "artifact": "phibed.manual.render (the bed's own manual face, T21)",
+      "reading": {
+        "schema": "phibed/manual-view-v1",
+        "kind": "manual-view",
+        "sha256": "1d54604d4bfa17bc30d673c282940a014e8617a7c9164702304df73f11d90ac2",
+        "n_sources": 3,
+        "sources": [
+          "operator_quickstart",
+          "public_overview",
+          "patient_letter"
+        ],
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "USE_01_use_specification",
+        "expected": "the use specification is the manual (rendered + hashed)",
+        "actual": {
+          "schema": "phibed/manual-view-v1",
+          "sha256": "1d54604d4bfa17bc30d673c282940a014e8617a7c9164702304df73f11d90ac2",
+          "n_sources": 3
+        },
+        "pass": true,
+        "detail": "the use specification is the manual: phibed/manual-view-v1 assembled from ['operator_quickstart', 'public_overview', 'patient_letter'], sha256 1d54604d4bfa17bc…"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "USE_02",
+      "group": "usability",
+      "title": "user interface characteristics related to safety — the CLI command surface (the UI the bridge exposes)",
+      "clause": {
+        "standard": "IEC 62366-1:2015",
+        "clause": "§5.2 Identify USER INTERFACE characteristics related to SAFETY and potential USE ERRORS",
+        "criterion": "the use-error path's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero); the use error is a refusal as data, never a crash",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the UI = the CLI's command surface (COMMANDS); the bridge's allowlist is derived from it (never a re-spelled count)",
+      "artifact": "phibed.cli.COMMANDS + terminal_bridge.ALLOWED_COMMANDS",
+      "reading": {
+        "n_commands": 100,
+        "allowed_matches_commands": true,
+        "bridge_allowed_matches": true,
+        "supports_unknown": false,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_UNKNOWN_COMMAND_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "USE_02_ui_surface",
+        "expected": "the UI surface carries 100 commands and the bridge's allowlist derives from it",
+        "actual": {
+          "n_commands": 100,
+          "allowed_matches_commands": true,
+          "bridge_allowed_matches": true,
+          "supports_unknown": false
+        },
+        "pass": true,
+        "detail": "the UI surface is COMMANDS (100 commands, DERIVED — never a re-spelled count); the bridge's allowlist == tuple(COMMANDS) and a non-command is not supported"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "USE_03",
+      "group": "usability",
+      "title": "known or foreseeable hazards — the refusal walls (the known use-error paths the bed already refuses)",
+      "clause": {
+        "standard": "IEC 62366-1:2015",
+        "clause": "§5.3 Identify known or foreseeable HAZARDS and HAZARDOUS SITUATIONS",
+        "criterion": "the use-error path's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero); the use error is a refusal as data, never a crash",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the known hazards = the bed's refusal walls (the token, the Origin, the message cap, the frame grammar, the command allowlist)",
+      "artifact": "the UI bridge's security gate (the real refusal walls)",
+      "reading": {
+        "refusal_codes": [
+          "R2_BAD_FRAME_REFUSED",
+          "R2_EMPTY_COMMAND_REFUSED",
+          "R2_MESSAGE_TOO_LARGE_REFUSED",
+          "R2_ORIGIN_REFUSED",
+          "R2_SHLEX_REFUSED",
+          "R2_TOKEN_REFUSED",
+          "R2_UNKNOWN_COMMAND_REFUSED"
+        ],
+        "n_refusal_walls": 9,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_TOKEN_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "USE_03_known_hazards",
+        "expected": "the bed refuses 9 known use-error walls as data",
+        "actual": {
+          "refusal_codes": [
+            "R2_BAD_FRAME_REFUSED",
+            "R2_EMPTY_COMMAND_REFUSED",
+            "R2_MESSAGE_TOO_LARGE_REFUSED",
+            "R2_ORIGIN_REFUSED",
+            "R2_SHLEX_REFUSED",
+            "R2_TOKEN_REFUSED",
+            "R2_UNKNOWN_COMMAND_REFUSED"
+          ]
+        },
+        "pass": true,
+        "detail": "the known hazards are the refusal walls: ['R2_BAD_FRAME_REFUSED', 'R2_EMPTY_COMMAND_REFUSED', 'R2_MESSAGE_TOO_LARGE_REFUSED', 'R2_ORIGIN_REFUSED', 'R2_SHLEX_REFUSED', 'R2_TOKEN_REFUSED', 'R2_UNKNOWN_COMMAND_REFUSED'] — each a real R2_* refusal, never a crash"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "USE_04",
+      "group": "usability",
+      "title": "hazard-related use scenarios — the six use-error scenarios enumerated (each a real refusal)",
+      "clause": {
+        "standard": "IEC 62366-1:2015",
+        "clause": "§5.4 Identify and describe HAZARD-RELATED USE SCENARIOS",
+        "criterion": "the use-error path's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero); the use error is a refusal as data, never a crash",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the use scenarios = the six use-error paths (unknown command, empty command, cosmic scale, unbalanced quotes, bad JSON, message cap)",
+      "artifact": "the bridge's grammar + the CLI's cosmic-scale wall + the narrator's unknown-kind refusal",
+      "reading": {
+        "scenarios": [
+          "unknown_command",
+          "empty_command",
+          "cosmic_scale",
+          "unbalanced_quotes",
+          "bad_frame",
+          "oversize_message"
+        ],
+        "codes": [
+          "R2_UNKNOWN_COMMAND_REFUSED",
+          "R2_EMPTY_COMMAND_REFUSED",
+          "R2_COSMIC_TIER_REFUSED",
+          "R2_SHLEX_REFUSED",
+          "R2_BAD_FRAME_REFUSED",
+          "R2_MESSAGE_TOO_LARGE_REFUSED"
+        ],
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_COSMIC_TIER_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "USE_04_use_scenarios",
+        "expected": "the six use-error scenarios each carry a real refusal code",
+        "actual": {
+          "codes": [
+            "R2_UNKNOWN_COMMAND_REFUSED",
+            "R2_EMPTY_COMMAND_REFUSED",
+            "R2_COSMIC_TIER_REFUSED",
+            "R2_SHLEX_REFUSED",
+            "R2_BAD_FRAME_REFUSED",
+            "R2_MESSAGE_TOO_LARGE_REFUSED"
+          ]
+        },
+        "pass": true,
+        "detail": "the six use-error scenarios each carry a real refusal code — the hazard-related use scenarios are the bed's own refusals"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "USE_05",
+      "group": "usability",
+      "title": "use error — an unknown command is REFUSED (never executed)",
+      "clause": {
+        "standard": "IEC 62366-1:2015",
+        "clause": "§5.2 Identify USER INTERFACE characteristics related to SAFETY and potential USE ERRORS (the unknown-command use error)",
+        "criterion": "the use-error path's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero); the use error is a refusal as data, never a crash",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the unknown command → R2_UNKNOWN_COMMAND_REFUSED (the bridge's allowlist refuses it before any dispatch)",
+      "artifact": "terminal_bridge.check_allowlist (the real refusal)",
+      "reading": {
+        "code": "R2_UNKNOWN_COMMAND_REFUSED",
+        "reason": "unknown command 'frobnicate'; the console surface is session, play, couple, register, room, people, presence, baseline, map, regen, helix, seed, nanobots, treatments, nanoweaver, squads, telemetry, train, air, program, atlas, rehearse, body, heal, hold, trickle, teeth, rebuild, unknown, stats, ledger, battery, stop, say, manual, session-full, internal, electro, read, muscle, lung, bone, organ, cellular, molecular, dna, chapters, lanes, comb, pairs, fano, duty, codec, derive, anchors, report, export, mri, ct, pet, us, monitor, life_support, industrial, xray, ophthalmoscope, otoscope, ekg, defibrillator, heart_lung, iabp, anesthesia, oxygen_concentrator, nebulizer, suction, abg, blood_glucose, glucose_meter, thermometer, patient_warmer, distillation, infusion_pump, electrosurgical, stethoscope, pulse_oximeter, cleanse, reshape, deliver, heart, liver, kidney, skin, brain, other, survey, advanced, cure, diagnose, nanobot-suite, release",
+        "known_command_refusal": null,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_UNKNOWN_COMMAND_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "USE_05_unknown_command",
+        "expected": "the unknown command refuses with R2_UNKNOWN_COMMAND_REFUSED",
+        "actual": {
+          "code": "R2_UNKNOWN_COMMAND_REFUSED",
+          "known_command_refusal": null
+        },
+        "pass": true,
+        "detail": "an unknown command is REFUSED as data (R2_UNKNOWN_COMMAND_REFUSED); a known command (None) is not refused — the use error is a refusal, never an execution"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "USE_06",
+      "group": "usability",
+      "title": "use error — a malformed frame is REFUSED (the handler never crashes)",
+      "clause": {
+        "standard": "IEC 62366-1:2015",
+        "clause": "§5.2 Identify USER INTERFACE characteristics related to SAFETY and potential USE ERRORS (the bad-frame use error)",
+        "criterion": "the use-error path's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero); the use error is a refusal as data, never a crash",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the bad frame → R2_BAD_FRAME_REFUSED (a non-JSON frame and a non-object frame are both refused)",
+      "artifact": "terminal_bridge.parse_message (the real refusal)",
+      "reading": {
+        "json_code": "R2_BAD_FRAME_REFUSED",
+        "shape_code": "R2_BAD_FRAME_REFUSED",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_BAD_FRAME_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "USE_06_bad_frame",
+        "expected": "the bad frame refuses with R2_BAD_FRAME_REFUSED",
+        "actual": {
+          "json_code": "R2_BAD_FRAME_REFUSED",
+          "shape_code": "R2_BAD_FRAME_REFUSED"
+        },
+        "pass": true,
+        "detail": "a malformed frame is REFUSED as data (R2_BAD_FRAME_REFUSED) — the handler never crashes, the use error is a record"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "USE_07",
+      "group": "usability",
+      "title": "use error — an oversize message is REFUSED at the 64 KiB cap",
+      "clause": {
+        "standard": "IEC 62366-1:2015",
+        "clause": "§5.2 Identify USER INTERFACE characteristics related to SAFETY and potential USE ERRORS (the oversize-message use error)",
+        "criterion": "the use-error path's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero); the use error is a refusal as data, never a crash",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the oversize message → R2_MESSAGE_TOO_LARGE_REFUSED (the cap is a floor that refuses, never a silent truncation)",
+      "artifact": "terminal_bridge.check_message_size (the real cap)",
+      "reading": {
+        "code": "R2_MESSAGE_TOO_LARGE_REFUSED",
+        "max_message_bytes": 65536,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_MESSAGE_TOO_LARGE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "USE_07_oversize_message",
+        "expected": "the oversize message refuses with R2_MESSAGE_TOO_LARGE_REFUSED at the 64 KiB cap",
+        "actual": {
+          "code": "R2_MESSAGE_TOO_LARGE_REFUSED",
+          "max_message_bytes": 65536
+        },
+        "pass": true,
+        "detail": "an oversize message is REFUSED as data (R2_MESSAGE_TOO_LARGE_REFUSED) at the 64 KiB cap — never a silent truncation"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "USE_08",
+      "group": "usability",
+      "title": "use error — unbalanced quotes are REFUSED (the shlex grammar catches the ValueError)",
+      "clause": {
+        "standard": "IEC 62366-1:2015",
+        "clause": "§5.2 Identify USER INTERFACE characteristics related to SAFETY and potential USE ERRORS (the unbalanced-quote use error)",
+        "criterion": "the use-error path's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero); the use error is a refusal as data, never a crash",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the unbalanced quotes → R2_SHLEX_REFUSED (the grammar refuses the line, never executes it)",
+      "artifact": "terminal_bridge.parse_line (the real refusal)",
+      "reading": {
+        "code": "R2_SHLEX_REFUSED",
+        "reason": "unbalanced quotes: No closing quotation; the line was refused, not executed",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SHLEX_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "USE_08_unbalanced_quotes",
+        "expected": "the unbalanced quotes refuse with R2_SHLEX_REFUSED",
+        "actual": {
+          "code": "R2_SHLEX_REFUSED"
+        },
+        "pass": true,
+        "detail": "unbalanced quotes are REFUSED as data (R2_SHLEX_REFUSED) — the grammar catches the ValueError; the handler never crashes"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "USE_09",
+      "group": "usability",
+      "title": "use error — an unknown report kind is REFUSED by the voice (the voice speaks no salad)",
+      "clause": {
+        "standard": "IEC 62366-1:2015",
+        "clause": "§5.2 Identify USER INTERFACE characteristics related to SAFETY and potential USE ERRORS (the unknown-kind use error)",
+        "criterion": "the use-error path's reading is floored at φ⁻¹ = 0.6180339887498949 (never a zero); the use error is a refusal as data, never a crash",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the unknown kind → R2_VOICE_KIND_UNKNOWN_REFUSED (the narrator refuses as data, never a guess)",
+      "artifact": "phibed.voice.narrator.narrate (the real refusal)",
+      "reading": {
+        "code": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+        "spoken": "the bed does not know that kind of report — refused as data: R two VOICE KIND UNKNOWN REFUSED",
+        "lines": [],
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "USE_09_unknown_kind",
+        "expected": "the unknown kind refuses with R2_VOICE_KIND_UNKNOWN_REFUSED",
+        "actual": {
+          "code": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+          "lines": []
+        },
+        "pass": true,
+        "detail": "an unknown report kind is REFUSED as data (R2_VOICE_KIND_UNKNOWN_REFUSED); the voice speaks no salad — the use error is a record"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "USE_10",
+      "group": "usability",
+      "title": "summative evaluation — the proving test COMPUTES the verdict from the actual result (the bed's own evaluation)",
+      "clause": {
+        "standard": "IEC 62366-1:2015",
+        "clause": "§5.9 Perform SUMMATIVE EVALUATION of the USABILITY of the USER INTERFACE",
+        "criterion": "the summative evaluation's verdict is computed from the actual result; at target = within γ = 0.0118 of C_TARGET = 0.95",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the summative evaluation = the proving test's computed verdict (the five-lamp vocabulary, the γ-band)",
+      "artifact": "the family's own proving tests (the computed verdicts)",
+      "reading": {
+        "n_rows": 55,
+        "verification_verdict": "VERIFIED",
+        "c_target": 0.95,
+        "gamma": 0.0118,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "USE_10_summative_evaluation",
+        "expected": "the summative evaluation computes its verdict (within-γ of C_TARGET)",
+        "actual": {
+          "n_rows": 55,
+          "verification_verdict": "VERIFIED",
+          "c_target": 0.95,
+          "gamma": 0.0118
+        },
+        "pass": true,
+        "detail": "the summative evaluation is the proving test's computed verdict — the five-lamp vocabulary, the γ = 0.0118 band toward C_TARGET = 0.95; a use error that is not mitigated is REFUSED as data"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "USE_11",
+      "group": "usability",
+      "title": "tailoring of the usability engineering effort — the classification is computed from the failure mode (the effort follows the class)",
+      "clause": {
+        "standard": "IEC 62366-1:2015",
+        "clause": "§4.3 Tailoring of the USABILITY ENGINEERING effort",
+        "criterion": "the effort is tailored by the software safety class; the class is computed from the actual failure mode",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the tailoring = the IEC 62304 class computed from the failure mode (C = the stop, B = the refusal, A = the record)",
+      "artifact": "phibed.safety.Governor + phibed.regen.monitor (the real actions)",
+      "reading": {
+        "classes": {
+          "hold_fail": "C",
+          "zero_floor": "B",
+          "drift": "A"
+        },
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "USE_11_tailoring",
+        "expected": "the effort is tailored by the class computed from the failure mode",
+        "actual": {
+          "classes": {
+            "hold_fail": "C",
+            "zero_floor": "B",
+            "drift": "A"
+          }
+        },
+        "pass": true,
+        "detail": "the usability effort is tailored by the class computed from the failure mode — the stop (C) draws the deepest effort, the record (A) the lightest"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYB_01",
+      "group": "cybersecurity",
+      "title": "risk management file — the sealed receipt chain is the risk file (every risk event a sealed record)",
+      "clause": {
+        "standard": "IEC 80001-1:2021",
+        "clause": "§5.4.2 RISK MANAGEMENT FILE",
+        "criterion": "the key properties are SAFETY, EFFECTIVENESS and SECURITY; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk management file = the append-only WAV-bound receipt chain (every risk event a sealed record)",
+      "artifact": "phibed.receipts.chain (the session's own chain)",
+      "reading": {
+        "chain_ok": true,
+        "chain_n": 2,
+        "chain_genesis_ok": true,
+        "input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYB_01_risk_file",
+        "expected": "the risk management file is the sealed, verifying chain",
+        "actual": {
+          "chain_ok": true,
+          "chain_genesis_ok": true,
+          "input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+        },
+        "pass": true,
+        "detail": "the risk management file is the sealed chain: 2 receipts verify (genesis_ok=True), bound to the carrier 164791a3b8eca646…"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYB_02",
+      "group": "cybersecurity",
+      "title": "risk analysis — every refusal is an ANALYZED event (refusal-as-data, never a silent fault)",
+      "clause": {
+        "standard": "IEC 80001-1:2021",
+        "clause": "§6.1.2 RISK ANALYSIS",
+        "criterion": "the key properties are SAFETY, EFFECTIVENESS and SECURITY; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk analysis = the refusal-as-data record (each refusal carries its code + reason + sealed receipt)",
+      "artifact": "phibed.session.Session._refusal + phibed.receipts.chain",
+      "reading": {
+        "refusal_schema": "phibed/refusal-v1",
+        "refusal_code": "R2_FAMILY_CYCLES_REFUSED",
+        "refusal_reason": "family C session-discipline probe",
+        "refusal_seq": 1,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_DOCUMENT_SEQ_STALE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYB_02_risk_analysis",
+        "expected": "the refusal is analyzed as data (R2_FAMILY_CYCLES_REFUSED)",
+        "actual": {
+          "schema": "phibed/refusal-v1",
+          "code": "R2_FAMILY_CYCLES_REFUSED",
+          "seq": 1
+        },
+        "pass": true,
+        "detail": "the risk analysis: the refusal R2_FAMILY_CYCLES_REFUSED carries its reason and is sealed at seq 1 — a risk event is data, never a silent fault"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYB_03",
+      "group": "cybersecurity",
+      "title": "risk evaluation — the verdict is COMPUTED from the actual result (the five-lamp evaluation)",
+      "clause": {
+        "standard": "IEC 80001-1:2021",
+        "clause": "§6.1.3 RISK EVALUATION",
+        "criterion": "the key properties are SAFETY, EFFECTIVENESS and SECURITY; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk evaluation = the computed verdict (PASS/FAIL from the actual result; within-γ toward C_TARGET)",
+      "artifact": "the family's own proving tests (the computed verdicts)",
+      "reading": {
+        "n_rows": 55,
+        "verification_verdict": "VERIFIED",
+        "c_target": 0.95,
+        "gamma": 0.0118,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYB_03_risk_evaluation",
+        "expected": "the risk evaluation computes its verdict (within-γ of C_TARGET)",
+        "actual": {
+          "n_rows": 55,
+          "verification_verdict": "VERIFIED",
+          "c_target": 0.95,
+          "gamma": 0.0118
+        },
+        "pass": true,
+        "detail": "the risk evaluation is the computed verdict — the γ = 0.0118 band toward C_TARGET = 0.95; a risk is evaluated on the measured result, never asserted"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYB_04",
+      "group": "cybersecurity",
+      "title": "risk control — the control is a floor that REFUSES as data (never a silent clamp)",
+      "clause": {
+        "standard": "IEC 80001-1:2021",
+        "clause": "§6.1.4 RISK CONTROL",
+        "criterion": "the key properties are SAFETY, EFFECTIVENESS and SECURITY; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the risk control = the refusal code / the φ⁻¹ floor / the guard (each a floor that refuses)",
+      "artifact": "the bed's OWN refusal walls (the governor, the bridge, the chain)",
+      "reading": {
+        "zero_floor_code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "unknown_command_code": "R2_UNKNOWN_COMMAND_REFUSED",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYB_04_risk_control",
+        "expected": "the risk control refuses as data (R2_SAFETY_ZERO_FLOOR_REFUSED)",
+        "actual": {
+          "zero_floor_code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+          "unknown_command_code": "R2_UNKNOWN_COMMAND_REFUSED"
+        },
+        "pass": true,
+        "detail": "the risk control is a floor that refuses: a non-positive floor (R2_SAFETY_ZERO_FLOOR_REFUSED) and an unknown command (R2_UNKNOWN_COMMAND_REFUSED) are data, never clamps"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYB_05",
+      "group": "cybersecurity",
+      "title": "session integrity — ONE PhibedCLI per console (the console registry's own identity law)",
+      "clause": {
+        "standard": "IEC 80001-1:2021",
+        "clause": "§5.4.7 Establishing communication and consultation (the session integrity)",
+        "criterion": "the key properties are SAFETY, EFFECTIVENESS and SECURITY; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the session integrity = the bridge's console registry: the same console id returns the SAME Console (one shared Session/chain); a different id returns a DIFFERENT one",
+      "artifact": "terminal_bridge.ConsoleRegistry.get (the real registry, UI_DESIGN §7.2)",
+      "reading": {
+        "registry_same_console": true,
+        "registry_different_console": true,
+        "registry_console_ids": [
+          "family-c-console-a",
+          "family-c-console-b"
+        ],
+        "registry_max_consoles": 50,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYB_05_session_integrity",
+        "expected": "one console id -> ONE CLI; a different id -> a different CLI",
+        "actual": {
+          "registry_same_console": true,
+          "registry_different_console": true,
+          "registry_console_ids": [
+            "family-c-console-a",
+            "family-c-console-b"
+          ]
+        },
+        "pass": true,
+        "detail": "the session integrity: the registry returns the SAME console for one id (family-c-console-a) and a DIFFERENT one for another (family-c-console-b) — one PhibedCLI per console (UI_DESIGN §7.2), never a fresh Session per command"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYB_06",
+      "group": "cybersecurity",
+      "title": "access control — the 256-bit console token, the loopback Origin allowlist, the loopback bind",
+      "clause": {
+        "standard": "IEC 80001-1:2021",
+        "clause": "§5.4.7 Establishing communication and consultation (the access control)",
+        "criterion": "the key properties are SAFETY, EFFECTIVENESS and SECURITY; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the access control = the bridge's token check (the phibed.<token> subprotocol / the token query param), the Origin allowlist (127.0.0.1 + localhost), and the loopback bind",
+      "artifact": "terminal_bridge.check_token + check_origin + server.HOST (the real gate)",
+      "reading": {
+        "token_bad_code": "R2_TOKEN_REFUSED",
+        "token_good_query": null,
+        "token_good_protocol": null,
+        "origin_hosts": [
+          "127.0.0.1",
+          "localhost"
+        ],
+        "origin_bad_code": "R2_ORIGIN_REFUSED",
+        "origin_good": null,
+        "token_prefix": "phibed.",
+        "token_generator": "secrets.token_urlsafe(32)",
+        "token_bits": 256,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_TOKEN_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYB_06_access_control",
+        "expected": "the access control refuses a bad token (R2_TOKEN_REFUSED) and a foreign Origin (R2_ORIGIN_REFUSED)",
+        "actual": {
+          "token_bad_code": "R2_TOKEN_REFUSED",
+          "token_good_query": null,
+          "origin_hosts": [
+            "127.0.0.1",
+            "localhost"
+          ],
+          "origin_bad_code": "R2_ORIGIN_REFUSED",
+          "origin_good": null
+        },
+        "pass": true,
+        "detail": "the access control: a bad token REFUSES (R2_TOKEN_REFUSED); the valid token (query or the phibed. subprotocol) passes; a foreign Origin REFUSES (R2_ORIGIN_REFUSED); the loopback Origin ['127.0.0.1', 'localhost'] passes"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYB_07",
+      "group": "cybersecurity",
+      "title": "message integrity — the receipt chain's prev_hash (a tampered receipt fails verification; the session quarantines)",
+      "clause": {
+        "standard": "IEC 80001-1:2021",
+        "clause": "§6.1.4 RISK CONTROL (the message-integrity control)",
+        "criterion": "the key properties are SAFETY, EFFECTIVENESS and SECURITY; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the message integrity = the WAV-bound receipt chain's prev_hash (verify_chain); a tampered receipt FAILS and the session QUARANTINES",
+      "artifact": "phibed.receipts.chain.verify_chain (the real verification)",
+      "reading": {
+        "chain_ok": true,
+        "chain_genesis_ok": true,
+        "tamper_ok": false,
+        "tamper_errors": [
+          "receipt[0] seq=1: hash, signature"
+        ],
+        "quarantine_code": "R2_CHAIN_QUARANTINE_REFUSED",
+        "quarantine_raised": true,
+        "quarantine_quarantined": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_CHAIN_QUARANTINE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYB_07_message_integrity",
+        "expected": "the message integrity holds: the clean chain verifies and a tampered receipt FAILS; the session QUARANTINES (R2_CHAIN_QUARANTINE_REFUSED)",
+        "actual": {
+          "chain_ok": true,
+          "tamper_ok": false,
+          "tamper_errors": [
+            "receipt[0] seq=1: hash, signature"
+          ]
+        },
+        "pass": true,
+        "detail": "the message integrity: the clean chain verifies (genesis_ok=True); a tampered receipt FAILS (['receipt[0] seq=1: hash, signature']) and the session QUARANTINES for real (R2_CHAIN_QUARANTINE_REFUSED) — nothing rewrites history"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYB_08",
+      "group": "cybersecurity",
+      "title": "audit-trail completeness — the CLI's own `ledger --verify` (ok / n / genesis_ok)",
+      "clause": {
+        "standard": "IEC 80001-1:2021",
+        "clause": "§6.2.6 Operation and maintenance (the audit trail)",
+        "criterion": "the key properties are SAFETY, EFFECTIVENESS and SECURITY; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the audit completeness = the CLI's one-command chain verify (`ledger --verify`): the chain verifies (ok), every receipt is counted (n), the genesis receipt stands (genesis_ok); the chain is append-only (the earlier bytes never change)",
+      "artifact": "phibed.cli.PhibedCLI._ledger --verify (the real command face) + phibed.receipts.chain",
+      "reading": {
+        "ledger_command": "ledger --verify",
+        "ledger_ok": true,
+        "ledger_n": 4,
+        "ledger_genesis_ok": true,
+        "ledger_errors": [],
+        "append_only_prefix": true,
+        "chain_grew": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYB_08_audit_completeness",
+        "expected": "the CLI's `ledger --verify` verifies the audit trail (ok / n / genesis_ok)",
+        "actual": {
+          "ledger_command": "ledger --verify",
+          "ledger_ok": true,
+          "ledger_n": 4,
+          "ledger_genesis_ok": true,
+          "append_only_prefix": true
+        },
+        "pass": true,
+        "detail": "the audit trail: the CLI's `ledger --verify` reads ok=True n=4 genesis_ok=True over the append-only chain (the earlier bytes unchanged True) — nothing rewrites history"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYB_09",
+      "group": "cybersecurity",
+      "title": "the command allowlist — DERIVED from phibed.cli.COMMANDS (never a re-spelled count)",
+      "clause": {
+        "standard": "IEC 80001-1:2021",
+        "clause": "§5.4.5 Assigning organizational roles, authorities, responsibilities and accountabilities (the command surface)",
+        "criterion": "the key properties are SAFETY, EFFECTIVENESS and SECURITY; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the command surface = phibed.cli.COMMANDS; the bridge's allowlist is tuple(COMMANDS) — the count is DERIVED, never a literal",
+      "artifact": "phibed.cli.COMMANDS + terminal_bridge.ALLOWED_COMMANDS",
+      "reading": {
+        "n_commands": 100,
+        "allowed_matches_commands": true,
+        "bridge_allowed_matches": true,
+        "supports_unknown": false,
+        "supports_stats": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_UNKNOWN_COMMAND_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYB_09_allowlist_derived",
+        "expected": "the allowlist is DERIVED from COMMANDS (100 commands, never a re-spelled count)",
+        "actual": {
+          "n_commands": 100,
+          "allowed_matches_commands": true,
+          "bridge_allowed_matches": true,
+          "supports_unknown": false
+        },
+        "pass": true,
+        "detail": "the allowlist is derived: ALLOWED_COMMANDS == tuple(COMMANDS) (100 commands); a non-command is not supported, a command is — the count is never a literal"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CYB_10",
+      "group": "cybersecurity",
+      "title": "no-shell / no-pty — the bridge carries no shell invocation, no pseudo-terminal fork, no arbitrary exec",
+      "clause": {
+        "standard": "IEC 80001-1:2021",
+        "clause": "§6.1.4 RISK CONTROL (the execution control)",
+        "criterion": "the key properties are SAFETY, EFFECTIVENESS and SECURITY; the reading's floor is φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the execution control = the bridge's command path (shlex + the allowlist + PhibedCLI.command); its SOURCE carries no subprocess / pty / exec token",
+      "artifact": "terminal_bridge (the source scan) + PhibedCLI.command",
+      "reading": {
+        "forbidden_tokens": [
+          "subprocess",
+          "os.system",
+          "os.popen",
+          "pty.spawn",
+          "import pty",
+          "Popen",
+          "os.execv",
+          "os.execve",
+          "os.spawn",
+          "getoutput",
+          "getstatusoutput",
+          "commands.getoutput"
+        ],
+        "forbidden_hits": [],
+        "module_attrs": [],
+        "source_path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\18_CORPORATE_PARITY\\ui\\terminal_bridge.py",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "CYB_10_no_shell_no_pty",
+        "expected": "the bridge's source carries NONE of the forbidden command-execution tokens",
+        "actual": {
+          "forbidden_hits": [],
+          "module_attrs": []
+        },
+        "pass": true,
+        "detail": "the bridge is not a shell: its source carries none of ['subprocess', 'os.system', 'os.popen', 'pty.spawn', 'import pty', 'Popen', 'os.execv', 'os.execve', 'os.spawn', 'getoutput', 'getstatusoutput', 'commands.getoutput'] and the module exposes no subprocess/pty attribute — the command path is shlex + the allowlist + PhibedCLI.command"
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "CLS_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CLS_01 [safety_classes] software safety class C — death or serious injury: the safety stop path (the subject left as found) — class C = the governor's stop_self (pause → recall → restore → WHY); the leave-as-found digest is the pin"
+    },
+    {
+      "name": "CLS_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CLS_02 [safety_classes] software safety class B — non-serious injury: the spoken refusal (refusal-as-data, never a clamp) — class B = the refusal-as-data code sealed through the session's refusal wall (phibed/refusal-v1)"
+    },
+    {
+      "name": "CLS_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CLS_03 [safety_classes] software safety class A — no hazard / acceptable risk: the informational record (the session continues) — class A = the informational record; the session continues (the crew signature floors at φ⁻¹)"
+    },
+    {
+      "name": "CLS_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CLS_04 [safety_classes] the classification is COMPUTED from the actual failure mode (the three real modes read off the faces' own actions) — the class = the face's own action: the stop → C, the spoken refusal → B, the informational record → A"
+    },
+    {
+      "name": "CLS_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CLS_05 [safety_classes] software detailed design — required only for class C: the deepest floor φ⁻³ (VOID_GUARD) — the class-C design depth = the deep floor φ⁻³ = 0.23606797749979 (VOID_GUARD); a reading may not cross it"
+    },
+    {
+      "name": "CLS_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CLS_06 [safety_classes] software integration and integration testing — required for classes B and C: the stage hand-offs — the integration = the stage hand-offs (map → diagnosis → plan → application → verification); each stage's reading is floored at φ⁻¹"
+    },
+    {
+      "name": "CLS_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CLS_07 [safety_classes] software system testing — required for all classes: the session-proof bundle (one receipt, every stage hashed) — the system test = the session-proof bundle (ONE receipt carrying every stage artifact, each hashed)"
+    },
+    {
+      "name": "CLS_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CLS_08 [safety_classes] software risk control measures — each SOUP component carries its control (the refusal code / the floor / the guard) — the risk control = the component's own refusal code / floor / guard (never a silent clamp)"
+    },
+    {
+      "name": "CLS_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CLS_09 [safety_classes] verification of risk control measures — the proving test COMPUTES the verdict from the actual result — the verification = the proving test's computed verdict (a FAIL is a result, reported honestly)"
+    },
+    {
+      "name": "CLS_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CLS_10 [safety_classes] legacy software — the carried state: a legacy session rebuilds from the persisted seed (the subject left as found) — the legacy unit = the session's persisted seed + the field-state carry; the rebuild replays from the φ-ground"
+    },
+    {
+      "name": "CLS_11_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CLS_11 [safety_classes] prepare problem reports — a problem is a sealed record (refusal-as-data), never a silent event — the problem report = the sealed refusal receipt (phibed/refusal-v1) in the append-only chain"
+    },
+    {
+      "name": "CLS_12_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CLS_12 [safety_classes] the class ladder is COMPUTED from the faces' own actions — the stop outranks the refusal, the refusal outranks the record — the ladder = the bed's verdict ladder: C = the safety stop (leave-as-found), B = the spoken refusal, A = the informational record"
+    },
+    {
+      "name": "LEV_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "LEV_01 [levels] unit level — a rung lane's coherence reading, floor-bound at φ⁻¹ (never zero) — the unit = the rung lane's coherence reading; floored at φ⁻¹, never zero"
+    },
+    {
+      "name": "LEV_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "LEV_02 [levels] unit level — the C(t) channel's bounded saturating reading, floor-bound at φ⁻¹ — the unit = the C(t) channel's reading; floored at φ⁻¹, never zero"
+    },
+    {
+      "name": "LEV_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "LEV_03 [levels] unit level — the floor drone's amplitude == φ⁻¹ (the standby reads the φ-ground, never a rest state) — the unit = the floor drone's amplitude relative to drive == φ⁻¹ (the φ-ground)"
+    },
+    {
+      "name": "LEV_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "LEV_04 [levels] unit level — the session's birth coherence == φ⁻¹ (a new person starts at the ground) — the unit = the session's birth C == φ⁻¹ (the φ-ground)"
+    },
+    {
+      "name": "LEV_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "LEV_05 [levels] integration level — the map stage hand-off (the joint room + body map) — the hand-off = the map artifact (the joint room + body map); its reading floored at φ⁻¹"
+    },
+    {
+      "name": "LEV_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "LEV_06 [levels] integration level — the diagnosis stage hand-off (the one-scan verdict face) — the hand-off = the diagnosis artifact (the one-scan verdict over the session's own map)"
+    },
+    {
+      "name": "LEV_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "LEV_07 [levels] integration level — the plan stage hand-off (the sealed plan) — the hand-off = the plan artifact (seal_plan); its reading floored at φ⁻¹"
+    },
+    {
+      "name": "LEV_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "LEV_08 [levels] integration level — the application stage hand-off (the dispatch under the watchdog wall) — the hand-off = the application artifact (dispatch_plan under the T04 watchdog wall + the Law-206 heal)"
+    },
+    {
+      "name": "LEV_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "LEV_09 [levels] integration level — the verification stage hand-off (verify_delta, the five lamps, the γ-band) — the hand-off = the verification artifact (the five-lamp verdict, the measured delta in C_eff)"
+    },
+    {
+      "name": "LEV_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "LEV_10 [levels] system level — the session-proof bundle: ONE receipt covering the seven stages + d_docs — the system = the session-proof bundle (one receipt carrying every stage artifact)"
+    },
+    {
+      "name": "LEV_11_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "LEV_11 [levels] system level — the stage-hash map covers the seven stages + d_docs (each artifact hashed) — the stage-hash map = the bundle's own ``stage_hashes`` (one hash per stage artifact)"
+    },
+    {
+      "name": "LEV_12_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "LEV_12 [levels] system level — the bundle hash (the whole bundle sealed as one digest) — the bundle digest = the bundle's own ``bundle_sha256`` (the whole bundle hashed)"
+    },
+    {
+      "name": "SOUP_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SOUP_01 [soup] SOUP component phibed.safety — its risk control is the governor's stop path — the risk control = the governor's stop path (the component's own refusal code / floor / guard)"
+    },
+    {
+      "name": "SOUP_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SOUP_02 [soup] SOUP component phibed.session_map — its risk control is the watchdog's live-budget wall — the risk control = the watchdog's live-budget wall (the component's own refusal code / floor / guard)"
+    },
+    {
+      "name": "SOUP_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SOUP_03 [soup] SOUP component phibed.nanoid.roster — its risk control is the census close — the risk control = the census close (the component's own refusal code / floor / guard)"
+    },
+    {
+      "name": "SOUP_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SOUP_04 [soup] SOUP component phibed.sniffer.live_capture — its risk control is the ears' contract at the seal boundary — the risk control = the ears' contract at the seal boundary (the component's own refusal code / floor / guard)"
+    },
+    {
+      "name": "SOUP_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SOUP_05 [soup] SOUP component phibed.voice.narrator — its risk control is the no-digits gate + the unknown-kind refusal — the risk control = the no-digits gate + the unknown-kind refusal (the component's own refusal code / floor / guard)"
+    },
+    {
+      "name": "SOUP_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SOUP_06 [soup] SOUP component phibed.regen.monitor — its risk control is the crew presence floor — the risk control = the crew presence floor (the component's own refusal code / floor / guard)"
+    },
+    {
+      "name": "SOUP_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SOUP_07 [soup] SOUP component phibed.receipts.chain — its risk control is the WAV-bound hash chain — the risk control = the WAV-bound hash chain (the component's own refusal code / floor / guard)"
+    },
+    {
+      "name": "SOUP_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SOUP_08 [soup] SOUP component phibed.cli — its risk control is the documents' seq binding — the risk control = the documents' seq binding (the component's own refusal code / floor / guard)"
+    },
+    {
+      "name": "SOUP_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SOUP_09 [soup] SOUP component phibed.drive.prescription_compiler — its risk control is the q-guard floor — the risk control = the q-guard floor (the component's own refusal code / floor / guard)"
+    },
+    {
+      "name": "SOUP_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "SOUP_10 [soup] SOUP component phibed.atlas.display — its risk control is the redaction rule — the risk control = the redaction rule (the component's own refusal code / floor / guard)"
+    },
+    {
+      "name": "USE_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "USE_01 [usability] use specification — the manual (T21): the rendered, hashed use specification the bed itself serves — the use specification = the manual face (the operator quickstart + the public overview + the patient letter, hashed)"
+    },
+    {
+      "name": "USE_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "USE_02 [usability] user interface characteristics related to safety — the CLI command surface (the UI the bridge exposes) — the UI = the CLI's command surface (COMMANDS); the bridge's allowlist is derived from it (never a re-spelled count)"
+    },
+    {
+      "name": "USE_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "USE_03 [usability] known or foreseeable hazards — the refusal walls (the known use-error paths the bed already refuses) — the known hazards = the bed's refusal walls (the token, the Origin, the message cap, the frame grammar, the command allowlist)"
+    },
+    {
+      "name": "USE_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "USE_04 [usability] hazard-related use scenarios — the six use-error scenarios enumerated (each a real refusal) — the use scenarios = the six use-error paths (unknown command, empty command, cosmic scale, unbalanced quotes, bad JSON, message cap)"
+    },
+    {
+      "name": "USE_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "USE_05 [usability] use error — an unknown command is REFUSED (never executed) — the unknown command → R2_UNKNOWN_COMMAND_REFUSED (the bridge's allowlist refuses it before any dispatch)"
+    },
+    {
+      "name": "USE_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "USE_06 [usability] use error — a malformed frame is REFUSED (the handler never crashes) — the bad frame → R2_BAD_FRAME_REFUSED (a non-JSON frame and a non-object frame are both refused)"
+    },
+    {
+      "name": "USE_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "USE_07 [usability] use error — an oversize message is REFUSED at the 64 KiB cap — the oversize message → R2_MESSAGE_TOO_LARGE_REFUSED (the cap is a floor that refuses, never a silent truncation)"
+    },
+    {
+      "name": "USE_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "USE_08 [usability] use error — unbalanced quotes are REFUSED (the shlex grammar catches the ValueError) — the unbalanced quotes → R2_SHLEX_REFUSED (the grammar refuses the line, never executes it)"
+    },
+    {
+      "name": "USE_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "USE_09 [usability] use error — an unknown report kind is REFUSED by the voice (the voice speaks no salad) — the unknown kind → R2_VOICE_KIND_UNKNOWN_REFUSED (the narrator refuses as data, never a guess)"
+    },
+    {
+      "name": "USE_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "USE_10 [usability] summative evaluation — the proving test COMPUTES the verdict from the actual result (the bed's own evaluation) — the summative evaluation = the proving test's computed verdict (the five-lamp vocabulary, the γ-band)"
+    },
+    {
+      "name": "USE_11_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "USE_11 [usability] tailoring of the usability engineering effort — the classification is computed from the failure mode (the effort follows the class) — the tailoring = the IEC 62304 class computed from the failure mode (C = the stop, B = the refusal, A = the record)"
+    },
+    {
+      "name": "CYB_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYB_01 [cybersecurity] risk management file — the sealed receipt chain is the risk file (every risk event a sealed record) — the risk management file = the append-only WAV-bound receipt chain (every risk event a sealed record)"
+    },
+    {
+      "name": "CYB_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYB_02 [cybersecurity] risk analysis — every refusal is an ANALYZED event (refusal-as-data, never a silent fault) — the risk analysis = the refusal-as-data record (each refusal carries its code + reason + sealed receipt)"
+    },
+    {
+      "name": "CYB_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYB_03 [cybersecurity] risk evaluation — the verdict is COMPUTED from the actual result (the five-lamp evaluation) — the risk evaluation = the computed verdict (PASS/FAIL from the actual result; within-γ toward C_TARGET)"
+    },
+    {
+      "name": "CYB_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYB_04 [cybersecurity] risk control — the control is a floor that REFUSES as data (never a silent clamp) — the risk control = the refusal code / the φ⁻¹ floor / the guard (each a floor that refuses)"
+    },
+    {
+      "name": "CYB_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYB_05 [cybersecurity] session integrity — ONE PhibedCLI per console (the console registry's own identity law) — the session integrity = the bridge's console registry: the same console id returns the SAME Console (one shared Session/chain); a different id returns a DIFFERENT one"
+    },
+    {
+      "name": "CYB_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYB_06 [cybersecurity] access control — the 256-bit console token, the loopback Origin allowlist, the loopback bind — the access control = the bridge's token check (the phibed.<token> subprotocol / the token query param), the Origin allowlist (127.0.0.1 + localhost), and the loopback bind"
+    },
+    {
+      "name": "CYB_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYB_07 [cybersecurity] message integrity — the receipt chain's prev_hash (a tampered receipt fails verification; the session quarantines) — the message integrity = the WAV-bound receipt chain's prev_hash (verify_chain); a tampered receipt FAILS and the session QUARANTINES"
+    },
+    {
+      "name": "CYB_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYB_08 [cybersecurity] audit-trail completeness — the CLI's own `ledger --verify` (ok / n / genesis_ok) — the audit completeness = the CLI's one-command chain verify (`ledger --verify`): the chain verifies (ok), every receipt is counted (n), the genesis receipt stands (genesis_ok); the chain is append-only (the earlier bytes never change)"
+    },
+    {
+      "name": "CYB_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYB_09 [cybersecurity] the command allowlist — DERIVED from phibed.cli.COMMANDS (never a re-spelled count) — the command surface = phibed.cli.COMMANDS; the bridge's allowlist is tuple(COMMANDS) — the count is DERIVED, never a literal"
+    },
+    {
+      "name": "CYB_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "CYB_10 [cybersecurity] no-shell / no-pty — the bridge carries no shell invocation, no pseudo-terminal fork, no arbitrary exec — the execution control = the bridge's command path (shlex + the allowlist + PhibedCLI.command); its SOURCE carries no subprocess / pty / exec token"
+    },
+    {
+      "name": "family_C_all_rows_pass",
+      "expected": 55,
+      "actual": 55,
+      "pass": true,
+      "detail": "family C: 55/55 converted tests PASS (safety_classes=12, levels=12, soup=10, usability=11, cybersecurity=10)"
+    },
+    {
+      "name": "family_C_verdict_discipline",
+      "expected": "every row: the clause [DECLARED] + the conversion [PREDICTED] + the probe [VERIFIED]",
+      "actual": {
+        "clause_[DECLARED]": 55,
+        "conversion_[PREDICTED]": 55,
+        "probe_[VERIFIED]": 55
+      },
+      "pass": true,
+      "detail": "the external clauses are the CLAIM MAP ([DECLARED]); the φ conversion is [PREDICTED] (the face's refusal, never a physical sensor claim); the build's artifacts are [VERIFIED]"
+    },
+    {
+      "name": "family_C_conversion_discipline",
+      "expected": "every row asserts a floor / a within-γ band / a refusal code",
+      "actual": {
+        "floor": 22,
+        "gamma": 3,
+        "refusal": 30
+      },
+      "pass": true,
+      "detail": "no conventional zero-assertion: every test asserts the φ conversion explicitly"
+    },
+    {
+      "name": "family_C_refusals_spoken_as_data",
+      "expected": "the refusal codes {R2_SAFETY_HOLD_FAIL, R2_SAFETY_ZERO_FLOOR_REFUSED, R2_SAFETY_ALREADY_STOPPED_REFUSED, R2_WATCH_ABSENT_REFUSED, R2_MAP_STALE_REFUSED, R2_NANOID_CENSUS_UNBALANCED_REFUSED, R2_CAPTURE_CONTRACT_REFUSED, R2_VOICE_KIND_UNKNOWN_REFUSED, R2_DOCUMENT_SEQ_STALE_REFUSED, R2_CHAIN_QUARANTINE_REFUSED, R2_UNKNOWN_COMMAND_REFUSED, R2_MESSAGE_TOO_LARGE_REFUSED, R2_SHLEX_REFUSED, R2_BAD_FRAME_REFUSED, R2_EMPTY_COMMAND_REFUSED, R2_ORIGIN_REFUSED, R2_TOKEN_REFUSED, R2_COSMIC_TIER_REFUSED} are present as data",
+      "actual": {
+        "spoken_refusals": [
+          "R2_BAD_FRAME_REFUSED",
+          "R2_CAPTURE_CONTRACT_REFUSED",
+          "R2_CHAIN_QUARANTINE_REFUSED",
+          "R2_COSMIC_TIER_REFUSED",
+          "R2_DOCUMENT_SEQ_STALE_REFUSED",
+          "R2_EMPTY_COMMAND_REFUSED",
+          "R2_MAP_STALE_REFUSED",
+          "R2_MESSAGE_TOO_LARGE_REFUSED",
+          "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+          "R2_ORIGIN_REFUSED",
+          "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+          "R2_SAFETY_HOLD_FAIL",
+          "R2_SAFETY_ZERO_FLOOR_REFUSED",
+          "R2_SHLEX_REFUSED",
+          "R2_TOKEN_REFUSED",
+          "R2_UNKNOWN_COMMAND_REFUSED",
+          "R2_VOICE_KIND_UNKNOWN_REFUSED",
+          "R2_WATCH_ABSENT_REFUSED"
+        ],
+        "n_refusal_codes": 18,
+        "n_spoken": 18
+      },
+      "pass": true,
+      "detail": "every refusal code the family speaks is a sealed R2_* present as data (a row anchor or a probe reading off a real face) — the spoken set EQUALS the declared REFUSAL_CODES; never silent, never a clamp"
+    },
+    {
+      "name": "family_C_real_faces_hold",
+      "expected": "the bridge allowlist derives from COMMANDS, the bridge carries no shell/pty, the console registry keeps ONE CLI per console, the chain verifies + quarantines, the cosmic tier REFUSES as data, the CLI's `ledger --verify` reads ok/n/genesis_ok, the orchestrator seals ONE session-proof bundle",
+      "actual": {
+        "allowed_matches_commands": true,
+        "bridge_forbidden_hits": [],
+        "registry_same_console": true,
+        "registry_different_console": true,
+        "chain_ok": true,
+        "tamper_ok": false,
+        "quarantine_raised": true,
+        "quarantine_code_real": "R2_CHAIN_QUARANTINE_REFUSED",
+        "double_stop_code": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+        "cosmic_accepted": false,
+        "cosmic_code": "R2_COSMIC_TIER_REFUSED",
+        "ledger_command": "ledger --verify",
+        "ledger_ok": true,
+        "ledger_genesis_ok": true,
+        "receipt_kind": "session-proof",
+        "all_stages_ran": true,
+        "n_commands": 100
+      },
+      "pass": true,
+      "detail": "the real faces hold: the bridge's allowlist == tuple(COMMANDS) (100 commands, derived); the bridge source carries no shell/pty; the console registry keeps ONE CLI per console; the chain verifies, a tampered FILE quarantines the session (R2_CHAIN_QUARANTINE_REFUSED), and a second stop refuses (R2_SAFETY_ALREADY_STOPPED_REFUSED); the cosmic tier REFUSES as data (R2_COSMIC_TIER_REFUSED); the CLI's `ledger --verify` reads ok=True n=4 genesis_ok=True; the orchestrator seals ONE session-proof bundle (seq 43)"
+    }
+  ],
+  "outputs": {
+    "family": "C",
+    "n_tests": 55,
+    "n_pass": 55,
+    "group_counts": {
+      "safety_classes": 12,
+      "levels": 12,
+      "soup": 10,
+      "usability": 11,
+      "cybersecurity": 10
+    },
+    "conversion_kind_counts": {
+      "floor": 22,
+      "gamma": 3,
+      "refusal": 30
+    },
+    "verdict_code_counts": {
+      "[DECLARED]": 55,
+      "[PREDICTED]": 55,
+      "[VERIFIED]": 55
+    },
+    "row_verdicts": {
+      "CLS_01": "PASS",
+      "CLS_02": "PASS",
+      "CLS_03": "PASS",
+      "CLS_04": "PASS",
+      "CLS_05": "PASS",
+      "CLS_06": "PASS",
+      "CLS_07": "PASS",
+      "CLS_08": "PASS",
+      "CLS_09": "PASS",
+      "CLS_10": "PASS",
+      "CLS_11": "PASS",
+      "CLS_12": "PASS",
+      "LEV_01": "PASS",
+      "LEV_02": "PASS",
+      "LEV_03": "PASS",
+      "LEV_04": "PASS",
+      "LEV_05": "PASS",
+      "LEV_06": "PASS",
+      "LEV_07": "PASS",
+      "LEV_08": "PASS",
+      "LEV_09": "PASS",
+      "LEV_10": "PASS",
+      "LEV_11": "PASS",
+      "LEV_12": "PASS",
+      "SOUP_01": "PASS",
+      "SOUP_02": "PASS",
+      "SOUP_03": "PASS",
+      "SOUP_04": "PASS",
+      "SOUP_05": "PASS",
+      "SOUP_06": "PASS",
+      "SOUP_07": "PASS",
+      "SOUP_08": "PASS",
+      "SOUP_09": "PASS",
+      "SOUP_10": "PASS",
+      "USE_01": "PASS",
+      "USE_02": "PASS",
+      "USE_03": "PASS",
+      "USE_04": "PASS",
+      "USE_05": "PASS",
+      "USE_06": "PASS",
+      "USE_07": "PASS",
+      "USE_08": "PASS",
+      "USE_09": "PASS",
+      "USE_10": "PASS",
+      "USE_11": "PASS",
+      "CYB_01": "PASS",
+      "CYB_02": "PASS",
+      "CYB_03": "PASS",
+      "CYB_04": "PASS",
+      "CYB_05": "PASS",
+      "CYB_06": "PASS",
+      "CYB_07": "PASS",
+      "CYB_08": "PASS",
+      "CYB_09": "PASS",
+      "CYB_10": "PASS"
+    },
+    "row_conversion_kinds": {
+      "CLS_01": "refusal",
+      "CLS_02": "refusal",
+      "CLS_03": "floor",
+      "CLS_04": "refusal",
+      "CLS_05": "floor",
+      "CLS_06": "floor",
+      "CLS_07": "floor",
+      "CLS_08": "refusal",
+      "CLS_09": "refusal",
+      "CLS_10": "floor",
+      "CLS_11": "refusal",
+      "CLS_12": "refusal",
+      "LEV_01": "floor",
+      "LEV_02": "floor",
+      "LEV_03": "floor",
+      "LEV_04": "floor",
+      "LEV_05": "floor",
+      "LEV_06": "floor",
+      "LEV_07": "floor",
+      "LEV_08": "refusal",
+      "LEV_09": "gamma",
+      "LEV_10": "floor",
+      "LEV_11": "floor",
+      "LEV_12": "floor",
+      "SOUP_01": "refusal",
+      "SOUP_02": "refusal",
+      "SOUP_03": "refusal",
+      "SOUP_04": "refusal",
+      "SOUP_05": "refusal",
+      "SOUP_06": "refusal",
+      "SOUP_07": "refusal",
+      "SOUP_08": "refusal",
+      "SOUP_09": "floor",
+      "SOUP_10": "floor",
+      "USE_01": "floor",
+      "USE_02": "refusal",
+      "USE_03": "refusal",
+      "USE_04": "refusal",
+      "USE_05": "refusal",
+      "USE_06": "refusal",
+      "USE_07": "refusal",
+      "USE_08": "refusal",
+      "USE_09": "refusal",
+      "USE_10": "gamma",
+      "USE_11": "refusal",
+      "CYB_01": "floor",
+      "CYB_02": "refusal",
+      "CYB_03": "gamma",
+      "CYB_04": "refusal",
+      "CYB_05": "floor",
+      "CYB_06": "refusal",
+      "CYB_07": "refusal",
+      "CYB_08": "floor",
+      "CYB_09": "refusal",
+      "CYB_10": "floor"
+    },
+    "phi_anchors": {
+      "CLS_01": "R2_SAFETY_HOLD_FAIL",
+      "CLS_02": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "CLS_03": "phi_inv",
+      "CLS_04": "R2_SAFETY_HOLD_FAIL",
+      "CLS_05": "void_guard",
+      "CLS_06": "phi_inv",
+      "CLS_07": "phi_inv",
+      "CLS_08": "R2_CAPTURE_CONTRACT_REFUSED",
+      "CLS_09": "R2_SAFETY_HOLD_FAIL",
+      "CLS_10": "leave_as_found",
+      "CLS_11": "R2_DOCUMENT_SEQ_STALE_REFUSED",
+      "CLS_12": "R2_SAFETY_HOLD_FAIL",
+      "LEV_01": "phi_inv",
+      "LEV_02": "phi_inv",
+      "LEV_03": "phi_inv",
+      "LEV_04": "phi_inv",
+      "LEV_05": "phi_inv",
+      "LEV_06": "phi_inv",
+      "LEV_07": "phi_inv",
+      "LEV_08": "R2_MAP_STALE_REFUSED",
+      "LEV_09": "gamma",
+      "LEV_10": "leave_as_found",
+      "LEV_11": "leave_as_found",
+      "LEV_12": "phi_inv",
+      "SOUP_01": "R2_SAFETY_HOLD_FAIL",
+      "SOUP_02": "R2_MAP_STALE_REFUSED",
+      "SOUP_03": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+      "SOUP_04": "R2_CAPTURE_CONTRACT_REFUSED",
+      "SOUP_05": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+      "SOUP_06": "R2_WATCH_ABSENT_REFUSED",
+      "SOUP_07": "R2_CHAIN_QUARANTINE_REFUSED",
+      "SOUP_08": "R2_DOCUMENT_SEQ_STALE_REFUSED",
+      "SOUP_09": "phi_inv",
+      "SOUP_10": "phi_inv",
+      "USE_01": "phi_inv",
+      "USE_02": "R2_UNKNOWN_COMMAND_REFUSED",
+      "USE_03": "R2_TOKEN_REFUSED",
+      "USE_04": "R2_COSMIC_TIER_REFUSED",
+      "USE_05": "R2_UNKNOWN_COMMAND_REFUSED",
+      "USE_06": "R2_BAD_FRAME_REFUSED",
+      "USE_07": "R2_MESSAGE_TOO_LARGE_REFUSED",
+      "USE_08": "R2_SHLEX_REFUSED",
+      "USE_09": "R2_VOICE_KIND_UNKNOWN_REFUSED",
+      "USE_10": "gamma",
+      "USE_11": "R2_SAFETY_HOLD_FAIL",
+      "CYB_01": "phi_inv",
+      "CYB_02": "R2_DOCUMENT_SEQ_STALE_REFUSED",
+      "CYB_03": "gamma",
+      "CYB_04": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "CYB_05": "phi_inv",
+      "CYB_06": "R2_TOKEN_REFUSED",
+      "CYB_07": "R2_CHAIN_QUARANTINE_REFUSED",
+      "CYB_08": "phi_inv",
+      "CYB_09": "R2_UNKNOWN_COMMAND_REFUSED",
+      "CYB_10": "phi_inv"
+    },
+    "spoken_refusals": [
+      "R2_BAD_FRAME_REFUSED",
+      "R2_CAPTURE_CONTRACT_REFUSED",
+      "R2_CHAIN_QUARANTINE_REFUSED",
+      "R2_COSMIC_TIER_REFUSED",
+      "R2_DOCUMENT_SEQ_STALE_REFUSED",
+      "R2_EMPTY_COMMAND_REFUSED",
+      "R2_MAP_STALE_REFUSED",
+      "R2_MESSAGE_TOO_LARGE_REFUSED",
+      "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+      "R2_ORIGIN_REFUSED",
+      "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+      "R2_SAFETY_HOLD_FAIL",
+      "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "R2_SHLEX_REFUSED",
+      "R2_TOKEN_REFUSED",
+      "R2_UNKNOWN_COMMAND_REFUSED",
+      "R2_VOICE_KIND_UNKNOWN_REFUSED",
+      "R2_WATCH_ABSENT_REFUSED"
+    ],
+    "safety_classes": {
+      "hold_fail": "C",
+      "zero_floor": "B",
+      "drift": "A"
+    },
+    "bridge": {
+      "n_commands": 100,
+      "allowed_matches_commands": true,
+      "bridge_allowed_matches": true,
+      "supports_unknown": false,
+      "max_message_bytes": 65536,
+      "origin_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "token_prefix": "phibed.",
+      "token_generator": "secrets.token_urlsafe(32)",
+      "token_entropy_bytes": 32,
+      "token_bits": 256,
+      "forbidden_tokens": [
+        "subprocess",
+        "os.system",
+        "os.popen",
+        "pty.spawn",
+        "import pty",
+        "Popen",
+        "os.execv",
+        "os.execve",
+        "os.spawn",
+        "getoutput",
+        "getstatusoutput",
+        "commands.getoutput"
+      ],
+      "forbidden_hits": [],
+      "registry_same_console": true,
+      "registry_different_console": true,
+      "registry_console_ids": [
+        "family-c-console-a",
+        "family-c-console-b"
+      ],
+      "registry_max_consoles": 50,
+      "refusal_codes": [
+        "R2_BAD_FRAME_REFUSED",
+        "R2_EMPTY_COMMAND_REFUSED",
+        "R2_MESSAGE_TOO_LARGE_REFUSED",
+        "R2_ORIGIN_REFUSED",
+        "R2_SHLEX_REFUSED",
+        "R2_TOKEN_REFUSED",
+        "R2_UNKNOWN_COMMAND_REFUSED"
+      ]
+    },
+    "chain": {
+      "session_id": "PHIBED-DF312D2C2265",
+      "session_id_equal": true,
+      "chain_ok": true,
+      "chain_genesis_ok": true,
+      "append_only_prefix": true,
+      "tamper_ok": false,
+      "tamper_errors": [
+        "receipt[0] seq=1: hash, signature"
+      ],
+      "quarantine_code": "R2_CHAIN_QUARANTINE_REFUSED",
+      "quarantine_code_real": "R2_CHAIN_QUARANTINE_REFUSED",
+      "quarantine_raised": true,
+      "quarantine_verify_ok": false,
+      "quarantine_quarantined": true,
+      "double_stop_code": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+      "double_stop_refused": true,
+      "refusal_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+      "cosmic_accepted": false,
+      "cosmic_code": "R2_COSMIC_TIER_REFUSED",
+      "cosmic_in_source": true,
+      "ledger_command": "ledger --verify",
+      "ledger_ok": true,
+      "ledger_n": 4,
+      "ledger_genesis_ok": true,
+      "ledger_errors": []
+    },
+    "orchestrator": {
+      "receipt_kind": "session-proof",
+      "receipt_seq": 43,
+      "receipt_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+      "stage_hash_keys": [
+        "map",
+        "diagnosis",
+        "plan",
+        "application",
+        "verification",
+        "display_ref",
+        "safety",
+        "d_docs"
+      ],
+      "all_stages_ran": true,
+      "bundle_sha256": "d218b554ef26d6159233fa5c08b781ae52df7e9abb3f3ade25ee98c7bf3d2004",
+      "verification_verdict": "VERIFIED",
+      "wall_time_s": 30.070857500002603
+    },
+    "two_register": {
+      "bare_lane": "the bare lane verdicts are the φ readings (the floors, the γ bands) — computed from the build's own artifacts",
+      "provenance_seals": "the provenance seals are the receipt chain + the governor's WHY receipt (WAV-bound, [DECLARED])"
+    }
+  },
+  "findings": [
+    "family C: 55/55 converted tests PASS (safety_classes=12, levels=12, soup=10, usability=11, cybersecurity=10).",
+    "Every external clause's standing is [DECLARED] (the sealed record); the φ conversion is the replacing artifact; the proving test computes the verdict from the actual result.",
+    "The replacing artifacts are the bed's OWN faces — the UI bridge's COMMANDS-derived allowlist, the session token + Origin gate, the console registry (ONE CLI per console), the WAV-bound receipt chain (prev_hash, append-only, `ledger --verify`), the cosmic-tier refusal wall, the governor's stop path, the watchdog's live budget, the roster's census, the ears' contract, the voice's no-digits gate, the overseer's presence floor, the q-guard, the redaction rule, and the orchestrator's ONE session-proof bundle — never a re-spelled simulation.",
+    "The IEC 62304 safety class is COMPUTED from the actual failure mode: the hold-fail stops (class C), the zero-floor refuses (class B), the drift records (class A).",
+    "Zero is never a reading: the floors are φ⁻¹ (the deep floor φ⁻³); the at-target band is within-γ of C_TARGET; every failure is a refusal (R2_*) as data, and the governor's stop is the safety backstop.",
+    "The two registers: the bare lane verdicts are the φ readings; the provenance seals are the receipt chain + the governor's WHY receipt."
+  ],
+  "voice": "the family holds its floor and speaks its refusals — the command surface is derived, the shell is absent, one CLI rides each console, the cosmic tier is refused as data, the chain verifies under `ledger --verify` and quarantines, and a use error is a record, never a crash",
+  "n_assertions": 60,
+  "n_pass": 60,
+  "n_fail": 0,
+  "pass": true
+}

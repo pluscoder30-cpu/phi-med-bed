@@ -1,0 +1,162 @@
+{
+  "id": "parity_ec57_pathway",
+  "title": "row 43 — AAMI EC57 pathway: determinism + the present MIT-BIH dataset",
+  "assertions": [
+    {
+      "name": "PARITY_ec57_pathway_is_deterministic",
+      "expected": "deterministic == True and n_mitdb_records == 48 (every skipped directory reported)",
+      "actual": {
+        "deterministic": true,
+        "real_deterministic": true,
+        "n_mitdb_records": 48,
+        "n_skipped": 2
+      },
+      "pass": true,
+      "detail": "the telemetry ear's C(t)-proxy is deterministic (same RR series -> identical array); the MIT-BIH dataset is PRESENT (48 records, the canonical 48); the read-only scan skipped 2 directories and reports them here (no silent pass): ['C:\\\\Users\\\\delta\\\\brain\\\\v6\\\\research\\\\32_PHI_PHYSICS\\\\field-OS-operating-systems\\\\linuxmint\\\\source\\\\warpinator\\\\src\\\\grpcio-1.73.1\\\\third_party\\\\boringssl-with-bazel\\\\src\\\\pki\\\\testdata\\\\verify_certificate_chain_unittest\\\\intermediate-wrong-signature-no-authority-key-identifier', 'C:\\\\Users\\\\delta\\\\brain\\\\v6\\\\research\\\\32_PHI_PHYSICS\\\\phi-field-native-transformer\\\\field_computer\\\\field_internet\\\\sacred_geometry_site\\\\PARKED_DEAD_LOCAL\\\\docs_superpowers_rea\\\\tmp\\\\web-scripts\\\\files\\\\origins\\\\3645c0ca177c4a18a8013e1abecbc323a5cd38c6f401ce4a062518ab77ebaf9a']"
+    },
+    {
+      "name": "PARITY_mit_bih_scan_skips_accounted",
+      "expected": "len(skipped) == n_skipped",
+      "actual": {
+        "n_skipped": 2,
+        "n_skipped_reported": 2
+      },
+      "pass": true,
+      "detail": "all 2 skipped directories are reported (path + error); none is dropped from the count"
+    },
+    {
+      "name": "PARITY_c_proxy_deterministic",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "_c_proxy(rr) called twice -> identical (10 samples, mean 0.990547251)"
+    },
+    {
+      "name": "PARITY_c_proxy_is_a_real_function",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "a different RR series maps to a different C(t)-proxy (not a constant)"
+    },
+    {
+      "name": "PARITY_c_proxy_empty_series_ok",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "an empty RR series maps to an empty proxy (absent is spoken)"
+    },
+    {
+      "name": "PARITY_c_proxy_within_coherence_bounds",
+      "expected": true,
+      "actual": {
+        "min": 0.9905472507546502,
+        "max": 0.9905472507546502,
+        "C_crit": 0.563263,
+        "real_min": 0.9401298224617122,
+        "real_max": 0.9401298224617122
+      },
+      "pass": true,
+      "detail": "every proxy value is in (C_crit=0.563263, 1] and never zero (Law 171/183/195) — the synthetic series AND the real MIT-BIH record 100 RR series"
+    },
+    {
+      "name": "PARITY_telemetry_ear_live_grammar",
+      "expected": "LIVE, no violations",
+      "actual": {
+        "status": "LIVE",
+        "violations": []
+      },
+      "pass": true,
+      "detail": "the ear reports LIVE with a reading; HRV coherence band 0.1 Hz"
+    },
+    {
+      "name": "PARITY_mit_bih_dataset_present",
+      "expected": 48,
+      "actual": 48,
+      "pass": true,
+      "detail": "the registry/loader reads the canonical MIT-BIH Arrhythmia Database: 48 WFDB records (record 100: 2273 RR intervals from its OWN beat annotations); the filename scan found 3 dataset artifacts and 2 skipped directories (reported)"
+    },
+    {
+      "name": "PARITY_ec57_is_recorded_pathway_not_live",
+      "expected": "RECORDED_PATHWAY",
+      "actual": "RECORDED_PATHWAY",
+      "pass": true,
+      "detail": "the build has no rhythm classifier; the prescription engine is a deterministic rule engine (A15). The pathway runs the telemetry ear's C(t)-proxy over the REAL MIT-BIH record 100 RR series; the EC57 sensitivity/specificity metrics are a V2 add (PARITY_MATRIX.md §2.3/§5)."
+    }
+  ],
+  "outputs": {
+    "deterministic": true,
+    "real_deterministic": true,
+    "real_is_function": true,
+    "n_mitdb_records": 48,
+    "mit_bih_matches": [
+      {
+        "name": "mitdb-ab690434308c486a.json",
+        "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\phibed\\datasets\\cache\\mitdb-ab690434308c486a.json"
+      },
+      {
+        "name": "mitdb-1.0.0.zip",
+        "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\datasets\\physionet\\mitdb-1.0.0.zip"
+      },
+      {
+        "name": "mitdbdir.htm",
+        "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\datasets\\physionet\\mitdb\\mit-bih-arrhythmia-database-1.0.0\\mitdbdir\\mitdbdir.htm"
+      }
+    ],
+    "mit_bih_n_skipped": 2,
+    "mit_bih_skipped": [
+      {
+        "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\field-OS-operating-systems\\linuxmint\\source\\warpinator\\src\\grpcio-1.73.1\\third_party\\boringssl-with-bazel\\src\\pki\\testdata\\verify_certificate_chain_unittest\\intermediate-wrong-signature-no-authority-key-identifier",
+        "error": "The system cannot find the path specified"
+      },
+      {
+        "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\phi-field-native-transformer\\field_computer\\field_internet\\sacred_geometry_site\\PARKED_DEAD_LOCAL\\docs_superpowers_rea\\tmp\\web-scripts\\files\\origins\\3645c0ca177c4a18a8013e1abecbc323a5cd38c6f401ce4a062518ab77ebaf9a",
+        "error": "The system cannot find the path specified"
+      }
+    ],
+    "real_record": "100",
+    "real_rr_intervals": 2273,
+    "real_c_proxy_mean": 0.9401298224617499,
+    "c_proxy_mean": 0.9905472507546502,
+    "c_proxy_min": 0.9905472507546502,
+    "c_proxy_max": 0.9905472507546502,
+    "c_proxy_other_mean": 0.8718411947358062,
+    "hrv_coherence_band_hz": 0.1,
+    "ear_status": "LIVE",
+    "ear_contract_violations": [],
+    "pathway": {
+      "status": "RECORDED_PATHWAY",
+      "live_ec57_run": false,
+      "reason": "the build has no rhythm classifier; the prescription engine is a deterministic rule engine (A15). The pathway runs the telemetry ear's C(t)-proxy over the REAL MIT-BIH record 100 RR series; the EC57 sensitivity/specificity metrics are a V2 add (PARITY_MATRIX.md §2.3/§5).",
+      "mit_bih_dataset_present": true,
+      "mitdb_records": 48,
+      "real_record": "100",
+      "real_rr_intervals": 2273
+    }
+  },
+  "findings": [
+    "Row 43 (AAMI EC57): the telemetry ear's C(t)-proxy is deterministic (the same RR series -> the identical array) and bounded in (C_crit, 1]; the MIT-BIH dataset is PRESENT (48 records) and the pathway runs over record 100's real RR series (2273 intervals).",
+    "RECORDED PATHWAY, not a live EC57 run: the build has no rhythm classifier; the EC57 sensitivity/specificity metrics are a V2 add."
+  ],
+  "inputs": {
+    "rr_series_len": 10,
+    "mitdb_records": 48,
+    "real_record": "100",
+    "mit_bih_markers": [
+      "mit-bih",
+      "mitbih",
+      "mitdb",
+      "mit_db",
+      "mit_dbh",
+      "bih_database",
+      "bihdatabase"
+    ]
+  },
+  "n_assertions": 9,
+  "n_pass": 9,
+  "n_fail": 0,
+  "pass": true,
+  "row": "43",
+  "module": "battery/corporate_parity/ec57_harness.py",
+  "function": "run_ec57_pathway",
+  "elapsed_s": 7.626
+}

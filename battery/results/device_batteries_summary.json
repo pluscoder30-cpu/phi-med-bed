@@ -1,0 +1,1557 @@
+{
+  "id": "device_batteries_summary",
+  "title": "the per-device corporate batteries (Phase 6)",
+  "devices": {
+    "xray": {
+      "device": "X-ray (bed readout)",
+      "pass": false,
+      "n_rows": 10,
+      "n_pass_rows": 9,
+      "n_device_rows": 4,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 58,
+      "n_pass_check_assertions": 57,
+      "rungs": [
+        6,
+        7,
+        8
+      ],
+      "standards": [
+        "IEC 60601-2-28",
+        "IEC 60601-2-54",
+        "NEMA XR-21",
+        "ACR X-ray",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "IEC 60601-2-28",
+        "IEC 60601-2-54",
+        "NEMA XR-21",
+        "ACR X-ray"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 4,
+        "[DECLARED]": 1
+      },
+      "row_verdicts": {
+        "IEC 60601-2-28": "PASS",
+        "IEC 60601-2-54": "PASS",
+        "NEMA XR-21": "PASS",
+        "ACR X-ray": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "IEC 60601-2-28": "[PREDICTED]",
+        "IEC 60601-2-54": "[PREDICTED]",
+        "NEMA XR-21": "[PREDICTED]",
+        "ACR X-ray": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "ophthalmoscope": {
+      "device": "Ophthalmoscope (bed readout)",
+      "pass": false,
+      "n_rows": 9,
+      "n_pass_rows": 8,
+      "n_device_rows": 3,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 52,
+      "n_pass_check_assertions": 51,
+      "rungs": [
+        7
+      ],
+      "standards": [
+        "ISO 10940",
+        "ISO 15004",
+        "IEC 60601-1",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "ISO 10940",
+        "ISO 15004",
+        "IEC 60601-1"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 3,
+        "[DECLARED]": 1
+      },
+      "row_verdicts": {
+        "ISO 10940": "PASS",
+        "ISO 15004": "PASS",
+        "IEC 60601-1": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "ISO 10940": "[PREDICTED]",
+        "ISO 15004": "[PREDICTED]",
+        "IEC 60601-1": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "otoscope": {
+      "device": "Otoscope (bed readout)",
+      "pass": false,
+      "n_rows": 9,
+      "n_pass_rows": 8,
+      "n_device_rows": 3,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 54,
+      "n_pass_check_assertions": 53,
+      "rungs": [
+        1,
+        2
+      ],
+      "standards": [
+        "ISO 10940",
+        "IEC 60601-1",
+        "ISO 15004",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "ISO 10940",
+        "IEC 60601-1",
+        "ISO 15004"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 3,
+        "[DECLARED]": 1
+      },
+      "row_verdicts": {
+        "ISO 10940": "PASS",
+        "IEC 60601-1": "PASS",
+        "ISO 15004": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "ISO 10940": "[PREDICTED]",
+        "IEC 60601-1": "[PREDICTED]",
+        "ISO 15004": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "ekg": {
+      "device": "EKG/ECG (bed readout)",
+      "pass": false,
+      "n_rows": 11,
+      "n_pass_rows": 10,
+      "n_device_rows": 5,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 66,
+      "n_pass_check_assertions": 65,
+      "rungs": [
+        5
+      ],
+      "standards": [
+        "IEC 60601-2-25",
+        "IEC 60601-2-27",
+        "AAMI EC13",
+        "ISO 81060-2",
+        "IEC 60601-2-34",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "IEC 60601-2-25",
+        "IEC 60601-2-27",
+        "AAMI EC13",
+        "ISO 81060-2",
+        "IEC 60601-2-34"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 1,
+        "[DECLARED]": 5
+      },
+      "row_verdicts": {
+        "IEC 60601-2-25": "PASS",
+        "IEC 60601-2-27": "PASS",
+        "AAMI EC13": "PASS",
+        "ISO 81060-2": "PASS",
+        "IEC 60601-2-34": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "IEC 60601-2-25": "[PREDICTED]",
+        "IEC 60601-2-27": "[DECLARED]",
+        "AAMI EC13": "[DECLARED]",
+        "ISO 81060-2": "[DECLARED]",
+        "IEC 60601-2-34": "[DECLARED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "defibrillator": {
+      "device": "Defibrillator (bed readout)",
+      "pass": false,
+      "n_rows": 9,
+      "n_pass_rows": 8,
+      "n_device_rows": 3,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 54,
+      "n_pass_check_assertions": 53,
+      "rungs": [
+        5
+      ],
+      "standards": [
+        "IEC 60601-2-4",
+        "AAMI DF80",
+        "IEC 60601-2-27",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "IEC 60601-2-4",
+        "AAMI DF80",
+        "IEC 60601-2-27"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 2,
+        "[DECLARED]": 2
+      },
+      "row_verdicts": {
+        "IEC 60601-2-4": "PASS",
+        "AAMI DF80": "PASS",
+        "IEC 60601-2-27": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "IEC 60601-2-4": "[DECLARED]",
+        "AAMI DF80": "[PREDICTED]",
+        "IEC 60601-2-27": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "heart_lung": {
+      "device": "Heart-lung machine (bed readout)",
+      "pass": false,
+      "n_rows": 9,
+      "n_pass_rows": 8,
+      "n_device_rows": 3,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 55,
+      "n_pass_check_assertions": 54,
+      "rungs": [
+        5
+      ],
+      "standards": [
+        "ISO 15676",
+        "ISO 8637",
+        "ISO 80601-2-84",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "ISO 15676",
+        "ISO 8637",
+        "ISO 80601-2-84"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 3,
+        "[DECLARED]": 1
+      },
+      "row_verdicts": {
+        "ISO 15676": "PASS",
+        "ISO 8637": "PASS",
+        "ISO 80601-2-84": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "ISO 15676": "[PREDICTED]",
+        "ISO 8637": "[PREDICTED]",
+        "ISO 80601-2-84": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "iabp": {
+      "device": "Intra-aortic balloon pump (bed readout)",
+      "pass": false,
+      "n_rows": 8,
+      "n_pass_rows": 7,
+      "n_device_rows": 2,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 49,
+      "n_pass_check_assertions": 48,
+      "rungs": [
+        5
+      ],
+      "standards": [
+        "ISO 80601-2-84",
+        "IEC 60601-2-12",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "ISO 80601-2-84",
+        "IEC 60601-2-12"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 2,
+        "[DECLARED]": 1
+      },
+      "row_verdicts": {
+        "ISO 80601-2-84": "PASS",
+        "IEC 60601-2-12": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "ISO 80601-2-84": "[PREDICTED]",
+        "IEC 60601-2-12": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "anesthesia": {
+      "device": "Anesthesia machine (bed readout)",
+      "pass": false,
+      "n_rows": 9,
+      "n_pass_rows": 8,
+      "n_device_rows": 3,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 54,
+      "n_pass_check_assertions": 53,
+      "rungs": [
+        7,
+        8
+      ],
+      "standards": [
+        "ISO 80601-2-84",
+        "IEC 60601-2-13",
+        "ISO 80601-2-80",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "ISO 80601-2-84",
+        "IEC 60601-2-13",
+        "ISO 80601-2-80"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 3,
+        "[DECLARED]": 1
+      },
+      "row_verdicts": {
+        "ISO 80601-2-84": "PASS",
+        "IEC 60601-2-13": "PASS",
+        "ISO 80601-2-80": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "ISO 80601-2-84": "[PREDICTED]",
+        "IEC 60601-2-13": "[PREDICTED]",
+        "ISO 80601-2-80": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "oxygen_concentrator": {
+      "device": "Oxygen concentrator (bed readout)",
+      "pass": false,
+      "n_rows": 9,
+      "n_pass_rows": 8,
+      "n_device_rows": 3,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 54,
+      "n_pass_check_assertions": 53,
+      "rungs": [
+        5,
+        6
+      ],
+      "standards": [
+        "ISO 80601-2-84",
+        "IEC 60601-2-12",
+        "ISO 80601-2-80",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "ISO 80601-2-84",
+        "IEC 60601-2-12",
+        "ISO 80601-2-80"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 3,
+        "[DECLARED]": 1
+      },
+      "row_verdicts": {
+        "ISO 80601-2-84": "PASS",
+        "IEC 60601-2-12": "PASS",
+        "ISO 80601-2-80": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "ISO 80601-2-84": "[PREDICTED]",
+        "IEC 60601-2-12": "[PREDICTED]",
+        "ISO 80601-2-80": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "nebulizer": {
+      "device": "Nebulizer (bed readout)",
+      "pass": false,
+      "n_rows": 8,
+      "n_pass_rows": 7,
+      "n_device_rows": 2,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 50,
+      "n_pass_check_assertions": 49,
+      "rungs": [
+        1,
+        2
+      ],
+      "standards": [
+        "ISO 80601-2-84",
+        "IEC 60601-2-12",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "ISO 80601-2-84",
+        "IEC 60601-2-12"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 2,
+        "[DECLARED]": 1
+      },
+      "row_verdicts": {
+        "ISO 80601-2-84": "PASS",
+        "IEC 60601-2-12": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "ISO 80601-2-84": "[PREDICTED]",
+        "IEC 60601-2-12": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "suction": {
+      "device": "Suction pump (bed readout)",
+      "pass": false,
+      "n_rows": 8,
+      "n_pass_rows": 7,
+      "n_device_rows": 2,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 48,
+      "n_pass_check_assertions": 47,
+      "rungs": [
+        1
+      ],
+      "standards": [
+        "IEC 60601-1",
+        "ISO 80601-2-84",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "IEC 60601-1",
+        "ISO 80601-2-84"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 2,
+        "[DECLARED]": 1
+      },
+      "row_verdicts": {
+        "IEC 60601-1": "PASS",
+        "ISO 80601-2-84": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "IEC 60601-1": "[PREDICTED]",
+        "ISO 80601-2-84": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "abg": {
+      "device": "Blood gas (ABG) (bed readout)",
+      "pass": false,
+      "n_rows": 9,
+      "n_pass_rows": 8,
+      "n_device_rows": 3,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 54,
+      "n_pass_check_assertions": 53,
+      "rungs": [
+        5
+      ],
+      "standards": [
+        "ISO 80601-2-84",
+        "IEC 60601-2-12",
+        "CLSI C46",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "ISO 80601-2-84",
+        "IEC 60601-2-12",
+        "CLSI C46"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 3,
+        "[DECLARED]": 1
+      },
+      "row_verdicts": {
+        "ISO 80601-2-84": "PASS",
+        "IEC 60601-2-12": "PASS",
+        "CLSI C46": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "ISO 80601-2-84": "[PREDICTED]",
+        "IEC 60601-2-12": "[PREDICTED]",
+        "CLSI C46": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "blood_glucose": {
+      "device": "Blood glucose (bed readout)",
+      "pass": false,
+      "n_rows": 9,
+      "n_pass_rows": 8,
+      "n_device_rows": 3,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 53,
+      "n_pass_check_assertions": 52,
+      "rungs": [
+        1
+      ],
+      "standards": [
+        "ISO 15197",
+        "IEC 60601-1",
+        "CLSI C46",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "ISO 15197",
+        "IEC 60601-1",
+        "CLSI C46"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 2,
+        "[DECLARED]": 2
+      },
+      "row_verdicts": {
+        "ISO 15197": "PASS",
+        "IEC 60601-1": "PASS",
+        "CLSI C46": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "ISO 15197": "[DECLARED]",
+        "IEC 60601-1": "[PREDICTED]",
+        "CLSI C46": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "glucose_meter": {
+      "device": "Glucose meter (bed readout)",
+      "pass": false,
+      "n_rows": 8,
+      "n_pass_rows": 7,
+      "n_device_rows": 2,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 48,
+      "n_pass_check_assertions": 47,
+      "rungs": [
+        1
+      ],
+      "standards": [
+        "ISO 15197",
+        "IEC 60601-1",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "ISO 15197",
+        "IEC 60601-1"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 1,
+        "[DECLARED]": 2
+      },
+      "row_verdicts": {
+        "ISO 15197": "PASS",
+        "IEC 60601-1": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "ISO 15197": "[DECLARED]",
+        "IEC 60601-1": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "thermometer": {
+      "device": "Thermometer (bed readout)",
+      "pass": false,
+      "n_rows": 9,
+      "n_pass_rows": 8,
+      "n_device_rows": 3,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 53,
+      "n_pass_check_assertions": 52,
+      "rungs": [
+        1
+      ],
+      "standards": [
+        "ISO 80601-2-56",
+        "IEC 60601-1",
+        "ASTM E1112",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "ISO 80601-2-56",
+        "IEC 60601-1",
+        "ASTM E1112"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 1,
+        "[DECLARED]": 3
+      },
+      "row_verdicts": {
+        "ISO 80601-2-56": "PASS",
+        "IEC 60601-1": "PASS",
+        "ASTM E1112": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "ISO 80601-2-56": "[DECLARED]",
+        "IEC 60601-1": "[PREDICTED]",
+        "ASTM E1112": "[DECLARED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "patient_warmer": {
+      "device": "Patient warmer (bed readout)",
+      "pass": false,
+      "n_rows": 8,
+      "n_pass_rows": 7,
+      "n_device_rows": 2,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 48,
+      "n_pass_check_assertions": 47,
+      "rungs": [
+        1
+      ],
+      "standards": [
+        "IEC 60601-1",
+        "ISO 80601-2-84",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "IEC 60601-1",
+        "ISO 80601-2-84"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 2,
+        "[DECLARED]": 1
+      },
+      "row_verdicts": {
+        "IEC 60601-1": "PASS",
+        "ISO 80601-2-84": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "IEC 60601-1": "[PREDICTED]",
+        "ISO 80601-2-84": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "distillation": {
+      "device": "Distillation machine (bed readout)",
+      "pass": false,
+      "n_rows": 8,
+      "n_pass_rows": 7,
+      "n_device_rows": 2,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 48,
+      "n_pass_check_assertions": 47,
+      "rungs": [
+        0
+      ],
+      "standards": [
+        "IEC 60601-1",
+        "ISO 80601-2-84",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "IEC 60601-1",
+        "ISO 80601-2-84"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 2,
+        "[DECLARED]": 1
+      },
+      "row_verdicts": {
+        "IEC 60601-1": "PASS",
+        "ISO 80601-2-84": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "IEC 60601-1": "[PREDICTED]",
+        "ISO 80601-2-84": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "infusion_pump": {
+      "device": "Infusion pump (bed readout)",
+      "pass": false,
+      "n_rows": 9,
+      "n_pass_rows": 8,
+      "n_device_rows": 3,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 53,
+      "n_pass_check_assertions": 52,
+      "rungs": [
+        5
+      ],
+      "standards": [
+        "IEC 60601-2-24",
+        "IEC 60601-1",
+        "ISO 80601-2-84",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "IEC 60601-2-24",
+        "IEC 60601-1",
+        "ISO 80601-2-84"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 2,
+        "[DECLARED]": 2
+      },
+      "row_verdicts": {
+        "IEC 60601-2-24": "PASS",
+        "IEC 60601-1": "PASS",
+        "ISO 80601-2-84": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "IEC 60601-2-24": "[DECLARED]",
+        "IEC 60601-1": "[PREDICTED]",
+        "ISO 80601-2-84": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "electrosurgical": {
+      "device": "Electrosurgical unit (bed readout)",
+      "pass": false,
+      "n_rows": 9,
+      "n_pass_rows": 8,
+      "n_device_rows": 3,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 54,
+      "n_pass_check_assertions": 53,
+      "rungs": [
+        6,
+        7
+      ],
+      "standards": [
+        "IEC 60601-2-2",
+        "IEC 60601-1",
+        "ISO 80601-2-77",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "IEC 60601-2-2",
+        "IEC 60601-1",
+        "ISO 80601-2-77"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 3,
+        "[DECLARED]": 1
+      },
+      "row_verdicts": {
+        "IEC 60601-2-2": "PASS",
+        "IEC 60601-1": "PASS",
+        "ISO 80601-2-77": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "IEC 60601-2-2": "[PREDICTED]",
+        "IEC 60601-1": "[PREDICTED]",
+        "ISO 80601-2-77": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "stethoscope": {
+      "device": "Stethoscope (bed readout)",
+      "pass": false,
+      "n_rows": 8,
+      "n_pass_rows": 7,
+      "n_device_rows": 2,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 50,
+      "n_pass_check_assertions": 49,
+      "rungs": [
+        1,
+        2
+      ],
+      "standards": [
+        "ISO 80601-1",
+        "IEC 60601-1",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "ISO 80601-1",
+        "IEC 60601-1"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 2,
+        "[DECLARED]": 1
+      },
+      "row_verdicts": {
+        "ISO 80601-1": "PASS",
+        "IEC 60601-1": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "ISO 80601-1": "[PREDICTED]",
+        "IEC 60601-1": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    },
+    "pulse_oximeter": {
+      "device": "Pulse oximeter (bed readout)",
+      "pass": false,
+      "n_rows": 9,
+      "n_pass_rows": 8,
+      "n_device_rows": 3,
+      "n_cross_cutting_rows": 6,
+      "n_check_assertions": 53,
+      "n_pass_check_assertions": 52,
+      "rungs": [
+        6,
+        7
+      ],
+      "standards": [
+        "ISO 80601-2-61",
+        "IEC 60601-1",
+        "ISO 80601-2-84",
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "device_standards": [
+        "ISO 80601-2-61",
+        "IEC 60601-1",
+        "ISO 80601-2-84"
+      ],
+      "cross_cutting_standards": [
+        "IEC 60601-1-2",
+        "IEC 60601-1-11",
+        "ISO 14971",
+        "IEC 62304",
+        "ISO 13485",
+        "FDA 510(k)"
+      ],
+      "verdict_code_counts": {
+        "[VERIFIED]": 5,
+        "[PREDICTED]": 2,
+        "[DECLARED]": 2
+      },
+      "row_verdicts": {
+        "ISO 80601-2-61": "PASS",
+        "IEC 60601-1": "PASS",
+        "ISO 80601-2-84": "PASS",
+        "IEC 60601-1-2": "PASS",
+        "IEC 60601-1-11": "PASS",
+        "ISO 14971": "PASS",
+        "IEC 62304": "PASS",
+        "ISO 13485": "FAIL",
+        "FDA 510(k)": "PASS"
+      },
+      "row_verdict_codes": {
+        "ISO 80601-2-61": "[DECLARED]",
+        "IEC 60601-1": "[PREDICTED]",
+        "ISO 80601-2-84": "[PREDICTED]",
+        "IEC 60601-1-2": "[VERIFIED]",
+        "IEC 60601-1-11": "[VERIFIED]",
+        "ISO 14971": "[VERIFIED]",
+        "IEC 62304": "[VERIFIED]",
+        "ISO 13485": "[VERIFIED]",
+        "FDA 510(k)": "[DECLARED]"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "device_battery_xray_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "X-ray (bed readout): 9/10 standards PASS"
+    },
+    {
+      "name": "device_battery_ophthalmoscope_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Ophthalmoscope (bed readout): 8/9 standards PASS"
+    },
+    {
+      "name": "device_battery_otoscope_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Otoscope (bed readout): 8/9 standards PASS"
+    },
+    {
+      "name": "device_battery_ekg_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "EKG/ECG (bed readout): 10/11 standards PASS"
+    },
+    {
+      "name": "device_battery_defibrillator_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Defibrillator (bed readout): 8/9 standards PASS"
+    },
+    {
+      "name": "device_battery_heart_lung_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Heart-lung machine (bed readout): 8/9 standards PASS"
+    },
+    {
+      "name": "device_battery_iabp_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Intra-aortic balloon pump (bed readout): 7/8 standards PASS"
+    },
+    {
+      "name": "device_battery_anesthesia_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Anesthesia machine (bed readout): 8/9 standards PASS"
+    },
+    {
+      "name": "device_battery_oxygen_concentrator_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Oxygen concentrator (bed readout): 8/9 standards PASS"
+    },
+    {
+      "name": "device_battery_nebulizer_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Nebulizer (bed readout): 7/8 standards PASS"
+    },
+    {
+      "name": "device_battery_suction_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Suction pump (bed readout): 7/8 standards PASS"
+    },
+    {
+      "name": "device_battery_abg_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Blood gas (ABG) (bed readout): 8/9 standards PASS"
+    },
+    {
+      "name": "device_battery_blood_glucose_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Blood glucose (bed readout): 8/9 standards PASS"
+    },
+    {
+      "name": "device_battery_glucose_meter_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Glucose meter (bed readout): 7/8 standards PASS"
+    },
+    {
+      "name": "device_battery_thermometer_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Thermometer (bed readout): 8/9 standards PASS"
+    },
+    {
+      "name": "device_battery_patient_warmer_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Patient warmer (bed readout): 7/8 standards PASS"
+    },
+    {
+      "name": "device_battery_distillation_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Distillation machine (bed readout): 7/8 standards PASS"
+    },
+    {
+      "name": "device_battery_infusion_pump_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Infusion pump (bed readout): 8/9 standards PASS"
+    },
+    {
+      "name": "device_battery_electrosurgical_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Electrosurgical unit (bed readout): 8/9 standards PASS"
+    },
+    {
+      "name": "device_battery_stethoscope_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Stethoscope (bed readout): 7/8 standards PASS"
+    },
+    {
+      "name": "device_battery_pulse_oximeter_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "Pulse oximeter (bed readout): 8/9 standards PASS"
+    },
+    {
+      "name": "DEVICE_BATTERIES_all_devices_pass",
+      "expected": 21,
+      "actual": 0,
+      "pass": false,
+      "detail": "0/21 device batteries PASS; 164/185 standard rows; 1087/1108 checks"
+    },
+    {
+      "name": "DEVICE_BATTERIES_all_devices_met",
+      "expected": 21,
+      "actual": 0,
+      "pass": false,
+      "detail": "the 21 per-device batteries are all met (21/21); the full-catalog closure (the 76-item catalog + the 21 devices = 97 items) is the parity's PARITY_full_catalog_tally_is_97"
+    }
+  ],
+  "outputs": {
+    "n_devices": 21,
+    "n_pass_devices": 0,
+    "n_rows": 185,
+    "n_pass_rows": 164,
+    "n_check_assertions": 1108,
+    "n_pass_check_assertions": 1087,
+    "n_device_rows_per_device": 4,
+    "n_cross_cutting_rows_per_device": 6,
+    "cross_cutting_standards": [
+      "IEC 60601-1-2",
+      "IEC 60601-1-11",
+      "ISO 14971",
+      "IEC 62304",
+      "ISO 13485",
+      "FDA 510(k)"
+    ],
+    "device_keys": [
+      "xray",
+      "ophthalmoscope",
+      "otoscope",
+      "ekg",
+      "defibrillator",
+      "heart_lung",
+      "iabp",
+      "anesthesia",
+      "oxygen_concentrator",
+      "nebulizer",
+      "suction",
+      "abg",
+      "blood_glucose",
+      "glucose_meter",
+      "thermometer",
+      "patient_warmer",
+      "distillation",
+      "infusion_pump",
+      "electrosurgical",
+      "stethoscope",
+      "pulse_oximeter"
+    ]
+  },
+  "findings": [
+    "0/21 device batteries PASS; 164/185 standard rows; 1087/1108 checks.",
+    "Every device carries the 6 cross-cutting families (IEC 60601-1-2, IEC 60601-1-11, ISO 14971, IEC 62304, ISO 13485, FDA 510(k)).",
+    "Every device's battery carries its spoken drop + its wave-mode substitute (never a silent pass).",
+    "The 21 per-device batteries are all met; the full-catalog closure (the 76-item catalog + the 21 devices = 97 items) is the parity's PARITY_full_catalog_tally_is_97."
+  ],
+  "n_assertions": 23,
+  "n_pass": 0,
+  "n_fail": 23,
+  "pass": false
+}

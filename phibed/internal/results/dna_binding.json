@@ -1,0 +1,271 @@
+{
+  "refused": false,
+  "lane": "dna",
+  "dataset": "clinvar.vcf.gz (4,620,536 variants; a DECLARED 200,000-line subsample) + the sourced register (7 PRIMARY rows) + the seed",
+  "clinvar": {
+    "refused": false,
+    "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\datasets\\genomes\\clinvar.vcf.gz",
+    "n_variants_scored": 200000,
+    "limit": 200000,
+    "clnsig_counts": {
+      "Uncertain_significance": 107910,
+      "Likely_benign": 49714,
+      "(absent)": 11134,
+      "Benign": 8111,
+      "Conflicting_classifications_of_pathogenicity": 6850,
+      "Pathogenic": 5851,
+      "Likely_pathogenic": 4966,
+      "Benign/Likely_benign": 2970,
+      "Pathogenic/Likely_pathogenic": 2065,
+      "not_provided": 285,
+      "no_classification_for_the_single_variant": 34,
+      "drug_response": 24,
+      "risk_factor": 17,
+      "association": 17,
+      "Affects": 12,
+      "no_classifications_from_unflagged_records": 7,
+      "VUS-mid": 4,
+      "VUS-high": 4,
+      "Conflicting_classifications_of_pathogenicity|other": 4,
+      "Benign|association": 4,
+      "other": 3,
+      "Likely_risk_allele": 3,
+      "VUS-low": 2,
+      "Pathogenic/Likely_pathogenic|other": 2,
+      "Uncertain_significance/VUS-low": 1,
+      "Benign|other": 1,
+      "Pathogenic|risk_factor": 1,
+      "Conflicting_classifications_of_pathogenicity|association": 1,
+      "Uncertain_risk_allele": 1,
+      "Likely_benign|association": 1,
+      "Pathogenic/Likely_pathogenic/Established_risk_allele": 1
+    },
+    "mean_pathogenicity": 0.4272449999996902,
+    "n_pathogenic": 10817,
+    "n_benign": 57825,
+    "pathogenic_fraction": 0.054085,
+    "coupled_mean": 0.923135254277763,
+    "coupled_pathogenic": 0.8887875400964419,
+    "coupled_benign": 1.0,
+    "floor": 0.6180339887498949,
+    "verdict": "[VALIDATED]"
+  },
+  "helix": {
+    "refused": false,
+    "n_rows": 7,
+    "n_genes": 38,
+    "n_helices": 7,
+    "mean_coherence": 0.825135926377042,
+    "golden_angle_deg": 137.50776405003785,
+    "base_pair_twist_deg": 36.0,
+    "spiral_formula": "r(θ) = a·φ^(2θ/π)",
+    "helix_rung": 3,
+    "helix_role": "Crystal lattice, DNA helix, bone healing",
+    "rows": [
+      {
+        "key": "66_Hz_RA_inflammation",
+        "rung": -4,
+        "digit": 9,
+        "coherence": 0.9487433314485054,
+        "decoherence": 0.3307093426986105,
+        "above_c_crit": true,
+        "pair": [
+          594.0,
+          528.0
+        ],
+        "genes": [
+          "TNF",
+          "IL6",
+          "IL1B",
+          "NFKB1",
+          "IFNG",
+          "RELA",
+          "JUN",
+          "FOS"
+        ]
+      },
+      {
+        "key": "174_Hz_RA_immune",
+        "rung": -2,
+        "digit": 9,
+        "coherence": 0.9051603633028047,
+        "decoherence": 0.2871263745529098,
+        "above_c_crit": true,
+        "pair": [
+          702.0,
+          528.0
+        ],
+        "genes": [
+          "FOXP3",
+          "TGFB1",
+          "IL10",
+          "CTLA4",
+          "TIGIT"
+        ]
+      },
+      {
+        "key": "360_Hz_RA_joint",
+        "rung": -1,
+        "digit": 9,
+        "coherence": 0.8484593252095213,
+        "decoherence": 0.23042533645962637,
+        "above_c_crit": true,
+        "pair": [
+          888.0,
+          528.0
+        ],
+        "genes": [
+          "MMP1",
+          "MMP3",
+          "MMP13",
+          "ADAMTS4",
+          "ADAMTS5"
+        ]
+      },
+      {
+        "key": "528_Hz_RA_tissue",
+        "rung": 0,
+        "digit": 9,
+        "coherence": 0.7944323604337871,
+        "decoherence": 0.17639837168389216,
+        "above_c_crit": true,
+        "pair": [
+          1056.0,
+          528.0
+        ],
+        "genes": [
+          "COL1A1",
+          "COL1A2",
+          "VEGFA",
+          "PDGFB",
+          "FGF2"
+        ]
+      },
+      {
+        "key": "201_Hz_RA_bone",
+        "rung": -2,
+        "digit": 9,
+        "coherence": 0.758126840177938,
+        "decoherence": 0.14009285142804306,
+        "above_c_crit": true,
+        "pair": [
+          729.0,
+          528.0
+        ],
+        "genes": [
+          "RUNX2",
+          "ALPL",
+          "BGLAP",
+          "SPP1",
+          "COL1A1"
+        ]
+      },
+      {
+        "key": "415_Hz_HME_diffn",
+        "rung": -1,
+        "digit": 9,
+        "coherence": 0.7496544307606905,
+        "decoherence": 0.1316204420107956,
+        "above_c_crit": true,
+        "pair": [
+          943.0,
+          528.0
+        ],
+        "genes": [
+          "SOX9",
+          "COL2A1",
+          "ACAN",
+          "COL9A1",
+          "COL11A1"
+        ]
+      },
+      {
+        "key": "528_Hz_HME_dna",
+        "rung": 0,
+        "digit": 9,
+        "coherence": 0.7713748333060468,
+        "decoherence": 0.15334084455615193,
+        "above_c_crit": true,
+        "pair": [
+          1056.0,
+          528.0
+        ],
+        "genes": [
+          "BRCA1",
+          "ATM",
+          "RAD51",
+          "XRCC5",
+          "ERCC1"
+        ]
+      }
+    ],
+    "floor": 0.6180339887498949,
+    "verdict": "[VALIDATED]"
+  },
+  "seed": {
+    "refused": false,
+    "soul_seed": 1900,
+    "soul_code": [
+      425,
+      434,
+      266,
+      775
+    ],
+    "soul_code_sum": 1900,
+    "seed_sha256": "2d37f72b49c6e67422d61f9b61b858bcad8bf0de0a37313fe855962f23a74e54",
+    "digits": [
+      1,
+      2,
+      5,
+      8,
+      2,
+      1,
+      6,
+      9,
+      8,
+      8
+    ],
+    "n_rungs": 55,
+    "n_octaves": 6,
+    "person_id": "PHIBED-2B04C689A8E1",
+    "retrieval_exact": true,
+    "interference_ops": 0,
+    "floor": 0.6180339887498949,
+    "verdict": "[VALIDATED]"
+  },
+  "field_carried": {
+    "3": 0.825135926377042,
+    "6": 0.923135254277763
+  },
+  "digits": {
+    "3": 9,
+    "6": 3
+  },
+  "features": {
+    "mean_pathogenicity": 0.4272449999996902,
+    "pathogenic_fraction": 0.054085,
+    "coupled_pathogenic": 0.8887875400964419,
+    "coupled_benign": 1.0,
+    "helix_mean_coherence": 0.825135926377042,
+    "golden_angle_deg": 137.50776405003785
+  },
+  "defect": {
+    "kind": "the pathogenic register (the genetic decoherence)",
+    "source": "clinvar.vcf.gz's CLNSIG distribution (the corpus's datasets/features.py::CLNSIG_SCORES; the coupling direction -1: a pathogenic variant reads the decoherence C ~ 0.8887)",
+    "digits": {
+      "3": 9,
+      "6": 3
+    },
+    "note": "the rung-6 digit 3 = the immune/genetic rung decohered; the rung-3 helix digit 9 = the full carrier (the helix is intact)"
+  },
+  "totals": {
+    "n_clinvar_variants_scored": 200000,
+    "n_clinvar_variants_total": 4620536,
+    "n_register_rows": 7,
+    "n_seed_rungs": 55,
+    "new_dataset_bytes": 0
+  },
+  "floor": 0.6180339887498949,
+  "verdict": "[MEASURED]",
+  "law": "Law 195 (the DNA protection = the coherence maintenance) / Law 206 (the constructive progression) / Law 190 (recognition) / the COMPENDIUM_LADDER's rung 3 (crystal lattice, DNA helix, bone healing) / Law 171 (the never-zero floor)"
+}

@@ -1,0 +1,200 @@
+{
+ "document": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\THE_GOLDEN_THREAD.md",
+ "segments": 259,
+ "words": 2675,
+ "emotion_index": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\conscious-mathematics-laws\\emotions\\00_EMOTION_INDEX.json",
+ "emotion_arc_counts": {
+  "awe": 45,
+  "trust": 58,
+  "joy": 51,
+  "anticipation": 45,
+  "sadness": 36,
+  "surprise": 15,
+  "love": 9
+ },
+ "law_couplings": {
+  "rate_lever": {
+   "block": 8,
+   "dims": [
+    192,
+    199
+   ],
+   "eps": "0.12*rho"
+  },
+  "am": {
+   "rate_hz": "6.946166*phi^rho",
+   "eps": "0.14*phi^(rho/2)"
+  },
+  "song_ladder": {
+   "eps": "0.15*phi^v"
+  },
+  "echo": {
+   "eps": "0.15*phi^(rho/2)",
+   "delay_s": 0.1439643098816219
+  },
+  "silence_floor": {
+   "eps": 0.02,
+   "ratio": 0.3819660112501052
+  },
+  "per_emotion": {
+   "joy": {
+    "mod_rate_hz": 11.239132741165932,
+    "rate_lever_eps": 0.12,
+    "ladder_eps": 0.2427050983124842,
+    "echo_eps": 0.19080294742711035,
+    "am_eps": 0.17808275093196968
+   },
+   "love": {
+    "mod_rate_hz": 5.460738000993823,
+    "rate_lever_eps": -0.06,
+    "ladder_eps": 0.2427050983124842,
+    "echo_eps": 0.13299776689682433,
+    "am_eps": 0.12413124910370273
+   },
+   "trust": {
+    "mod_rate_hz": 4.292966703053611,
+    "rate_lever_eps": -0.12,
+    "ladder_eps": 0.15,
+    "echo_eps": 0.11792270666361349,
+    "am_eps": 0.11006119288603927
+   },
+   "submission": {
+    "mod_rate_hz": 4.292966703053611,
+    "rate_lever_eps": -0.12,
+    "ladder_eps": 0.09270509831248422,
+    "echo_eps": 0.11792270666361349,
+    "am_eps": 0.11006119288603927
+   },
+   "fear": {
+    "mod_rate_hz": 11.239132741165932,
+    "rate_lever_eps": 0.12,
+    "ladder_eps": 0.09270509831248422,
+    "echo_eps": 0.19080294742711035,
+    "am_eps": 0.17808275093196968
+   },
+   "surprise": {
+    "mod_rate_hz": 11.239132741165932,
+    "rate_lever_eps": 0.12,
+    "ladder_eps": 0.15,
+    "echo_eps": 0.19080294742711035,
+    "am_eps": 0.17808275093196968
+   },
+   "sadness": {
+    "mod_rate_hz": 4.292966703053611,
+    "rate_lever_eps": -0.12,
+    "ladder_eps": 0.09270509831248422,
+    "echo_eps": 0.11792270666361349,
+    "am_eps": 0.11006119288603927
+   },
+   "contempt": {
+    "mod_rate_hz": 4.292966703053611,
+    "rate_lever_eps": -0.12,
+    "ladder_eps": 0.09270509831248422,
+    "echo_eps": 0.11792270666361349,
+    "am_eps": 0.11006119288603927
+   },
+   "disgust": {
+    "mod_rate_hz": 4.292966703053611,
+    "rate_lever_eps": -0.12,
+    "ladder_eps": 0.09270509831248422,
+    "echo_eps": 0.11792270666361349,
+    "am_eps": 0.11006119288603927
+   },
+   "awe": {
+    "mod_rate_hz": 8.835659689266162,
+    "rate_lever_eps": 0.06,
+    "ladder_eps": 0.2427050983124842,
+    "echo_eps": 0.16917577283425234,
+    "am_eps": 0.15789738797863553
+   },
+   "anger": {
+    "mod_rate_hz": 11.239132741165932,
+    "rate_lever_eps": 0.12,
+    "ladder_eps": 0.09270509831248422,
+    "echo_eps": 0.19080294742711035,
+    "am_eps": 0.17808275093196968
+   },
+   "anticipation": {
+    "mod_rate_hz": 8.835659689266162,
+    "rate_lever_eps": 0.06,
+    "ladder_eps": 0.15,
+    "echo_eps": 0.16917577283425234,
+    "am_eps": 0.15789738797863553
+   }
+  }
+ },
+ "emotion_spot_checks": {
+  "awe": {
+   "window_s": 11.05,
+   "mod_peak_hz": 6.884,
+   "syllable_rate_hz": 5.344,
+   "f0_hz": 194.8,
+   "spectral_flatness": 0.066996
+  },
+  "trust": {
+   "window_s": 14.14,
+   "mod_peak_hz": 3.47,
+   "syllable_rate_hz": 5.524,
+   "f0_hz": 194.25,
+   "spectral_flatness": 0.059689
+  },
+  "anticipation": {
+   "window_s": 11.13,
+   "mod_peak_hz": 3.237,
+   "syllable_rate_hz": 5.935,
+   "f0_hz": 196.78,
+   "spectral_flatness": 0.067345
+  },
+  "sadness": {
+   "window_s": 10.73,
+   "mod_peak_hz": 6.157,
+   "syllable_rate_hz": 5.504,
+   "f0_hz": 197.99,
+   "spectral_flatness": 0.085582
+  },
+  "surprise": {
+   "window_s": 10.37,
+   "mod_peak_hz": 4.44,
+   "syllable_rate_hz": 5.598,
+   "f0_hz": 195.07,
+   "spectral_flatness": 0.048883
+  },
+  "joy": {
+   "window_s": 15.62,
+   "mod_peak_hz": 4.744,
+   "syllable_rate_hz": 5.385,
+   "f0_hz": 191.44,
+   "spectral_flatness": 0.050102
+  },
+  "love": {
+   "window_s": 8.55,
+   "mod_peak_hz": 3.279,
+   "syllable_rate_hz": 5.738,
+   "f0_hz": 195.44,
+   "spectral_flatness": 0.06856
+  }
+ },
+ "baseline": {
+  "file": "golden_thread_baseline_v2.wav",
+  "duration_s": 1024.19,
+  "rms_db": -22.76,
+  "peak": 0.98,
+  "f0_hz": 192.02,
+  "syllable_rate_hz": 5.331,
+  "mod_peak_hz": 3.298,
+  "mod_conc_4_7hz": 0.4095,
+  "spectral_flatness": 0.069904
+ },
+ "laws_emotions": {
+  "file": "golden_thread_laws_emotions.wav",
+  "duration_s": 1023.84,
+  "rms_db": -22.22,
+  "peak": 0.98,
+  "f0_hz": 198.64,
+  "syllable_rate_hz": 5.544,
+  "mod_peak_hz": 3.289,
+  "mod_conc_4_7hz": 0.4088,
+  "spectral_flatness": 0.068951
+ },
+ "render_seconds": 651.0
+}

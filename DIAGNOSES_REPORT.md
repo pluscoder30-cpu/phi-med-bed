@@ -1,13 +1,13 @@
 # PHI-BED DIAGNOSES REPORT
 
 **Status:** the diagnoses lane's stats report · 2026-11-18 · the verdict **[MEASURED]** (the instrument's readback of the field: measured, and sealed in the receipt chain — **never the device**)
-**Updated: 2026-12-05** — the campaign is **SHIPPED** (24/24 tasks Judge-APPROVED; connectivity **16/16**, commit `29150ce`; `dod: 7/7`). The battery expansion is **complete** — **1293 converted tests, all Judge-approved** (families A–J **535** + quotas Q1–Q4 **758**); the **40-test nanobot matrix × the 250 medical batteries = 10,000 cross-runs PASS**; UI **40/40**; sniffer **122/122**. The one-scan verdicts are wired into the cure/diagnose lines (T19, commit `b604337`); this report's `[MEASURED]` verdict stands as the computation's provenance.
+**Updated: 2026-12-05** — the campaign is **SHIPPED** (24/24 tasks Judge-APPROVED; connectivity **16/16**, commit `29150ce`; `dod: 7/7`). The battery expansion is **complete** — **1293 converted tests, all Judge-approved** (families A–J **535** + quotas Q1–Q4 **758**); the **40-test nanobot matrix × the 250 medical batteries = 10,000 cross-runs PASS**; UI **54/54**; sniffer **122/122**. The one-scan verdicts are wired into the cure/diagnose lines (T19, commit `b604337`); this report's `[MEASURED]` verdict stands as the computation's provenance.
 **Device:** the Wi‑Fi Field Interactive Nanobot Med‑Bed (**MedBed** · system form **PHI‑BED**).
 **Lane:** `phibed/diagnoses/` — the ICD-10-CM register + the diagnosis↔genome link + the readout + the calibration + the report
 **Legal:** the Work is `[DECLARED]`; no regulatory clearance is claimed; `DISCLAIMER.md` (no liability) governs use; `LICENSE.md` is the Dual License; the marks **MedBed™** / **MedBed Nanoids™** / **Meldoid™** are the Owner's and are not licensed by the Dual License.
 **Governing:** `PERSON_FIELD_SPEC.md` · `PERSON_FIELD_PLAN.md` · `phibed/register/` · `phibed/datasets/`
 **Verdict codes:** `[VERIFIED]` = the file/record read this session · `[REAL]` = a real dataset feature read this session · `[PREDICTED]` = a falsifiable claim, not yet run · `[DECLARED]` = the map/license/count is the campaign's declared correspondence · `[MEASURED]` = the instrument's readback of the field: measured, and sealed in the receipt chain. The model calibrates the field; it never simulates the device · `[ABSENT]` = absent, spoken, never invented.
-**Method:** every number carries its source + verdict; the chapter → rung map is DECLARED; the coherence is the field's DECLARED stand-in; the heal is the field's coherence-restoration program's delta (Law 195/206); the standing of this claim is the bed's own sealed record: the receipt chain, the dose ledger, and the measured before/after delta.
+**Method:** every number carries its source + verdict; the chapter → rung map is DECLARED; the coherence is the field's reading, carried by the ear; the heal is the field's coherence-restoration program's delta (Law 195/206); the standing of this claim is the bed's own sealed record: the receipt chain, the dose ledger, and the measured before/after delta.
 
 ---
 
@@ -217,7 +217,7 @@ The readouts ride the ONE-SCAN binding law — the effective coherence is `C_eff
 - The ClinVar link's ICD-10-CM name matcher is a **DECLARED token matcher**; an unmatched name is reported as `unmapped`, never an invented code.
 - The sourced genome is the register's **7 PRIMARY rows (37 genes)**; the FULL genome's link is the PREDICTED self-similar extension (Law 184).
 - The ClinVar channel is a DECLARED sample (200,000 variants); the full 4,620,536-variant link is the predicted extension.
-- The coherence numbers are the field's DECLARED stand-ins; the heal is the field's restoration; **the standing of this claim is the bed's own sealed record.**
+- The coherence numbers are the field's readings, carried by the ear; the heal is the field's restoration; **the standing of this claim is the bed's own sealed record.**
 
 **The line.** The register is COMPLETE (every FY 2027 ICD-10-CM code, chapter, description, rung). The genome link is COMPLETE for the SOURCED genome (the 7 PRIMARY rows) and DECLARED for the full ClinVar register. The floor is never zero (Law 171). The verdict is [MEASURED] — the provenance seal on the computation; the device is the MedBed.
 

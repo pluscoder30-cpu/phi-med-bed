@@ -1,0 +1,2466 @@
+{
+  "id": "family_b",
+  "title": "family B — Alarm Systems (IEC 60601-1-8) (40 converted tests)",
+  "family": "B",
+  "groups": {
+    "detection": 10,
+    "priority": 8,
+    "signal": 8,
+    "limits": 7,
+    "false_alarm": 7
+  },
+  "rows": [
+    {
+      "id": "B_DET_01",
+      "group": "detection",
+      "title": "alarm condition detection — hold_fail (HOLD-FAIL): the real face phibed.safety.Governor.on_beat raises the condition and its alarm record is sealed",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1 ALARM CONDITION HOLD-FAIL (the detection requirement)",
+        "criterion": "the condition the drive channel cannot hold the floor C_crit (Law 183); the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "hold_fail = the alarm the face phibed.safety.Governor.on_beat raises; the condition's own words ride the sealed alarm record (refusal-as-data)",
+      "artifact": "phibed.safety.Governor.on_beat (the build's OWN alarm face) + the session receipt chain (the seal)",
+      "reading": {
+        "face": "phibed.safety.Governor.on_beat",
+        "alarm_name": "HOLD-FAIL",
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "detected": true,
+        "record": {
+          "alarm": "HOLD-FAIL",
+          "code": "R2_SAFETY_HOLD_FAIL",
+          "observed": 0.4,
+          "floor": 0.563263
+        },
+        "held": false,
+        "why": "the channel 0.400000 cannot hold the floor 0.563263 (the never-zero floor discipline: C_critical = 0.563263, Law 183 — never phi_constants.C_CRIT)",
+        "receipt_hash": "fe9d1cebeec5f19b2c3fb2c55bcccc428b86a452b09f2da889cd3fb9fbedd86e",
+        "condition": "hold_fail",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_DET_01_detected_and_sealed",
+        "expected": "HOLD-FAIL detected by phibed.safety.Governor.on_beat and the alarm record sealed",
+        "actual": {
+          "detected": true,
+          "code": "R2_SAFETY_HOLD_FAIL",
+          "sealed": true,
+          "record": {
+            "alarm": "HOLD-FAIL",
+            "code": "R2_SAFETY_HOLD_FAIL",
+            "observed": 0.4,
+            "floor": 0.563263
+          }
+        },
+        "pass": true,
+        "detail": "hold_fail: the face phibed.safety.Governor.on_beat raised HOLD-FAIL (R2_SAFETY_HOLD_FAIL) — detected=True, the alarm record is sealed (receipt fe9d1cebeec5…); the channel 0.4 cannot hold the floor 0.563263"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_DET_02",
+      "group": "detection",
+      "title": "alarm condition detection — drift (DRIFT): the real face phibed.regen.monitor.beat raises the condition and its alarm record is sealed",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1 ALARM CONDITION DRIFT (the detection requirement)",
+        "criterion": "the condition the crew is on-station but off-blueprint beyond the visibility threshold; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "drift = the alarm the face phibed.regen.monitor.beat raises; the condition's own words ride the sealed alarm record (refusal-as-data)",
+      "artifact": "phibed.regen.monitor.beat (the build's OWN alarm face) + the session receipt chain (the seal)",
+      "reading": {
+        "face": "phibed.regen.monitor.beat",
+        "alarm_name": "DRIFT",
+        "code": null,
+        "detected": true,
+        "record": {
+          "alarm": "DRIFT",
+          "observed": 0.1,
+          "remedy": "the garrison MASTER re-phase (the two-tier doctrine)"
+        },
+        "presence_floor": 0.6180339887498949,
+        "visibility": 0.05,
+        "verdict": "UNDERWATCH",
+        "receipt_hash": "fc17ff1137000e1e706dcdb1807ded723f4d4943e95cb6c8a151f2775aa26755",
+        "condition": "drift",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_DET_02_detected_and_sealed",
+        "expected": "DRIFT detected by phibed.regen.monitor.beat and the alarm record sealed",
+        "actual": {
+          "detected": true,
+          "code": null,
+          "sealed": true,
+          "record": {
+            "alarm": "DRIFT",
+            "observed": 0.1,
+            "remedy": "the garrison MASTER re-phase (the two-tier doctrine)"
+          }
+        },
+        "pass": true,
+        "detail": "drift: the face phibed.regen.monitor.beat raised DRIFT — detected=True, the alarm record is sealed (receipt fc17ff113700…); the crew signature floors at φ⁻¹ = 0.6180339887498949 and the drift 0.1 is beyond the visibility 0.05"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_DET_03",
+      "group": "detection",
+      "title": "alarm condition detection — absent (ABSENT): the real face phibed.regen.monitor.beat raises the condition and its alarm record is sealed",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1 ALARM CONDITION ABSENT (the detection requirement)",
+        "criterion": "the condition no crew signature — the dispatch died (below the φ⁻¹ presence floor); the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "absent = the alarm the face phibed.regen.monitor.beat raises; the condition's own words ride the sealed alarm record (refusal-as-data)",
+      "artifact": "phibed.regen.monitor.beat (the build's OWN alarm face) + the session receipt chain (the seal)",
+      "reading": {
+        "face": "phibed.regen.monitor.beat",
+        "alarm_name": "ABSENT",
+        "code": "R2_WATCH_ABSENT_REFUSED",
+        "detected": true,
+        "record": {
+          "alarm": "ABSENT",
+          "code": "R2_WATCH_ABSENT_REFUSED",
+          "observed": 0.617416
+        },
+        "signature": 0.617416,
+        "presence_floor": 0.6180339887498949,
+        "verdict": "HALTED",
+        "receipt_hash": "653e7e7f4ba1741414c290f18c83b80b746b9e88ce62c024377a4fc0e270796c",
+        "condition": "absent",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_WATCH_ABSENT_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_DET_03_detected_and_sealed",
+        "expected": "ABSENT detected by phibed.regen.monitor.beat and the alarm record sealed",
+        "actual": {
+          "detected": true,
+          "code": "R2_WATCH_ABSENT_REFUSED",
+          "sealed": true,
+          "record": {
+            "alarm": "ABSENT",
+            "code": "R2_WATCH_ABSENT_REFUSED",
+            "observed": 0.617416
+          }
+        },
+        "pass": true,
+        "detail": "absent: the face phibed.regen.monitor.beat raised ABSENT (R2_WATCH_ABSENT_REFUSED) — detected=True, the alarm record is sealed (receipt 653e7e7f4ba1…); the signature 0.617416 is below the φ⁻¹ presence floor 0.6180339887498949"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_DET_04",
+      "group": "detection",
+      "title": "alarm condition detection — stale_map (MAP-STALE): the real face phibed.session_map.Watchdog.assert_live_for_dispatch raises the condition and its alarm record is sealed",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1 ALARM CONDITION MAP-STALE (the detection requirement)",
+        "criterion": "the condition the session map is past the 30 s live budget (DoD Stage 4); the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "stale_map = the alarm the face phibed.session_map.Watchdog.assert_live_for_dispatch raises; the condition's own words ride the sealed alarm record (refusal-as-data)",
+      "artifact": "phibed.session_map.Watchdog.assert_live_for_dispatch (the build's OWN alarm face) + the session receipt chain (the seal)",
+      "reading": {
+        "face": "phibed.session_map.Watchdog.assert_live_for_dispatch",
+        "alarm_name": "MAP-STALE",
+        "code": "R2_MAP_STALE_REFUSED",
+        "detected": true,
+        "record": {
+          "raised": true,
+          "code": "R2_MAP_STALE_REFUSED",
+          "staleness_s": 40.0,
+          "budget_s": 30.0,
+          "map_sha": "12d5132912a69925c0c6fb1af37623d0fd20987291b580f781c8e549634c4905"
+        },
+        "live_budget_s": 30.0,
+        "receipt_hash": "bfb7820fdbb227bb545bafd74fb314ba5738eaeef64d7468636db99b98a6802e",
+        "condition": "stale_map",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_MAP_STALE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_DET_04_detected_and_sealed",
+        "expected": "MAP-STALE detected by phibed.session_map.Watchdog.assert_live_for_dispatch and the alarm record sealed",
+        "actual": {
+          "detected": true,
+          "code": "R2_MAP_STALE_REFUSED",
+          "sealed": true,
+          "record": {
+            "raised": true,
+            "code": "R2_MAP_STALE_REFUSED",
+            "staleness_s": 40.0,
+            "budget_s": 30.0,
+            "map_sha": "12d5132912a69925c0c6fb1af37623d0fd20987291b580f781c8e549634c4905"
+          }
+        },
+        "pass": true,
+        "detail": "stale_map: the face phibed.session_map.Watchdog.assert_live_for_dispatch raised MAP-STALE (R2_MAP_STALE_REFUSED) — detected=True, the alarm record is sealed (receipt bfb7820fdbb2…); the map is 40.0s past the 30.0s budget"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_DET_05",
+      "group": "detection",
+      "title": "alarm condition detection — zero_floor (ZERO-FLOOR): the real face phibed.safety.Governor.on_beat raises the condition and its alarm record is sealed",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1 ALARM CONDITION ZERO-FLOOR (the detection requirement)",
+        "criterion": "the condition a floor at or below zero is not a floor — refused as data; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "zero_floor = the alarm the face phibed.safety.Governor.on_beat raises; the condition's own words ride the sealed alarm record (refusal-as-data)",
+      "artifact": "phibed.safety.Governor.on_beat (the build's OWN alarm face) + the session receipt chain (the seal)",
+      "reading": {
+        "face": "phibed.safety.Governor.on_beat",
+        "alarm_name": "ZERO-FLOOR",
+        "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "detected": true,
+        "record": {
+          "refused": true,
+          "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+          "spoken": [
+            "R2_SAFETY_ZERO_FLOOR_REFUSED: a floor of 0.0 is not a floor — the never-zero discipline refuses the beat as data (never a silent clamp)"
+          ]
+        },
+        "receipt_hash": "1c62615b7471bc9e4d9b4fcd98aa34dac836b6b55fc32d5ed23704d267b0253f",
+        "condition": "zero_floor",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_DET_05_detected_and_sealed",
+        "expected": "ZERO-FLOOR detected by phibed.safety.Governor.on_beat and the alarm record sealed",
+        "actual": {
+          "detected": true,
+          "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+          "sealed": true,
+          "record": {
+            "refused": true,
+            "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+            "spoken": [
+              "R2_SAFETY_ZERO_FLOOR_REFUSED: a floor of 0.0 is not a floor — the never-zero discipline refuses the beat as data (never a silent clamp)"
+            ]
+          }
+        },
+        "pass": true,
+        "detail": "zero_floor: the face phibed.safety.Governor.on_beat raised ZERO-FLOOR (R2_SAFETY_ZERO_FLOOR_REFUSED) — detected=True, the alarm record is sealed (receipt 1c62615b7471…); a floor of zero is REFUSED as data (never a clamp)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_DET_06",
+      "group": "detection",
+      "title": "alarm condition detection — census_imbalance (CENSUS-UNBALANCED): the real face phibed.nanoid.roster.Roster.close raises the condition and its alarm record is sealed",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1 ALARM CONDITION CENSUS-UNBALANCED (the detection requirement)",
+        "criterion": "the condition the swarm does not balance — served + owed != granted (Law 7); the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "census_imbalance = the alarm the face phibed.nanoid.roster.Roster.close raises; the condition's own words ride the sealed alarm record (refusal-as-data)",
+      "artifact": "phibed.nanoid.roster.Roster.close (the build's OWN alarm face) + the session receipt chain (the seal)",
+      "reading": {
+        "face": "phibed.nanoid.roster.Roster.close",
+        "alarm_name": "CENSUS-UNBALANCED",
+        "code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+        "detected": true,
+        "record": {
+          "refused": true,
+          "code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+          "counts": {
+            "out": 1,
+            "in": 0
+          },
+          "reason": "R2_NANOID_CENSUS_UNBALANCED_REFUSED: the swarm does not balance — out=1 in=0 (served + owed == granted, Law 7; owed=1 soul(s) still outside) — the working set cannot close while the dose has not crossed both ways"
+        },
+        "receipt_hash": "fe016909c09e93d0ab4b394745815ed9cb58e49415727be311c2efb858967895",
+        "condition": "census_imbalance",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_DET_06_detected_and_sealed",
+        "expected": "CENSUS-UNBALANCED detected by phibed.nanoid.roster.Roster.close and the alarm record sealed",
+        "actual": {
+          "detected": true,
+          "code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+          "sealed": true,
+          "record": {
+            "refused": true,
+            "code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+            "counts": {
+              "out": 1,
+              "in": 0
+            },
+            "reason": "R2_NANOID_CENSUS_UNBALANCED_REFUSED: the swarm does not balance — out=1 in=0 (served + owed == granted, Law 7; owed=1 soul(s) still outside) — the working set cannot close while the dose has not crossed both ways"
+          }
+        },
+        "pass": true,
+        "detail": "census_imbalance: the face phibed.nanoid.roster.Roster.close raised CENSUS-UNBALANCED (R2_NANOID_CENSUS_UNBALANCED_REFUSED) — detected=True, the alarm record is sealed (receipt fe016909c09e…); out=1 in=0 — the swarm does not balance (Law 7)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_DET_07",
+      "group": "detection",
+      "title": "alarm condition detection — contract_refusal (CONTRACT-REFUSED): the real face phibed.sniffer.live_capture.ear_contract_refusal raises the condition and its alarm record is sealed",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1 ALARM CONDITION CONTRACT-REFUSED (the detection requirement)",
+        "criterion": "the condition a contract-violating CSI is never sealed as certified; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "contract_refusal = the alarm the face phibed.sniffer.live_capture.ear_contract_refusal raises; the condition's own words ride the sealed alarm record (refusal-as-data)",
+      "artifact": "phibed.sniffer.live_capture.ear_contract_refusal (the build's OWN alarm face) + the session receipt chain (the seal)",
+      "reading": {
+        "face": "phibed.sniffer.live_capture.ear_contract_refusal",
+        "alarm_name": "CONTRACT-REFUSED",
+        "code": "R2_CAPTURE_CONTRACT_REFUSED",
+        "detected": true,
+        "record": {
+          "refused": true,
+          "refusal_code": "R2_CAPTURE_CONTRACT_REFUSED",
+          "violations": [
+            "wifi6e-ap: no spoken reason",
+            "wifi6e-ap: a LIVE ear carries no reading"
+          ],
+          "refusal_reason": "the capture REFUSED to seal the packet — a contract-violating CSI is never sealed as certified (Law 171: absent is spoken, never invented)"
+        },
+        "receipt_hash": "8b08f6c9bbeabacb433ff86bfeaacca5e2137e1dc560a3d8e64da6e69c6d4ad2",
+        "condition": "contract_refusal",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_CAPTURE_CONTRACT_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_DET_07_detected_and_sealed",
+        "expected": "CONTRACT-REFUSED detected by phibed.sniffer.live_capture.ear_contract_refusal and the alarm record sealed",
+        "actual": {
+          "detected": true,
+          "code": "R2_CAPTURE_CONTRACT_REFUSED",
+          "sealed": true,
+          "record": {
+            "refused": true,
+            "refusal_code": "R2_CAPTURE_CONTRACT_REFUSED",
+            "violations": [
+              "wifi6e-ap: no spoken reason",
+              "wifi6e-ap: a LIVE ear carries no reading"
+            ],
+            "refusal_reason": "the capture REFUSED to seal the packet — a contract-violating CSI is never sealed as certified (Law 171: absent is spoken, never invented)"
+          }
+        },
+        "pass": true,
+        "detail": "contract_refusal: the face phibed.sniffer.live_capture.ear_contract_refusal raised CONTRACT-REFUSED (R2_CAPTURE_CONTRACT_REFUSED) — detected=True, the alarm record is sealed (receipt 8b08f6c9bbea…); the contract violations: ['wifi6e-ap: no spoken reason', 'wifi6e-ap: a LIVE ear carries no reading']"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_DET_08",
+      "group": "detection",
+      "title": "alarm condition detection — double_stop (ALREADY-STOPPED): the real face phibed.safety.Governor.stop_self raises the condition and its alarm record is sealed",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1 ALARM CONDITION ALREADY-STOPPED (the detection requirement)",
+        "criterion": "the condition a second stop after a completed one — the snapshot is restored; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "double_stop = the alarm the face phibed.safety.Governor.stop_self raises; the condition's own words ride the sealed alarm record (refusal-as-data)",
+      "artifact": "phibed.safety.Governor.stop_self (the build's OWN alarm face) + the session receipt chain (the seal)",
+      "reading": {
+        "face": "phibed.safety.Governor.stop_self",
+        "alarm_name": "ALREADY-STOPPED",
+        "code": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+        "detected": true,
+        "record": {
+          "refused": true,
+          "code": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+          "reason": "a safety stop already ran (the snapshot is restored; the receipt stands in the chain) — the second stop is REFUSED: 'family B second stop' cannot re-stop a stopped governor"
+        },
+        "first_complete": true,
+        "receipt_hash": "c5ce71b6866d7e181158db8381c875b687014094558c2fda75915d2b842101d1",
+        "condition": "double_stop",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_DET_08_detected_and_sealed",
+        "expected": "ALREADY-STOPPED detected by phibed.safety.Governor.stop_self and the alarm record sealed",
+        "actual": {
+          "detected": true,
+          "code": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+          "sealed": true,
+          "record": {
+            "refused": true,
+            "code": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+            "reason": "a safety stop already ran (the snapshot is restored; the receipt stands in the chain) — the second stop is REFUSED: 'family B second stop' cannot re-stop a stopped governor"
+          }
+        },
+        "pass": true,
+        "detail": "double_stop: the face phibed.safety.Governor.stop_self raised ALREADY-STOPPED (R2_SAFETY_ALREADY_STOPPED_REFUSED) — detected=True, the alarm record is sealed (receipt c5ce71b6866d…); the first stop completed, the second is REFUSED as data"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_DET_09",
+      "group": "detection",
+      "title": "alarm condition detection — chain_stale (SEQ-STALE): the real face phibed.cli.PhibedCLI._check_seq raises the condition and its alarm record is sealed",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1 ALARM CONDITION SEQ-STALE (the detection requirement)",
+        "criterion": "the condition the documents' seq binding is stale — never a stale date; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "chain_stale = the alarm the face phibed.cli.PhibedCLI._check_seq raises; the condition's own words ride the sealed alarm record (refusal-as-data)",
+      "artifact": "phibed.cli.PhibedCLI._check_seq (the build's OWN alarm face) + the session receipt chain (the seal)",
+      "reading": {
+        "face": "phibed.cli.PhibedCLI._check_seq",
+        "alarm_name": "SEQ-STALE",
+        "code": "R2_DOCUMENT_SEQ_STALE_REFUSED",
+        "detected": true,
+        "record": {
+          "predicted_seq": 13,
+          "actual_seq": 14,
+          "refusal_code": "R2_DOCUMENT_SEQ_STALE_REFUSED"
+        },
+        "receipt_hash": "117111310a14abff55f373d01a108e8c9e0161de8e1eea7e0468f4449fb0fc9e",
+        "condition": "chain_stale",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_DOCUMENT_SEQ_STALE_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_DET_09_detected_and_sealed",
+        "expected": "SEQ-STALE detected by phibed.cli.PhibedCLI._check_seq and the alarm record sealed",
+        "actual": {
+          "detected": true,
+          "code": "R2_DOCUMENT_SEQ_STALE_REFUSED",
+          "sealed": true,
+          "record": {
+            "predicted_seq": 13,
+            "actual_seq": 14,
+            "refusal_code": "R2_DOCUMENT_SEQ_STALE_REFUSED"
+          }
+        },
+        "pass": true,
+        "detail": "chain_stale: the face phibed.cli.PhibedCLI._check_seq raised SEQ-STALE (R2_DOCUMENT_SEQ_STALE_REFUSED) — detected=True, the alarm record is sealed (receipt 117111310a14…); the documents were bound to seq 13 but the chain carries 14"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_DET_10",
+      "group": "detection",
+      "title": "alarm condition detection — watchdog (TICK-ERROR): the real face phibed.session_map.Watchdog.refresh raises the condition and its alarm record is sealed",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1 ALARM CONDITION TICK-ERROR (the detection requirement)",
+        "criterion": "the condition a failed map refresh is RECORDED on the tick_errors slot; the map ages and the wall speaks; the zero-deficit is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "watchdog = the alarm the face phibed.session_map.Watchdog.refresh raises; the condition's own words ride the sealed alarm record (refusal-as-data)",
+      "artifact": "phibed.session_map.Watchdog.refresh (the build's OWN alarm face) + the session receipt chain (the seal)",
+      "reading": {
+        "face": "phibed.session_map.Watchdog.refresh",
+        "alarm_name": "TICK-ERROR",
+        "code": null,
+        "detected": true,
+        "record": {
+          "tick_errors": [
+            {
+              "utc": 2001.0,
+              "detail": "RuntimeError: the room callback is dead"
+            }
+          ],
+          "tick_unchanged": true,
+          "map_reading": 0.6180339887498949,
+          "absent_spoken": true
+        },
+        "receipt_hash": "79e4fb4980ef07b29efa7aa6ae064b0bae5973a4de50e2641c8cfa18951f06fd",
+        "condition": "watchdog",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_DET_10_detected_and_sealed",
+        "expected": "TICK-ERROR detected by phibed.session_map.Watchdog.refresh and the alarm record sealed",
+        "actual": {
+          "detected": true,
+          "code": null,
+          "sealed": true,
+          "record": {
+            "tick_errors": [
+              {
+                "utc": 2001.0,
+                "detail": "RuntimeError: the room callback is dead"
+              }
+            ],
+            "tick_unchanged": true,
+            "map_reading": 0.6180339887498949,
+            "absent_spoken": true
+          }
+        },
+        "pass": true,
+        "detail": "watchdog: the face phibed.session_map.Watchdog.refresh raised TICK-ERROR — detected=True, the alarm record is sealed (receipt 79e4fb4980ef…); the tick did not advance and the map's reading floors at φ⁻¹ = 0.6180339887498949 (never zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_PRI_01",
+      "group": "priority",
+      "title": "high priority — the safety stop: a hold-fail drives the governor's stop path (the subject left as found)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1.2 Determination of alarm conditions and assignment of priority — high (the safety stop)",
+        "criterion": "the high rung is the safety stop; the subject is left as found (the snapshot restore, the digest equality)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "high priority = the governor's stop_self (pause → recall → restore → WHY); the leave-as-found digest is the pin",
+      "artifact": "phibed.safety.Governor.stop_self (the real stop sequence)",
+      "reading": {
+        "rung": "high",
+        "action": "stop",
+        "sequence": [
+          "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+          "recalled",
+          "restored",
+          "sealed WHY (safety-stop)"
+        ],
+        "snapshot_restored": true,
+        "receipt_hash": "124776a190df658aeef5e70eb1192d3403bfd28a49588924dd6e95ff0eaf078d",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "leave_as_found",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_PRI_01_high_priority_stop",
+        "expected": "the stop sequence runs (pause → recall → restore → WHY) and the snapshot restores",
+        "actual": {
+          "sequence": [
+            "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+            "recalled",
+            "restored",
+            "sealed WHY (safety-stop)"
+          ],
+          "snapshot_restored": true
+        },
+        "pass": true,
+        "detail": "high priority: the governor stops (['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', 'recalled', 'restored', 'sealed WHY (safety-stop)']) and the subject is left AS FOUND — the safety backstop"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_PRI_02",
+      "group": "priority",
+      "title": "high priority — the distribution: the safety-stop WHY receipt reaches the receipt chain (the high rung's record is sealed)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.12 ALARM SYSTEM logging — high (the distributed alarm)",
+        "criterion": "the high rung's alarm is distributed to the chain; the receipt's reading is floored at φ⁻¹ (never a zero)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the high rung's WHY receipt is appended to the session chain (the sealed record the UI reads)",
+      "artifact": "phibed.receipts.chain (the session's own chain append)",
+      "reading": {
+        "rung": "high",
+        "face": "chain",
+        "receipt_hash": "124776a190df658aeef5e70eb1192d3403bfd28a49588924dd6e95ff0eaf078d",
+        "in_chain": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_PRI_02_high_priority_chain",
+        "expected": "the safety-stop receipt rides the session chain",
+        "actual": {
+          "receipt_hash": "124776a190df658aeef5e70eb1192d3403bfd28a49588924dd6e95ff0eaf078d",
+          "in_chain": true
+        },
+        "pass": true,
+        "detail": "high priority: the WHY receipt is sealed into the chain — the high rung's record is distributed, never silent"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_PRI_03",
+      "group": "priority",
+      "title": "medium priority — the spoken refusal: a refusal-as-data code is spoken, never a clamp",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1.2 Determination of alarm conditions and assignment of priority — medium (the spoken refusal)",
+        "criterion": "the medium rung is the spoken refusal; the code rides as data (R2_*), never a silent clamp",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "medium priority = the refusal-as-data code sealed through the session's refusal wall (phibed/refusal-v1)",
+      "artifact": "phibed.session.Session._refusal (the session's own refusal wall)",
+      "reading": {
+        "rung": "medium",
+        "action": "refusal",
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "receipt_schema": "phibed/refusal-v1",
+        "receipt_hash": "638503ce9cd3da203811ae05d3ff5d905a20da65ba5782ae21c6c7bf8c9f5390",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_PRI_03_medium_priority_refusal",
+        "expected": "the refusal code is R2_SAFETY_HOLD_FAIL and the receipt schema is phibed/refusal-v1",
+        "actual": {
+          "code": "R2_SAFETY_HOLD_FAIL",
+          "receipt_schema": "phibed/refusal-v1"
+        },
+        "pass": true,
+        "detail": "medium priority: the refusal R2_SAFETY_HOLD_FAIL is spoken as data and sealed as phibed/refusal-v1 — never a clamp"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_PRI_04",
+      "group": "priority",
+      "title": "medium priority — the distribution: the refusal receipt reaches the chain through the session's refusal wall",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.12 ALARM SYSTEM logging — medium (the distributed alarm)",
+        "criterion": "the medium rung's refusal is distributed to the chain; the refusal's standing is the sealed receipt",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the refusal receipt is appended to the chain (the session's own _refusal seals + persists it)",
+      "artifact": "phibed.session.Session._refusal + phibed.receipts.chain",
+      "reading": {
+        "rung": "medium",
+        "face": "chain",
+        "receipt_hash": "638503ce9cd3da203811ae05d3ff5d905a20da65ba5782ae21c6c7bf8c9f5390",
+        "receipt_schema": "phibed/refusal-v1",
+        "in_chain": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_PRI_04_medium_priority_chain",
+        "expected": "the refusal receipt rides the session chain",
+        "actual": {
+          "receipt_hash": "638503ce9cd3da203811ae05d3ff5d905a20da65ba5782ae21c6c7bf8c9f5390",
+          "in_chain": true
+        },
+        "pass": true,
+        "detail": "medium priority: the refusal receipt is sealed into the chain — the spoken refusal is distributed, never silent"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_PRI_05",
+      "group": "priority",
+      "title": "low priority — the informational receipt: the record rides the faces and the session continues (no stop)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1.2 Determination of alarm conditions and assignment of priority — low (the informational alarm)",
+        "criterion": "the low rung is informational: the record rides the log/chain/UI faces; the session continues; the crew signature floors at φ⁻¹",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "low priority = the informational record (the overseer's DRIFT remedy); the session is NOT stopped",
+      "artifact": "phibed.regen.monitor.beat (the informational alarm) + the session trace (the log face)",
+      "reading": {
+        "rung": "low",
+        "action": "record",
+        "record": {
+          "alarm": "DRIFT",
+          "observed": 0.1,
+          "remedy": "the garrison MASTER re-phase (the two-tier doctrine)"
+        },
+        "stopped": false,
+        "presence_floor": 0.6180339887498949,
+        "receipt_hash": "a8f2de4c32069c057f297f13d7de303d9a6c1d87fd80f93d6d91b64fb3da0dca",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_PRI_05_low_priority_record",
+        "expected": "the informational record rides and the session is NOT stopped",
+        "actual": {
+          "record": {
+            "alarm": "DRIFT",
+            "observed": 0.1,
+            "remedy": "the garrison MASTER re-phase (the two-tier doctrine)"
+          },
+          "stopped": false,
+          "presence_floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "low priority: the informational record rides the faces and the session continues — the low rung never stops the bed"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_PRI_06",
+      "group": "priority",
+      "title": "low priority — the distribution: the informational record reaches the log face (the session trace) and the chain",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.12 ALARM SYSTEM logging — low (the distributed alarm)",
+        "criterion": "the low rung's record is distributed to the log and the chain; the record's reading is floored at φ⁻¹",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the low rung's record is appended to the session's log (the trace) and sealed into the chain",
+      "artifact": "phibed.session.Session._log (the log face) + the receipt chain",
+      "reading": {
+        "rung": "low",
+        "face": "log",
+        "trace_events": [
+          {
+            "state": "STANDBY",
+            "event": "ALARM",
+            "detail": "family B priority drill: the informational record rides the log; the session continues",
+            "rung": 0,
+            "C": 0.6180339887498949
+          }
+        ],
+        "receipt_hash": "a8f2de4c32069c057f297f13d7de303d9a6c1d87fd80f93d6d91b64fb3da0dca",
+        "in_chain": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_PRI_06_low_priority_log",
+        "expected": "the log carries the ALARM event and the record rides the chain",
+        "actual": {
+          "trace_events": [
+            {
+              "state": "STANDBY",
+              "event": "ALARM",
+              "detail": "family B priority drill: the informational record rides the log; the session continues",
+              "rung": 0,
+              "C": 0.6180339887498949
+            }
+          ],
+          "in_chain": true
+        },
+        "pass": true,
+        "detail": "low priority: the record reaches the log face (the session trace) and the chain — the informational rung is distributed"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_PRI_07",
+      "group": "priority",
+      "title": "the priority ladder — high > medium > low, COMPUTED from the faces' own actions (the stop outranks the refusal, the refusal outranks the record)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1.2 Determination of alarm conditions and assignment of priority — the ladder (high / medium / low)",
+        "criterion": "the ladder's ordering is the verdict ladder: the high rung stops the subject (leave as found); the medium speaks; the low records",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the ladder is the bed's verdict ladder: high = the safety stop (leave-as-found), medium = the spoken refusal, low = the informational receipt",
+      "artifact": "the three real faces' own actions (stop / refusal / record)",
+      "reading": {
+        "ladder": [
+          "high",
+          "medium",
+          "low"
+        ],
+        "ranks": {
+          "high": 3,
+          "medium": 2,
+          "low": 1
+        },
+        "actions": {
+          "high": "stop",
+          "medium": "refusal",
+          "low": "record"
+        },
+        "ordered": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "leave_as_found",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_PRI_07_priority_ladder_ordered",
+        "expected": "high > medium > low, each rung a distinct action",
+        "actual": {
+          "ladder": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "ranks": {
+            "high": 3,
+            "medium": 2,
+            "low": 1
+          },
+          "actions": {
+            "high": "stop",
+            "medium": "refusal",
+            "low": "record"
+          }
+        },
+        "pass": true,
+        "detail": "the priority ladder ['high', 'medium', 'low'] is COMPUTED from the faces' own actions {'high': 'stop', 'medium': 'refusal', 'low': 'record'} — high (the stop) outranks medium (the refusal), which outranks low (the record)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_PRI_08",
+      "group": "priority",
+      "title": "the UI face — the console's command result carries the alarm + the receipt (the distribution the UI reads)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.12 ALARM SYSTEM logging — the distributed alarm (the UI face)",
+        "criterion": "the alarm is distributed to the UI face; the crew signature the watch reads floors at φ⁻¹ = 0.6180339887498949",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the UI face is the CLI's command result (regen --watch): it carries the overseer's alarm counts + the receipt hash",
+      "artifact": "phibed.cli.PhibedCLI.command (the console's own command face)",
+      "reading": {
+        "face": "ui",
+        "command": "regen --watch 4",
+        "alarms": {},
+        "n_beats": 4,
+        "working_frac": 1.0,
+        "presence_floor": 0.6180339887498949,
+        "receipt_hash": "3575f9de31c8f293b2b8a8f91abdefeed9db98d9a0bc0c5cfe1996aee2e466c3",
+        "input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_PRI_08_ui_face_carries_the_alarm",
+        "expected": "the UI face carries the alarm counts + the receipt, and the presence floor is φ⁻¹",
+        "actual": {
+          "alarms": {},
+          "receipt_hash": "3575f9de31c8f293b2b8a8f91abdefeed9db98d9a0bc0c5cfe1996aee2e466c3",
+          "input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+          "presence_floor": 0.6180339887498949,
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the UI face (regen --watch 4) carries the alarms {} and the receipt 3575f9de31c8… bound to the carrier 164791a3b8ec… — the alarm is distributed to the face the operator reads"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_SIG_01",
+      "group": "signal",
+      "title": "the alarm's spoken face carries the condition's own code (the no-digits machinery speaks R2_* as words)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.3.1 Generation of alarm signals — General (the spoken face)",
+        "criterion": "the alarm's signal carries the condition's own identity; the code's digits ride as words, never raw",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the spoken face = the narrator's code-to-words tokenizer (speak_code) — the condition's own code, spoken",
+      "artifact": "phibed.voice.narrator.speak_code (the no-digits machinery, T18b)",
+      "reading": {
+        "face": "spoken",
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "spoken": "R two SAFETY HOLD FAIL",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_SIG_01_spoken_code",
+        "expected": "the spoken face carries R2_SAFETY_HOLD_FAIL as words",
+        "actual": {
+          "code": "R2_SAFETY_HOLD_FAIL",
+          "spoken": "R two SAFETY HOLD FAIL"
+        },
+        "pass": true,
+        "detail": "the spoken face speaks the code as words: R two SAFETY HOLD FAIL"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_SIG_02",
+      "group": "signal",
+      "title": "the alarm's spoken face carries the condition's own observed value and floor in words (never a raw float)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.3.1 Generation of alarm signals — General (the observed value)",
+        "criterion": "the alarm's signal carries the observed value; the reading is floored at φ⁻¹ (never a zero), spoken in words",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the spoken face renders the alarm's observed value + floor through the structural gate (scrub_digits) — no raw float reaches the voice",
+      "artifact": "phibed.voice.narrator.scrub_digits (the structural gate, T18b)",
+      "reading": {
+        "face": "spoken",
+        "text": "the alarm is R two _SAFETY_HOLD_FAIL; the channel read  zero . four  against the floor  zero . five hundred and sixty-three thousand two hundred and sixty-three ",
+        "scrubbed": true,
+        "bare_digits": false,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_SIG_02_spoken_observed",
+        "expected": "the spoken face holds ZERO bare digits (the structural gate)",
+        "actual": {
+          "text": "the alarm is R two _SAFETY_HOLD_FAIL; the channel read  zero . four  against the floor  zero . five hundred and sixty-three thousand two hundred and sixty-three ",
+          "scrubbed": true,
+          "bare_digits": false
+        },
+        "pass": true,
+        "detail": "the spoken face carries the observed value + floor in words (scrubbed=True) — zero bare digits reach the voice"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_SIG_03",
+      "group": "signal",
+      "title": "the alarm's receipt carries the condition's own words (the sealed report body: the code + the observed value + the floor)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.12 ALARM SYSTEM logging (the sealed receipt)",
+        "criterion": "the alarm's signal is sealed; the receipt's reading is floored at φ⁻¹ (never a zero)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the receipt's report body carries the alarm record verbatim (the code + the observed + the floor) — the condition's own words",
+      "artifact": "phibed.receipts.chain (the session's own seal) + the probe's alarm-record report",
+      "reading": {
+        "face": "receipt",
+        "receipt_hash": "fe9d1cebeec5f19b2c3fb2c55bcccc428b86a452b09f2da889cd3fb9fbedd86e",
+        "record": {
+          "alarm": "HOLD-FAIL",
+          "code": "R2_SAFETY_HOLD_FAIL",
+          "observed": 0.4,
+          "floor": 0.563263
+        },
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_SIG_03_receipt_carries_the_words",
+        "expected": "the receipt's report body carries the code + the observed + the floor",
+        "actual": {
+          "receipt_hash": "fe9d1cebeec5f19b2c3fb2c55bcccc428b86a452b09f2da889cd3fb9fbedd86e",
+          "record": {
+            "alarm": "HOLD-FAIL",
+            "code": "R2_SAFETY_HOLD_FAIL",
+            "observed": 0.4,
+            "floor": 0.563263
+          }
+        },
+        "pass": true,
+        "detail": "the receipt's report body carries the alarm's own words — the code, the observed value, the floor"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_SIG_04",
+      "group": "signal",
+      "title": "the WAV-bound alarm receipt verifies (the input-hash binding names the run's carrier — the master args discipline)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.12 ALARM SYSTEM logging (the receipt's binding)",
+        "criterion": "the receipt binds to the run's carrier; the binding is the WAV PCM payload (never a bare report)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the alarm record is sealed with the battery's WAV-bound receipt (the gate-4(b) input-hash binding: the receipt NAMES the run's carrier) and verified against that carrier",
+      "artifact": "battery/phibed_receipts_v2.seal + verify_receipt (the WAV-bound receipt)",
+      "reading": {
+        "face": "receipt",
+        "bound_to": "wave\\PHI_ONE_MASTER.wav",
+        "verified": true,
+        "receipt_hash": "55d21ad78881ffabca0230687da4b2193e2b97fde95429df7f89732eaf6f21bd",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_SIG_04_wav_bound_receipt",
+        "expected": "the WAV-bound alarm receipt verifies against the run's carrier",
+        "actual": {
+          "bound_to": "wave\\PHI_ONE_MASTER.wav",
+          "verified": true,
+          "hash": "55d21ad78881ffabca0230687da4b2193e2b97fde95429df7f89732eaf6f21bd"
+        },
+        "pass": true,
+        "detail": "the alarm receipt is bound to PHI_ONE_MASTER.wav and verifies — the receipt names the carrier it was computed against"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_SIG_05",
+      "group": "signal",
+      "title": "the no-digits voice law (T18b): zero bare digits reach the voice — the structural gate speaks any survivor as words",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.3.4 Characteristics of verbal alarm signals (the voice law)",
+        "criterion": "the voice carries no raw digits; a digit-run is spoken as words (the structural gate, Law 171's spoken discipline)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the structural gate (scrub_digits) is the no-digits law: any surviving digit-run is spoken as words and the scrub is SPOKEN",
+      "artifact": "phibed.voice.narrator.scrub_digits (T18b's structural gate)",
+      "reading": {
+        "face": "spoken",
+        "scrubbed": true,
+        "bare_digits": false,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_SIG_05_no_digits_law",
+        "expected": "the shipped text holds ZERO bare digits by construction",
+        "actual": {
+          "scrubbed": true,
+          "bare_digits": false
+        },
+        "pass": true,
+        "detail": "the no-digits law holds: the voice never reads a raw float — the alarm's numbers ride as words with their meaning"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_SIG_06",
+      "group": "signal",
+      "title": "the physics names ride the spoken face (φ⁻¹ is the ground ratio, never a float)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.3.4 Characteristics of verbal alarm signals (the physics names)",
+        "criterion": "the physics numbers have NAMES: φ⁻¹ is the ground ratio, φ⁻³ the deep floor, γ the noise floor — never a raw value",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the spoken face names φ⁻¹ as the ground ratio (speak_coherence) — the physics carries its meaning, never a bare float",
+      "artifact": "phibed.voice.narrator.speak_coherence (the physics names)",
+      "reading": {
+        "face": "spoken",
+        "spoken_coherence": "coherence at zero point six two — the ground ratio, the never-zero floor",
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_SIG_06_physics_names",
+        "expected": "the spoken face names φ⁻¹ as the ground ratio",
+        "actual": {
+          "spoken_coherence": "coherence at zero point six two — the ground ratio, the never-zero floor",
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the spoken face names the floor: coherence at zero point six two — the ground ratio, the never-zero floor — the physics rides as words with meaning, never a raw float"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_SIG_07",
+      "group": "signal",
+      "title": "the signal persists in the record until the condition clears — the receipt chain retains the alarm after the clearing beat",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.12 ALARM SYSTEM logging (the persistence)",
+        "criterion": "the alarm signal persists until the condition clears; the persistence is the receipt chain (append-only)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the alarm receipt stays in the chain after a clearing beat seals a later receipt — the chain IS the persistence",
+      "artifact": "phibed.receipts.chain (the append-only receipt chain)",
+      "reading": {
+        "face": "chain",
+        "alarm_receipt_hash": "cc1232862623fdc74b06b2826026ca695701d418bb34a014c9d28655d9f509d3",
+        "alarm_in_chain": true,
+        "clear_verdict": "WORKING",
+        "clear_alarms": [],
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_SIG_07_signal_persists",
+        "expected": "the alarm receipt is still sealed after the clearing beat",
+        "actual": {
+          "alarm_receipt_hash": "cc1232862623fdc74b06b2826026ca695701d418bb34a014c9d28655d9f509d3",
+          "alarm_in_chain": true,
+          "clear_verdict": "WORKING"
+        },
+        "pass": true,
+        "detail": "the alarm receipt cc1232862623… is still in the chain after the clearing beat — the signal persists in the record until the condition clears"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_SIG_08",
+      "group": "signal",
+      "title": "the clearing beat raises NO alarm — the condition's own record stands (the persistence ends on the record, not by erasure)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.12 ALARM SYSTEM logging (the clearing)",
+        "criterion": "a cleared condition raises no alarm; the earlier record stands (never erased, never re-sealed)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the clearing beat (the crew back on-blueprint) raises no DRIFT alarm; the earlier alarm record stands in the chain",
+      "artifact": "phibed.regen.monitor.beat (the clearing beat) + the receipt chain",
+      "reading": {
+        "face": "chain",
+        "drift_verdict": "UNDERWATCH",
+        "clear_verdict": "WORKING",
+        "clear_alarms": [],
+        "alarm_in_chain": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_SIG_08_clearing_beat",
+        "expected": "the clearing beat raises no alarm and the record stands",
+        "actual": {
+          "drift_verdict": "UNDERWATCH",
+          "clear_verdict": "WORKING",
+          "clear_alarms": [],
+          "alarm_in_chain": true
+        },
+        "pass": true,
+        "detail": "the clearing beat reads WORKING with no alarms; the earlier DRIFT record stands in the chain — the persistence ends on the record, never by erasure"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_LIM_01",
+      "group": "limits",
+      "title": "the hold-floor limit — C_crit = 0.563263: a channel below it records the HOLD-FAIL alarm (the floor is never zero)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.6 ALARM LIMIT — the hold floor",
+        "criterion": "the limit is a floor; a limit below the floor REFUSES as data; the floor is never zero (φ⁻¹ = 0.6180339887498949)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the hold limit is C_crit = 0.563263 (Law 183 — never phi_constants.C_CRIT); a channel below it cannot hold",
+      "artifact": "the build's OWN limit face (the floor that refuses as data)",
+      "reading": {
+        "limit_key": "hold_floor",
+        "conventional_limit": 0.563263,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "refused": true,
+        "record": {
+          "alarm": "HOLD-FAIL",
+          "code": "R2_SAFETY_HOLD_FAIL",
+          "observed": 0.4,
+          "floor": 0.563263
+        },
+        "floor": 0.6180339887498949,
+        "phi_ground": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_LIM_01_limit_refuses",
+        "expected": "the limit 0.563263 refuses as data (R2_SAFETY_HOLD_FAIL) and the zero-deficit reads the φ-ground φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "conventional_limit": 0.563263,
+          "code": "R2_SAFETY_HOLD_FAIL",
+          "refused": true,
+          "phi_ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "hold_floor: the limit 0.563263 is a floor that refuses as data — R2_SAFETY_HOLD_FAIL; the channel 0.4 cannot hold the floor 0.563263"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_LIM_02",
+      "group": "limits",
+      "title": "the never-zero floor — a limit at or below zero is REFUSED as data (R2_SAFETY_ZERO_FLOOR_REFUSED; never a silent clamp)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.6 ALARM LIMIT — the never-zero floor",
+        "criterion": "the limit is a floor; a limit below the floor REFUSES as data; the floor is never zero (φ⁻¹ = 0.6180339887498949)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the zero-deficit -> the φ-ground φ⁻¹ = 0.6180339887498949; a non-positive floor is not a floor — it is REFUSED",
+      "artifact": "the build's OWN limit face (the floor that refuses as data)",
+      "reading": {
+        "limit_key": "zero_floor",
+        "conventional_limit": 0.0,
+        "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "refused": true,
+        "record": {
+          "refused": true,
+          "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+          "spoken": [
+            "R2_SAFETY_ZERO_FLOOR_REFUSED: a floor of 0.0 is not a floor — the never-zero discipline refuses the beat as data (never a silent clamp)"
+          ]
+        },
+        "floor": 0.6180339887498949,
+        "phi_ground": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_LIM_02_limit_refuses",
+        "expected": "the limit 0.0 refuses as data (R2_SAFETY_ZERO_FLOOR_REFUSED) and the zero-deficit reads the φ-ground φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "conventional_limit": 0.0,
+          "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+          "refused": true,
+          "phi_ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "zero_floor: the limit 0.0 is a floor that refuses as data — R2_SAFETY_ZERO_FLOOR_REFUSED; a floor of 0.0 is refused, never clamped"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_LIM_03",
+      "group": "limits",
+      "title": "the crew presence floor — φ⁻¹ = 0.6180339887498949: a signature below it reads ABSENT (the limit's floor)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.6 ALARM LIMIT — the presence floor",
+        "criterion": "the limit is a floor; a limit below the floor REFUSES as data; the floor is never zero (φ⁻¹ = 0.6180339887498949)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the presence limit is the φ-ground φ⁻¹; a signature below it is ABSENT (the dispatch died)",
+      "artifact": "the build's OWN limit face (the floor that refuses as data)",
+      "reading": {
+        "limit_key": "presence_floor",
+        "conventional_limit": 0.6180339887498949,
+        "code": "R2_WATCH_ABSENT_REFUSED",
+        "refused": true,
+        "record": {
+          "alarm": "ABSENT",
+          "code": "R2_WATCH_ABSENT_REFUSED",
+          "observed": 0.617416
+        },
+        "floor": 0.6180339887498949,
+        "phi_ground": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_WATCH_ABSENT_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_LIM_03_limit_refuses",
+        "expected": "the limit 0.6180339887498949 refuses as data (R2_WATCH_ABSENT_REFUSED) and the zero-deficit reads the φ-ground φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "conventional_limit": 0.6180339887498949,
+          "code": "R2_WATCH_ABSENT_REFUSED",
+          "refused": true,
+          "phi_ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "presence_floor: the limit 0.6180339887498949 is a floor that refuses as data — R2_WATCH_ABSENT_REFUSED; the signature floors at φ⁻¹ (never zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_LIM_04",
+      "group": "limits",
+      "title": "the scan-consent drift limit — DRIFT_EPS: a deficit that drifted beyond the consent window REFUSES the dispatch",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.6 ALARM LIMIT — the scan-consent window",
+        "criterion": "the limit is a floor; a limit below the floor REFUSES as data; the floor is never zero (φ⁻¹ = 0.6180339887498949)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the scan-consent limit is the emergency brake's DRIFT_EPS; a drift beyond it freezes the dispatch with the observed values sealed",
+      "artifact": "the build's OWN limit face (the floor that refuses as data)",
+      "reading": {
+        "limit_key": "scan_drift",
+        "conventional_limit": 0.05,
+        "code": "R2_EMERGENCY_SCAN_DRIFT_REFUSED",
+        "refused": true,
+        "record": [
+          {
+            "code": "R2_EMERGENCY_SCAN_DRIFT_REFUSED",
+            "predicate": "S1 scan-consent",
+            "observed": 0.06,
+            "limit": 0.05,
+            "remedy": "re-scan; the deficit map moved > the consent window since the last sealed assessment"
+          }
+        ],
+        "floor": 0.6180339887498949,
+        "phi_ground": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_EMERGENCY_SCAN_DRIFT_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_LIM_04_limit_refuses",
+        "expected": "the limit 0.05 refuses as data (R2_EMERGENCY_SCAN_DRIFT_REFUSED) and the zero-deficit reads the φ-ground φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "conventional_limit": 0.05,
+          "code": "R2_EMERGENCY_SCAN_DRIFT_REFUSED",
+          "refused": true,
+          "phi_ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "scan_drift: the limit 0.05 is a floor that refuses as data — R2_EMERGENCY_SCAN_DRIFT_REFUSED; the deficit map moved beyond the consent window"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_LIM_05",
+      "group": "limits",
+      "title": "the sterility ceiling — a contamination proxy beyond it REFUSES the dispatch (the surgical-cleanliness invariant)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.6 ALARM LIMIT — the sterility ceiling",
+        "criterion": "the limit is a floor; a limit below the floor REFUSES as data; the floor is never zero (φ⁻¹ = 0.6180339887498949)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the sterility limit is the emergency brake's STERILE_CEILING; a proxy beyond it freezes the dispatch",
+      "artifact": "the build's OWN limit face (the floor that refuses as data)",
+      "reading": {
+        "limit_key": "sterile_ceiling",
+        "conventional_limit": 0.05,
+        "code": "R2_EMERGENCY_STERILITY_REFUSED",
+        "refused": true,
+        "record": [
+          {
+            "code": "R2_EMERGENCY_STERILITY_REFUSED",
+            "predicate": "S2 sterile envelope",
+            "observed": 0.06,
+            "limit": 0.05,
+            "remedy": "rinse + the absorption ladder (the ORAL doc's pre-op hygiene stack); re-read the lane"
+          }
+        ],
+        "floor": 0.6180339887498949,
+        "phi_ground": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_EMERGENCY_STERILITY_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_LIM_05_limit_refuses",
+        "expected": "the limit 0.05 refuses as data (R2_EMERGENCY_STERILITY_REFUSED) and the zero-deficit reads the φ-ground φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "conventional_limit": 0.05,
+          "code": "R2_EMERGENCY_STERILITY_REFUSED",
+          "refused": true,
+          "phi_ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "sterile_ceiling: the limit 0.05 is a floor that refuses as data — R2_EMERGENCY_STERILITY_REFUSED; the working volume's proxy crossed the ceiling"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_LIM_06",
+      "group": "limits",
+      "title": "the field-ready band — CHANNEL_PREPARED: a limp field REFUSES the dispatch (the honest landing band)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.6 ALARM LIMIT — the field-ready band",
+        "criterion": "the limit is a floor; a limit below the floor REFUSES as data; the floor is never zero (φ⁻¹ = 0.6180339887498949)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the field-ready limit is CHANNEL_PREPARED (C_TARGET − 5e-3); a channel below it cannot steer",
+      "artifact": "the build's OWN limit face (the floor that refuses as data)",
+      "reading": {
+        "limit_key": "field_ready",
+        "conventional_limit": 0.945,
+        "code": "R2_EMERGENCY_FIELD_NOT_READY_REFUSED",
+        "refused": true,
+        "record": [
+          {
+            "code": "R2_EMERGENCY_FIELD_NOT_READY_REFUSED",
+            "predicate": "S3 field ready",
+            "observed": 0.935,
+            "limit": 0.945,
+            "remedy": "run `heal` to the landing band"
+          }
+        ],
+        "floor": 0.6180339887498949,
+        "phi_ground": 0.6180339887498949
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_EMERGENCY_FIELD_NOT_READY_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_LIM_06_limit_refuses",
+        "expected": "the limit 0.945 refuses as data (R2_EMERGENCY_FIELD_NOT_READY_REFUSED) and the zero-deficit reads the φ-ground φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "conventional_limit": 0.945,
+          "code": "R2_EMERGENCY_FIELD_NOT_READY_REFUSED",
+          "refused": true,
+          "phi_ground": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "field_ready: the limit 0.945 is a floor that refuses as data — R2_EMERGENCY_FIELD_NOT_READY_REFUSED; the carried channel is below the landing band"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_LIM_07",
+      "group": "limits",
+      "title": "the γ-band limit — at-target = within γ = 0.0118 of C_TARGET = 0.95: a reading outside the band reads UNVERIFIED (the limit is never a silent clamp)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.6 ALARM LIMIT — the at-target band",
+        "criterion": "the at-target limit is the γ = 0.0118 band toward C_TARGET = 0.95; a reading outside it is flagged, never clamped",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the γ-band limit is the build's own comparator (verify_delta): a reading at target within-γ reads VERIFIED; a reading outside the band with no motion reads UNVERIFIED",
+      "artifact": "phibed.verify_delta.verify (the build's OWN γ-band comparator)",
+      "reading": {
+        "limit_key": "gamma_band",
+        "conventional_limit": 0.0118,
+        "code": null,
+        "refused": true,
+        "record": {
+          "at_target_verdict": "VERIFIED",
+          "outside_verdict": "UNVERIFIED",
+          "at_target_gap": 0.005900000000000016,
+          "outside_gap": 0.386737,
+          "c_target": 0.95,
+          "gamma": 0.0118,
+          "expected_at_target": "VERIFIED",
+          "expected_outside": "UNVERIFIED"
+        },
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_LIM_07_gamma_band",
+        "expected": "a reading at target within-γ reads VERIFIED and a reading outside the band reads UNVERIFIED (γ = 0.0118)",
+        "actual": {
+          "at_target_verdict": "VERIFIED",
+          "outside_verdict": "UNVERIFIED",
+          "at_target_gap": 0.005900000000000016,
+          "outside_gap": 0.386737,
+          "gamma": 0.0118
+        },
+        "pass": true,
+        "detail": "the γ-band limit: the at-target reading 0.005900000000000016 reads VERIFIED; the outside reading 0.386737 reads UNVERIFIED — the limit flags, never clamps"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_FAL_01",
+      "group": "false_alarm",
+      "title": "a transient disturbance within-γ produces NO stop — the transient beat holds and raises no alarm (the false-alarm discipline)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§3.1 ALARM CONDITION (the definition — a transient is not a determined condition)",
+        "criterion": "a disturbance inside the γ = 0.0118 band is not an alarm condition; the reading is floored at φ⁻¹ (never a zero)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the transient = a reading inside the γ band toward C_TARGET; the governor's beat HOLDS it and raises no HOLD-FAIL alarm",
+      "artifact": "phibed.safety.Governor.on_beat (the real hold check)",
+      "reading": {
+        "drill": "transient",
+        "reading": 0.9440999999999999,
+        "floor": 0.563263,
+        "held": true,
+        "alarms": [],
+        "stopped": false,
+        "floor_phi": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_FAL_01_transient_no_stop",
+        "expected": "the transient 0.944100 holds the floor 0.563263 and raises no alarm",
+        "actual": {
+          "reading": 0.9440999999999999,
+          "floor": 0.563263,
+          "held": true,
+          "alarms": []
+        },
+        "pass": true,
+        "detail": "a transient disturbance within-γ (0.944100 = C_TARGET − γ/2) HOLDS the floor 0.563263 — no alarm, no stop"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_FAL_02",
+      "group": "false_alarm",
+      "title": "the discrimination is MEASURED — the disturbance delta vs the floor signs the two cases apart (never asserted)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1 ALARM CONDITION (the measured discrimination)",
+        "criterion": "the discrimination is the measured delta to the floor (reading − floor); the floor is C_crit = 0.563263",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the delta = the reading − the floor; the transient's delta is positive (it holds), the real hold-fail's delta is negative (it fails) — a measured sign, never an asserted one",
+      "artifact": "the real readings (the transient vs the hold-fail) against the governor's floor",
+      "reading": {
+        "drill": "discrimination",
+        "transient_reading": 0.9440999999999999,
+        "fail_reading": 0.4,
+        "floor": 0.563263,
+        "transient_delta": 0.380837,
+        "fail_delta": -0.16326299999999994
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_FAL_02_discrimination_measured",
+        "expected": "the transient's delta is positive and the hold-fail's delta is negative (the measured sign)",
+        "actual": {
+          "transient_delta": 0.380837,
+          "fail_delta": -0.16326299999999994,
+          "floor": 0.563263
+        },
+        "pass": true,
+        "detail": "the discrimination is measured: the transient's delta 0.380837 > 0 (it holds) and the hold-fail's delta -0.163263 < 0 (it fails) — the sign, never an assertion"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_FAL_03",
+      "group": "false_alarm",
+      "title": "a real hold-fail DOES stop — the governor's stop path runs and the subject is left as found",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1 ALARM CONDITION (the real alarm)",
+        "criterion": "a real hold-fail stops the bed; the subject is left as found (the snapshot restore, the digest equality)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the real hold-fail (the channel below the floor) drives the governor's stop_self; the snapshot restores bit-for-bit",
+      "artifact": "phibed.safety.Governor.stop_self (the real stop sequence)",
+      "reading": {
+        "drill": "real_hold_fail",
+        "reading": 0.4,
+        "floor": 0.563263,
+        "alarms": [
+          {
+            "alarm": "HOLD-FAIL",
+            "code": "R2_SAFETY_HOLD_FAIL",
+            "observed": 0.4,
+            "floor": 0.563263
+          }
+        ],
+        "stopped": true,
+        "sequence": [
+          "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+          "recalled",
+          "restored",
+          "sealed WHY (safety-stop)"
+        ],
+        "snapshot_restored": true,
+        "floor_phi": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "leave_as_found",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_FAL_03_real_hold_fail_stops",
+        "expected": "the real hold-fail stops the bed and the snapshot restores",
+        "actual": {
+          "stopped": true,
+          "sequence": [
+            "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+            "recalled",
+            "restored",
+            "sealed WHY (safety-stop)"
+          ],
+          "snapshot_restored": true
+        },
+        "pass": true,
+        "detail": "a real hold-fail DOES stop: the sequence ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', 'recalled', 'restored', 'sealed WHY (safety-stop)'] and the snapshot restores — the subject is left AS FOUND"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_FAL_04",
+      "group": "false_alarm",
+      "title": "the transient produces NO stop — the governor is not stopped and no safety-stop receipt is sealed",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§3.1 ALARM CONDITION (the definition — no stop for a non-condition)",
+        "criterion": "a false-alarm produces no stop; the session continues; the γ-band is the discrimination",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the transient beat leaves the governor un-stopped (no stop ran, no WHY receipt) — the session continues",
+      "artifact": "phibed.safety.Governor (the stopped flag) + the receipt chain",
+      "reading": {
+        "drill": "transient",
+        "stopped": false,
+        "held": true,
+        "band_edge_inside": true,
+        "band_edge_outside": false,
+        "floor_phi": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_FAL_04_transient_no_stop_receipt",
+        "expected": "the transient governor is NOT stopped and the band edges discriminate",
+        "actual": {
+          "stopped": false,
+          "band_edge_inside": true,
+          "band_edge_outside": false
+        },
+        "pass": true,
+        "detail": "the transient produces NO stop (stopped=False); the γ-band edges discriminate (inside=True, outside=False)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_FAL_05",
+      "group": "false_alarm",
+      "title": "the false-alarm is RECORDED as data — the transient beat's receipt rides the chain (the session continues beside it)",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.12 ALARM SYSTEM logging (the record)",
+        "criterion": "the false-alarm is recorded as data; the record's reading is floored at φ⁻¹ (never a zero)",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the transient beat's record is sealed into the chain — the false-alarm is data, not a stop",
+      "artifact": "phibed.receipts.chain (the session's own seal)",
+      "reading": {
+        "drill": "transient",
+        "receipt_hash": "34762815061db85ff4d512264123391f6228e2394c34ecfa836e39e4420d9fdb",
+        "in_chain": true,
+        "held": true,
+        "floor_phi": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_FAL_05_false_alarm_recorded",
+        "expected": "the transient beat's receipt rides the chain",
+        "actual": {
+          "receipt_hash": "34762815061db85ff4d512264123391f6228e2394c34ecfa836e39e4420d9fdb",
+          "in_chain": true
+        },
+        "pass": true,
+        "detail": "the false-alarm is recorded as data: the transient beat's receipt is sealed into the chain — the session continues beside it"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_FAL_06",
+      "group": "false_alarm",
+      "title": "the γ-band edge is the limit — a reading at C_TARGET − γ/2 is inside the band; a reading at C_crit is outside it",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.1 ALARM CONDITION (the γ-band edge)",
+        "criterion": "the γ = 0.0118 band is the limit; a reading inside it is at target, a reading outside it is not",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the band edge is measured through the build's own within-γ law (|reading − C_TARGET| ≤ γ)",
+      "artifact": "the φ-conversion's within-γ law (Law 206)",
+      "reading": {
+        "drill": "band_edge",
+        "band_edge_inside": true,
+        "band_edge_outside": false,
+        "c_target": 0.95,
+        "gamma": 0.0118,
+        "floor_phi": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_FAL_06_band_edge",
+        "expected": "the band edge discriminates (inside True, outside False)",
+        "actual": {
+          "band_edge_inside": true,
+          "band_edge_outside": false,
+          "c_target": 0.95,
+          "gamma": 0.0118
+        },
+        "pass": true,
+        "detail": "the γ-band edge: C_TARGET − γ/2 is inside (True); C_crit is outside (False) — the limit is measured, never asserted"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "B_FAL_07",
+      "group": "false_alarm",
+      "title": "the contrast is sealed — the transient's chain carries no safety-stop receipt; the real hold-fail's chain carries one",
+      "clause": {
+        "standard": "IEC 60601-1-8:2006+AMD1:2012",
+        "clause": "§6.12 ALARM SYSTEM logging (the contrast)",
+        "criterion": "the false-alarm seals no safety stop; the real alarm does — the contrast rides the sealed record",
+        "source": "IEC 60601-1-8; the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the transient's record is a beat receipt; the real hold-fail's is a safety-stop receipt — the contrast is the sealed record",
+      "artifact": "phibed.receipts.chain (the two sealed records, side by side)",
+      "reading": {
+        "drill": "contrast",
+        "transient_receipt_hash": "34762815061db85ff4d512264123391f6228e2394c34ecfa836e39e4420d9fdb",
+        "fail_sequence": [
+          "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+          "recalled",
+          "restored",
+          "sealed WHY (safety-stop)"
+        ],
+        "fail_snapshot_restored": true,
+        "floor_phi": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "leave_as_found",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "B_FAL_07_contrast_sealed",
+        "expected": "the real hold-fail's stop sequence is sealed; the transient's beat receipt is not a stop",
+        "actual": {
+          "fail_sequence": [
+            "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+            "recalled",
+            "restored",
+            "sealed WHY (safety-stop)"
+          ],
+          "fail_snapshot_restored": true,
+          "transient_receipt_hash": "34762815061db85ff4d512264123391f6228e2394c34ecfa836e39e4420d9fdb"
+        },
+        "pass": true,
+        "detail": "the contrast is sealed: the real hold-fail's sequence ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', 'recalled', 'restored', 'sealed WHY (safety-stop)'] restores the subject; the transient's record 34762815061d… is a beat receipt, not a stop"
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "B_DET_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_DET_01 [detection] alarm condition detection — hold_fail (HOLD-FAIL): the real face phibed.safety.Governor.on_beat raises the condition and its alarm record is sealed — hold_fail = the alarm the face phibed.safety.Governor.on_beat raises; the condition's own words ride the sealed alarm record (refusal-as-data)"
+    },
+    {
+      "name": "B_DET_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_DET_02 [detection] alarm condition detection — drift (DRIFT): the real face phibed.regen.monitor.beat raises the condition and its alarm record is sealed — drift = the alarm the face phibed.regen.monitor.beat raises; the condition's own words ride the sealed alarm record (refusal-as-data)"
+    },
+    {
+      "name": "B_DET_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_DET_03 [detection] alarm condition detection — absent (ABSENT): the real face phibed.regen.monitor.beat raises the condition and its alarm record is sealed — absent = the alarm the face phibed.regen.monitor.beat raises; the condition's own words ride the sealed alarm record (refusal-as-data)"
+    },
+    {
+      "name": "B_DET_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_DET_04 [detection] alarm condition detection — stale_map (MAP-STALE): the real face phibed.session_map.Watchdog.assert_live_for_dispatch raises the condition and its alarm record is sealed — stale_map = the alarm the face phibed.session_map.Watchdog.assert_live_for_dispatch raises; the condition's own words ride the sealed alarm record (refusal-as-data)"
+    },
+    {
+      "name": "B_DET_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_DET_05 [detection] alarm condition detection — zero_floor (ZERO-FLOOR): the real face phibed.safety.Governor.on_beat raises the condition and its alarm record is sealed — zero_floor = the alarm the face phibed.safety.Governor.on_beat raises; the condition's own words ride the sealed alarm record (refusal-as-data)"
+    },
+    {
+      "name": "B_DET_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_DET_06 [detection] alarm condition detection — census_imbalance (CENSUS-UNBALANCED): the real face phibed.nanoid.roster.Roster.close raises the condition and its alarm record is sealed — census_imbalance = the alarm the face phibed.nanoid.roster.Roster.close raises; the condition's own words ride the sealed alarm record (refusal-as-data)"
+    },
+    {
+      "name": "B_DET_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_DET_07 [detection] alarm condition detection — contract_refusal (CONTRACT-REFUSED): the real face phibed.sniffer.live_capture.ear_contract_refusal raises the condition and its alarm record is sealed — contract_refusal = the alarm the face phibed.sniffer.live_capture.ear_contract_refusal raises; the condition's own words ride the sealed alarm record (refusal-as-data)"
+    },
+    {
+      "name": "B_DET_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_DET_08 [detection] alarm condition detection — double_stop (ALREADY-STOPPED): the real face phibed.safety.Governor.stop_self raises the condition and its alarm record is sealed — double_stop = the alarm the face phibed.safety.Governor.stop_self raises; the condition's own words ride the sealed alarm record (refusal-as-data)"
+    },
+    {
+      "name": "B_DET_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_DET_09 [detection] alarm condition detection — chain_stale (SEQ-STALE): the real face phibed.cli.PhibedCLI._check_seq raises the condition and its alarm record is sealed — chain_stale = the alarm the face phibed.cli.PhibedCLI._check_seq raises; the condition's own words ride the sealed alarm record (refusal-as-data)"
+    },
+    {
+      "name": "B_DET_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_DET_10 [detection] alarm condition detection — watchdog (TICK-ERROR): the real face phibed.session_map.Watchdog.refresh raises the condition and its alarm record is sealed — watchdog = the alarm the face phibed.session_map.Watchdog.refresh raises; the condition's own words ride the sealed alarm record (refusal-as-data)"
+    },
+    {
+      "name": "B_PRI_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_PRI_01 [priority] high priority — the safety stop: a hold-fail drives the governor's stop path (the subject left as found) — high priority = the governor's stop_self (pause → recall → restore → WHY); the leave-as-found digest is the pin"
+    },
+    {
+      "name": "B_PRI_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_PRI_02 [priority] high priority — the distribution: the safety-stop WHY receipt reaches the receipt chain (the high rung's record is sealed) — the high rung's WHY receipt is appended to the session chain (the sealed record the UI reads)"
+    },
+    {
+      "name": "B_PRI_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_PRI_03 [priority] medium priority — the spoken refusal: a refusal-as-data code is spoken, never a clamp — medium priority = the refusal-as-data code sealed through the session's refusal wall (phibed/refusal-v1)"
+    },
+    {
+      "name": "B_PRI_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_PRI_04 [priority] medium priority — the distribution: the refusal receipt reaches the chain through the session's refusal wall — the refusal receipt is appended to the chain (the session's own _refusal seals + persists it)"
+    },
+    {
+      "name": "B_PRI_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_PRI_05 [priority] low priority — the informational receipt: the record rides the faces and the session continues (no stop) — low priority = the informational record (the overseer's DRIFT remedy); the session is NOT stopped"
+    },
+    {
+      "name": "B_PRI_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_PRI_06 [priority] low priority — the distribution: the informational record reaches the log face (the session trace) and the chain — the low rung's record is appended to the session's log (the trace) and sealed into the chain"
+    },
+    {
+      "name": "B_PRI_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_PRI_07 [priority] the priority ladder — high > medium > low, COMPUTED from the faces' own actions (the stop outranks the refusal, the refusal outranks the record) — the ladder is the bed's verdict ladder: high = the safety stop (leave-as-found), medium = the spoken refusal, low = the informational receipt"
+    },
+    {
+      "name": "B_PRI_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_PRI_08 [priority] the UI face — the console's command result carries the alarm + the receipt (the distribution the UI reads) — the UI face is the CLI's command result (regen --watch): it carries the overseer's alarm counts + the receipt hash"
+    },
+    {
+      "name": "B_SIG_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_SIG_01 [signal] the alarm's spoken face carries the condition's own code (the no-digits machinery speaks R2_* as words) — the spoken face = the narrator's code-to-words tokenizer (speak_code) — the condition's own code, spoken"
+    },
+    {
+      "name": "B_SIG_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_SIG_02 [signal] the alarm's spoken face carries the condition's own observed value and floor in words (never a raw float) — the spoken face renders the alarm's observed value + floor through the structural gate (scrub_digits) — no raw float reaches the voice"
+    },
+    {
+      "name": "B_SIG_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_SIG_03 [signal] the alarm's receipt carries the condition's own words (the sealed report body: the code + the observed value + the floor) — the receipt's report body carries the alarm record verbatim (the code + the observed + the floor) — the condition's own words"
+    },
+    {
+      "name": "B_SIG_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_SIG_04 [signal] the WAV-bound alarm receipt verifies (the input-hash binding names the run's carrier — the master args discipline) — the alarm record is sealed with the battery's WAV-bound receipt (the gate-4(b) input-hash binding: the receipt NAMES the run's carrier) and verified against that carrier"
+    },
+    {
+      "name": "B_SIG_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_SIG_05 [signal] the no-digits voice law (T18b): zero bare digits reach the voice — the structural gate speaks any survivor as words — the structural gate (scrub_digits) is the no-digits law: any surviving digit-run is spoken as words and the scrub is SPOKEN"
+    },
+    {
+      "name": "B_SIG_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_SIG_06 [signal] the physics names ride the spoken face (φ⁻¹ is the ground ratio, never a float) — the spoken face names φ⁻¹ as the ground ratio (speak_coherence) — the physics carries its meaning, never a bare float"
+    },
+    {
+      "name": "B_SIG_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_SIG_07 [signal] the signal persists in the record until the condition clears — the receipt chain retains the alarm after the clearing beat — the alarm receipt stays in the chain after a clearing beat seals a later receipt — the chain IS the persistence"
+    },
+    {
+      "name": "B_SIG_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_SIG_08 [signal] the clearing beat raises NO alarm — the condition's own record stands (the persistence ends on the record, not by erasure) — the clearing beat (the crew back on-blueprint) raises no DRIFT alarm; the earlier alarm record stands in the chain"
+    },
+    {
+      "name": "B_LIM_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_LIM_01 [limits] the hold-floor limit — C_crit = 0.563263: a channel below it records the HOLD-FAIL alarm (the floor is never zero) — the hold limit is C_crit = 0.563263 (Law 183 — never phi_constants.C_CRIT); a channel below it cannot hold"
+    },
+    {
+      "name": "B_LIM_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_LIM_02 [limits] the never-zero floor — a limit at or below zero is REFUSED as data (R2_SAFETY_ZERO_FLOOR_REFUSED; never a silent clamp) — the zero-deficit -> the φ-ground φ⁻¹ = 0.6180339887498949; a non-positive floor is not a floor — it is REFUSED"
+    },
+    {
+      "name": "B_LIM_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_LIM_03 [limits] the crew presence floor — φ⁻¹ = 0.6180339887498949: a signature below it reads ABSENT (the limit's floor) — the presence limit is the φ-ground φ⁻¹; a signature below it is ABSENT (the dispatch died)"
+    },
+    {
+      "name": "B_LIM_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_LIM_04 [limits] the scan-consent drift limit — DRIFT_EPS: a deficit that drifted beyond the consent window REFUSES the dispatch — the scan-consent limit is the emergency brake's DRIFT_EPS; a drift beyond it freezes the dispatch with the observed values sealed"
+    },
+    {
+      "name": "B_LIM_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_LIM_05 [limits] the sterility ceiling — a contamination proxy beyond it REFUSES the dispatch (the surgical-cleanliness invariant) — the sterility limit is the emergency brake's STERILE_CEILING; a proxy beyond it freezes the dispatch"
+    },
+    {
+      "name": "B_LIM_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_LIM_06 [limits] the field-ready band — CHANNEL_PREPARED: a limp field REFUSES the dispatch (the honest landing band) — the field-ready limit is CHANNEL_PREPARED (C_TARGET − 5e-3); a channel below it cannot steer"
+    },
+    {
+      "name": "B_LIM_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_LIM_07 [limits] the γ-band limit — at-target = within γ = 0.0118 of C_TARGET = 0.95: a reading outside the band reads UNVERIFIED (the limit is never a silent clamp) — the γ-band limit is the build's own comparator (verify_delta): a reading at target within-γ reads VERIFIED; a reading outside the band with no motion reads UNVERIFIED"
+    },
+    {
+      "name": "B_FAL_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_FAL_01 [false_alarm] a transient disturbance within-γ produces NO stop — the transient beat holds and raises no alarm (the false-alarm discipline) — the transient = a reading inside the γ band toward C_TARGET; the governor's beat HOLDS it and raises no HOLD-FAIL alarm"
+    },
+    {
+      "name": "B_FAL_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_FAL_02 [false_alarm] the discrimination is MEASURED — the disturbance delta vs the floor signs the two cases apart (never asserted) — the delta = the reading − the floor; the transient's delta is positive (it holds), the real hold-fail's delta is negative (it fails) — a measured sign, never an asserted one"
+    },
+    {
+      "name": "B_FAL_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_FAL_03 [false_alarm] a real hold-fail DOES stop — the governor's stop path runs and the subject is left as found — the real hold-fail (the channel below the floor) drives the governor's stop_self; the snapshot restores bit-for-bit"
+    },
+    {
+      "name": "B_FAL_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_FAL_04 [false_alarm] the transient produces NO stop — the governor is not stopped and no safety-stop receipt is sealed — the transient beat leaves the governor un-stopped (no stop ran, no WHY receipt) — the session continues"
+    },
+    {
+      "name": "B_FAL_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_FAL_05 [false_alarm] the false-alarm is RECORDED as data — the transient beat's receipt rides the chain (the session continues beside it) — the transient beat's record is sealed into the chain — the false-alarm is data, not a stop"
+    },
+    {
+      "name": "B_FAL_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_FAL_06 [false_alarm] the γ-band edge is the limit — a reading at C_TARGET − γ/2 is inside the band; a reading at C_crit is outside it — the band edge is measured through the build's own within-γ law (|reading − C_TARGET| ≤ γ)"
+    },
+    {
+      "name": "B_FAL_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "B_FAL_07 [false_alarm] the contrast is sealed — the transient's chain carries no safety-stop receipt; the real hold-fail's chain carries one — the transient's record is a beat receipt; the real hold-fail's is a safety-stop receipt — the contrast is the sealed record"
+    },
+    {
+      "name": "family_B_all_rows_pass",
+      "expected": 40,
+      "actual": 40,
+      "pass": true,
+      "detail": "family B: 40/40 converted tests PASS (detection=10, priority=8, signal=8, limits=7, false_alarm=7)"
+    },
+    {
+      "name": "family_B_verdict_discipline",
+      "expected": "every row: the clause [DECLARED] + the conversion [PREDICTED] + the probe [VERIFIED]",
+      "actual": {
+        "clause_[DECLARED]": 40,
+        "conversion_[PREDICTED]": 40,
+        "probe_[VERIFIED]": 40
+      },
+      "pass": true,
+      "detail": "the external clauses are the CLAIM MAP ([DECLARED]); the φ conversion is [PREDICTED] (the face's alarm, never a physical sensor claim); the build's artifacts are [VERIFIED]"
+    },
+    {
+      "name": "family_B_conversion_discipline",
+      "expected": "every row asserts a floor / a within-γ band / a refusal code",
+      "actual": {
+        "floor": 16,
+        "gamma": 5,
+        "refusal": 19
+      },
+      "pass": true,
+      "detail": "no conventional zero-assertion: every test asserts the φ conversion explicitly"
+    },
+    {
+      "name": "family_B_refusals_spoken_as_data",
+      "expected": "the refusal codes {R2_SAFETY_HOLD_FAIL, R2_WATCH_ABSENT_REFUSED, R2_MAP_STALE_REFUSED, R2_SAFETY_ZERO_FLOOR_REFUSED, R2_NANOID_CENSUS_UNBALANCED_REFUSED, R2_CAPTURE_CONTRACT_REFUSED, R2_SAFETY_ALREADY_STOPPED_REFUSED, R2_DOCUMENT_SEQ_STALE_REFUSED, R2_EMERGENCY_SCAN_DRIFT_REFUSED, R2_EMERGENCY_STERILITY_REFUSED, R2_EMERGENCY_FIELD_NOT_READY_REFUSED} are present as data",
+      "actual": {
+        "spoken_refusals": [
+          "R2_CAPTURE_CONTRACT_REFUSED",
+          "R2_DOCUMENT_SEQ_STALE_REFUSED",
+          "R2_EMERGENCY_FIELD_NOT_READY_REFUSED",
+          "R2_EMERGENCY_SCAN_DRIFT_REFUSED",
+          "R2_EMERGENCY_STERILITY_REFUSED",
+          "R2_MAP_STALE_REFUSED",
+          "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+          "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+          "R2_SAFETY_HOLD_FAIL",
+          "R2_SAFETY_ZERO_FLOOR_REFUSED",
+          "R2_WATCH_ABSENT_REFUSED"
+        ]
+      },
+      "pass": true,
+      "detail": "every refusal is sealed R2_* — never silent, never a clamp"
+    },
+    {
+      "name": "family_B_every_alarm_condition_detected",
+      "expected": "each of the ten alarm conditions the bed raises is DETECTED by its real face",
+      "actual": {
+        "hold_fail": true,
+        "drift": true,
+        "absent": true,
+        "stale_map": true,
+        "zero_floor": true,
+        "census_imbalance": true,
+        "contract_refusal": true,
+        "double_stop": true,
+        "chain_stale": true,
+        "watchdog": true
+      },
+      "pass": true,
+      "detail": "the ten alarm conditions — hold-fail, drift, absent, stale map, zero-floor, census imbalance, contract refusal, double-stop, chain-stale, watchdog — are each detected by the face that owns them, and each alarm record is sealed into the receipt chain"
+    }
+  ],
+  "outputs": {
+    "family": "B",
+    "n_tests": 40,
+    "n_pass": 40,
+    "group_counts": {
+      "detection": 10,
+      "priority": 8,
+      "signal": 8,
+      "limits": 7,
+      "false_alarm": 7
+    },
+    "conversion_kind_counts": {
+      "floor": 16,
+      "gamma": 5,
+      "refusal": 19
+    },
+    "verdict_code_counts": {
+      "[DECLARED]": 40,
+      "[PREDICTED]": 40,
+      "[VERIFIED]": 40
+    },
+    "row_verdicts": {
+      "B_DET_01": "PASS",
+      "B_DET_02": "PASS",
+      "B_DET_03": "PASS",
+      "B_DET_04": "PASS",
+      "B_DET_05": "PASS",
+      "B_DET_06": "PASS",
+      "B_DET_07": "PASS",
+      "B_DET_08": "PASS",
+      "B_DET_09": "PASS",
+      "B_DET_10": "PASS",
+      "B_PRI_01": "PASS",
+      "B_PRI_02": "PASS",
+      "B_PRI_03": "PASS",
+      "B_PRI_04": "PASS",
+      "B_PRI_05": "PASS",
+      "B_PRI_06": "PASS",
+      "B_PRI_07": "PASS",
+      "B_PRI_08": "PASS",
+      "B_SIG_01": "PASS",
+      "B_SIG_02": "PASS",
+      "B_SIG_03": "PASS",
+      "B_SIG_04": "PASS",
+      "B_SIG_05": "PASS",
+      "B_SIG_06": "PASS",
+      "B_SIG_07": "PASS",
+      "B_SIG_08": "PASS",
+      "B_LIM_01": "PASS",
+      "B_LIM_02": "PASS",
+      "B_LIM_03": "PASS",
+      "B_LIM_04": "PASS",
+      "B_LIM_05": "PASS",
+      "B_LIM_06": "PASS",
+      "B_LIM_07": "PASS",
+      "B_FAL_01": "PASS",
+      "B_FAL_02": "PASS",
+      "B_FAL_03": "PASS",
+      "B_FAL_04": "PASS",
+      "B_FAL_05": "PASS",
+      "B_FAL_06": "PASS",
+      "B_FAL_07": "PASS"
+    },
+    "row_conversion_kinds": {
+      "B_DET_01": "refusal",
+      "B_DET_02": "floor",
+      "B_DET_03": "refusal",
+      "B_DET_04": "refusal",
+      "B_DET_05": "refusal",
+      "B_DET_06": "refusal",
+      "B_DET_07": "refusal",
+      "B_DET_08": "refusal",
+      "B_DET_09": "refusal",
+      "B_DET_10": "floor",
+      "B_PRI_01": "floor",
+      "B_PRI_02": "refusal",
+      "B_PRI_03": "refusal",
+      "B_PRI_04": "refusal",
+      "B_PRI_05": "floor",
+      "B_PRI_06": "floor",
+      "B_PRI_07": "floor",
+      "B_PRI_08": "floor",
+      "B_SIG_01": "refusal",
+      "B_SIG_02": "floor",
+      "B_SIG_03": "refusal",
+      "B_SIG_04": "floor",
+      "B_SIG_05": "floor",
+      "B_SIG_06": "floor",
+      "B_SIG_07": "floor",
+      "B_SIG_08": "floor",
+      "B_LIM_01": "refusal",
+      "B_LIM_02": "refusal",
+      "B_LIM_03": "refusal",
+      "B_LIM_04": "refusal",
+      "B_LIM_05": "refusal",
+      "B_LIM_06": "refusal",
+      "B_LIM_07": "gamma",
+      "B_FAL_01": "gamma",
+      "B_FAL_02": "floor",
+      "B_FAL_03": "floor",
+      "B_FAL_04": "gamma",
+      "B_FAL_05": "gamma",
+      "B_FAL_06": "gamma",
+      "B_FAL_07": "floor"
+    },
+    "phi_anchors": {
+      "B_DET_01": "R2_SAFETY_HOLD_FAIL",
+      "B_DET_02": "phi_inv",
+      "B_DET_03": "R2_WATCH_ABSENT_REFUSED",
+      "B_DET_04": "R2_MAP_STALE_REFUSED",
+      "B_DET_05": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "B_DET_06": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+      "B_DET_07": "R2_CAPTURE_CONTRACT_REFUSED",
+      "B_DET_08": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+      "B_DET_09": "R2_DOCUMENT_SEQ_STALE_REFUSED",
+      "B_DET_10": "phi_inv",
+      "B_PRI_01": "leave_as_found",
+      "B_PRI_02": "R2_SAFETY_HOLD_FAIL",
+      "B_PRI_03": "R2_SAFETY_HOLD_FAIL",
+      "B_PRI_04": "R2_SAFETY_HOLD_FAIL",
+      "B_PRI_05": "phi_inv",
+      "B_PRI_06": "phi_inv",
+      "B_PRI_07": "leave_as_found",
+      "B_PRI_08": "phi_inv",
+      "B_SIG_01": "R2_SAFETY_HOLD_FAIL",
+      "B_SIG_02": "phi_inv",
+      "B_SIG_03": "R2_SAFETY_HOLD_FAIL",
+      "B_SIG_04": "phi_inv",
+      "B_SIG_05": "phi_inv",
+      "B_SIG_06": "phi_inv",
+      "B_SIG_07": "phi_inv",
+      "B_SIG_08": "phi_inv",
+      "B_LIM_01": "R2_SAFETY_HOLD_FAIL",
+      "B_LIM_02": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "B_LIM_03": "R2_WATCH_ABSENT_REFUSED",
+      "B_LIM_04": "R2_EMERGENCY_SCAN_DRIFT_REFUSED",
+      "B_LIM_05": "R2_EMERGENCY_STERILITY_REFUSED",
+      "B_LIM_06": "R2_EMERGENCY_FIELD_NOT_READY_REFUSED",
+      "B_LIM_07": "gamma",
+      "B_FAL_01": "gamma",
+      "B_FAL_02": "R2_SAFETY_HOLD_FAIL",
+      "B_FAL_03": "leave_as_found",
+      "B_FAL_04": "gamma",
+      "B_FAL_05": "gamma",
+      "B_FAL_06": "gamma",
+      "B_FAL_07": "leave_as_found"
+    },
+    "spoken_refusals": [
+      "R2_CAPTURE_CONTRACT_REFUSED",
+      "R2_DOCUMENT_SEQ_STALE_REFUSED",
+      "R2_EMERGENCY_FIELD_NOT_READY_REFUSED",
+      "R2_EMERGENCY_SCAN_DRIFT_REFUSED",
+      "R2_EMERGENCY_STERILITY_REFUSED",
+      "R2_MAP_STALE_REFUSED",
+      "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+      "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+      "R2_SAFETY_HOLD_FAIL",
+      "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "R2_WATCH_ABSENT_REFUSED"
+    ],
+    "alarm_conditions": {
+      "hold_fail": {
+        "detected": true,
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "alarm_name": "HOLD-FAIL"
+      },
+      "drift": {
+        "detected": true,
+        "code": null,
+        "alarm_name": "DRIFT"
+      },
+      "absent": {
+        "detected": true,
+        "code": "R2_WATCH_ABSENT_REFUSED",
+        "alarm_name": "ABSENT"
+      },
+      "stale_map": {
+        "detected": true,
+        "code": "R2_MAP_STALE_REFUSED",
+        "alarm_name": "MAP-STALE"
+      },
+      "zero_floor": {
+        "detected": true,
+        "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "alarm_name": "ZERO-FLOOR"
+      },
+      "census_imbalance": {
+        "detected": true,
+        "code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
+        "alarm_name": "CENSUS-UNBALANCED"
+      },
+      "contract_refusal": {
+        "detected": true,
+        "code": "R2_CAPTURE_CONTRACT_REFUSED",
+        "alarm_name": "CONTRACT-REFUSED"
+      },
+      "double_stop": {
+        "detected": true,
+        "code": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+        "alarm_name": "ALREADY-STOPPED"
+      },
+      "chain_stale": {
+        "detected": true,
+        "code": "R2_DOCUMENT_SEQ_STALE_REFUSED",
+        "alarm_name": "SEQ-STALE"
+      },
+      "watchdog": {
+        "detected": true,
+        "code": null,
+        "alarm_name": "TICK-ERROR"
+      }
+    },
+    "priority_ladder": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "wav_bound_receipt": {
+      "hash": "55d21ad78881ffabca0230687da4b2193e2b97fde95429df7f89732eaf6f21bd",
+      "seq": 1,
+      "verified": true,
+      "input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+    },
+    "two_register": {
+      "bare_lane": "the bare lane verdicts are the φ readings (the floors, the γ bands) — computed from the build's own artifacts",
+      "provenance_seals": "the provenance seals are the receipt chain + the governor's WHY receipt (WAV-bound, [DECLARED])"
+    }
+  },
+  "findings": [
+    "family B: 40/40 converted tests PASS (detection=10, priority=8, signal=8, limits=7, false_alarm=7).",
+    "Every external clause's standing is [DECLARED] (the sealed record); the φ conversion is the replacing artifact; the proving test computes the verdict from the actual result.",
+    "The replacing artifacts are the bed's OWN alarm faces — the overseer's DORMANT/DRIFT/ABSENT, the governor's HOLD-FAIL, the session map's MAP-STALE, the roster's CENSUS-UNBALANCED, the capture boundary's CONTRACT-REFUSED, the document suite's SEQ-STALE, the watchdog's TICK-ERROR — never a re-spelled simulation.",
+    "Zero is never a reading: the floors are φ⁻¹ (the deep floor φ⁻³); the at-target band is within-γ of C_TARGET; every failure is a refusal (R2_*) as data, and the governor's stop is the safety backstop.",
+    "The two registers: the bare lane verdicts are the φ readings; the provenance seals are the receipt chain + the governor's WHY receipt."
+  ],
+  "voice": "the family raises its alarms on the bed's own faces and seals every refusal — zero is never a reading, a failure is a record, and a transient within-γ never stops the bed",
+  "n_assertions": 45,
+  "n_pass": 45,
+  "n_fail": 0,
+  "pass": true
+}

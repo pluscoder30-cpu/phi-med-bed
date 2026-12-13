@@ -1,0 +1,309 @@
+{
+  "raw": {
+    "baseline": {
+      "n": 367,
+      "rssi_distinct": [
+        -62
+      ],
+      "sig_distinct": [
+        76,
+        79,
+        80
+      ],
+      "sig_coverage": 1.0,
+      "rx_range": [
+        103,
+        138
+      ],
+      "tx_range": [
+        206,
+        229
+      ],
+      "transitions_sig": 2,
+      "transitions_rx": 6
+    },
+    "live": {
+      "n": 612,
+      "rssi_distinct": [
+        -62
+      ],
+      "sig_distinct": [
+        71,
+        75,
+        76,
+        77,
+        79
+      ],
+      "sig_coverage": 1.0,
+      "rx_range": [
+        86,
+        138
+      ],
+      "tx_range": [
+        163,
+        217
+      ],
+      "transitions_sig": 5,
+      "transitions_rx": 5
+    }
+  },
+  "predictions_pre_registered": [
+    {
+      "id": "P-PICKUP-1",
+      "claim": "the presence lane on the LIVE feed (the owner at the desk) returns PERSON DETECTED on the fused real observables (any of: motion event / null-beating respiratory peak / baseline activity ratio >= 2.0)"
+    },
+    {
+      "id": "P-PICKUP-2",
+      "claim": "the echolocation PEOPLE count(live vs baseline) >= 1 and STRICTLY greater than the control count(baseline vs baseline) \u2014 the differential lane adds information the old live-only pattern never had"
+    },
+    {
+      "id": "P-PICKUP-3",
+      "claim": "the fused activity ratio live/baseline >= 2.0 (the built presence-ratio threshold)"
+    },
+    {
+      "id": "P-CONTROL-1",
+      "claim": "the CONTROL (baseline as live against itself) reports the differential ratio_pass FALSE (the differential lane does NOT hallucinate occupancy from an empty-room pair)"
+    }
+  ],
+  "presence": {
+    "law": "the occupancy lane: the fused quantizer residuals (RSSI 1-dB + Signal-percent ~0.5-dB, inverse-variance weights) \u2014 the activity index, the motion events, the respiratory band (0.1333..0.5000 Hz) judged against the shuffle-surrogate null; the differential uses the built presence-ratio threshold",
+    "occupancy": "PERSON DETECTED",
+    "grade": "[REAL] (the radio's own per-poll reads)",
+    "n_samples": 612,
+    "duration_s": 119.8182,
+    "dt_s": 0.1956999999999951,
+    "signal_lane_present": true,
+    "fusion_weights": {
+      "rssi": 1.0,
+      "signal_pct": 4.0
+    },
+    "activity_index_db": 0.0,
+    "n_motion_events": 4,
+    "motion_events": [
+      {
+        "t_start_s": 45.79379999999885,
+        "t_end_s": 46.38089999999884,
+        "peak_db": 0.3919183588453085,
+        "threshold_db": 0.3
+      },
+      {
+        "t_start_s": 50.490599999998736,
+        "t_end_s": 53.42609999999866,
+        "peak_db": 3.1353468707624677,
+        "threshold_db": 0.3
+      },
+      {
+        "t_start_s": 57.53579999999856,
+        "t_end_s": 58.70999999999853,
+        "peak_db": 1.567673435381234,
+        "threshold_db": 0.3
+      },
+      {
+        "t_start_s": 77.49719999999806,
+        "t_end_s": 78.08429999999805,
+        "peak_db": 0.3919183588453085,
+        "threshold_db": 0.3
+      }
+    ],
+    "breathing": {
+      "analyzed": true,
+      "detected": true,
+      "freq_hz": 0.13359116428039783,
+      "within_declared_band": true,
+      "confidence": 1.0,
+      "peak_ratio_vs_neighbor": 3.1312874607192316,
+      "surrogates": 100,
+      "gate": 0.95,
+      "band_hz": [
+        0.13333333333333333,
+        0.5
+      ],
+      "duration_s": 119.768399999997
+    },
+    "baseline_differential": {
+      "stats": [
+        {
+          "stat": "window_std_median_db",
+          "live": 0.0,
+          "baseline": 0.0,
+          "ratio": null,
+          "pass": false,
+          "absent": true
+        },
+        {
+          "stat": "window_std_mean_db",
+          "live": 0.07948453050282792,
+          "baseline": 0.035737438038777346,
+          "ratio": 2.224125031474899,
+          "pass": true,
+          "absent": false
+        },
+        {
+          "stat": "tv_rate_db_per_s",
+          "live": 0.10704784620570014,
+          "baseline": 0.04596829336964895,
+          "ratio": 2.3287322273395428,
+          "pass": true,
+          "absent": false
+        },
+        {
+          "stat": "event_rate_per_min",
+          "live": 2.0030345974150836,
+          "baseline": 1.7168462678623546,
+          "ratio": 1.166694208392381,
+          "pass": false,
+          "absent": false
+        }
+      ],
+      "baseline_activity_db": 0.0,
+      "activity_ratio": null,
+      "ratio_threshold": 2.0,
+      "ratio_pass": true,
+      "absent_stats": [
+        "window_std_median_db"
+      ],
+      "method": "the MULTI-STATISTIC differential against the empty-room reference: median/mean windowed std, total-variation rate, event rate \u2014 the built presence ratio at/above any one passes; a statistic with a zero baseline denominator is ABSENT (spoken, never zero-filled)"
+    },
+    "confidence": 1.0,
+    "c_crit": 0.563263,
+    "declaration": "the occupancy verdict is the fused wideband evidence: 4 motion event(s) + a respiratory-band peak at 0.1336 Hz beating 100% of the surrogates + the differential at/above the built threshold 2.0 on window_std_mean_db, tv_rate_db_per_s; the verdict uses the built presence threshold(s) and the shuffle-surrogate null \u2014 a constant link reads as no evidence, never a made-up person (Law 171)",
+    "seed": 1698738663
+  },
+  "presence_control": {
+    "law": "the occupancy lane: the fused quantizer residuals (RSSI 1-dB + Signal-percent ~0.5-dB, inverse-variance weights) \u2014 the activity index, the motion events, the respiratory band (0.1333..0.5000 Hz) judged against the shuffle-surrogate null; the differential uses the built presence-ratio threshold",
+    "occupancy": "PERSON DETECTED",
+    "grade": "[REAL] (the radio's own per-poll reads)",
+    "n_samples": 367,
+    "duration_s": 69.8956,
+    "dt_s": 0.19019999999999726,
+    "signal_lane_present": true,
+    "fusion_weights": {
+      "rssi": 1.0,
+      "signal_pct": 4.0
+    },
+    "activity_index_db": 0.0,
+    "n_motion_events": 2,
+    "motion_events": [
+      {
+        "t_start_s": 1.1411999999999836,
+        "t_end_s": 2.282399999999967,
+        "peak_db": 0.3983436781855754,
+        "threshold_db": 0.3
+      },
+      {
+        "t_start_s": 41.6537999999994,
+        "t_end_s": 42.79499999999938,
+        "peak_db": 1.1950310345567259,
+        "threshold_db": 0.3
+      }
+    ],
+    "breathing": {
+      "analyzed": true,
+      "detected": false,
+      "freq_hz": 0.14325949738838145,
+      "within_declared_band": true,
+      "confidence": 0.26,
+      "peak_ratio_vs_neighbor": 3.458982284347432,
+      "surrogates": 100,
+      "gate": 0.95,
+      "band_hz": [
+        0.13333333333333333,
+        0.5
+      ],
+      "duration_s": 69.80339999999899
+    },
+    "baseline_differential": {
+      "stats": [
+        {
+          "stat": "window_std_median_db",
+          "live": 0.0,
+          "baseline": 0.0,
+          "ratio": null,
+          "pass": false,
+          "absent": true
+        },
+        {
+          "stat": "window_std_mean_db",
+          "live": 0.035737438038777346,
+          "baseline": 0.035737438038777346,
+          "ratio": 1.0,
+          "pass": false,
+          "absent": false
+        },
+        {
+          "stat": "tv_rate_db_per_s",
+          "live": 0.04596829336964895,
+          "baseline": 0.04596829336964895,
+          "ratio": 1.0,
+          "pass": false,
+          "absent": false
+        },
+        {
+          "stat": "event_rate_per_min",
+          "live": 1.7168462678623546,
+          "baseline": 1.7168462678623546,
+          "ratio": 1.0,
+          "pass": false,
+          "absent": false
+        }
+      ],
+      "baseline_activity_db": 0.0,
+      "activity_ratio": null,
+      "ratio_threshold": 2.0,
+      "ratio_pass": false,
+      "absent_stats": [
+        "window_std_median_db"
+      ],
+      "method": "the MULTI-STATISTIC differential against the empty-room reference: median/mean windowed std, total-variation rate, event rate \u2014 the built presence ratio at/above any one passes; a statistic with a zero baseline denominator is ABSENT (spoken, never zero-filled)"
+    },
+    "confidence": 0.26,
+    "c_crit": 0.563263,
+    "declaration": "the occupancy verdict is the fused wideband evidence: 2 motion event(s); the verdict uses the built presence threshold(s) and the shuffle-surrogate null \u2014 a constant link reads as no evidence, never a made-up person (Law 171)",
+    "seed": 3425778869
+  },
+  "people": {
+    "count": 1,
+    "detected_count": 1,
+    "n_static": 0,
+    "sources": [
+      {
+        "kind": "motion",
+        "carrier_hz": 0.01669889553504973,
+        "rung": -22,
+        "on_ladder": false,
+        "coherence": 0.975178,
+        "range_m": 0.0,
+        "echo_coherence": 0.959141,
+        "time_variation": 0.173662
+      }
+    ],
+    "receipt_seq": 1245
+  },
+  "people_control": {
+    "count": 1,
+    "receipt_seq": 1246
+  },
+  "room": {
+    "bounded": true,
+    "decay_length_m": 0.08356147917568912,
+    "receipt_seq": 1247
+  },
+  "verdicts": [
+    {
+      "id": "P-PICKUP-1",
+      "verdict": "PROVEN_LIVE"
+    },
+    {
+      "id": "P-PICKUP-2",
+      "verdict": "REFUTED_LIVE"
+    },
+    {
+      "id": "P-PICKUP-3",
+      "verdict": "PROVEN_LIVE"
+    },
+    {
+      "id": "P-CONTROL-1",
+      "verdict": "PROVEN_LIVE"
+    }
+  ]
+}

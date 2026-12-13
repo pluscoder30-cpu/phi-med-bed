@@ -1,0 +1,44 @@
+{
+  "schema": "phibed/session-anchor-v1",
+  "session_id": "PHIBED-929929AB030E",
+  "seed": 7149366539301705147,
+  "n_cycles": 0,
+  "state": "EMIT",
+  "rung": 1,
+  "seq": 0,
+  "gates": {
+    "LOCK": true,
+    "BOX": true,
+    "REGISTER": true,
+    "BIOCOUPLE": true
+  },
+  "C": 0.6180339887498949,
+  "omega_C": 0.0,
+  "omega_C_meaning": "dose accumulator (05 §3 / 3D-008): zero at session start by definition; accrues 0.01 per drive cycle (1.0 s) = 0.6 per session minute",
+  "input": {
+    "kind": "wave",
+    "sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
+  },
+  "drive_table_sha256": "2cb68fae12fa102b8aba2945df36def587820e73ff2834317ba62e88625c45b5",
+  "quarantined": false,
+  "chain": null,
+  "clock": "session-logical",
+  "dose_ledger": {
+    "units_per_cycle": 1,
+    "granted": 0,
+    "served": 0,
+    "owed": 0,
+    "cycles": 0,
+    "balanced": true,
+    "law": "served + owed == granted"
+  },
+  "dose_ledger_cross_check": {
+    "ok": true,
+    "omega_C": 0.0,
+    "analog": 0.0,
+    "delta": 0.0,
+    "tolerance": 1e-12,
+    "relationship": "omega_C = OMEGA_C_PER_CYCLE * served (the float is the 1/100 software analog of the integer ledger)"
+  },
+  "law": "Law 171: reboot resumes from the phi-ground, never zero"
+}

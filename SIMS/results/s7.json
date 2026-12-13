@@ -1,0 +1,245 @@
+{
+  "id": "s7",
+  "title": "receipt_chain (PT7/R3, EXTEND + tamper)",
+  "inputs": {
+    "extended_module": "SIMS/phibed_receipts.py",
+    "source_module": "XRF/sniffer/receipt.py",
+    "nine_overrides": [
+      "RECEIPT_SCHEMA",
+      "instrument",
+      "units",
+      "Signer.entity_id",
+      "ReceiptChain.entity_id",
+      "GENESIS_HASH",
+      "SHA256-CHAIN prefix",
+      "engine stamp",
+      "verify_receipt schema re-check"
+    ]
+  },
+  "outputs": {
+    "chain_file": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\SIMS\\results\\s7_chain.jsonl",
+    "receipts": [
+      {
+        "seq": 1,
+        "schema": "phibed/receipt-v1",
+        "instrument": "phibed",
+        "units": "dimensionless",
+        "alg": "ES256",
+        "signer": "field-trust-root",
+        "hash": "58a87a0c0949fc229c55a92c6bb33eb4a24dfdaf20abfadf5b470601dd661514",
+        "prev_hash": "3558849c34c41912866ba9c64ed582f610a704385113cf3fefb02a1dbf6fecb5",
+        "engine": {
+          "name": "phibed",
+          "version": "0.1.0"
+        }
+      },
+      {
+        "seq": 2,
+        "schema": "phibed/receipt-v1",
+        "instrument": "phibed",
+        "units": "dimensionless",
+        "alg": "ES256",
+        "signer": "field-trust-root",
+        "hash": "20b8c11dd295a7507692b57f19daca23dfa20acd765d43c25dbef4c0f377a773",
+        "prev_hash": "58a87a0c0949fc229c55a92c6bb33eb4a24dfdaf20abfadf5b470601dd661514",
+        "engine": {
+          "name": "phibed",
+          "version": "0.1.0"
+        }
+      },
+      {
+        "seq": 3,
+        "schema": "phibed/receipt-v1",
+        "instrument": "phibed",
+        "units": "dimensionless",
+        "alg": "ES256",
+        "signer": "field-trust-root",
+        "hash": "8c89d9e38d4241699c6dd5bfac9a5dcb748941b5e2dd065e3f978dd39e845d9a",
+        "prev_hash": "20b8c11dd295a7507692b57f19daca23dfa20acd765d43c25dbef4c0f377a773",
+        "engine": {
+          "name": "phibed",
+          "version": "0.1.0"
+        }
+      }
+    ],
+    "chain_verify": {
+      "ok": true,
+      "n": 3,
+      "genesis_ok": true,
+      "errors": []
+    },
+    "tamper_tests": {
+      "tampered_report": {
+        "ok": false,
+        "errors": [
+          "receipt[1] seq=2: hash, signature"
+        ]
+      },
+      "rehashed_unsigned": {
+        "ok": false,
+        "errors": [
+          "receipt[1] seq=2: signature",
+          "receipt[2] seq=3: prev_hash"
+        ]
+      },
+      "broken_linkage": {
+        "ok": false,
+        "errors": [
+          "receipt[2] seq=3: hash, signature, prev_hash"
+        ]
+      },
+      "wrong_schema": {
+        "ok": false,
+        "errors": [
+          "schema",
+          "hash"
+        ]
+      }
+    },
+    "fallback": {
+      "alg": "SHA256-CHAIN",
+      "verify_ok": true
+    }
+  },
+  "assertions": [
+    {
+      "name": "override_RECEIPT_SCHEMA",
+      "expected": "phibed/receipt-v1",
+      "actual": "phibed/receipt-v1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "override_instrument",
+      "expected": "phibed",
+      "actual": "phibed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "override_units",
+      "expected": "dimensionless",
+      "actual": "dimensionless",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "override_Signer.entity_id",
+      "expected": "phibed",
+      "actual": "phibed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "override_ReceiptChain.entity_id",
+      "expected": "phibed",
+      "actual": "phibed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "override_GENESIS_HASH",
+      "expected": "3558849c34c41912866ba9c64ed582f610a704385113cf3fefb02a1dbf6fecb5",
+      "actual": "3558849c34c41912866ba9c64ed582f610a704385113cf3fefb02a1dbf6fecb5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "override_engine.name",
+      "expected": "0.1.0",
+      "actual": "0.1.0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sealed_three_receipts",
+      "expected": 3,
+      "actual": 3,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "chain_file_has_three_lines",
+      "expected": 3,
+      "actual": 3,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "chain_verify_ok",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "chain_genesis_ok",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "chain_gapless_seq",
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "actual": [
+        1,
+        2,
+        3
+      ],
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tampered_report_fails_verify",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "a changed report byte breaks the body hash"
+    },
+    {
+      "name": "rehashed_but_unsigned_fails_signature",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "re-deriving the hash without re-signing breaks the signature check"
+    },
+    {
+      "name": "broken_chain_linkage_fails",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wrong_schema_refused_by_verify",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "the verify-side schema re-check is the phibed schema"
+    },
+    {
+      "name": "sha256_chain_fallback_verifies",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "fallback prefix b'phibed-sha256-chain-v1\\0'"
+    }
+  ],
+  "physics_findings": [
+    "The phibed receipt chain EXTENDS (not imports raw) the XRF receipt module: all nine hardcodes are overridden, and the verify-side schema re-check is the phibed schema.",
+    "Three receipts seal into an append-only JSONL chain; independent verify reports ok=True, genesis_ok=True.",
+    "Tamper detection is real: a changed report byte breaks the body hash; re-hashing without re-signing breaks the signature; a broken prev_hash link breaks the chain; a wrong schema is refused.",
+    "The SHA256-CHAIN fallback (trust root unavailable) uses the phibed prefix b'phibed-sha256-chain-v1\\0', not the XRF prefix."
+  ],
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 17,
+  "n_pass": 17,
+  "n_fail": 0,
+  "pass": true
+}

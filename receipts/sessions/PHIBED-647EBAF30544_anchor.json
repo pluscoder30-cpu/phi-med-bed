@@ -1,0 +1,23 @@
+{
+  "schema": "phibed/session-anchor-v1",
+  "session_id": "PHIBED-647EBAF30544",
+  "seed": 14695554058799155320,
+  "n_cycles": 0,
+  "state": "EMIT",
+  "rung": 1,
+  "seq": 0,
+  "gates": {
+    "LOCK": true,
+    "BOX": true,
+    "REGISTER": true,
+    "BIOCOUPLE": true
+  },
+  "C": 0.6180339887498949,
+  "omega_C": 0.0,
+  "input": {
+    "kind": "wave",
+    "sha256": "5246e078182a88a854ebb8cc5407901e1a77d9bf01cb43c99f5e888a99d05ba9"
+  },
+  "drive_table_sha256": "a2ed560c37f5721743ec4506aacae980ff821f2dbd1244fdc42a49d042c8399f",
+  "law": "Law 171: reboot resumes from the phi-ground, never zero"
+}

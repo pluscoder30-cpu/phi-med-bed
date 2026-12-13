@@ -1,0 +1,155 @@
+{
+  "assertions": [
+    {
+      "name": "(b)_receipt_carries_input_sha256",
+      "expected": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+      "actual": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "(b)_receipt_input_kind_is_wave",
+      "expected": "wave",
+      "actual": "wave",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "(b)_verify_with_correct_hash_ok",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "(b)_verify_with_wrong_hash_fails",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "a receipt bound to a different wave file is refused"
+    },
+    {
+      "name": "(b)_tampered_input_hash_fails",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "changing the input hash breaks the body hash and the signature"
+    },
+    {
+      "name": "(b)_chain_verifies_with_binding",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "2 receipts, genesis_ok=True, every receipt bound to the WAV hash"
+    },
+    {
+      "name": "(b)_chain_wrong_binding_fails",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "a chain verified against the wrong wave hash is refused end-to-end"
+    },
+    {
+      "name": "(b)_f3_f6_f7_receipts_are_wav_bound",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "f3:[1, 2, 3]; f6:wave; f7:wave"
+    },
+    {
+      "name": "(b)_clean_attached_chain_allows_emit",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "a session with a verifying attached chain emits"
+    },
+    {
+      "name": "(b)_tampered_chain_verify_fails",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "the tampered chain fails the independent verify"
+    },
+    {
+      "name": "(b)_tampered_chain_blocks_emit",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "a tampered attached chain blocks EMIT"
+    },
+    {
+      "name": "(b)_tampered_chain_quarantines_the_session",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the failed verify quarantines the session"
+    },
+    {
+      "name": "(b)_quarantine_refusal_code",
+      "expected": "R2_CHAIN_QUARANTINE_REFUSED",
+      "actual": "R2_CHAIN_QUARANTINE_REFUSED",
+      "pass": true,
+      "detail": "the refusal names the quarantine wall"
+    },
+    {
+      "name": "(b)_quarantine_persists_across_emit",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the quarantine is not cleared by a retry"
+    },
+    {
+      "name": "(b)_verify_quarantines_on_failure",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the ledger --verify path quarantines the session"
+    }
+  ],
+  "outputs": {
+    "expected_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+    "receipt_input": {
+      "kind": "wave",
+      "sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
+    },
+    "bound_receipts": [
+      {
+        "receipt": "f3",
+        "handshake_chain_seqs": [
+          1,
+          2,
+          3
+        ],
+        "verify_ok": true,
+        "bound": true
+      },
+      {
+        "receipt": "f6",
+        "input_kind": "wave",
+        "bound": true
+      },
+      {
+        "receipt": "f7",
+        "input_kind": "wave",
+        "bound": true
+      }
+    ],
+    "clean_emit": true,
+    "tampered_verify_ok": false,
+    "tampered_emit": false,
+    "quarantined": true,
+    "refusal_code": "R2_CHAIN_QUARANTINE_REFUSED"
+  },
+  "findings": [
+    "(b) CLOSED: every receipt carries input.kind='wave' and input.sha256 = the WAV PCM payload hash; verify re-checks the binding and refuses a wrong or tampered hash.",
+    "(b) EXTENDED: a tampered attached chain fails verify, blocks EMIT, and quarantines the session; the quarantine persists across a retry and is also set by the ledger --verify path."
+  ],
+  "id": "gate4_b_input_hash",
+  "title": "(b) receipt input-hash binding",
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 15,
+  "n_pass": 15,
+  "n_fail": 0,
+  "pass": true
+}

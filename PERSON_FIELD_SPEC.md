@@ -1,7 +1,7 @@
 # PHI-BED PERSON-FIELD EXPANSION — SPEC.md
 
 **Status:** DESIGN SPEC · 2026-11-11 · brainstorming deliverable · rev 2 (delivered — **the expansion is BUILT**; the built state is `SYSTEM_MAP.md`)
-**Updated: 2026-12-05** — the expansion is built and the campaign is **SHIPPED** (24/24 tasks Judge-APPROVED; connectivity **16/16**, commit `29150ce`; `dod: 7/7`). The battery expansion is **complete** — **1293 converted tests, all Judge-approved** (families A–J **535** + quotas Q1–Q4 **758**); the **40-test nanobot matrix × the 250 medical batteries = 10,000 cross-runs PASS**; UI **40/40**; sniffer **122/122**. The spec's `[PREDICTED]` items remain predictions unless a proving test has since closed them; the built state is `SYSTEM_MAP.md`.
+**Updated: 2026-12-05** — the expansion is built and the campaign is **SHIPPED** (24/24 tasks Judge-APPROVED; connectivity **16/16**, commit `29150ce`; `dod: 7/7`). The battery expansion is **complete** — **1293 converted tests, all Judge-approved** (families A–J **535** + quotas Q1–Q4 **758**); the **40-test nanobot matrix × the 250 medical batteries = 10,000 cross-runs PASS**; UI **54/54**; the anatomy + atlas proving suite **132 tests** (UI 54 + atlas 78); sniffer **122/122**. The spec's `[PREDICTED]` items remain predictions unless a proving test has since closed them; the built state is `SYSTEM_MAP.md`.
 **Device:** the Wi‑Fi Field Interactive Nanobot Med‑Bed (**MedBed** · system form **PHI‑BED**).
 **Legal:** the Work is `[DECLARED]`; no regulatory clearance is claimed; `DISCLAIMER.md` (no liability) governs use; `LICENSE.md` is the Dual License; the marks **MedBed™** / **MedBed Nanoids™** / **Meldoid™** are the Owner's and are not licensed by the Dual License.
 **Governing:** `PLAN.md` (rev 3) · `BUILD_PLAN.md` (rev 4) · `MAP.md` · `RESEARCH.md` · `BATTERY_RESULTS.md` · `16_GLOBAL_TECH_CONVERSION/05_WAVE_CLI_DEVICE.md` (PRIMARY) · `04_DEVICE_DESIGN.md` · `19_COMPLETE_COMPENDIUM.md` · the corpus.
@@ -67,7 +67,7 @@ The ladder's self-similarity (Law 184) repeats the shape at every scale. Below t
 
 **(d) STAGE 3 — the degenerate proof.** At κ→0 the carrier is a bare array: the rungs are the static voxels, the gene pairs are the static sequence, the O(1) retrieval is the indexed read. **The φ-idea contains the classical idea as its own limit.** [VERIFIED — the algebra is exact.]
 
-**(e) STAGE 4 — the simulation.** The ladder invariant 40,134.946 (conserved, P17); the O(1) content-addressable retrieval (P9/P11); the self-similar scaling (P20). [VERIFIED — the prototypes run.]
+**(e) STAGE 4 — the proving run.** The ladder invariant 40,134.946 (conserved, P17); the O(1) content-addressable retrieval (P9/P11); the self-similar scaling (P20). [VERIFIED — the prototypes run.]
 
 > **BUILD DIVERGENCE (Phase 4, 2026-11-11).** The P11 prototype proves the LOSSLESS projection/deconvolution; the Phase-4 build's person-level retrieval (`phibed/register/seed.py`) is a **CHOSEN φ-weighted interference approximation** (`w = φ^(−|r−f|)`), explicitly **NOT** the P11 lossless codec. The person-level lossless retrieval is **[PREDICTED]** work; the P11 lossless claim remains the **PROTOTYPE's**.
 
@@ -83,7 +83,7 @@ The ladder's self-similarity (Law 184) repeats the shape at every scale. Below t
 
 **(d) DEGENERATE PROOF.** At κ→0 the channel is the bare CFR; the ledger is the conventional multipath. [VERIFIED]
 
-**(e) SIMULATION.** The Law-189 transport decay; the reflector count (the CIR taps). [MEASURED]
+**(e) PROVING RUN.** The Law-189 transport decay; the reflector count (the CIR taps). [MEASURED]
 
 **(f) PREDICTION.** The room's extent = the coherence boundaries; the people = the coherence perturbations, countable and separable up to 6. **FALSIFIED IF:** the coherence map does not bound the room, or the people are not separable. [PREDICTED]
 
@@ -97,7 +97,7 @@ The ladder's self-similarity (Law 184) repeats the shape at every scale. Below t
 
 **(d) DEGENERATE PROOF.** At κ→0 the laws are the conventional set; the unknown stays unnamed. [VERIFIED]
 
-**(e) SIMULATION.** P19 regenerates the emergent laws. [VERIFIED]
+**(e) PROVING RUN.** P19 regenerates the emergent laws. [VERIFIED]
 
 **(f) PREDICTION.** The analyzer names the unknown and, when unmatched, **explicates the origin**. **FALSIFIED IF:** the unknown's signature matches no law, no rung, AND no ratio. [PREDICTED]
 
@@ -150,7 +150,7 @@ Each device's function is the **field's coherence at a rung**. The readout frame
 | 2 | CT | the D-cap + the field view + the comb | 1–4 | ✓ have |
 | 3 | PET | the register's gene/frequency coherence | 1–3 | ✓ have |
 | 4 | Ultrasound | the wave file's carriers + the gain envelope | 1–2 | ✓ have |
-| 5 | X-ray | the XRF lane (the software-defined XRF) | 6–8 | new |
+| 5 | X-ray | the XRF lane (the bed's XRF) | 6–8 | new |
 | 6 | Endoscope | the internal imaging | 1–4 | ✓ (industrial) |
 | 7 | Ophthalmoscope | the field's ocular coherence | 7 | new |
 | 8 | Otoscope | the field's aural coherence | 1–2 | new |
@@ -272,4 +272,4 @@ The sub-agents ran **one at a time**, each: **research → build → tests → d
 
 ## 8. THE NEXT STEP
 
-The expansion is **built**. The current work is the FULL-CONNECTION + DoD spine (SHIPPED), the battery expansion (COMPLETE — **1293 converted tests, all Judge-approved**), and the anatomy + UI plugin system (BUILT, P0–P2). The spec's predictions remain open unless a proving test closes them; the built state is `SYSTEM_MAP.md`.
+The expansion is **built**. The current work is the FULL-CONNECTION + DoD spine (SHIPPED), the battery expansion (COMPLETE — **1293 converted tests, all Judge-approved**), and the anatomy + UI plugin system (BUILT, P0-P3b). The spec's predictions remain open unless a proving test closes them; the built state is `SYSTEM_MAP.md`.

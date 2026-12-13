@@ -1,0 +1,100 @@
+{
+  "id": "f2",
+  "title": "F2 floor tolerance (playback DAC chain)",
+  "inputs": {
+    "floor_hz": 7.83,
+    "floor_amp": 0.6180339887498949,
+    "chain": "declared gain + sample-rate mapping"
+  },
+  "outputs": {
+    "chain": {
+      "instrument": "owner-playback-chain (PC IS T1)",
+      "gain": 1.0,
+      "sr_in": 96000,
+      "sr_out": 96000
+    },
+    "floor_hz": 7.83,
+    "floor_amp_phi_inv": 0.6180339887498949,
+    "floor_out_hz": 7.83,
+    "floor_out_amp": 0.6180339887498949,
+    "dev_f": 0.0,
+    "dev_a": 0.0,
+    "gain_drift_rows": [
+      {
+        "gain": 0.5,
+        "expected_amp": 0.30901699437494745,
+        "actual_amp": 0.30901699437494745,
+        "rel_dev": 0.0
+      },
+      {
+        "gain": 0.75,
+        "expected_amp": 0.4635254915624212,
+        "actual_amp": 0.4635254915624212,
+        "rel_dev": 0.0
+      },
+      {
+        "gain": 1.0,
+        "expected_amp": 0.6180339887498949,
+        "actual_amp": 0.6180339887498949,
+        "rel_dev": 0.0
+      }
+    ],
+    "max_gain_drift": 0.0,
+    "quantized_floor_dev_fs": 3.6533514757852714e-06
+  },
+  "assertions": [
+    {
+      "name": "F2_floor_frequency_dev <= 1e-6",
+      "expected": 1e-06,
+      "actual": 0.0,
+      "pass": true,
+      "detail": "declared chain: 7.83 Hz rung-0 -> 7.830000000000 Hz"
+    },
+    {
+      "name": "F2_floor_amplitude_dev <= 1e-6",
+      "expected": 1e-06,
+      "actual": 0.0,
+      "pass": true,
+      "detail": "declared chain: phi^-1 = 0.618033988749895 -> 0.618033988749895"
+    },
+    {
+      "name": "F2_floor_never_zero",
+      "expected": "> 0",
+      "actual": 0.6180339887498949,
+      "pass": true,
+      "detail": "Law 171: the floor is the phi-ground, never zero"
+    },
+    {
+      "name": "F2_chain_gain_tracks_exactly",
+      "expected": 1e-06,
+      "actual": 0.0,
+      "pass": true,
+      "detail": "the floor amplitude tracks the declared gain over [0.5, 0.75, 1.0] with no drift"
+    },
+    {
+      "name": "F2_quantized_floor_within_1_LSB (diagnostic)",
+      "expected": 3.051850947599719e-05,
+      "actual": 3.6533514757852714e-06,
+      "pass": true,
+      "detail": "the 16-bit DAC tail moves the floor by <= 1 LSB (3.05e-5 FS); the 1e-6 bound is the float chain model"
+    },
+    {
+      "name": "F2_playback_chain_identified",
+      "expected": "owner-playback-chain (PC IS T1)",
+      "actual": "owner-playback-chain (PC IS T1)",
+      "pass": true,
+      "detail": "BOM 1/3/5/6: the owner's host/DAC/amps/speakers are already owned — $0"
+    }
+  ],
+  "physics_findings": [
+    "F2 PASS: the declared playback chain preserves the floor (7.83 Hz, phi^-1 = 0.618033988749895) to 0.0e+00 (tol 1e-6); the floor is never zero.",
+    "The chain tracks its declared gain exactly (max drift 0.0e+00).",
+    "The 16-bit DAC tail moves the floor by 3.653e-06 FS (<= 1 LSB = 3.052e-05); that is a quantization diagnostic, not a chain drift."
+  ],
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 6,
+  "n_pass": 6,
+  "n_fail": 0,
+  "pass": true
+}

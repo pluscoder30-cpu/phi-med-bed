@@ -1,0 +1,54 @@
+{
+  "schema": "phibed/receipt-v1",
+  "seq": 6,
+  "t": 1700000005.0,
+  "t_iso": "2023-11-14T22:13:25+00:00",
+  "instrument": "phibed",
+  "provenance": "instrument",
+  "report": {
+    "schema": "phibed/refusal-v1",
+    "provenance": "instrument",
+    "model": {
+      "name": "phibed_session_wall",
+      "version": "1.0.0",
+      "calibration_id": "R2_CHAIN_QUARANTINE_REFUSED",
+      "physics": "classical",
+      "label": "[R2_CHAIN_QUARANTINE_REFUSED]"
+    },
+    "refusal": {
+      "code": "R2_CHAIN_QUARANTINE_REFUSED",
+      "reason": "EMIT refused: the session is QUANTINED (a receipt-chain verify failed earlier); nothing rewrites history",
+      "drive_compiled": 0,
+      "quarantined": true
+    }
+  },
+  "model": {
+    "name": "phibed_session_wall",
+    "version": "1.0.0",
+    "calibration_id": "R2_CHAIN_QUARANTINE_REFUSED",
+    "physics": "classical",
+    "label": "[R2_CHAIN_QUARANTINE_REFUSED]",
+    "method": ""
+  },
+  "engine": {
+    "name": "phibed",
+    "version": "0.1.0"
+  },
+  "input": {
+    "kind": "wave",
+    "sha256": "5246e078182a88a854ebb8cc5407901e1a77d9bf01cb43c99f5e888a99d05ba9"
+  },
+  "prev_hash": "53cb991b4691b1ba850a82ec54ca0cbfcbb76aa891dca0af2b26d6b5ea253e3e",
+  "attestation": {
+    "alg": "ES256",
+    "signer": "field-trust-root",
+    "units": "dimensionless",
+    "one_claim": true,
+    "gapless": true,
+    "model_bound": true,
+    "note": "the signature attests to the report bytes AND to the model version / calibration id AND to the bound input hash inside the signed body; it does not attest that the model describes the world"
+  },
+  "hash": "cc97b54534cc39785206d9ab957f483533f91c76635cf0bdac90eaf8b28ffd6b",
+  "signature": "015d19036a2e23c1bfb6f4342a7ccfced3128e2788193b13cee292ef3a327062c61d115e473f234ff7ae82cd5b67e07f2f91aa1f8059c3dd3953238f714ad62e",
+  "public_key": "030d1dc6168677a72bacfe181233aae134044555fb4cc420377362229bb08ca2dc"
+}

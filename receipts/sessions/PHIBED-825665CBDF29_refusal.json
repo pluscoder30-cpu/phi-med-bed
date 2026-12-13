@@ -1,0 +1,55 @@
+{
+  "schema": "phibed/receipt-v1",
+  "seq": 2,
+  "t": 1700000002.0,
+  "t_iso": "2023-11-14T22:13:22+00:00",
+  "instrument": "phibed",
+  "provenance": "instrument",
+  "report": {
+    "schema": "phibed/refusal-v1",
+    "provenance": "instrument",
+    "model": {
+      "name": "phibed_session_wall",
+      "version": "1.0.0",
+      "calibration_id": "R6_LOSSY_SOURCE_REFUSED",
+      "physics": "classical",
+      "label": "[R6_LOSSY_SOURCE_REFUSED]"
+    },
+    "refusal": {
+      "code": "R6_LOSSY_SOURCE_REFUSED",
+      "reason": "extension: .mp3 is not a lossless container (R6) (R6 lossless-only, 05:57)",
+      "drive_compiled": 0,
+      "source": "C:\\Users\\delta\\AppData\\Local\\Temp\\phibed_cli_npaaqmcc\\guest.mp3",
+      "codec": "mp3"
+    }
+  },
+  "model": {
+    "name": "phibed_session_wall",
+    "version": "1.0.0",
+    "calibration_id": "R6_LOSSY_SOURCE_REFUSED",
+    "physics": "classical",
+    "label": "[R6_LOSSY_SOURCE_REFUSED]",
+    "method": ""
+  },
+  "engine": {
+    "name": "phibed",
+    "version": "0.1.0"
+  },
+  "input": {
+    "kind": "wave",
+    "sha256": "5246e078182a88a854ebb8cc5407901e1a77d9bf01cb43c99f5e888a99d05ba9"
+  },
+  "prev_hash": "fdd60870a2a0cfb01d4df15cc750770e148fa998a782ce73923e05eb8dc99ec1",
+  "attestation": {
+    "alg": "ES256",
+    "signer": "field-trust-root",
+    "units": "dimensionless",
+    "one_claim": true,
+    "gapless": true,
+    "model_bound": true,
+    "note": "the signature attests to the report bytes AND to the model version / calibration id AND to the bound input hash inside the signed body; it does not attest that the model describes the world"
+  },
+  "hash": "0a2c2ed1edbdf623e231b94ca1286038369b9d43ce99e52a7882549510561467",
+  "signature": "733c45b65287371d096f60bacb7ab6802f8722d07598bd74c519a16f737f97a2ebf7a8ad9f584184865e644189081277d0b14264f639341d0e637a3b4ce73f3a",
+  "public_key": "030d1dc6168677a72bacfe181233aae134044555fb4cc420377362229bb08ca2dc"
+}

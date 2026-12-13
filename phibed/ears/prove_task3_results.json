@@ -1,0 +1,406 @@
+{
+  "id": "prove_task3",
+  "title": "Task 3 (PT3) proving test — the five software ears",
+  "registered_falsifiers": {
+    "s3_cli_state": {
+      "stdout": "[s3] PASS  (15/15 assertions)  cli_state: session machine, gates G1-G4, stop=rung-0, F5/F6/F7",
+      "stderr": "",
+      "returncode": 0
+    },
+    "s11_wave_ear": {
+      "stdout": "[s11] PASS  (5/5 assertions)  wave_ear: chapter/lane/frame readback matches the manifest",
+      "stderr": "",
+      "returncode": 0
+    },
+    "a4": {
+      "pass": true,
+      "n_pass": 4,
+      "n_assertions": 4
+    },
+    "a20": {
+      "pass": true,
+      "n_pass": 3,
+      "n_assertions": 3
+    }
+  },
+  "wave_readback": [
+    {
+      "t_min": 0.0,
+      "expected": 1,
+      "actual": 1,
+      "lane": "schumann_7.83Hz_standby_floor",
+      "frame": 0,
+      "pass": true
+    },
+    {
+      "t_min": 3.0,
+      "expected": 1,
+      "actual": 1,
+      "lane": "schumann_7.83Hz_standby_floor",
+      "frame": 17280000,
+      "pass": true
+    },
+    {
+      "t_min": 3.6750668840949254,
+      "expected": 2,
+      "actual": 2,
+      "lane": "biocouple_handshake_carriers",
+      "frame": 21168385,
+      "pass": true
+    },
+    {
+      "t_min": 12.0,
+      "expected": 3,
+      "actual": 3,
+      "lane": "gene_pair_lanes + ladder_comb",
+      "frame": 69120000,
+      "pass": true
+    },
+    {
+      "t_min": 19.242895790911394,
+      "expected": 4,
+      "actual": 4,
+      "lane": "schumann_ladder_loops_12.67-963.07Hz",
+      "frame": 110839080,
+      "pass": true
+    },
+    {
+      "t_min": 37.082039324993694,
+      "expected": 5,
+      "actual": 5,
+      "lane": "composite_standdown_rung_descent",
+      "frame": 213592547,
+      "pass": true
+    },
+    {
+      "t_min": 40.0,
+      "expected": 5,
+      "actual": 5,
+      "lane": "composite_standdown_rung_descent",
+      "frame": 230400000,
+      "pass": true
+    },
+    {
+      "t_min": 59.999,
+      "expected": 5,
+      "actual": 5,
+      "lane": "composite_standdown_rung_descent",
+      "frame": 345594240,
+      "pass": true
+    }
+  ],
+  "xrf_tissue_gates": {
+    "tissue_report": {
+      "rows": [
+        {
+          "tissue": "blood",
+          "element": "Fe",
+          "classical_ppm": 0.027416407864998743,
+          "clean": true,
+          "source": "engine/biochannel.py G3 test feed (Fe, rung 4)",
+          "kappa1_reading_ppm": 0.4263266910251031,
+          "enrichment_over_crust": 6.854101966249686,
+          "rungs": 4.0,
+          "nearest_integer_rung": 4
+        },
+        {
+          "tissue": "blood",
+          "element": "Zn",
+          "classical_ppm": 0.01047213595499958,
+          "clean": true,
+          "source": "engine/biochannel.py G3 test feed (Zn, rung 2)",
+          "kappa1_reading_ppm": 0.39891028316010435,
+          "enrichment_over_crust": 2.618033988749895,
+          "rungs": 2.0,
+          "nearest_integer_rung": 2
+        }
+      ],
+      "gates": {
+        "G1_never_zero": true,
+        "G2_retention_above_crust": true,
+        "G3_staircase": {
+          "declared": "integer phi-rungs per clean stage (>10%% off fails)",
+          "off_by_percent": {
+            "blood": 0.0
+          },
+          "verdict": "SUGGESTIVE — within tolerance so far (n=1)"
+        },
+        "G4_adjacent_class": {
+          "pair": "blood / blood",
+          "ratio": 2.618,
+          "phi_squared": 2.618033988749895,
+          "dev_percent": 0.0,
+          "verdict": "SUGGESTIVE [DECLARED extension of Law 2590]"
+        }
+      },
+      "law": 2398
+    },
+    "tissue_gates_pass": true,
+    "G1_never_zero": true,
+    "G2_retention_above_crust": true,
+    "G3_staircase": {
+      "declared": "integer phi-rungs per clean stage (>10%% off fails)",
+      "off_by_percent": {
+        "blood": 0.0
+      },
+      "verdict": "SUGGESTIVE — within tolerance so far (n=1)"
+    },
+    "G4_adjacent_class": {
+      "pair": "blood / blood",
+      "ratio": 2.618,
+      "phi_squared": 2.618033988749895,
+      "dev_percent": 0.0,
+      "verdict": "SUGGESTIVE [DECLARED extension of Law 2590]"
+    },
+    "metal_registry": [
+      {
+        "element": "Fe",
+        "category": "transition",
+        "coil_signature": true
+      },
+      {
+        "element": "Zn",
+        "category": "transition",
+        "coil_signature": true
+      }
+    ],
+    "gate_namespace": "XRF biochannel G1-G4 (not the phibed session gates)"
+  },
+  "assertions": [
+    {
+      "name": "S3_cli_state_ear_drop_grammar_15/15",
+      "expected": "15/15 PASS",
+      "actual": "[s3] PASS  (15/15 assertions)  cli_state: session machine, gates G1-G4, stop=rung-0, F5/F6/F7",
+      "pass": true,
+      "detail": "[s3] PASS  (15/15 assertions)  cli_state: session machine, gates G1-G4, stop=rung-0, F5/F6/F7"
+    },
+    {
+      "name": "S11_wave_ear_readback_5/5",
+      "expected": "5/5 PASS",
+      "actual": "[s11] PASS  (5/5 assertions)  wave_ear: chapter/lane/frame readback matches the manifest",
+      "pass": true,
+      "detail": "[s11] PASS  (5/5 assertions)  wave_ear: chapter/lane/frame readback matches the manifest"
+    },
+    {
+      "name": "A4_immunity_3V_m_corporate_row",
+      "expected": "PASS",
+      "actual": "4/4",
+      "pass": true,
+      "detail": "foreign frames inert at 3 V/m"
+    },
+    {
+      "name": "A20_allowlist_corporate_row",
+      "expected": "PASS",
+      "actual": "3/3",
+      "pass": true,
+      "detail": "sensing only on certified modules"
+    },
+    {
+      "name": "PT3_contract_every_ear_reports_LIVE_or_DROPPED_with_reason",
+      "expected": "LIVE|DROPPED + reason",
+      "actual": [
+        [
+          "wifi",
+          "DROPPED"
+        ],
+        [
+          "telemetry",
+          "DROPPED"
+        ],
+        [
+          "xrf",
+          "DROPPED"
+        ],
+        [
+          "mag",
+          "DROPPED"
+        ]
+      ],
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PT3_contract_no_ear_invents_a_reading",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": "every DROPPED ear carries reading=None"
+    },
+    {
+      "name": "PT3_contract_check_contract_clean",
+      "expected": [],
+      "actual": [],
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PT3_contract_live_ears_carry_a_reading",
+      "expected": 5,
+      "actual": 5,
+      "pass": true,
+      "detail": [
+        [
+          "wifi",
+          "LIVE"
+        ],
+        [
+          "telemetry",
+          "LIVE"
+        ],
+        [
+          "xrf",
+          "LIVE"
+        ],
+        [
+          "mag",
+          "LIVE"
+        ],
+        [
+          "wave",
+          "LIVE"
+        ]
+      ]
+    },
+    {
+      "name": "PT3_wave_ear_readback_matches_manifest",
+      "expected": 8,
+      "actual": 8,
+      "pass": true,
+      "detail": [
+        {
+          "t_min": 0.0,
+          "expected": 1,
+          "actual": 1,
+          "lane": "schumann_7.83Hz_standby_floor",
+          "frame": 0,
+          "pass": true
+        },
+        {
+          "t_min": 3.0,
+          "expected": 1,
+          "actual": 1,
+          "lane": "schumann_7.83Hz_standby_floor",
+          "frame": 17280000,
+          "pass": true
+        },
+        {
+          "t_min": 3.6750668840949254,
+          "expected": 2,
+          "actual": 2,
+          "lane": "biocouple_handshake_carriers",
+          "frame": 21168385,
+          "pass": true
+        },
+        {
+          "t_min": 12.0,
+          "expected": 3,
+          "actual": 3,
+          "lane": "gene_pair_lanes + ladder_comb",
+          "frame": 69120000,
+          "pass": true
+        },
+        {
+          "t_min": 19.242895790911394,
+          "expected": 4,
+          "actual": 4,
+          "lane": "schumann_ladder_loops_12.67-963.07Hz",
+          "frame": 110839080,
+          "pass": true
+        },
+        {
+          "t_min": 37.082039324993694,
+          "expected": 5,
+          "actual": 5,
+          "lane": "composite_standdown_rung_descent",
+          "frame": 213592547,
+          "pass": true
+        },
+        {
+          "t_min": 40.0,
+          "expected": 5,
+          "actual": 5,
+          "lane": "composite_standdown_rung_descent",
+          "frame": 230400000,
+          "pass": true
+        },
+        {
+          "t_min": 59.999,
+          "expected": 5,
+          "actual": 5,
+          "lane": "composite_standdown_rung_descent",
+          "frame": 345594240,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "PT3_wave_ear_frame_readback_exact",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PT3_wave_ear_golden_point_reads_ch5",
+      "expected": 5,
+      "actual": 5,
+      "pass": true,
+      "detail": "golden 37.082039 min -> ch5"
+    },
+    {
+      "name": "PT3_xrf_ear_passes_its_G1_G4_tissue_gates",
+      "expected": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true
+      },
+      "actual": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true
+      },
+      "pass": true,
+      "detail": "the XRF biochannel gates (not the phibed session gates)"
+    },
+    {
+      "name": "PT3_xrf_ear_refuses_an_unsourced_feed",
+      "expected": "DROPPED",
+      "actual": "DROPPED",
+      "pass": true,
+      "detail": "the tissue channel refused the feed: tissue feed rows must carry their source; the channel refuses unowned numbers"
+    },
+    {
+      "name": "PT3_wifi_ear_foreign_frames_inert_3V_m",
+      "expected": {
+        "state_change": false,
+        "n_refused": 1,
+        "power_density": 0.023873
+      },
+      "actual": {
+        "state_change": false,
+        "n_refused": 1,
+        "power_density": 0.023873
+      },
+      "pass": true,
+      "detail": "a 3 V/m injection is inert; the rogue frame is refused"
+    },
+    {
+      "name": "PT3_wifi_ear_uses_the_extracted_scan_helpers",
+      "expected": {
+        "dt": 0.01,
+        "n_peaks": ">=1"
+      },
+      "actual": {
+        "dt": 0.01,
+        "n_peaks": 6
+      },
+      "pass": true,
+      "detail": "frequency_scan.py::_infer_dt/_fft_peaks (annika not imported)"
+    }
+  ],
+  "n_assertions": 15,
+  "n_pass": 15,
+  "pass": true
+}

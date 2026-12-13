@@ -1,0 +1,112 @@
+{
+  "phases": {},
+  "coupled": true,
+  "capture": {
+    "reads": 227,
+    "misses": 0,
+    "n_packets": 227
+  },
+  "presence": {
+    "occupancy": "PERSON DETECTED",
+    "grade": "[REAL] (the radio's own per-poll reads)",
+    "auto": "the-den-2026-11",
+    "seq": 1560
+  },
+  "people": {
+    "count": 1,
+    "seq": 1561
+  },
+  "plan": {
+    "n": 23,
+    "worst_h": 9.945,
+    "seq": 1562
+  },
+  "cassette_heart": {
+    "refused": false,
+    "cascade_h": 0.6485,
+    "void_g": 2.08,
+    "lots": 8,
+    "ledger_funded": true,
+    "seq": 1563
+  },
+  "cassette_enamel": {
+    "refused": false,
+    "tower": true,
+    "cascade_h": 8.7385,
+    "seq": 1564
+  },
+  "fidelity": {
+    "all_pass": true,
+    "heritable": 0.0,
+    "seq": 1565
+  },
+  "compliance": {
+    "verdict": "PASS",
+    "basic": true,
+    "advanced": true,
+    "risk_top": 0.010228,
+    "seq": 1566
+  },
+  "residency": {
+    "pulses": 192,
+    "seq": 1567
+  },
+  "body": {
+    "n_paint": 43,
+    "overlay_organs": [
+      "heart",
+      "lung",
+      "lung",
+      "brain",
+      "spinal_cord",
+      "femur",
+      "skin",
+      "kidney",
+      "spleen",
+      "stomach",
+      "pancreas",
+      "liver",
+      "prostate",
+      "testis",
+      "testis",
+      "corpus_cavernosum",
+      "gingiva"
+    ],
+    "seq": 1568
+  },
+  "heal": {
+    "cycles": 776,
+    "C": 0.9499999999999953,
+    "carried": true,
+    "seq": 1569
+  },
+  "hold": {
+    "held": true
+  },
+  "chain": {
+    "n": 1570,
+    "contiguous": true,
+    "window": [
+      1560,
+      1569
+    ],
+    "kinds": {
+      "presence-map": 1,
+      "people-map": 1,
+      "regen-plan": 1,
+      "regen-cassette": 2,
+      "regen-fidelity": 1,
+      "regen-compliance": 1,
+      "regen-residency": 1,
+      "body-display": 1,
+      "field-heal": 1
+    },
+    "missing": []
+  },
+  "ledger": {
+    "ok": true,
+    "n": 1570
+  },
+  "verdict": "CONNECTED-AND-LIVE",
+  "fails": []
+}

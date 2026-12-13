@@ -1,0 +1,19 @@
+{
+  "assertions": [
+    {
+      "name": "no_exception",
+      "expected": "clean run",
+      "actual": "exception raised",
+      "pass": false,
+      "detail": ""
+    }
+  ],
+  "id": "f3",
+  "title": "F3 transfer at the invariant",
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/_common.py\", line 282, in run_test\n    data = fn()\n           ^^^^\n  File \"/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/f_tests.py\", line 781, in f3_biocouple_echo\n    grammar = _load_healing_grammar()\n              ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/f_tests.py\", line 711, in _load_healing_grammar\n    import healing_transmission as ht\nModuleNotFoundError: No module named 'healing_transmission'\n",
+  "n_assertions": 1,
+  "n_pass": 0,
+  "n_fail": 1,
+  "pass": false
+}

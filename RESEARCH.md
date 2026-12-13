@@ -1,11 +1,11 @@
 # PHI-BED BUILD CAMPAIGN — RESEARCH.md
 
 **Status:** RESEARCHER DELIVERABLE · 2026-11-09 · Agent 3 (Researcher) · phase P2 · rev 2 (the shipped build + the completed battery expansion)
-**Updated: 2026-12-05** — the campaign is **SHIPPED** (24/24 tasks Judge-APPROVED; connectivity **16/16**, commit `29150ce`; `dod: 7/7`). The battery expansion is **complete** — **1293 converted tests, all Judge-approved** (families A–J **535** + quotas Q1–Q4 **758**); the **40-test nanobot matrix × the 250 medical batteries = 10,000 cross-runs PASS**; UI **40/40**; sniffer **122/122**.
+**Updated: 2026-12-05** — the campaign is **SHIPPED** (24/24 tasks Judge-APPROVED; connectivity **16/16**, commit `29150ce`; `dod: 7/7`). The battery expansion is **complete** — **1293 converted tests, all Judge-approved** (families A–J **535** + quotas Q1–Q4 **758**); the **40-test nanobot matrix × the 250 medical batteries = 10,000 cross-runs PASS**; UI **54/54**; sniffer **122/122**.
 **Device:** the Wi‑Fi Field Interactive Nanobot Med‑Bed (**MedBed** · system form **PHI‑BED**) — a futuristic field med-bed.
 **Legal:** the Work is `[DECLARED]`; no regulatory clearance is claimed; `DISCLAIMER.md` (no liability) governs use; `LICENSE.md` is the Dual License; the marks **MedBed™** / **MedBed Nanoids™** / **Meldoid™** are the Owner's and are not licensed by the Dual License.
 **Governing:** `17_PHI_BED_CAMPAIGN/PLAN.md` (rev 2) · `MAP.md` · `16_GLOBAL_TECH_CONVERSION/05_WAVE_CLI_DEVICE.md` (PRIMARY) · `XRF/DOCUMENTS/ARCHITECTURE.md` · `em-feild/README.md`.
-**Verdict codes:** `[VERIFIED]` = read the file this session, cited file:line · `[REAL]` = a real sensor/dataset feature read this session · `[PREDICTED]` = a falsifiable claim, not yet run · `[DECLARED]` = plan/doc statement, no code exists yet · `[MEASURED]` = the instrument's readback of the field: measured, and sealed in the receipt chain. The model calibrates the field; it never simulates the device · `[ABSENT]` = absent, spoken, never invented. The battery's honest register adds `[GAP]`, `[QUIET]`, `[REFUTED]`.
+**Verdict codes:** `[VERIFIED]` = read the file this session, cited file:line · `[REAL]` = a real sensor/dataset feature read this session · `[PREDICTED]` = a falsifiable claim, not yet run · `[DECLARED]` = the declared law, map, or constant — the work's standing · `[MEASURED]` = the instrument's readback of the field: measured, and sealed in the receipt chain. The model calibrates the field; it never simulates the device · `[ABSENT]` = absent, spoken, never invented. The battery's honest register adds `[GAP]`, `[QUIET]`, `[REFUTED]`.
 **Method:** every law, module, and table named below was opened. Every numeric anchor carries its source. No citation is invented.
 
 ---

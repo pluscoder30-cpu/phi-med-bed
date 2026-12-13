@@ -1,0 +1,212 @@
+{
+  "provenance": {
+    "foundry_PHI_is_package": true,
+    "foundry_PHI_INV_is_package": true,
+    "alphabet_is_package_phi_powers": true,
+    "fold_shrink_is_package_PHI_INV": true,
+    "fold_invariant_is_PHI_sq": true,
+    "jam_ratio_is_PHI_sq": true,
+    "phi_value": 1.618033988749895,
+    "phi_inv_value": 0.6180339887498949
+  },
+  "hidden_phases_distinct": true,
+  "hidden_phase_set": [
+    0.55,
+    1.3,
+    1.39,
+    2.18,
+    2.22,
+    2.35,
+    2.64
+  ],
+  "sigma_sweep": [
+    {
+      "sigma": 0.05,
+      "exact": 0.988355
+    },
+    {
+      "sigma": 0.15,
+      "exact": 0.988355
+    },
+    {
+      "sigma": 0.25,
+      "exact": 0.988355
+    },
+    {
+      "sigma": 0.35,
+      "exact": 0.988355
+    },
+    {
+      "sigma": 0.45,
+      "exact": 0.988355
+    },
+    {
+      "sigma": 0.55,
+      "exact": 0.970085
+    },
+    {
+      "sigma": 0.65,
+      "exact": 0.970085
+    },
+    {
+      "sigma": 0.75,
+      "exact": 0.970085
+    },
+    {
+      "sigma": 0.85,
+      "exact": 0.970085
+    },
+    {
+      "sigma": 0.95,
+      "exact": 0.970085
+    },
+    {
+      "sigma": 1.1,
+      "exact": 0.953739
+    },
+    {
+      "sigma": 1.25,
+      "exact": 0.953739
+    },
+    {
+      "sigma": 1.5,
+      "exact": 0.913355
+    },
+    {
+      "sigma": 2.0,
+      "exact": 0.863355
+    }
+  ],
+  "sigma_star": 1.5,
+  "operating_sigma": 0.15,
+  "tau_sweep": [
+    {
+      "tau": 1,
+      "gcd_coprime": true,
+      "exact": 0.997863
+    },
+    {
+      "tau": 2,
+      "gcd_coprime": false,
+      "exact": 0.992094
+    },
+    {
+      "tau": 3,
+      "gcd_coprime": true,
+      "exact": 0.988355
+    },
+    {
+      "tau": 4,
+      "gcd_coprime": false,
+      "exact": 0.980769
+    },
+    {
+      "tau": 5,
+      "gcd_coprime": true,
+      "exact": 0.997863
+    },
+    {
+      "tau": 6,
+      "gcd_coprime": false,
+      "exact": 0.970833
+    },
+    {
+      "tau": 7,
+      "gcd_coprime": true,
+      "exact": 0.997863
+    }
+  ],
+  "tau_all_pass": true,
+  "grid_sweep": [
+    {
+      "grid": [
+        20,
+        56
+      ],
+      "exact": 0.99625
+    },
+    {
+      "grid": [
+        26,
+        72
+      ],
+      "exact": 0.988355
+    },
+    {
+      "grid": [
+        32,
+        96
+      ],
+      "exact": 0.986458
+    },
+    {
+      "grid": [
+        40,
+        120
+      ],
+      "exact": 0.991583
+    }
+  ],
+  "grid_robust": true,
+  "c_off_sweep": [
+    {
+      "c_off": 0.001,
+      "stretch": 2.6180339887,
+      "invariant": true
+    },
+    {
+      "c_off": 0.002,
+      "stretch": 2.6180339887,
+      "invariant": true
+    },
+    {
+      "c_off": 0.005,
+      "stretch": 2.6180339887,
+      "invariant": true
+    },
+    {
+      "c_off": 0.01,
+      "stretch": 2.6180339887,
+      "invariant": true
+    },
+    {
+      "c_off": 0.02,
+      "stretch": 2.6180339887,
+      "invariant": true
+    },
+    {
+      "c_off": 0.05,
+      "stretch": 2.6180339887,
+      "invariant": true
+    }
+  ],
+  "c_off_invariance": true,
+  "f_star_stability": [
+    {
+      "sigma": 0.05,
+      "f_rings": 0.2397,
+      "f_pins": 0.1917
+    },
+    {
+      "sigma": 0.15,
+      "f_rings": 0.2397,
+      "f_pins": 0.1917
+    },
+    {
+      "sigma": 0.25,
+      "f_rings": 0.2997,
+      "f_pins": 0.2517
+    }
+  ],
+  "f_star_ordering_holds": true,
+  "anti_static_verdict": {
+    "provenance_weaved": true,
+    "phases_randomized": true,
+    "noise_margin_quantized_plateau": true,
+    "tau_generalized": true,
+    "grid_robust": true,
+    "garrison_invariant_in_rate": true,
+    "fragment_ordering_stable": true
+  },
+  "all_anti_static_ok": true
+}

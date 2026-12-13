@@ -1,0 +1,18 @@
+{
+  "schema": "phibed/calibration-system-constants-v1",
+  "phi": 1.618033988749895,
+  "phi_inv": 0.6180339887498949,
+  "void_guard": 0.23606797749978975,
+  "c_crit": 0.563263,
+  "c_target": 0.95,
+  "gamma": 0.0118,
+  "f_base": 528.0,
+  "ladder_invariant_hz": 40134.94616603813,
+  "beat_s": 0.6180339887498949,
+  "soul_code": [
+    425,
+    434,
+    266,
+    775
+  ]
+}

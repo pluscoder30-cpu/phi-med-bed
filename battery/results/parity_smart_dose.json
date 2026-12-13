@@ -1,0 +1,126 @@
+{
+  "id": "parity_smart_dose",
+  "title": "row 24 — NEMA XR-29 smart dose: the RDSR dose-record coverage",
+  "assertions": [
+    {
+      "name": "PARITY_smart_dose_rdsr_coverage",
+      "expected": "dose_record_coverage == 1.0 and chain_verify == True",
+      "actual": {
+        "dose_record_coverage": 1.0,
+        "chain_verify": true
+      },
+      "pass": true,
+      "detail": "2/2 emitted D-cap receipts carry (D, D_cap, C_crit, kappa, solver); the temp chain verifies (n=2, genesis_ok=True)"
+    },
+    {
+      "name": "PARITY_dose_record_fields_present",
+      "expected": [
+        "D",
+        "D_cap",
+        "C_crit",
+        "kappa",
+        "solver"
+      ],
+      "actual": [
+        {
+          "D": true,
+          "D_cap": true,
+          "C_crit": true,
+          "kappa": true,
+          "solver": true
+        },
+        {
+          "D": true,
+          "D_cap": true,
+          "C_crit": true,
+          "kappa": true,
+          "solver": true
+        }
+      ],
+      "pass": true,
+      "detail": "every emitted D-cap receipt carries the machine-readable dose record"
+    },
+    {
+      "name": "PARITY_smart_dose_chain_verifies",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "verify_chain: n=2 errors=[]"
+    },
+    {
+      "name": "PARITY_smart_dose_receipts_sealed",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "each emitted receipt's body hash + signature re-derive"
+    },
+    {
+      "name": "PARITY_smart_dose_n_receipts",
+      "expected": 2,
+      "actual": 2,
+      "pass": true,
+      "detail": "one admitted (kappa=1) + one refused (decoherent) D-cap receipt; coverage spans both"
+    }
+  ],
+  "outputs": {
+    "n_receipts": 2,
+    "covered": 2,
+    "dose_record_coverage": 1.0,
+    "chain_verify_ok": true,
+    "chain_n": 2,
+    "chain_genesis_ok": true,
+    "receipts": [
+      {
+        "seq": 1,
+        "hash": "36c737f94a0e1813463a397ffc043dcdf2aae5aa001350ad6ba0c1a7554c7405",
+        "fields_present": {
+          "D": true,
+          "D_cap": true,
+          "C_crit": true,
+          "kappa": true,
+          "solver": true
+        },
+        "complete": true,
+        "D": 0.29793931901712334,
+        "pass": true
+      },
+      {
+        "seq": 2,
+        "hash": "272da12d4cc0d724624b06ad83919151daed55c14c62534ab74f91f712624888",
+        "fields_present": {
+          "D": true,
+          "D_cap": true,
+          "C_crit": true,
+          "kappa": true,
+          "solver": true
+        },
+        "complete": true,
+        "D": 0.4959326359928713,
+        "pass": false
+      }
+    ],
+    "temp_chain": "C:\\Users\\delta\\AppData\\Local\\Temp\\phibed_smart_dose_ovm2blny\\PHI_BED_CHAIN.jsonl"
+  },
+  "findings": [
+    "Row 24 (NEMA XR-29): 2/2 D-cap receipts carry the machine-readable dose record (D, D_cap, C_crit, kappa, solver) — coverage 1.000.",
+    "The receipts are emitted by the build's own phibed/box/receipt.py::issue_box_receipt to a temp chain; the chain verifies end-to-end."
+  ],
+  "inputs": {
+    "required_fields": [
+      "D",
+      "D_cap",
+      "C_crit",
+      "kappa",
+      "solver"
+    ],
+    "temp_chain": "C:\\Users\\delta\\AppData\\Local\\Temp\\phibed_smart_dose_ovm2blny\\PHI_BED_CHAIN.jsonl"
+  },
+  "n_assertions": 5,
+  "n_pass": 5,
+  "n_fail": 0,
+  "pass": true,
+  "row": "24",
+  "module": "battery/corporate_parity/dose_check.py",
+  "function": "run_smart_dose",
+  "elapsed_s": 28.388
+}

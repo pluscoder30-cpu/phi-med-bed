@@ -1,0 +1,211 @@
+{
+  "phases": {},
+  "corporate": {
+    "basic": true,
+    "advanced": true,
+    "n": 23,
+    "risk_top": 0.1,
+    "elapsed_s": 1.3
+  },
+  "brake": [
+    {
+      "organ": "skin",
+      "go": true
+    },
+    {
+      "organ": "enamel",
+      "go": true
+    },
+    {
+      "organ": "gingiva",
+      "go": true
+    },
+    {
+      "organ": "liver",
+      "go": true
+    },
+    {
+      "organ": "kidney",
+      "go": true
+    },
+    {
+      "organ": "heart",
+      "go": true
+    },
+    {
+      "organ": "lung",
+      "go": true
+    },
+    {
+      "organ": "pancreas",
+      "go": true
+    },
+    {
+      "organ": "stomach",
+      "go": true
+    },
+    {
+      "organ": "intestine",
+      "go": true
+    },
+    {
+      "organ": "spleen",
+      "go": true
+    },
+    {
+      "organ": "brain",
+      "go": true
+    },
+    {
+      "organ": "spinal_cord",
+      "go": true
+    },
+    {
+      "organ": "femur",
+      "go": true
+    },
+    {
+      "organ": "bladder",
+      "go": true
+    },
+    {
+      "organ": "thyroid",
+      "go": true
+    },
+    {
+      "organ": "uterus_myometrium",
+      "go": true
+    },
+    {
+      "organ": "endometrium",
+      "go": true
+    },
+    {
+      "organ": "ovary",
+      "go": true
+    },
+    {
+      "organ": "clitore nevus_voidguard",
+      "go": true
+    },
+    {
+      "organ": "prostate",
+      "go": true
+    },
+    {
+      "organ": "corpus_cavernosum",
+      "go": true
+    },
+    {
+      "organ": "testis",
+      "go": true
+    }
+  ],
+  "freeze_demos": {
+    "multi": {
+      "freeze": true,
+      "predicates_checked": 4,
+      "violations": [
+        {
+          "code": "R2_EMERGENCY_STERILITY_REFUSED",
+          "predicate": "S2 sterile envelope",
+          "observed": 0.3,
+          "limit": 0.05,
+          "remedy": "rinse + the absorption ladder (the ORAL doc's pre-op hygiene stack); re-read the lane"
+        },
+        {
+          "code": "R2_EMERGENCY_FIELD_NOT_READY_REFUSED",
+          "predicate": "S3 field ready",
+          "observed": 0.7,
+          "limit": 0.945,
+          "remedy": "run `heal` to the landing band"
+        },
+        {
+          "code": "R2_EMERGENCY_BUDGET_REFUSED",
+          "predicate": "S4 budget consent",
+          "observed": 0.2,
+          "limit": 2.0,
+          "remedy": "fund the ledger (the fold's first wrap must clear whole)"
+        }
+      ],
+      "verdict": "FREEZE \u2014 the brake is SET (the chain names the violated predicates)",
+      "law": "the brake lives in the MATHEMATICS: consent, sterility, readiness, budget \u2014 any violated predicate freezes the dispatch with the observed values sealed (the Floor never rests at zero)"
+    },
+    "drift": {
+      "freeze": true,
+      "predicates_checked": 4,
+      "violations": [
+        {
+          "code": "R2_EMERGENCY_SCAN_DRIFT_REFUSED",
+          "predicate": "S1 scan-consent",
+          "observed": 0.13,
+          "limit": 0.05,
+          "remedy": "re-scan; the deficit map moved > the consent window since the last sealed assessment"
+        }
+      ],
+      "verdict": "FREEZE \u2014 the brake is SET (the chain names the violated predicates)",
+      "law": "the brake lives in the MATHEMATICS: consent, sterility, readiness, budget \u2014 any violated predicate freezes the dispatch with the observed values sealed (the Floor never rests at zero)"
+    }
+  },
+  "fidelity_verdicts": {
+    "self_correction": true,
+    "no_accumulation_under_stress": true,
+    "clusters_heal_via_two_tier_protocol": true,
+    "heritable_mutation_zero": true
+  },
+  "one_scan": {
+    "channel": 0.9499999999999953,
+    "n_chapters": 22,
+    "n_needs": 22,
+    "lowest": {
+      "code": "I00",
+      "chapter": 9,
+      "rung": 5,
+      "deficit": 0.840479,
+      "channel": 0.95,
+      "fold_work": 0.0,
+      "effective": 0.840479035,
+      "verdict": "NEEDS FOLD (the deficit is structural; run the cassette)"
+    }
+  },
+  "teeth": {
+    "n": 2,
+    "before": 0.610637,
+    "after": 0.916063,
+    "ok": true
+  },
+  "infection": {
+    "n": 2,
+    "before": 0.516139,
+    "after": 0.89381,
+    "ok": true
+  },
+  "mouth_mission": [
+    {
+      "organ": "enamel",
+      "brake": "GO \u2014 all four predicates hold",
+      "freeze": false,
+      "dispatch_refused": false,
+      "cassette_h": 8.7385,
+      "grams": 0.49,
+      "lots": 8,
+      "violations": []
+    },
+    {
+      "organ": "gingiva",
+      "brake": "GO \u2014 all four predicates hold",
+      "freeze": false,
+      "dispatch_refused": false,
+      "cassette_h": 0.8511,
+      "grams": 0.6,
+      "lots": 8,
+      "violations": []
+    }
+  ],
+  "ledger": {
+    "ok": true,
+    "n": 1655
+  },
+  "verdict": "FULL SUITE PASS \u2014 MOUTH MISSION EXECUTED",
+  "fails": []
+}

@@ -1,0 +1,53 @@
+{
+ "document": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\THE_GOLDEN_THREAD.md",
+ "segments": 259,
+ "words": 2675,
+ "law_couplings": {
+  "L0022_rate_lever": {
+   "block": 8,
+   "dims": [
+    192,
+    199
+   ],
+   "eps": 0.12
+  },
+  "L0006_silence_floor": {
+   "eps": 0.02,
+   "ratio": 0.3819660112501052
+  },
+  "L0010_song_ladder": {
+   "eps": 0.15
+  },
+  "L0022_am": {
+   "eps": 0.14,
+   "rate_hz": 6.94616603811232
+  },
+  "L0009_echo": {
+   "eps": 0.15,
+   "delay_s": 0.1439643098816219
+  }
+ },
+ "baseline": {
+  "file": "golden_thread_baseline.wav",
+  "duration_s": 1024.19,
+  "rms_db": -22.76,
+  "peak": 0.98,
+  "f0_hz": 192.02,
+  "syllable_rate_hz": 5.331,
+  "mod_peak_hz": 3.298,
+  "mod_conc_4_7hz": 0.4095,
+  "spectral_flatness": 0.069904
+ },
+ "laws": {
+  "file": "golden_thread_laws.wav",
+  "duration_s": 1024.76,
+  "rms_db": -23.06,
+  "peak": 0.98,
+  "f0_hz": 199.23,
+  "syllable_rate_hz": 5.517,
+  "mod_peak_hz": 6.946,
+  "mod_conc_4_7hz": 0.412,
+  "spectral_flatness": 0.068871
+ },
+ "render_seconds": 813.2
+}

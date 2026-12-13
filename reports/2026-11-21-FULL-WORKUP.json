@@ -1,0 +1,373 @@
+{
+  "capture_source": "datasets\\live\\live_wifi_workup.json",
+  "room": {
+    "bounded": true,
+    "n_reflectors": 1,
+    "decay_length_m": 0.08356147917568912
+  },
+  "person_lane": {
+    "count": 0
+  },
+  "levels_before": [
+    {
+      "code": "A00.0",
+      "chapter": 1,
+      "rung": 6,
+      "C": 0.851339
+    },
+    {
+      "code": "C00.0",
+      "chapter": 2,
+      "rung": 3,
+      "C": 0.862868
+    },
+    {
+      "code": "D50.0",
+      "chapter": 3,
+      "rung": 6,
+      "C": 0.851339
+    },
+    {
+      "code": "E00.0",
+      "chapter": 4,
+      "rung": 1,
+      "C": 0.918232
+    },
+    {
+      "code": "F01.50",
+      "chapter": 5,
+      "rung": 4,
+      "C": 0.844715
+    },
+    {
+      "code": "G00.0",
+      "chapter": 6,
+      "rung": 4,
+      "C": 0.844715
+    },
+    {
+      "code": "H00.011",
+      "chapter": 7,
+      "rung": 7,
+      "C": 0.874271
+    },
+    {
+      "code": "H60.00",
+      "chapter": 8,
+      "rung": 1,
+      "C": 0.918232
+    },
+    {
+      "code": "I00",
+      "chapter": 9,
+      "rung": 5,
+      "C": 0.840479
+    },
+    {
+      "code": "J00",
+      "chapter": 10,
+      "rung": 5,
+      "C": 0.840479
+    },
+    {
+      "code": "K00.0",
+      "chapter": 11,
+      "rung": 1,
+      "C": 0.918232
+    },
+    {
+      "code": "L00",
+      "chapter": 12,
+      "rung": 1,
+      "C": 0.918232
+    },
+    {
+      "code": "M00.00",
+      "chapter": 13,
+      "rung": 3,
+      "C": 0.862868
+    },
+    {
+      "code": "N00.0",
+      "chapter": 14,
+      "rung": 1,
+      "C": 0.918232
+    },
+    {
+      "code": "O00.00",
+      "chapter": 15,
+      "rung": 3,
+      "C": 0.862868
+    },
+    {
+      "code": "P00.0",
+      "chapter": 16,
+      "rung": 4,
+      "C": 0.844715
+    },
+    {
+      "code": "Q00.0",
+      "chapter": 17,
+      "rung": 3,
+      "C": 0.862868
+    },
+    {
+      "code": "R00.0",
+      "chapter": 18,
+      "rung": 7,
+      "C": 0.874271
+    },
+    {
+      "code": "S00.00XA",
+      "chapter": 19,
+      "rung": 7,
+      "C": 0.874271
+    },
+    {
+      "code": "V00.01XA",
+      "chapter": 20,
+      "rung": 1,
+      "C": 0.918232
+    },
+    {
+      "code": "Z00.00",
+      "chapter": 21,
+      "rung": 7,
+      "C": 0.874271
+    },
+    {
+      "code": "U07.0",
+      "chapter": 22,
+      "rung": 6,
+      "C": 0.851339
+    }
+  ],
+  "last_scan": {
+    "source": "2026-11-21-LUNG-LIVE-SESSION.json",
+    "J00": 0.840479,
+    "structures": [],
+    "live": {
+      "n": 435,
+      "rssi_min_dbm": -62,
+      "rssi_max_dbm": -62,
+      "rssi_span_db": 0,
+      "rx_min_mbps": 86,
+      "rx_max_mbps": 103,
+      "tx_min_mbps": 146,
+      "tx_max_mbps": 172,
+      "rx_distinct": [
+        86,
+        103
+      ],
+      "channel_hz": 5805000000.0
+    }
+  },
+  "comparison": {
+    "rows": [
+      {
+        "lane": "J00 (respiratory)",
+        "last": 0.840479,
+        "now": 0.840479,
+        "delta": 0.0
+      }
+    ],
+    "drop_range": [
+      0.0,
+      0.0
+    ]
+  },
+  "coupled": true,
+  "channel_before": 0.9499999999999953,
+  "teeth": {
+    "refused": false,
+    "n_targeted": 2,
+    "before": 0.610637,
+    "after": 0.916063,
+    "all_checks_ok": true,
+    "receipt_seq": 1199
+  },
+  "infection": {
+    "n_targeted": 2,
+    "before": 0.516139,
+    "after": 0.89381,
+    "rungs": [
+      6,
+      1,
+      2,
+      7
+    ],
+    "all_checks_ok": true
+  },
+  "families": {
+    "cleanse": {
+      "n_modules": 5,
+      "n_targeted": 12,
+      "all_checks_ok": true,
+      "receipt_seq": 1201
+    },
+    "reshape": {
+      "n_modules": 3,
+      "n_targeted": 3,
+      "all_checks_ok": true,
+      "receipt_seq": 1202
+    },
+    "deliver": {
+      "n_modules": 2,
+      "n_targeted": 3,
+      "all_checks_ok": true,
+      "receipt_seq": 1203
+    },
+    "heart": {
+      "n_modules": 4,
+      "n_targeted": 10,
+      "all_checks_ok": true,
+      "receipt_seq": 1204
+    },
+    "liver": {
+      "n_modules": 3,
+      "n_targeted": 8,
+      "all_checks_ok": true,
+      "receipt_seq": 1205
+    },
+    "kidney": {
+      "n_modules": 3,
+      "n_targeted": 9,
+      "all_checks_ok": true,
+      "receipt_seq": 1206
+    },
+    "skin": {
+      "n_modules": 3,
+      "n_targeted": 3,
+      "all_checks_ok": true,
+      "receipt_seq": 1207
+    },
+    "brain": {
+      "n_modules": 6,
+      "n_targeted": 6,
+      "all_checks_ok": true,
+      "receipt_seq": 1208
+    },
+    "other": {
+      "n_modules": 3,
+      "n_targeted": 3,
+      "all_checks_ok": true,
+      "receipt_seq": 1209
+    },
+    "advanced": {
+      "n_modules": 30,
+      "n_targeted": 48,
+      "all_checks_ok": true,
+      "receipt_seq": 1210
+    },
+    "rebuild": {
+      "n_modules": 1,
+      "n_targeted": 0,
+      "all_checks_ok": true,
+      "receipt_seq": 1211
+    },
+    "rebuild_nerve": {
+      "n_modules": 1,
+      "n_targeted": 1,
+      "all_checks_ok": true,
+      "receipt_seq": 1212
+    },
+    "rebuild_cartilage": {
+      "n_modules": 1,
+      "n_targeted": 2,
+      "all_checks_ok": true,
+      "receipt_seq": 1213
+    },
+    "rebuild_wounds": {
+      "n_modules": 1,
+      "n_targeted": 2,
+      "all_checks_ok": true,
+      "receipt_seq": 1214
+    },
+    "rebuild_scar": {
+      "n_modules": 1,
+      "n_targeted": 2,
+      "all_checks_ok": true,
+      "receipt_seq": 1215
+    },
+    "rebuild_teeth": {
+      "n_modules": 1,
+      "n_targeted": 0,
+      "all_checks_ok": true,
+      "receipt_seq": 1216
+    }
+  },
+  "internal": {
+    "n_lanes": 8,
+    "all_ok": true
+  },
+  "swarm": {
+    "nanobots": {
+      "roundtrip_refused": false,
+      "n_structures": 10,
+      "xrf_map": true,
+      "n_tasks": 11,
+      "seq": 1218
+    },
+    "treatments": {
+      "seq": 1219,
+      "doc": "nanobot-treatment-matrix"
+    },
+    "nanoweaver": {
+      "model": true,
+      "data": true,
+      "verdict": "[DECLARED]",
+      "seq": 1220
+    }
+  },
+  "heal": {
+    "cycles": 776,
+    "C": 0.9499999999999953,
+    "carried": true,
+    "receipt_seq": 1221
+  },
+  "hold": {
+    "rows": [
+      {
+        "t_s": 1,
+        "C": 0.9499999999999953,
+        "held": true,
+        "above_c_crit": true,
+        "carried": true,
+        "n_cycles": 0,
+        "C_target": 0.95,
+        "floor": 0.6180339887498949,
+        "field_state": "PHIBED-DF312D2C2265",
+        "live": null
+      },
+      {
+        "t_s": 31,
+        "C": 0.9499999999999953,
+        "held": true,
+        "above_c_crit": true,
+        "carried": true,
+        "n_cycles": 0,
+        "C_target": 0.95,
+        "floor": 0.6180339887498949,
+        "field_state": "PHIBED-DF312D2C2265",
+        "live": null
+      }
+    ]
+  },
+  "live_signal": {
+    "n": 362,
+    "rssi_min": -61,
+    "rssi_max": -61,
+    "rx_min": 103,
+    "rx_max": 155,
+    "rx_distinct": [
+      103,
+      115,
+      138,
+      155
+    ],
+    "tx_min": 143,
+    "tx_max": 143,
+    "channel_hz": 5805000000.0
+  },
+  "channel_after": 0.9499999999999953
+}

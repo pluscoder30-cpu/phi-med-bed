@@ -1,0 +1,176 @@
+{
+  "id": "f4",
+  "title": "F4 duty purity + the read-window floor drone",
+  "inputs": {
+    "wav": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/SIMS/results/s1_sample.wav",
+    "manifest": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/SIMS/results/s1_manifest.json",
+    "bound_db": -60.0,
+    "duty_max": 0.1,
+    "windowing": "chapter-3 read windows (streamed)"
+  },
+  "outputs": {
+    "drive_peak_fs": 0.3464156010620441,
+    "drive_fft_peak_per_sample": 0.02987330203855573,
+    "silence_encoding": {
+      "scheme": "phi^-1 floor drone (the Z1/D3 fix: the emitted field never rests at zero)",
+      "window": "the 900 ms read sub-window of every 1 s cycle",
+      "carrier_hz": 7.83,
+      "amplitude_relative_to_drive": 0.6180339887498949,
+      "amplitude_L_fs": 0.035682208977309,
+      "amplitude_R_fs": 0.0687144212328345,
+      "drive_reference_L_fs": 0.05773502691896258,
+      "drive_reference_R_fs": 0.11118226907200367,
+      "ramp_s": 0.02
+    },
+    "silence_windows": [
+      {
+        "window": "cycle 0: [0.100, 1.000) s",
+        "peak_L_fs": 0.03567613757744072,
+        "peak_R_fs": 0.06872768333994568,
+        "drone_freq_hz": 7.777777777777779,
+        "max_carrier_floor_db_vs_drive": -110.39827326441981
+      },
+      {
+        "window": "cycle 1: [0.100, 1.000) s",
+        "peak_L_fs": 0.03567613757744072,
+        "peak_R_fs": 0.06872768333994568,
+        "drone_freq_hz": 7.777777777777779,
+        "max_carrier_floor_db_vs_drive": -111.01829578100954
+      },
+      {
+        "window": "cycle 2: [0.100, 1.000) s",
+        "peak_L_fs": 0.03567613757744072,
+        "peak_R_fs": 0.06872768333994568,
+        "drone_freq_hz": 7.777777777777779,
+        "max_carrier_floor_db_vs_drive": -110.66060198316045
+      },
+      {
+        "window": "cycle 3: [0.100, 1.000) s",
+        "peak_L_fs": 0.03567613757744072,
+        "peak_R_fs": 0.06872768333994568,
+        "drone_freq_hz": 7.777777777777779,
+        "max_carrier_floor_db_vs_drive": -109.46488893025227
+      },
+      {
+        "window": "cycle 4: [0.100, 1.000) s",
+        "peak_L_fs": 0.03567613757744072,
+        "peak_R_fs": 0.06872768333994568,
+        "drone_freq_hz": 7.777777777777779,
+        "max_carrier_floor_db_vs_drive": -110.7896181973546
+      },
+      {
+        "window": "cycle 5: [0.100, 1.000) s",
+        "peak_L_fs": 0.03567613757744072,
+        "peak_R_fs": 0.06872768333994568,
+        "drone_freq_hz": 7.777777777777779,
+        "max_carrier_floor_db_vs_drive": -110.29274092603293
+      },
+      {
+        "window": "cycle 6: [0.100, 1.000) s",
+        "peak_L_fs": 0.03567613757744072,
+        "peak_R_fs": 0.06872768333994568,
+        "drone_freq_hz": 7.777777777777779,
+        "max_carrier_floor_db_vs_drive": -111.12142337820616
+      },
+      {
+        "window": "cycle 7: [0.100, 1.000) s",
+        "peak_L_fs": 0.03567613757744072,
+        "peak_R_fs": 0.06872768333994568,
+        "drone_freq_hz": 7.777777777777779,
+        "max_carrier_floor_db_vs_drive": -110.67140559925362
+      },
+      {
+        "window": "cycle 8: [0.100, 1.000) s",
+        "peak_L_fs": 0.03567613757744072,
+        "peak_R_fs": 0.06872768333994568,
+        "drone_freq_hz": 7.777777777777779,
+        "max_carrier_floor_db_vs_drive": -110.21545113265765
+      },
+      {
+        "window": "cycle 9: [0.100, 1.000) s",
+        "peak_L_fs": 0.03567613757744072,
+        "peak_R_fs": 0.06872768333994568,
+        "drone_freq_hz": 7.777777777777779,
+        "max_carrier_floor_db_vs_drive": -109.83028039658191
+      }
+    ],
+    "max_floor_drone_peak_dev_L_fs": 6.0713998682807024e-06,
+    "max_floor_drone_peak_dev_R_fs": 1.3262107111181032e-05,
+    "max_floor_drone_freq_err_hz": 0.052222222222221504,
+    "max_carrier_floor_db_vs_drive": -109.46488893025227,
+    "drive_burst_duty": 0.1,
+    "ch3_span_min": [
+      9.621447395455695,
+      19.242894790911386
+    ],
+    "windowing": {
+      "cycle_s": 1.0,
+      "burst_s": 0.1,
+      "n_cycles": 10,
+      "full_length_fft": false
+    }
+  },
+  "assertions": [
+    {
+      "name": "F4_silence_encoding_declared",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the manifest declares the read window's floor drone (the Z1/D3 fix); the PCM zero is never a rest state"
+    },
+    {
+      "name": "F4_floor_drone_present_L <= 1 LSB",
+      "expected": 3.051850947599719e-05,
+      "actual": 6.0713998682807024e-06,
+      "pass": true,
+      "detail": "every read window's L peak equals the declared φ⁻¹ floor drone amplitude (0.035682209 FS) to <= 1 LSB — a floor, never zero"
+    },
+    {
+      "name": "F4_floor_drone_present_R <= 1 LSB",
+      "expected": 3.051850947599719e-05,
+      "actual": 1.3262107111181032e-05,
+      "pass": true,
+      "detail": "every read window's R peak equals the declared φ⁻¹ floor drone amplitude (0.068714421 FS) to <= 1 LSB — a floor, never zero"
+    },
+    {
+      "name": "F4_floor_drone_frequency_is_rung0_7p83hz",
+      "expected": 7.83,
+      "actual": 0.052222222222221504,
+      "pass": true,
+      "detail": "the read window's spectral peak is the rung-0 carrier 7.83 Hz (max bin error 0.0522 Hz <= 0.5 Hz)"
+    },
+    {
+      "name": "F4_drive_carriers_absent_in_silence <= -60 dB",
+      "expected": -60.0,
+      "actual": -109.46488893025227,
+      "pass": true,
+      "detail": "the read window's FFT magnitude at every declared drive carrier is <= -60 dB relative to the drive burst's peak per sample (the drive is gated off; the window is a read window, not a drive window)"
+    },
+    {
+      "name": "F4_drive_burst_duty <= 10%",
+      "expected": 0.1,
+      "actual": 0.1,
+      "pass": true,
+      "detail": "the drive burst spans 100 ms of every 1 s cycle (duty 10 % <= 10 %; the floor drone runs continuously in the read window)"
+    },
+    {
+      "name": "F4_silence_windows_inside_ch3",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "ch3 = 9.6214-19.2429 min carries the micro-band bursts + read windows (master t0=577.287s, n_cycles=10)"
+    }
+  ],
+  "physics_findings": [
+    "F4 PASS (the floor drone): every declared read window carries the rung-0 floor drone (7.83 Hz) at the declared φ⁻¹ amplitude (L 0.035682209 FS, R 0.068714421 FS) to <= 1 LSB — a floor, never zero.  The windows were streamed (10 read sub-windows), never a full-length FFT.",
+    "The read window's spectral peak is the rung-0 carrier 7.83 Hz (max bin error 0.0522 Hz); the drive carriers are gated off (worst carrier floor -109.46 dB <= -60 dB vs the drive).",
+    "The drive burst spans 100 ms of every 1 s cycle (duty 10 % <= 10 %).",
+    "The read windows sit inside chapter 3 [9.6214, 19.2429] min — the encoded duty gate replaces the retired hardware duty-cycle gate."
+  ],
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 7,
+  "n_pass": 7,
+  "n_fail": 0,
+  "pass": true
+}

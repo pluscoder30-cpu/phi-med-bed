@@ -1,0 +1,44 @@
+concept_id,bodyparts3d_name,opensim_name,tissue_class,source
+FMA7088,heart,heart,rhythmic,declared override
+FMA7309,right lung,right_lung,immune,declared override
+FMA7310,left lung,left_lung,immune,declared override
+FMA50801,brain,brain,axonal,declared override
+FMA67944,cerebellum,cerebellum,axonal,normalised fallback
+FMA78497,central canal of spinal cord,central_canal_of_spinal_cord,axonal,normalised fallback
+FMA50863,optic nerve,optic_nerve,axonal,normalised fallback
+FMA9611,femur,femur,mineral,declared override
+FMA13303,humerus,humerus,mineral,declared override
+FMA24476,tibia,tibia,mineral,declared override
+FMA7574,rib,rib,mineral,declared override
+FMA52748,mandible,mandible,mineral,declared override
+FMA5018,bone organ,bone,mineral,declared override
+FMA7163,skin,skin,sensory,declared override
+FMA58238,cornea,cornea,sensory,normalised fallback
+FMA58604,optic part of retina,optic_part_of_retina,sensory,normalised fallback
+FMA7203,kidney,kidney,cell,declared override
+FMA7196,spleen,spleen,immune,declared override
+FMA7148,stomach,stomach,cell,declared override
+FMA7198,pancreas,pancreas,cell,declared override
+FMA7394,trachea,trachea,cell,normalised fallback
+FMA49893,coronary artery,coronary_artery,rhythmic,normalised fallback
+FMA50720,artery,artery,rhythmic,normalised fallback
+FMA50723,vein,vein,rhythmic,normalised fallback
+FMA65132,nerve,nerve,axonal,normalised fallback
+FMA9721,tendon,tendon,molecular,normalised fallback
+FMA5022,muscle organ,muscle,cell,declared override
+FMA13365,caudate lobe of liver,caudate_lobe_of_liver,cell,normalised fallback
+FMA13295,diaphragm,diaphragm,cell,normalised fallback
+FMA7131,esophagus,esophagus,cell,normalised fallback
+FMA54640,tongue,tongue,cell,normalised fallback
+FMA9600,prostate,prostate,cell,normalised fallback
+FMA7211,right testis,right_testis,cell,normalised fallback
+FMA7212,left testis,left_testis,cell,normalised fallback
+FMA19618,corpus cavernosum of penis,corpus_cavernosum_of_penis,cell,normalised fallback
+FMA18247,glans penis,glans_penis,cell,normalised fallback
+FMA18255,epididymis,epididymis,cell,normalised fallback
+FMA59762,gingiva,gingiva,cell,normalised fallback
+FMA12823,incisor tooth,incisor_tooth,mineral,normalised fallback
+FMA55636,canine tooth,canine_tooth,mineral,normalised fallback
+FMA55637,premolar tooth,premolar_tooth,mineral,normalised fallback
+FMA55638,molar tooth,molar_tooth,mineral,normalised fallback
+*,whole body,whole_body,whole,normalised fallback

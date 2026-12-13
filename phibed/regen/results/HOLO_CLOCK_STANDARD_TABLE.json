@@ -1,0 +1,194 @@
+{
+  "rows": [
+    {
+      "key": "spinal_cord",
+      "sex": "any",
+      "r_nominal": 0.97,
+      "std_hours": 1.337,
+      "tower": false,
+      "fb_days": 40.051
+    },
+    {
+      "key": "brain",
+      "sex": "any",
+      "r_nominal": 0.98,
+      "std_hours": 1.466,
+      "tower": false,
+      "fb_days": 48.051
+    },
+    {
+      "key": "femur",
+      "sex": "any",
+      "r_nominal": 0.95,
+      "std_hours": 1.5281,
+      "tower": false,
+      "fb_days": 300.051
+    },
+    {
+      "key": "thyroid",
+      "sex": "any",
+      "r_nominal": 0.9,
+      "std_hours": 1.5726,
+      "tower": false,
+      "fb_days": 15.05
+    },
+    {
+      "key": "corpus_cavernosum",
+      "sex": "male",
+      "r_nominal": 0.9,
+      "std_hours": 1.6268,
+      "tower": false,
+      "fb_days": 24.05
+    },
+    {
+      "key": "testis",
+      "sex": "male",
+      "r_nominal": 0.92,
+      "std_hours": 1.6396,
+      "tower": false,
+      "fb_days": 20.051
+    },
+    {
+      "key": "ovary",
+      "sex": "female",
+      "r_nominal": 0.9,
+      "std_hours": 1.6596,
+      "tower": false,
+      "fb_days": 16.717
+    },
+    {
+      "key": "pancreas",
+      "sex": "any",
+      "r_nominal": 0.9,
+      "std_hours": 1.6646,
+      "tower": false,
+      "fb_days": 20.051
+    },
+    {
+      "key": "clitore nevus_voidguard",
+      "sex": "female",
+      "r_nominal": 0.85,
+      "std_hours": 1.6829,
+      "tower": false,
+      "fb_days": 10.05
+    },
+    {
+      "key": "spleen",
+      "sex": "any",
+      "r_nominal": 0.9,
+      "std_hours": 1.6892,
+      "tower": false,
+      "fb_days": 18.801
+    },
+    {
+      "key": "heart",
+      "sex": "any",
+      "r_nominal": 0.92,
+      "std_hours": 1.8636,
+      "tower": false,
+      "fb_days": 26.051
+    },
+    {
+      "key": "uterus_myometrium",
+      "sex": "female",
+      "r_nominal": 0.9,
+      "std_hours": 1.8803,
+      "tower": false,
+      "fb_days": 26.717
+    },
+    {
+      "key": "intestine",
+      "sex": "any",
+      "r_nominal": 0.9,
+      "std_hours": 1.912,
+      "tower": false,
+      "fb_days": 10.05
+    },
+    {
+      "key": "skin",
+      "sex": "any",
+      "r_nominal": 0.9,
+      "std_hours": 2.007,
+      "tower": false,
+      "fb_days": 10.55
+    },
+    {
+      "key": "kidney",
+      "sex": "any",
+      "r_nominal": 0.9,
+      "std_hours": 2.0168,
+      "tower": false,
+      "fb_days": 22.551
+    },
+    {
+      "key": "bladder",
+      "sex": "any",
+      "r_nominal": 0.85,
+      "std_hours": 2.0245,
+      "tower": false,
+      "fb_days": 11.3
+    },
+    {
+      "key": "lung",
+      "sex": "any",
+      "r_nominal": 0.9,
+      "std_hours": 2.0284,
+      "tower": false,
+      "fb_days": 24.051
+    },
+    {
+      "key": "prostate",
+      "sex": "male",
+      "r_nominal": 0.85,
+      "std_hours": 2.0293,
+      "tower": false,
+      "fb_days": 20.051
+    },
+    {
+      "key": "gingiva",
+      "sex": "any",
+      "r_nominal": 0.8,
+      "std_hours": 2.0579,
+      "tower": false,
+      "fb_days": 6.05
+    },
+    {
+      "key": "stomach",
+      "sex": "any",
+      "r_nominal": 0.85,
+      "std_hours": 2.1245,
+      "tower": false,
+      "fb_days": 10.05
+    },
+    {
+      "key": "liver",
+      "sex": "any",
+      "r_nominal": 0.85,
+      "std_hours": 2.9957,
+      "tower": false,
+      "fb_days": 45.051
+    },
+    {
+      "key": "endometrium",
+      "sex": "female",
+      "r_nominal": 0.02,
+      "std_hours": 6.4501,
+      "tower": true,
+      "fb_days": 14.336
+    },
+    {
+      "key": "enamel",
+      "sex": "any",
+      "r_nominal": 0.02,
+      "std_hours": 9.9452,
+      "tower": true,
+      "fb_days": 5.05
+    }
+  ],
+  "bands": {
+    "<=1h": 0,
+    "1-2h": 13,
+    "2-6h": 8,
+    ">6h": 2
+  }
+}

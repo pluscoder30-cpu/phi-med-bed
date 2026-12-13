@@ -1,0 +1,196 @@
+{
+  "title": "THE UNIFIED SWARM \u2014 the capability map's proofs",
+  "seed": 1900,
+  "constants": {
+    "PHI": 1.618033988749895,
+    "C_CRIT": 0.563263,
+    "GAMMA": 0.0118,
+    "C_TARGET": 0.95,
+    "THETA_PHI": 0.911379
+  },
+  "registry_size": 16,
+  "predictions": [
+    {
+      "id": "P-SWARM-1",
+      "claim": "the unified two-caste ensemble (Law 207) grows to C_crit; caste mixing does not collapse it; the n* shift stays within the measured coupling spread",
+      "members": 16,
+      "kappa_bar": 0.894119,
+      "ensemble_C0": 0.326075,
+      "n_star_unified": 40.29,
+      "n_star_uniform_reference": 40.02,
+      "spread_within_25pct": true,
+      "guard_case_Si_only_stalls": true,
+      "law": "Law 207 (the ensemble) + Law 206 (the growth) ",
+      "falsified_if": "a mixed-caste ensemble whose measured ensemble coherence fails to reach C_crit under the declared growth while a uniform ensemble does (physical: the released build's mesh census)",
+      "status": "PROVEN_IN_SILICO",
+      "note": "the in-silico proof is the model conformance; the physical falsifier stays live and instrumented (the mesh-relay adoption census seals every build)"
+    },
+    {
+      "id": "P-LUNG-1",
+      "claim": "through the stage window, register balance coincides with coherence >= C_crit; imbalance never coexists with a claimed viable/sub-critical continuation",
+      "n_stages": 4,
+      "stage_nodes": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "balanced_when_stocked": true,
+      "all_stages_viable_when_stocked": true,
+      "final_exit_C": 0.949984010669,
+      "imbalance_refused": true,
+      "no_coherence_without_balance": true,
+      "law": "Law 7 in grams (the mineral ledger) + Law 206 (the per-stage growth) + Law 171 (the never-zero floors)",
+      "falsified_if": "a physical build whose element register balances while the staged coherence reads below C_crit at the stage gate (the XRF readback is the instrument)",
+      "status": "PROVEN_IN_SILICO"
+    },
+    {
+      "id": "P-LEG-1",
+      "claim": "nerve continuity scales monotonically with conductor-rail density (Law 189's bridge), with a spoken percolation floor below which the stage refuses to release",
+      "gap_mm": 50.0,
+      "lambda_m": 0.3,
+      "n_segments": 24,
+      "n_trials": 400,
+      "curve": [
+        {
+          "rails": 1,
+          "p_bridge": 0.902122,
+          "continuity": 0.09
+        },
+        {
+          "rails": 3,
+          "p_bridge": 0.902122,
+          "continuity": 0.97
+        },
+        {
+          "rails": 9,
+          "p_bridge": 0.902122,
+          "continuity": 1.0
+        },
+        {
+          "rails": 27,
+          "p_bridge": 0.902122,
+          "continuity": 1.0
+        }
+      ],
+      "monotone": true,
+      "sparse_floor_spoken": true,
+      "law": "Law 189 (the coherence transport; the bridge decay)",
+      "falsified_if": "a physical rebuild whose rail density rises and whose per-segment continuity readings do not (the ping-and-listen continuity gate is the instrument, per segment, in the record)",
+      "status": "PROVEN_IN_SILICO"
+    },
+    {
+      "id": "P-BRAIN-1",
+      "claim": "junction adoption under the Hebbian field is fastest at the corpus's optimal eta = phi^-1; off-schedule etas are slower (the falsified-if: schedule-independence)",
+      "theta_phi": 0.911379,
+      "latencies_by_eta": {
+        "0.05": 51,
+        "0.2": 13,
+        "0.5": 5,
+        "0.618": 4,
+        "0.7": 5,
+        "0.85": 9
+      },
+      "eta_opt_latency": 4,
+      "optimal_is_minimal": true,
+      "law": "the Hebbian field (dw = eta*max(0,<p|w>)^phi*p; the stability envelope beyond the optimum) + Eq 50 (the observer gate Theta_phi = C_crit*(1+phi^-1))",
+      "falsified_if": "a physical re-learning whose junction adoption latency is independent of the training schedule (the adoption census timestamps every gate)",
+      "status": "PROVEN_IN_SILICO"
+    },
+    {
+      "id": "P-ORG-1",
+      "claim": "every compiled build's stage count follows the node-doubling (6 -> 12 -> 24 -> ...); off-lattice counts snap UP to the next lattice node and no build ends mid-lattice",
+      "cases": [
+        {
+          "target_nodes": 6,
+          "stage_nodes": [
+            6
+          ],
+          "doubling_exact": true,
+          "snapped_up": true,
+          "ok": true
+        },
+        {
+          "target_nodes": 12,
+          "stage_nodes": [
+            6,
+            12
+          ],
+          "doubling_exact": true,
+          "snapped_up": true,
+          "ok": true
+        },
+        {
+          "target_nodes": 24,
+          "stage_nodes": [
+            6,
+            12,
+            24
+          ],
+          "doubling_exact": true,
+          "snapped_up": true,
+          "ok": true
+        },
+        {
+          "target_nodes": 48,
+          "stage_nodes": [
+            6,
+            12,
+            24,
+            48
+          ],
+          "doubling_exact": true,
+          "snapped_up": true,
+          "ok": true
+        },
+        {
+          "target_nodes": 50,
+          "stage_nodes": [
+            6,
+            12,
+            24,
+            48,
+            96
+          ],
+          "doubling_exact": true,
+          "snapped_up": true,
+          "ok": true
+        },
+        {
+          "target_nodes": 96,
+          "stage_nodes": [
+            6,
+            12,
+            24,
+            48,
+            96
+          ],
+          "doubling_exact": true,
+          "snapped_up": true,
+          "ok": true
+        },
+        {
+          "target_nodes": 100,
+          "stage_nodes": [
+            6,
+            12,
+            24,
+            48,
+            96,
+            192
+          ],
+          "doubling_exact": true,
+          "snapped_up": true,
+          "ok": true
+        }
+      ],
+      "law": "the 3d-001 node doubling (the recipe grammar's stage lattice)",
+      "falsified_if": "a completed build whose final node count is not a lattice count (the ledger's served masses reveal any off-lattice placement)",
+      "status": "PROVEN_IN_SILICO"
+    }
+  ],
+  "n_proven": 5,
+  "n_failed": 0,
+  "provenance": "run in silico, deterministic (seed = SOUL_SEED = 1900), pure-python; the physical falsifiers stay live and instrumented through the gate refusals, the mineral-ledger snapshots, and the adoption census",
+  "verdict": "[MEASURED] (the proofs are computations run and recorded; the physics claims stay falsifiable in vivo)"
+}

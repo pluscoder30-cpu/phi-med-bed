@@ -1,0 +1,25 @@
+{
+  "schema": "phibed/internal-carry-v1",
+  "lane": "gallbladder",
+  "person_id": "PHIBED-GALLBLADDER",
+  "mean_coherence": 0.9206268150685212,
+  "healed_digits": [
+    9,
+    9,
+    9
+  ],
+  "rebuilt_digits": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+  ],
+  "rebuild_delta": 0.44668838759039986,
+  "floor": 0.6180339887498949,
+  "law": "Law 195 (life = coherence maintenance) / Law 171 (the floor)"
+}

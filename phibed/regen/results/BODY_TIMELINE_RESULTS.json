@@ -1,0 +1,527 @@
+{
+  "timeline": [
+    {
+      "key": "enamel",
+      "sex": "any",
+      "enter_min": 0.0,
+      "stack_min": 72.4,
+      "fold_days": 13.0902,
+      "total_days": 13.14
+    },
+    {
+      "key": "gingiva",
+      "sex": "any",
+      "enter_min": 0.0,
+      "stack_min": 72.4,
+      "fold_days": 15.7082,
+      "total_days": 15.758
+    },
+    {
+      "key": "stomach",
+      "sex": "any",
+      "enter_min": 0.3,
+      "stack_min": 72.4,
+      "fold_days": 26.1803,
+      "total_days": 26.231
+    },
+    {
+      "key": "intestine",
+      "sex": "any",
+      "enter_min": 0.3,
+      "stack_min": 72.4,
+      "fold_days": 26.1803,
+      "total_days": 26.231
+    },
+    {
+      "key": "clitore nevus_voidguard",
+      "sex": "female",
+      "enter_min": 0.2,
+      "stack_min": 72.4,
+      "fold_days": 26.1803,
+      "total_days": 26.231
+    },
+    {
+      "key": "skin",
+      "sex": "any",
+      "enter_min": 0.1,
+      "stack_min": 72.4,
+      "fold_days": 27.4894,
+      "total_days": 27.54
+    },
+    {
+      "key": "bladder",
+      "sex": "any",
+      "enter_min": 0.3,
+      "stack_min": 72.4,
+      "fold_days": 29.4529,
+      "total_days": 29.503
+    },
+    {
+      "key": "endometrium",
+      "sex": "female",
+      "enter_min": 0.3,
+      "stack_min": 72.4,
+      "fold_days": 37.4005,
+      "total_days": 37.451
+    },
+    {
+      "key": "thyroid",
+      "sex": "any",
+      "enter_min": 0.2,
+      "stack_min": 72.4,
+      "fold_days": 39.2705,
+      "total_days": 39.321
+    },
+    {
+      "key": "ovary",
+      "sex": "female",
+      "enter_min": 0.5,
+      "stack_min": 72.4,
+      "fold_days": 43.6339,
+      "total_days": 43.685
+    },
+    {
+      "key": "spleen",
+      "sex": "any",
+      "enter_min": 0.5,
+      "stack_min": 72.4,
+      "fold_days": 49.0881,
+      "total_days": 49.139
+    },
+    {
+      "key": "prostate",
+      "sex": "male",
+      "enter_min": 0.6,
+      "stack_min": 72.4,
+      "fold_days": 52.3607,
+      "total_days": 52.411
+    },
+    {
+      "key": "testis",
+      "sex": "male",
+      "enter_min": 0.5,
+      "stack_min": 72.4,
+      "fold_days": 52.3607,
+      "total_days": 52.411
+    },
+    {
+      "key": "pancreas",
+      "sex": "any",
+      "enter_min": 0.8,
+      "stack_min": 72.4,
+      "fold_days": 52.3607,
+      "total_days": 52.412
+    },
+    {
+      "key": "kidney",
+      "sex": "any",
+      "enter_min": 0.6,
+      "stack_min": 72.4,
+      "fold_days": 58.9058,
+      "total_days": 58.956
+    },
+    {
+      "key": "lung",
+      "sex": "any",
+      "enter_min": 0.4,
+      "stack_min": 72.4,
+      "fold_days": 62.8328,
+      "total_days": 62.883
+    },
+    {
+      "key": "corpus_cavernosum",
+      "sex": "male",
+      "enter_min": 0.3,
+      "stack_min": 72.4,
+      "fold_days": 62.8328,
+      "total_days": 62.883
+    },
+    {
+      "key": "heart",
+      "sex": "any",
+      "enter_min": 0.5,
+      "stack_min": 72.4,
+      "fold_days": 68.0689,
+      "total_days": 68.12
+    },
+    {
+      "key": "uterus_myometrium",
+      "sex": "female",
+      "enter_min": 0.4,
+      "stack_min": 72.4,
+      "fold_days": 69.8142,
+      "total_days": 69.865
+    },
+    {
+      "key": "spinal_cord",
+      "sex": "any",
+      "enter_min": 0.8,
+      "stack_min": 72.4,
+      "fold_days": 104.7214,
+      "total_days": 104.772
+    },
+    {
+      "key": "liver",
+      "sex": "any",
+      "enter_min": 0.7,
+      "stack_min": 72.4,
+      "fold_days": 117.8115,
+      "total_days": 117.862
+    },
+    {
+      "key": "brain",
+      "sex": "any",
+      "enter_min": 1.0,
+      "stack_min": 72.4,
+      "fold_days": 125.6656,
+      "total_days": 125.717
+    },
+    {
+      "key": "femur",
+      "sex": "any",
+      "enter_min": 0.9,
+      "stack_min": 72.4,
+      "fold_days": 785.4102,
+      "total_days": 785.461
+    }
+  ],
+  "pbody": {
+    "catalog_pass": true,
+    "pins_ordering": true,
+    "rows": [
+      {
+        "key": "skin",
+        "label": "Skin (integument panel)",
+        "sex": "any",
+        "grid": [
+          18,
+          96
+        ],
+        "twist": 3,
+        "exact_bare": 0.987847,
+        "exact_pins": 0.987847,
+        "pass": true
+      },
+      {
+        "key": "enamel",
+        "label": "Dental enamel (lesion volume)",
+        "sex": "any",
+        "grid": [
+          26,
+          72
+        ],
+        "twist": 3,
+        "exact_bare": 0.992521,
+        "exact_pins": 0.992521,
+        "pass": true
+      },
+      {
+        "key": "gingiva",
+        "label": "Gingiva (sulcus collar)",
+        "sex": "any",
+        "grid": [
+          14,
+          64
+        ],
+        "twist": 2,
+        "exact_bare": 1.0,
+        "exact_pins": 1.0,
+        "pass": true
+      },
+      {
+        "key": "liver",
+        "label": "Liver (segmental registry)",
+        "sex": "any",
+        "grid": [
+          30,
+          84
+        ],
+        "twist": 5,
+        "exact_bare": 1.0,
+        "exact_pins": 1.0,
+        "pass": true
+      },
+      {
+        "key": "kidney",
+        "label": "Kidney (cortex/medulla shell)",
+        "sex": "any",
+        "grid": [
+          24,
+          72
+        ],
+        "twist": 3,
+        "exact_bare": 0.994213,
+        "exact_pins": 0.994213,
+        "pass": true
+      },
+      {
+        "key": "heart",
+        "label": "Heart (myocardial patch)",
+        "sex": "any",
+        "grid": [
+          22,
+          80
+        ],
+        "twist": 1,
+        "exact_bare": 0.999811,
+        "exact_pins": 0.999811,
+        "pass": true
+      },
+      {
+        "key": "lung",
+        "label": "Lung (alveolar registry sheet)",
+        "sex": "any",
+        "grid": [
+          20,
+          88
+        ],
+        "twist": 7,
+        "exact_bare": 1.0,
+        "exact_pins": 1.0,
+        "pass": true
+      },
+      {
+        "key": "pancreas",
+        "label": "Pancreas (acinular island set)",
+        "sex": "any",
+        "grid": [
+          16,
+          60
+        ],
+        "twist": 5,
+        "exact_bare": 0.993056,
+        "exact_pins": 0.993056,
+        "pass": true
+      },
+      {
+        "key": "stomach",
+        "label": "Stomach (mucosal terrace)",
+        "sex": "any",
+        "grid": [
+          18,
+          72
+        ],
+        "twist": 2,
+        "exact_bare": 0.994856,
+        "exact_pins": 0.994856,
+        "pass": true
+      },
+      {
+        "key": "intestine",
+        "label": "Small intestine (villus array)",
+        "sex": "any",
+        "grid": [
+          14,
+          108
+        ],
+        "twist": 1,
+        "exact_bare": 1.0,
+        "exact_pins": 1.0,
+        "pass": true
+      },
+      {
+        "key": "spleen",
+        "label": "Spleen (pulp registry)",
+        "sex": "any",
+        "grid": [
+          16,
+          64
+        ],
+        "twist": 3,
+        "exact_bare": 0.996745,
+        "exact_pins": 0.996745,
+        "pass": true
+      },
+      {
+        "key": "brain",
+        "label": "Brain (cortical ribbon, BBB-taxed)",
+        "sex": "any",
+        "grid": [
+          28,
+          96
+        ],
+        "twist": 7,
+        "exact_bare": 1.0,
+        "exact_pins": 1.0,
+        "pass": true
+      },
+      {
+        "key": "spinal_cord",
+        "label": "Spinal cord (tract registry)",
+        "sex": "any",
+        "grid": [
+          12,
+          72
+        ],
+        "twist": 1,
+        "exact_bare": 1.0,
+        "exact_pins": 1.0,
+        "pass": true
+      },
+      {
+        "key": "femur",
+        "label": "Femur (cortical shell segment)",
+        "sex": "any",
+        "grid": [
+          24,
+          56
+        ],
+        "twist": 3,
+        "exact_bare": 1.0,
+        "exact_pins": 1.0,
+        "pass": true
+      },
+      {
+        "key": "bladder",
+        "label": "Bladder (umbrella-cell pavement)",
+        "sex": "any",
+        "grid": [
+          16,
+          72
+        ],
+        "twist": 2,
+        "exact_bare": 0.993056,
+        "exact_pins": 0.993056,
+        "pass": true
+      },
+      {
+        "key": "thyroid",
+        "label": "Thyroid (follicle registry)",
+        "sex": "any",
+        "grid": [
+          14,
+          56
+        ],
+        "twist": 5,
+        "exact_bare": 1.0,
+        "exact_pins": 1.0,
+        "pass": true
+      },
+      {
+        "key": "uterus_myometrium",
+        "label": "Uterus (myometrial weave)",
+        "sex": "female",
+        "grid": [
+          20,
+          72
+        ],
+        "twist": 3,
+        "exact_bare": 0.993056,
+        "exact_pins": 0.993056,
+        "pass": true
+      },
+      {
+        "key": "endometrium",
+        "label": "Endometrium (lining terrace)",
+        "sex": "female",
+        "grid": [
+          14,
+          80
+        ],
+        "twist": 1,
+        "exact_bare": 0.999702,
+        "exact_pins": 0.999702,
+        "pass": true
+      },
+      {
+        "key": "ovary",
+        "label": "Ovary (cortex/follicle registry)",
+        "sex": "female",
+        "grid": [
+          16,
+          60
+        ],
+        "twist": 5,
+        "exact_bare": 0.993056,
+        "exact_pins": 0.993056,
+        "pass": true
+      },
+      {
+        "key": "clitore nevus_voidguard",
+        "label": "Clitoral cavernosal mesh (fill/register laminate)",
+        "sex": "female",
+        "grid": [
+          12,
+          56
+        ],
+        "twist": 2,
+        "exact_bare": 0.986111,
+        "exact_pins": 0.986111,
+        "pass": true
+      },
+      {
+        "key": "prostate",
+        "label": "Prostate (acinar registry)",
+        "sex": "male",
+        "grid": [
+          18,
+          64
+        ],
+        "twist": 3,
+        "exact_bare": 0.996528,
+        "exact_pins": 0.996528,
+        "pass": true
+      },
+      {
+        "key": "corpus_cavernosum",
+        "label": "Corpus cavernosum (sinusoidal weave laminate)",
+        "sex": "male",
+        "grid": [
+          16,
+          56
+        ],
+        "twist": 2,
+        "exact_bare": 0.988095,
+        "exact_pins": 0.988095,
+        "pass": true
+      },
+      {
+        "key": "testis",
+        "label": "Testis (seminiferous registry wall)",
+        "sex": "male",
+        "grid": [
+          18,
+          64
+        ],
+        "twist": 7,
+        "exact_bare": 0.996528,
+        "exact_pins": 0.996528,
+        "pass": true
+      }
+    ]
+  },
+  "ptime2": {
+    "mass_g": 5.0,
+    "supply_g_day": 0.35,
+    "wraps": 64,
+    "first_wrap_g": 1.9098300562505255,
+    "first_wrap_days": 5.45665730357293,
+    "per_wrap_days_head": [
+      5.4567,
+      3.3724,
+      2.0843,
+      1.2881,
+      0.7961,
+      0.492
+    ],
+    "per_wrap_shrink": 0.61803398875,
+    "share_calendar_first_wrap": 0.145898034,
+    "phi_minus4_share": 0.145898034,
+    "phi_minus1_shrink": 0.61803398875,
+    "ratio_total_over_first": 6.854101966,
+    "phi4_ratio": 6.854101966,
+    "total_days": 37.4005,
+    "total_seconds": 3231402.0,
+    "garrison_startup_seconds": 890.7,
+    "calendar_seal": "the wrap clock shrinks by \u03c6\u207b\u00b9 per wrap; T_total/T_first \u2192 \u03c6\u2074 and the first wrap owns exactly \u03c6\u207b\u2074 of the calendar"
+  },
+  "class_means": {
+    "lining": 21.5182,
+    "gland": 48.22983333333334,
+    "parenchyma": 54.25,
+    "neural": 115.2445,
+    "skeletal": 785.461
+  },
+  "endo_days": 37.451,
+  "fails": []
+}

@@ -1,0 +1,92 @@
+{
+  "id": "f5",
+  "title": "F5 reboot-from-floor (real disk/restart)",
+  "inputs": {
+    "worker": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/_f5_worker.py",
+    "tolerance": 1e-09,
+    "kill": "kill -9 (TerminateProcess)"
+  },
+  "outputs": {
+    "workdir": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/results/f5_work",
+    "persisted_C": 0.6371631761429102,
+    "persisted_omega_C": 0.33169661171375153,
+    "resumed_C": 0.6371631761429102,
+    "resumed_omega_C": 0.33169661171375153,
+    "dC": 0.0,
+    "dOmega": 0.0,
+    "kill_returncode": -9,
+    "anchor_input": {
+      "kind": "wave",
+      "sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
+    }
+  },
+  "assertions": [
+    {
+      "name": "F5_anchor_written_before_kill",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the session anchor is on disk before the kill"
+    },
+    {
+      "name": "F5_process_killed",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the write worker is dead after kill -9 (returncode -9)"
+    },
+    {
+      "name": "F5_no_graceful_exit",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the worker did not exit before the kill (it was mid-emit)"
+    },
+    {
+      "name": "F5_verify_worker_ran",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the verify worker (a fresh process) reloaded the anchor from disk"
+    },
+    {
+      "name": "F5_resumed_C_matches_persisted <= 1e-9",
+      "expected": 1e-09,
+      "actual": 0.0,
+      "pass": true,
+      "detail": "resumed C = 0.637163176142910 vs persisted 0.637163176142910"
+    },
+    {
+      "name": "F5_resumed_Omega_C_matches_persisted <= 1e-9",
+      "expected": 1e-09,
+      "actual": 0.0,
+      "pass": true,
+      "detail": "resumed Omega_C = 0.331696611713752 vs persisted 0.331696611713752"
+    },
+    {
+      "name": "F5_resumed_C_never_zero",
+      "expected": "> 0",
+      "actual": 0.6371631761429102,
+      "pass": true,
+      "detail": "Law 171: the reboot resumes from the phi-ground, never from zero"
+    },
+    {
+      "name": "F5_anchor_carries_wav_hash",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the persisted anchor names the wave file it was computed against (gate-4 hole (b))"
+    }
+  ],
+  "physics_findings": [
+    "F5 PASS (REAL disk/restart): the anchor was written to disk, the worker was kill -9'd mid-emit (returncode -9), and a FRESH process reloaded it; resumed C/Omega_C match the persisted values to 0.0e+00 (<= 1e-9).",
+    "The resumed C = 0.637163176142910 > 0 — the reboot resumes from the phi-ground, never from zero (Law 171).",
+    "This is NOT the S3 in-memory state machine: the state crossed a process boundary and a hard kill, so the persistence is real."
+  ],
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 8,
+  "n_pass": 8,
+  "n_fail": 0,
+  "pass": true
+}

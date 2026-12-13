@@ -1,0 +1,397 @@
+{
+  "schema": "phibed/calibration-ui-session-view-v1",
+  "map": {
+    "command": "map",
+    "schema": "phibed/session-map-v1",
+    "n_structures": 43,
+    "body_readings": [
+      {
+        "name": "heart",
+        "concept_id": "FMA7088",
+        "primary_rung": 5,
+        "tissue_class": "rhythmic",
+        "rung_coherence": 0.7496544307606905,
+        "digit": 3
+      },
+      {
+        "name": "right lung",
+        "concept_id": "FMA7309",
+        "primary_rung": 6,
+        "tissue_class": "immune",
+        "rung_coherence": 0.7713748333060468,
+        "digit": 5
+      },
+      {
+        "name": "left lung",
+        "concept_id": "FMA7310",
+        "primary_rung": 6,
+        "tissue_class": "immune",
+        "rung_coherence": 0.7713748333060468,
+        "digit": 5
+      },
+      {
+        "name": "brain",
+        "concept_id": "FMA50801",
+        "primary_rung": 4,
+        "tissue_class": "axonal",
+        "rung_coherence": 0.758126840177938,
+        "digit": 8
+      },
+      {
+        "name": "cerebellum",
+        "concept_id": "FMA67944",
+        "primary_rung": 4,
+        "tissue_class": "axonal",
+        "rung_coherence": 0.758126840177938,
+        "digit": 8
+      },
+      {
+        "name": "central canal of spinal cord",
+        "concept_id": "FMA78497",
+        "primary_rung": 4,
+        "tissue_class": "axonal",
+        "rung_coherence": 0.758126840177938,
+        "digit": 8
+      },
+      {
+        "name": "optic nerve",
+        "concept_id": "FMA50863",
+        "primary_rung": 4,
+        "tissue_class": "axonal",
+        "rung_coherence": 0.758126840177938,
+        "digit": 8
+      },
+      {
+        "name": "femur",
+        "concept_id": "FMA9611",
+        "primary_rung": 3,
+        "tissue_class": "mineral",
+        "rung_coherence": 0.7944323604337871,
+        "digit": 4
+      },
+      {
+        "name": "humerus",
+        "concept_id": "FMA13303",
+        "primary_rung": 3,
+        "tissue_class": "mineral",
+        "rung_coherence": 0.7944323604337871,
+        "digit": 4
+      },
+      {
+        "name": "tibia",
+        "concept_id": "FMA24476",
+        "primary_rung": 3,
+        "tissue_class": "mineral",
+        "rung_coherence": 0.7944323604337871,
+        "digit": 4
+      },
+      {
+        "name": "rib",
+        "concept_id": "FMA7574",
+        "primary_rung": 3,
+        "tissue_class": "mineral",
+        "rung_coherence": 0.7944323604337871,
+        "digit": 4
+      },
+      {
+        "name": "mandible",
+        "concept_id": "FMA52748",
+        "primary_rung": 3,
+        "tissue_class": "mineral",
+        "rung_coherence": 0.7944323604337871,
+        "digit": 4
+      },
+      {
+        "name": "bone organ",
+        "concept_id": "FMA5018",
+        "primary_rung": 3,
+        "tissue_class": "mineral",
+        "rung_coherence": 0.7944323604337871,
+        "digit": 4
+      },
+      {
+        "name": "skin",
+        "concept_id": "FMA7163",
+        "primary_rung": 7,
+        "tissue_class": "sensory",
+        "rung_coherence": 0.8172385693521201,
+        "digit": 9
+      },
+      {
+        "name": "cornea",
+        "concept_id": "FMA58238",
+        "primary_rung": 7,
+        "tissue_class": "sensory",
+        "rung_coherence": 0.8172385693521201,
+        "digit": 9
+      },
+      {
+        "name": "optic part of retina",
+        "concept_id": "FMA58604",
+        "primary_rung": 7,
+        "tissue_class": "sensory",
+        "rung_coherence": 0.8172385693521201,
+        "digit": 9
+      },
+      {
+        "name": "kidney",
+        "concept_id": "FMA7203",
+        "primary_rung": 1,
+        "tissue_class": "cell",
+        "rung_coherence": 0.9051603633028047,
+        "digit": 4
+      },
+      {
+        "name": "spleen",
+        "concept_id": "FMA7196",
+        "primary_rung": 6,
+        "tissue_class": "immune",
+        "rung_coherence": 0.7713748333060468,
+        "digit": 5
+      },
+      {
+        "name": "stomach",
+        "concept_id": "FMA7148",
+        "primary_rung": 1,
+        "tissue_class": "cell",
+        "rung_coherence": 0.9051603633028047,
+        "digit": 4
+      },
+      {
+        "name": "pancreas",
+        "concept_id": "FMA7198",
+        "primary_rung": 1,
+        "tissue_class": "cell",
+        "rung_coherence": 0.9051603633028047,
+        "digit": 4
+      },
+      {
+        "name": "trachea",
+        "concept_id": "FMA7394",
+        "primary_rung": 1,
+        "tissue_class": "cell",
+        "rung_coherence": 0.9051603633028047,
+        "digit": 4
+      },
+      {
+        "name": "coronary artery",
+        "concept_id": "FMA49893",
+        "primary_rung": 5,
+        "tissue_class": "rhythmic",
+        "rung_coherence": 0.7496544307606905,
+        "digit": 3
+      },
+      {
+        "name": "artery",
+        "concept_id": "FMA50720",
+        "primary_rung": 5,
+        "tissue_class": "rhythmic",
+        "rung_coherence": 0.7496544307606905,
+        "digit": 3
+      },
+      {
+        "name": "vein",
+        "concept_id": "FMA50723",
+        "primary_rung": 5,
+        "tissue_class": "rhythmic",
+        "rung_coherence": 0.7496544307606905,
+        "digit": 3
+      },
+      {
+        "name": "nerve",
+        "concept_id": "FMA65132",
+        "primary_rung": 4,
+        "tissue_class": "axonal",
+        "rung_coherence": 0.758126840177938,
+        "digit": 8
+      },
+      {
+        "name": "tendon",
+        "concept_id": "FMA9721",
+        "primary_rung": 2,
+        "tissue_class": "molecular",
+        "rung_coherence": 0.8484593252095213,
+        "digit": 9
+      },
+      {
+        "name": "muscle organ",
+        "concept_id": "FMA5022",
+        "primary_rung": 1,
+        "tissue_class": "cell",
+        "rung_coherence": 0.9051603633028047,
+        "digit": 4
+      },
+      {
+        "name": "caudate lobe of liver",
+        "concept_id": "FMA13365",
+        "primary_rung": 1,
+        "tissue_class": "cell",
+        "rung_coherence": 0.9051603633028047,
+        "digit": 4
+      },
+      {
+        "name": "diaphragm",
+        "concept_id": "FMA13295",
+        "primary_rung": 1,
+        "tissue_class": "cell",
+        "rung_coherence": 0.9051603633028047,
+        "digit": 4
+      },
+      {
+        "name": "esophagus",
+        "concept_id": "FMA7131",
+        "primary_rung": 1,
+        "tissue_class": "cell",
+        "rung_coherence": 0.9051603633028047,
+        "digit": 4
+      },
+      {
+        "name": "tongue",
+        "concept_id": "FMA54640",
+        "primary_rung": 1,
+        "tissue_class": "cell",
+        "rung_coherence": 0.9051603633028047,
+        "digit": 4
+      },
+      {
+        "name": "prostate",
+        "concept_id": "FMA9600",
+        "primary_rung": 1,
+        "tissue_class": "cell",
+        "rung_coherence": 0.9051603633028047,
+        "digit": 4
+      },
+      {
+        "name": "right testis",
+        "concept_id": "FMA7211",
+        "primary_rung": 1,
+        "tissue_class": "cell",
+        "rung_coherence": 0.9051603633028047,
+        "digit": 4
+      },
+      {
+        "name": "left testis",
+        "concept_id": "FMA7212",
+        "primary_rung": 1,
+        "tissue_class": "cell",
+        "rung_coherence": 0.9051603633028047,
+        "digit": 4
+      },
+      {
+        "name": "corpus cavernosum of penis",
+        "concept_id": "FMA19618",
+        "primary_rung": 1,
+        "tissue_class": "cell",
+        "rung_coherence": 0.9051603633028047,
+        "digit": 4
+      },
+      {
+        "name": "glans penis",
+        "concept_id": "FMA18247",
+        "primary_rung": 1,
+        "tissue_class": "cell",
+        "rung_coherence": 0.9051603633028047,
+        "digit": 4
+      },
+      {
+        "name": "epididymis",
+        "concept_id": "FMA18255",
+        "primary_rung": 1,
+        "tissue_class": "cell",
+        "rung_coherence": 0.9051603633028047,
+        "digit": 4
+      },
+      {
+        "name": "gingiva",
+        "concept_id": "FMA59762",
+        "primary_rung": 1,
+        "tissue_class": "cell",
+        "rung_coherence": 0.9051603633028047,
+        "digit": 4
+      },
+      {
+        "name": "incisor tooth",
+        "concept_id": "FMA12823",
+        "primary_rung": 3,
+        "tissue_class": "mineral",
+        "rung_coherence": 0.7944323604337871,
+        "digit": 4
+      },
+      {
+        "name": "canine tooth",
+        "concept_id": "FMA55636",
+        "primary_rung": 3,
+        "tissue_class": "mineral",
+        "rung_coherence": 0.7944323604337871,
+        "digit": 4
+      },
+      {
+        "name": "premolar tooth",
+        "concept_id": "FMA55637",
+        "primary_rung": 3,
+        "tissue_class": "mineral",
+        "rung_coherence": 0.7944323604337871,
+        "digit": 4
+      },
+      {
+        "name": "molar tooth",
+        "concept_id": "FMA55638",
+        "primary_rung": 3,
+        "tissue_class": "mineral",
+        "rung_coherence": 0.7944323604337871,
+        "digit": 4
+      },
+      {
+        "name": "whole body",
+        "concept_id": "*",
+        "primary_rung": 0,
+        "tissue_class": "whole",
+        "rung_coherence": 0.9487433314485054,
+        "digit": 7
+      }
+    ],
+    "room_source": "registered-baseline (the ACTIVE empty-room capture 'the-den-2026-11'; NO live feed was given — spoken, Law 171)",
+    "body_source": "declared-fixture-body (the DECLARED fixture subject C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\docs\\fixtures\\subject_standard.json; file sha256 dc49655a3fe3a90c...; the atlas body face is NOT read this session — spoken, Law 171)",
+    "roster": [
+      "operator"
+    ],
+    "roster_source": "downgrade-default",
+    "receipt_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+  },
+  "census": {
+    "out": 2,
+    "in": 0,
+    "plan": "P-FAM-J",
+    "map_state": "unbound"
+  },
+  "delta": {
+    "verdict": "PARTIAL",
+    "C_TARGET": 0.95,
+    "gamma": 0.0118,
+    "n_structures": 43,
+    "zero_delta_rows": 43
+  },
+  "manual": {
+    "sha256": "bef3d47fb338f22ef29a87cfb28c4d4ff86ccce68a84e3b845c1b10d1b3289d8",
+    "receipt_kind": "manual-view",
+    "n_sources": 3,
+    "sources": [
+      {
+        "role": "operator_quickstart",
+        "path": "docs/manual/OPERATIONS.md",
+        "sha256": "1c2605f63b13d8e6e0bdfb916c285eb8a2ac1d8b5d988d4a9aae2051a2b21728"
+      },
+      {
+        "role": "public_overview",
+        "path": "docs/2026-11-20-MEDBED-PUBLIC-OVERVIEW.md",
+        "sha256": "d496f893dddc23a2398def24cf8649b8f0e1e30c364e25bdc605ab2e52f130b6"
+      },
+      {
+        "role": "patient_letter",
+        "path": "reports/2026-11-21-PHI-BED-PATIENT-LETTER.md",
+        "sha256": "4d39662b9299e30d4006fdcda855000b53f07239e91bf2bfd070580a926754ea"
+      }
+    ],
+    "carries_no_clock": true
+  }
+}

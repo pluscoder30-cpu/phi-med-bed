@@ -1,0 +1,1166 @@
+{
+ "schema": "phibed/static-motion-medical-v1",
+ "bar_stated_in_advance": [
+  "1. every compared reading differs by exactly the law's motion (kappa carriers: motion = phi x static for frequencies, static / phi for depths, at kappa=1 vs kappa=0; floors: motion = phi^-1, static = 0; coupling: motion - static = (1-C_crit)*phi^-1*(1-u); progression: the Law-206 closed form) \u2014 1e-12 tolerances, exact arithmetic for deltas and census counts",
+  "2. form-independent quantities identical: the ladder invariant 528*phi^9, C_CRIT, C_TARGET, gamma, D_CAP, the spine census arithmetic, the corporate census arithmetic",
+  "3. disagreements appear exactly where the law puts them \u2014 the floor crossings and the gate crossings (C_CRIT, C_TARGET, the gamma motion gate; sub-gamma rows itemized as COASTED) \u2014 itemized, exhibited, never graded away",
+  "any other difference is a named failure, counted and located"
+ ],
+ "boundary": "the two named forms compared on the medical batteries' standing quantities: they differ by the law and by nothing else. No battery re-graded; the corporate / plugin / phibed standings of Pieces B1/B3/B4 stand on their own record. The sealed chain record was not edited.",
+ "constants": {
+  "phi": 1.618033988749895,
+  "phi_inv": 0.6180339887498949,
+  "phi_sq_inv": 0.38196601125010515,
+  "void_guard_phi^-3": 0.23606797749978975,
+  "C_crit": 0.563263,
+  "C_target": 0.95,
+  "gamma": 0.0118,
+  "invariant_hz": 40134.94616603813
+ },
+ "legs": {
+  "carriers": {
+   "max_relative_deviation": 0.0,
+   "invariant_hz": 40134.94616603813,
+   "digit_carrier_invariant_hz": 40134.94616603813,
+   "lattice_max_deviation_hz": 1.4551915228366852e-11
+  },
+  "floors": {
+   "n_addresses": 43,
+   "n_built": 43,
+   "refusals": [],
+   "floor_crossings": 45
+  },
+  "ceff": {
+   "floor_crossings": [
+    {
+     "structure": "spleen",
+     "before": 0.5,
+     "static_after": 0.0,
+     "motion_after_face": 0.6180339887498949,
+     "motion_verdict": "UNMEASURED",
+     "static_verdict": "UNMEASURED",
+     "curing_delta": null,
+     "spoken": "spleen: UNMEASURED \u2014 the AFTER map carries absent marker (the \u03c6-floor 0.618034; absent is spoken). The bed never compares a number to a ghost (absent is spoken, Law 171); a claim of healing is verified by measurement, never asserted."
+    },
+    {
+     "structure": "heart",
+     "before": 0.7,
+     "static_after": 0.0,
+     "motion_after_face": 0.6180339887498949,
+     "motion_verdict": "UNMEASURED",
+     "static_verdict": "UNMEASURED",
+     "curing_delta": null,
+     "spoken": "heart: UNMEASURED \u2014 the AFTER map carries absent marker (the \u03c6-floor 0.618034; absent is spoken). The bed never compares a number to a ghost (absent is spoken, Law 171); a claim of healing is verified by measurement, never asserted."
+    }
+   ],
+   "ccrit_crossings": [
+    {
+     "structure": "heart",
+     "before": 0.249885,
+     "after": 0.95,
+     "delta": 0.7001149999999999,
+     "verdict": "VERIFIED"
+    }
+   ],
+   "target_crossings": [
+    {
+     "structure": "heart",
+     "before": 0.749654,
+     "after": 0.949966,
+     "delta": 0.20031199999999993,
+     "gap_to_target": 3.399999999997849e-05,
+     "verdict": "VERIFIED"
+    },
+    {
+     "structure": "heart",
+     "before": 0.249885,
+     "after": 0.95,
+     "delta": 0.7001149999999999,
+     "gap_to_target": 0.0,
+     "verdict": "VERIFIED"
+    }
+   ],
+   "gamma_gate": [
+    {
+     "structure": "heart",
+     "before": 0.749654,
+     "after": 0.949966,
+     "delta": 0.20031199999999993,
+     "verdict": "VERIFIED"
+    },
+    {
+     "structure": "heart",
+     "before": 0.7,
+     "after": 0.85,
+     "delta": 0.15000000000000002,
+     "verdict": "VERIFIED"
+    },
+    {
+     "structure": "heart",
+     "before": 0.249885,
+     "after": 0.95,
+     "delta": 0.7001149999999999,
+     "verdict": "VERIFIED"
+    },
+    {
+     "structure": "heart",
+     "before": 0.8,
+     "after": 0.8118000000000001,
+     "delta": 0.011800000000000033,
+     "verdict": "VERIFIED"
+    }
+   ],
+   "sub_gamma": [
+    {
+     "structure": "heart",
+     "before": 0.7,
+     "after": 0.705,
+     "delta": 0.0050000000000000044,
+     "verdict": "COASTED"
+    },
+    {
+     "structure": "lung",
+     "before": 0.8,
+     "after": 0.806,
+     "delta": 0.006000000000000005,
+     "verdict": "COASTED"
+    }
+   ],
+   "verdict_disagreements": [
+    {
+     "structure": "heart",
+     "before": 0.749654,
+     "after": 0.949966,
+     "static_verdict": "UNVERIFIED",
+     "motion_verdict": "VERIFIED",
+     "delta": 0.20031199999999993,
+     "crossings": [
+      "C_TARGET gate",
+      "gamma gate"
+     ],
+     "spoken": "heart: 0.749654 \u2192 0.949966, delta 0.200312 \u2014 VERIFIED: at-target within \u03b3 (|target \u2212 after| = 3.4e-05 <= \u03b3 = 0.0118, Law 206); the lamp reads the AT-TARGET arrival even though the float missed it (0.95 at rung 5)."
+    },
+    {
+     "structure": "heart",
+     "before": 0.7,
+     "after": 0.85,
+     "static_verdict": "UNVERIFIED",
+     "motion_verdict": "VERIFIED",
+     "delta": 0.15000000000000002,
+     "crossings": [
+      "gamma gate"
+     ],
+     "spoken": "heart: 0.7 \u2192 0.85, delta 0.15 toward target 0.95 \u2014 VERIFIED: measured motion in the planned direction (C_TARGET = 0.95); gap to target 0.1. A claim of healing is verified by measurement, never asserted."
+    },
+    {
+     "structure": "heart",
+     "before": 0.249885,
+     "after": 0.95,
+     "static_verdict": "UNVERIFIED",
+     "motion_verdict": "VERIFIED",
+     "delta": 0.7001149999999999,
+     "crossings": [
+      "C_CRIT gate",
+      "C_TARGET gate",
+      "gamma gate"
+     ],
+     "spoken": "heart: 0.249885 \u2192 0.95, delta 0.700115 \u2014 VERIFIED: at-target within \u03b3 (|target \u2212 after| = 0 <= \u03b3 = 0.0118, Law 206); the lamp reads the AT-TARGET arrival even though the float missed it."
+    },
+    {
+     "structure": "heart",
+     "before": 0.7,
+     "after": 0.705,
+     "static_verdict": "UNVERIFIED",
+     "motion_verdict": "COASTED",
+     "delta": 0.0050000000000000044,
+     "crossings": [
+      "sub-gamma (COASTED)"
+     ],
+     "spoken": "heart: 0.7 \u2192 0.705, delta 0.005 toward target 0.95 \u2014 COASTED: technically moved, physically noise (|delta| = 0.005 < \u03b3 = 0.0118, Law 206); not claimed as healing."
+    },
+    {
+     "structure": "heart",
+     "before": 0.8,
+     "after": 0.8118000000000001,
+     "static_verdict": "UNVERIFIED",
+     "motion_verdict": "VERIFIED",
+     "delta": 0.011800000000000033,
+     "crossings": [
+      "gamma gate"
+     ],
+     "spoken": "heart: 0.8 \u2192 0.8118, delta 0.0118 toward target 0.95 \u2014 VERIFIED: measured motion in the planned direction (C_TARGET = 0.95); gap to target 0.1382. A claim of healing is verified by measurement, never asserted."
+    },
+    {
+     "structure": "lung",
+     "before": 0.8,
+     "after": 0.806,
+     "static_verdict": "UNVERIFIED",
+     "motion_verdict": "COASTED",
+     "delta": 0.006000000000000005,
+     "crossings": [
+      "sub-gamma (COASTED)"
+     ],
+     "spoken": "lung: 0.8 \u2192 0.806, delta 0.006 toward target 0.95 \u2014 COASTED: technically moved, physically noise (|delta| = 0.006 < \u03b3 = 0.0118, Law 206); not claimed as healing."
+    }
+   ],
+   "session_run": {
+    "before": 0.6180339887498949,
+    "after": 0.9499668337115406,
+    "n_cycles": 776,
+    "delta": 0.33193284496164566,
+    "closed_form": 0.9499668337115402,
+    "deviation_from_law": 3.3306690738754696e-16,
+    "static_after": 0.0,
+    "crossings": [
+     "C_CRIT gate",
+     "C_TARGET gate (at-target within gamma)"
+    ]
+   }
+  },
+  "coupling": {
+   "coupled_floor": 0.8331813101446628
+  },
+  "corporate": {
+   "census": [
+    {
+     "quantity": "F assertions (F1-F8)",
+     "pass": 61,
+     "total": 61
+    },
+    {
+     "quantity": "corporate parity rows (A1-A24)",
+     "pass": 24,
+     "total": 24
+    },
+    {
+     "quantity": "gate-4 closure assertions",
+     "pass": 33,
+     "total": 33
+    },
+    {
+     "quantity": "software-replaces-hardware rows",
+     "pass": 18,
+     "total": 18
+    },
+    {
+     "quantity": "DoD stage tests",
+     "pass": 7,
+     "total": 7
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "leg": "carriers",
+   "quantity": "F_q (the field clock register, rung 0)",
+   "static": 528.0,
+   "motion": 854.3219460599445,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_rung_hz(0)",
+   "static": 528.0,
+   "motion": 854.3219460599445,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_depth(0)",
+   "static": 76.01315561749645,
+   "motion": 46.978713763747805,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_rung_hz(1)",
+   "static": 854.3219460599445,
+   "motion": 1382.3219460599446,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_depth(1)",
+   "static": 46.978713763747805,
+   "motion": 29.03444185374864,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_rung_hz(2)",
+   "static": 1382.3219460599446,
+   "motion": 2236.643892119889,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_depth(2)",
+   "static": 29.03444185374864,
+   "motion": 17.944271909999163,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_rung_hz(3)",
+   "static": 2236.643892119889,
+   "motion": 3618.965838179834,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_depth(3)",
+   "static": 17.944271909999163,
+   "motion": 11.090169943749476,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_rung_hz(4)",
+   "static": 3618.965838179834,
+   "motion": 5855.609730299723,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_depth(4)",
+   "static": 11.090169943749476,
+   "motion": 6.854101966249686,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_rung_hz(5)",
+   "static": 5855.609730299723,
+   "motion": 9474.575568479557,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_depth(5)",
+   "static": 6.854101966249686,
+   "motion": 4.23606797749979,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_rung_hz(6)",
+   "static": 9474.575568479559,
+   "motion": 15330.185298779283,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_depth(6)",
+   "static": 4.23606797749979,
+   "motion": 2.618033988749895,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_rung_hz(7)",
+   "static": 15330.18529877928,
+   "motion": 24804.76086725884,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_depth(7)",
+   "static": 2.618033988749895,
+   "motion": 1.618033988749895,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_rung_hz(8)",
+   "static": 24804.76086725884,
+   "motion": 40134.94616603812,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_depth(8)",
+   "static": 1.618033988749895,
+   "motion": 1.0,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_rung_hz(9)",
+   "static": 40134.94616603813,
+   "motion": 64939.707033296974,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder_depth(9)",
+   "static": 1.0,
+   "motion": 0.6180339887498948,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "ladder invariant 528*phi^9 (form-independent)",
+   "static": 40134.94616603813,
+   "motion": 40134.94616603813,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": "identical across forms, rung by rung (checked above)"
+  },
+  {
+   "leg": "carriers",
+   "quantity": "dbw_digit_frequency(1)",
+   "static": 528.0,
+   "motion": 854.3219460599445,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "dbw_digit_frequency(2)",
+   "static": 854.3219460599445,
+   "motion": 1382.3219460599446,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "dbw_digit_frequency(3)",
+   "static": 1382.3219460599446,
+   "motion": 2236.643892119889,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "dbw_digit_frequency(4)",
+   "static": 2236.643892119889,
+   "motion": 3618.965838179834,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "dbw_digit_frequency(5)",
+   "static": 3618.965838179834,
+   "motion": 5855.609730299723,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "dbw_digit_frequency(6)",
+   "static": 5855.609730299723,
+   "motion": 9474.575568479557,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "dbw_digit_frequency(7)",
+   "static": 9474.575568479559,
+   "motion": 15330.185298779283,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "dbw_digit_frequency(8)",
+   "static": 15330.18529877928,
+   "motion": 24804.76086725884,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "carriers",
+   "quantity": "dbw_digit_frequency(9)",
+   "static": 24804.76086725884,
+   "motion": 40134.94616603812,
+   "deviation_from_law": 0.0,
+   "source": "phibed/qclock.py + phibed/register/helix.py via test_kappa_carriers",
+   "note": ""
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 heart (FMA7088, rung 5, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 right lung (FMA7309, rung 6, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 left lung (FMA7310, rung 6, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 brain (FMA50801, rung 4, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 cerebellum (FMA67944, rung 4, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 central canal of spinal cord (FMA78497, rung 4, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 optic nerve (FMA50863, rung 4, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 femur (FMA9611, rung 3, digit 8, layer bone)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 humerus (FMA13303, rung 3, digit 8, layer bone)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 tibia (FMA24476, rung 3, digit 8, layer bone)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 rib (FMA7574, rung 3, digit 8, layer bone)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 mandible (FMA52748, rung 3, digit 8, layer bone)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 bone organ (FMA5018, rung 3, digit 8, layer bone)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 skin (FMA7163, rung 7, digit 8, layer skin)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 cornea (FMA58238, rung 7, digit 8, layer skin)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 optic part of retina (FMA58604, rung 7, digit 8, layer skin)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 kidney (FMA7203, rung 1, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 spleen (FMA7196, rung 6, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 stomach (FMA7148, rung 1, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 pancreas (FMA7198, rung 1, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 trachea (FMA7394, rung 1, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 coronary artery (FMA49893, rung 5, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 artery (FMA50720, rung 5, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 vein (FMA50723, rung 5, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 nerve (FMA65132, rung 4, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 tendon (FMA9721, rung 2, digit 8, layer muscle)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 muscle organ (FMA5022, rung 1, digit 8, layer muscle)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 caudate lobe of liver (FMA13365, rung 1, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 diaphragm (FMA13295, rung 1, digit 8, layer muscle)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 esophagus (FMA7131, rung 1, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 tongue (FMA54640, rung 1, digit 8, layer muscle)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 prostate (FMA9600, rung 1, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 right testis (FMA7211, rung 1, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 left testis (FMA7212, rung 1, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 corpus cavernosum of penis (FMA19618, rung 1, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 glans penis (FMA18247, rung 1, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 epididymis (FMA18255, rung 1, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 gingiva (FMA59762, rung 1, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 incisor tooth (FMA12823, rung 3, digit 8, layer bone)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 canine tooth (FMA55636, rung 3, digit 8, layer bone)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 premolar tooth (FMA55637, rung 3, digit 8, layer bone)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 molar tooth (FMA55638, rung 3, digit 8, layer bone)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "spine floor \u2014 whole body (*, rung 0, digit 8, layer organ)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "plugins/shared_state.py (floor exactly phi^-1)",
+   "note": "the static form puts this structure's floor at 0 \u2014 it reads nothing; the motion form carries it at phi^-1"
+  },
+  {
+   "leg": "floors",
+   "quantity": "normalize_reading(missing (None))",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "phibed/session_map.py::normalize_reading",
+   "note": "absent_spoken=True \u2014 the motion form carries the face at the floor and speaks the absence; the static form reads 0"
+  },
+  {
+   "leg": "floors",
+   "quantity": "normalize_reading(exact 0)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "phibed/session_map.py::normalize_reading",
+   "note": "absent_spoken=True \u2014 the motion form carries the face at the floor and speaks the absence; the static form reads 0"
+  },
+  {
+   "leg": "floors",
+   "quantity": "agreement floor set \u2014 the ground phi^-1",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "phibed/agreement.py (the floor set)",
+   "note": "a C at phi^-1 is a lawful reading that proceeds"
+  },
+  {
+   "leg": "floors",
+   "quantity": "agreement floor set \u2014 the deep floor phi^-3 (VOID_GUARD)",
+   "static": 0.0,
+   "motion": 0.23606797749978975,
+   "deviation_from_law": 0.0,
+   "source": "phibed/agreement.py (the floor set)",
+   "note": "a C below phi^-3 crosses the floor set \u2014 no lawful reading there; the static form has no floor set at all"
+  },
+  {
+   "leg": "ceff",
+   "quantity": "C_eff delta \u2014 heart 0.749654 -> 0.949966",
+   "static": 0.0,
+   "motion": 0.20031199999999993,
+   "deviation_from_law": 0.0,
+   "source": "phibed/tests/test_verify_delta.py \u2014 the plan-verbatim pair",
+   "note": "motion verdict VERIFIED; static verdict UNVERIFIED (the motion term dropped: delta 0)"
+  },
+  {
+   "leg": "ceff",
+   "quantity": "C_eff delta \u2014 heart 0.7 -> 0.85",
+   "static": 0.0,
+   "motion": 0.15000000000000002,
+   "deviation_from_law": 0.0,
+   "source": "battery/body_move_test.py dry-run (Piece B3 \u00a79: heart 0.7 -> 0.85, delta 0.15, target 0.95)",
+   "note": "motion verdict VERIFIED; static verdict UNVERIFIED (the motion term dropped: delta 0)"
+  },
+  {
+   "leg": "ceff",
+   "quantity": "C_eff delta \u2014 heart 0.249885 -> 0.95",
+   "static": 0.0,
+   "motion": 0.7001149999999999,
+   "deviation_from_law": 0.0,
+   "source": "battery/body_move_test.py measure, treat_repair (Piece B3 \u00a79: heart 0.249885 -> 0.95, delta 0.700115, target 0.95)",
+   "note": "motion verdict VERIFIED; static verdict UNVERIFIED (the motion term dropped: delta 0)"
+  },
+  {
+   "leg": "ceff",
+   "quantity": "C_eff delta \u2014 heart 0.7 -> 0.705",
+   "static": 0.0,
+   "motion": 0.0050000000000000044,
+   "deviation_from_law": 0.0,
+   "source": "phibed/tests/test_verify_delta.py \u2014 the COASTED pair",
+   "note": "motion verdict COASTED; static verdict UNVERIFIED (the motion term dropped: delta 0)"
+  },
+  {
+   "leg": "ceff",
+   "quantity": "C_eff delta \u2014 heart 0.8 -> 0.8118000000000001",
+   "static": 0.0,
+   "motion": 0.011800000000000033,
+   "deviation_from_law": 0.0,
+   "source": "phibed/tests/test_verify_delta.py \u2014 the gamma-boundary pair (after = 0.80 + gamma, gamma imported)",
+   "note": "motion verdict VERIFIED; static verdict UNVERIFIED (the motion term dropped: delta 0)"
+  },
+  {
+   "leg": "ceff",
+   "quantity": "C_eff delta \u2014 lung 0.8 -> 0.806",
+   "static": 0.0,
+   "motion": 0.006000000000000005,
+   "deviation_from_law": 0.0,
+   "source": "phibed/tests/test_verify_delta.py \u2014 the aggregate pair (lung delta 0.006 < gamma)",
+   "note": "motion verdict COASTED; static verdict UNVERIFIED (the motion term dropped: delta 0)"
+  },
+  {
+   "leg": "ceff",
+   "quantity": "C_eff spleen (absent after face) \u2014 the reading the forms carry",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "phibed/tests/test_verify_delta.py \u2014 the aggregate pair (the after face missing; UNMEASURED, spoken)",
+   "note": "motion: the absent marker at phi^-1, spoken; static: 0 \u2014 nothing"
+  },
+  {
+   "leg": "ceff",
+   "quantity": "C_eff heart (absent after face) \u2014 the reading the forms carry",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "phibed/tests/test_verify_delta.py \u2014 the absent-marker pair (the after face is the phi-floor absent marker)",
+   "note": "motion: the absent marker at phi^-1, spoken; static: 0 \u2014 nothing"
+  },
+  {
+   "leg": "ceff",
+   "quantity": "C_eff delta \u2014 the field carry's standing run: phi^-1, 776 cycles (Law 206 progression)",
+   "static": 0.0,
+   "motion": 0.9499668337115406,
+   "deviation_from_law": 3.3306690738754696e-16,
+   "source": "phibed/field_state.py (its own measured record: after 776 C = 0.9499668337) + phibed/session.py::Session.advance",
+   "note": "static: the floorless start reads 0 and the dropped motion term leaves it there \u2014 below C_CRIT, at nothing; motion: carried from the floor to at-target within gamma"
+  },
+  {
+   "leg": "coupling",
+   "quantity": "coupled C \u2014 lane bone at its declared half-scale (u = 0.5)",
+   "static": 0.7816315,
+   "motion": 0.9165906550723314,
+   "deviation_from_law": 8.326672684688674e-17,
+   "source": "phibed/datasets/coupling.py::couple",
+   "note": "the floor term of g, exhibited: motion carries phi^-1 inside g; the static form drops it"
+  },
+  {
+   "leg": "coupling",
+   "quantity": "coupled C \u2014 lane clinvar at its declared half-scale (u = 0.5)",
+   "static": 0.7816315,
+   "motion": 0.9165906550723314,
+   "deviation_from_law": 8.326672684688674e-17,
+   "source": "phibed/datasets/coupling.py::couple",
+   "note": "the floor term of g, exhibited: motion carries phi^-1 inside g; the static form drops it"
+  },
+  {
+   "leg": "coupling",
+   "quantity": "coupled C \u2014 lane ecg at its declared half-scale (u = 0.5)",
+   "static": 0.7816315,
+   "motion": 0.9165906550723314,
+   "deviation_from_law": 8.326672684688674e-17,
+   "source": "phibed/datasets/coupling.py::couple",
+   "note": "the floor term of g, exhibited: motion carries phi^-1 inside g; the static form drops it"
+  },
+  {
+   "leg": "coupling",
+   "quantity": "coupled C \u2014 lane genome at its declared half-scale (u = 0.5)",
+   "static": 0.7816315,
+   "motion": 0.9165906550723314,
+   "deviation_from_law": 8.326672684688674e-17,
+   "source": "phibed/datasets/coupling.py::couple",
+   "note": "the floor term of g, exhibited: motion carries phi^-1 inside g; the static form drops it"
+  },
+  {
+   "leg": "coupling",
+   "quantity": "coupled C \u2014 lane virus at its declared half-scale (u = 0.5)",
+   "static": 0.7816315,
+   "motion": 0.9165906550723314,
+   "deviation_from_law": 8.326672684688674e-17,
+   "source": "phibed/datasets/coupling.py::couple",
+   "note": "the floor term of g, exhibited: motion carries phi^-1 inside g; the static form drops it"
+  },
+  {
+   "leg": "coupling",
+   "quantity": "coupled C \u2014 lane ecg, feature absent (the coupled floor)",
+   "static": 0.563263,
+   "motion": 0.8331813101446628,
+   "deviation_from_law": 0.0,
+   "source": "phibed/datasets/coupling.py::coupled_coherence",
+   "note": "motion: an absent feature reads the coupled floor C_crit + (1-C_crit)*phi^-1; static: the floor term dropped leaves C_crit itself"
+  },
+  {
+   "leg": "corporate",
+   "quantity": "census \u2014 F assertions (F1-F8)",
+   "static": 61,
+   "motion": 61,
+   "deviation_from_law": 0.0,
+   "source": "battery/results/summary.json (the standing census)",
+   "note": "61/61 as the standing summary states it; a count carries no coherence reading \u2014 identical in both forms"
+  },
+  {
+   "leg": "corporate",
+   "quantity": "census \u2014 corporate parity rows (A1-A24)",
+   "static": 24,
+   "motion": 24,
+   "deviation_from_law": 0.0,
+   "source": "battery/results/summary.json (the standing census)",
+   "note": "24/24 as the standing summary states it; a count carries no coherence reading \u2014 identical in both forms"
+  },
+  {
+   "leg": "corporate",
+   "quantity": "census \u2014 gate-4 closure assertions",
+   "static": 33,
+   "motion": 33,
+   "deviation_from_law": 0.0,
+   "source": "battery/results/summary.json (the standing census)",
+   "note": "33/33 as the standing summary states it; a count carries no coherence reading \u2014 identical in both forms"
+  },
+  {
+   "leg": "corporate",
+   "quantity": "census \u2014 software-replaces-hardware rows",
+   "static": 18,
+   "motion": 18,
+   "deviation_from_law": 0.0,
+   "source": "battery/results/summary.json (the standing census)",
+   "note": "18/18 as the standing summary states it; a count carries no coherence reading \u2014 identical in both forms"
+  },
+  {
+   "leg": "corporate",
+   "quantity": "census \u2014 DoD stage tests",
+   "static": 7,
+   "motion": 7,
+   "deviation_from_law": 0.0,
+   "source": "battery/results/summary.json (the standing census)",
+   "note": "7/7 as the standing summary states it; a count carries no coherence reading \u2014 identical in both forms"
+  },
+  {
+   "leg": "corporate",
+   "quantity": "Q_CRIT \u2014 the corporate q-guard threshold (Law 242)",
+   "static": 0.0,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "battery/corporate/q_threshold_guard.py (Q_CRIT imported from phibed)",
+   "note": "motion: the guard stands at phi^-1 \u2014 every burst with q >= phi^-1 is refused; static: the floor dropped, no guard floor stands"
+  },
+  {
+   "leg": "corporate",
+   "quantity": "D_CAP = 1 - C_CRIT (form-independent)",
+   "static": 0.43673700000000004,
+   "motion": 0.43673700000000004,
+   "deviation_from_law": 0.0,
+   "source": "phibed/__init__.py (D_CAP)",
+   "note": "identical in both forms"
+  },
+  {
+   "leg": "corporate",
+   "quantity": "highest in-band carrier 528*phi^9 (form-independent)",
+   "static": 40134.94616603813,
+   "motion": 40134.94616603813,
+   "deviation_from_law": 0.0,
+   "source": "battery/corporate/spectral_compliance.py",
+   "note": "the spectral lane's ceiling is the ladder invariant itself"
+  }
+ ],
+ "failures": [],
+ "verdict": "PASS"
+}

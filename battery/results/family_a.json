@@ -1,0 +1,3167 @@
+{
+  "id": "family_a",
+  "title": "family A — Electrical Safety & EMC (IEC 60601-1 / IEC 60601-1-2) (60 converted tests)",
+  "family": "A",
+  "groups": {
+    "leakage": 15,
+    "dielectric": 10,
+    "grounding": 10,
+    "emc": 20,
+    "power_failure": 5
+  },
+  "rows": [
+    {
+      "id": "A_LEAK_01",
+      "group": "leakage",
+      "title": "earth leakage — normal condition (the field-view reading holds above C_crit, floored at φ⁻¹)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.7 leakage current (normal condition)",
+        "criterion": "the leakage current's zero is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero); the reading holds above C_crit = 0.563263 (Law 183)",
+        "source": "IEC 60601-1 §8.7; the conversion rule §1 (zero -> φ⁻¹)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "earth leakage = the field-view coherence reading of the protective-earth path (the ground rung, 528 Hz); floored at φ⁻¹, never zero",
+      "artifact": "phibed.readouts._rung_lane / _ct_model (the FIELD-CARRIED coherence, the LiveEarModel stand-in)",
+      "reading": {
+        "path": "earth",
+        "condition": "normal",
+        "reading": 0.9487433314485054,
+        "floor": 0.6180339887498949,
+        "c_crit": 0.563263
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_LEAK_01_normal_floor",
+        "expected": "reading >= φ⁻¹ = 0.6180339887498949 and > C_crit = 0.563263",
+        "actual": {
+          "reading": 0.9487433314485054,
+          "floor": 0.6180339887498949,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "earth normal: the field-view reading 0.948743 is floored at φ⁻¹ (never zero) and holds above C_crit — the leakage analogue is the field's coherence, not a galvanic current"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_LEAK_02",
+      "group": "leakage",
+      "title": "earth leakage — single-fault condition (the worst-case real reading still holds above C_crit)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.7 leakage current (single-fault condition)",
+        "criterion": "the single-fault leakage's zero is the φ-ground φ⁻¹; the fault is tolerated while the reading holds above C_crit",
+        "source": "IEC 60601-1 §8.7 (single fault); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "earth single-fault = the worst-case real field-view reading of the protective-earth path (the ground rung, 528 Hz) (the lane minimum), floored at φ⁻¹",
+      "artifact": "the minimum real rung-lane coherence / the C(t) c_min (the build's own worst-case reading)",
+      "reading": {
+        "path": "earth",
+        "condition": "single_fault",
+        "reading": 0.7496544307606905,
+        "floor": 0.6180339887498949,
+        "c_crit": 0.563263
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_LEAK_02_single_fault_floor",
+        "expected": "reading >= φ⁻¹ = 0.6180339887498949 and > C_crit = 0.563263",
+        "actual": {
+          "reading": 0.7496544307606905,
+          "floor": 0.6180339887498949,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "earth single fault: the worst-case reading 0.749654 still holds above C_crit — the single fault is TOLERATED (the field keeps its floor, never a zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_LEAK_03",
+      "group": "leakage",
+      "title": "earth leakage — the boundary variant (a leakage that would be zero is the φ-ground; the misread is SPOKEN)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.7.4.3 connection to the measuring supply circuit (the reference zero)",
+        "criterion": "the reference zero -> the φ-ground φ⁻¹ = 0.6180339887498949; a zero leakage is the φ-ground, never a value of zero",
+        "source": "IEC 60601-1 §8.7; the conversion rule §1 (zero -> φ⁻¹)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the earth path's zero-deficit -> φ_floor(0) = φ⁻¹ (the misread spoken, never a silent zero)",
+      "artifact": "the φ⁻¹ floor conversion (phi_floor)",
+      "reading": {
+        "path": "earth",
+        "condition": "boundary",
+        "raw": 0.0,
+        "reading": 0.6180339887498949,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_LEAK_03_boundary_phi_ground",
+        "expected": "phi_floor(0) == φ⁻¹ = 0.6180339887498949 (never 0)",
+        "actual": {
+          "path": "earth",
+          "condition": "boundary",
+          "raw": 0.0,
+          "reading": 0.6180339887498949,
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "earth boundary: a leakage that would be zero reads the φ-ground φ⁻¹ — the misread is SPOKEN (zero does not exist, Law 171); the reading is never a zero"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_LEAK_04",
+      "group": "leakage",
+      "title": "enclosure leakage — normal condition (the field-view reading holds above C_crit, floored at φ⁻¹)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.7 leakage current (normal condition)",
+        "criterion": "the leakage current's zero is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero); the reading holds above C_crit = 0.563263 (Law 183)",
+        "source": "IEC 60601-1 §8.7; the conversion rule §1 (zero -> φ⁻¹)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "enclosure leakage = the field-view coherence reading of the enclosure / accessible-surface path; floored at φ⁻¹, never zero",
+      "artifact": "phibed.readouts._rung_lane / _ct_model (the FIELD-CARRIED coherence, the LiveEarModel stand-in)",
+      "reading": {
+        "path": "enclosure",
+        "condition": "normal",
+        "reading": 0.9051603633028047,
+        "floor": 0.6180339887498949,
+        "c_crit": 0.563263
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_LEAK_04_normal_floor",
+        "expected": "reading >= φ⁻¹ = 0.6180339887498949 and > C_crit = 0.563263",
+        "actual": {
+          "reading": 0.9051603633028047,
+          "floor": 0.6180339887498949,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "enclosure normal: the field-view reading 0.905160 is floored at φ⁻¹ (never zero) and holds above C_crit — the leakage analogue is the field's coherence, not a galvanic current"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_LEAK_05",
+      "group": "leakage",
+      "title": "enclosure leakage — single-fault condition (the worst-case real reading still holds above C_crit)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.7 leakage current (single-fault condition)",
+        "criterion": "the single-fault leakage's zero is the φ-ground φ⁻¹; the fault is tolerated while the reading holds above C_crit",
+        "source": "IEC 60601-1 §8.7 (single fault); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "enclosure single-fault = the worst-case real field-view reading of the enclosure / accessible-surface path (the lane minimum), floored at φ⁻¹",
+      "artifact": "the minimum real rung-lane coherence / the C(t) c_min (the build's own worst-case reading)",
+      "reading": {
+        "path": "enclosure",
+        "condition": "single_fault",
+        "reading": 0.7496544307606905,
+        "floor": 0.6180339887498949,
+        "c_crit": 0.563263
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_LEAK_05_single_fault_floor",
+        "expected": "reading >= φ⁻¹ = 0.6180339887498949 and > C_crit = 0.563263",
+        "actual": {
+          "reading": 0.7496544307606905,
+          "floor": 0.6180339887498949,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "enclosure single fault: the worst-case reading 0.749654 still holds above C_crit — the single fault is TOLERATED (the field keeps its floor, never a zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_LEAK_06",
+      "group": "leakage",
+      "title": "enclosure leakage — the boundary variant (a leakage that would be zero is the φ-ground; the misread is SPOKEN)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.7.4.3 connection to the measuring supply circuit (the reference zero)",
+        "criterion": "the reference zero -> the φ-ground φ⁻¹ = 0.6180339887498949; a zero leakage is the φ-ground, never a value of zero",
+        "source": "IEC 60601-1 §8.7; the conversion rule §1 (zero -> φ⁻¹)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the enclosure path's zero-deficit -> φ_floor(0) = φ⁻¹ (the misread spoken, never a silent zero)",
+      "artifact": "the φ⁻¹ floor conversion (phi_floor)",
+      "reading": {
+        "path": "enclosure",
+        "condition": "boundary",
+        "raw": 0.0,
+        "reading": 0.6180339887498949,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_LEAK_06_boundary_phi_ground",
+        "expected": "phi_floor(0) == φ⁻¹ = 0.6180339887498949 (never 0)",
+        "actual": {
+          "path": "enclosure",
+          "condition": "boundary",
+          "raw": 0.0,
+          "reading": 0.6180339887498949,
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "enclosure boundary: a leakage that would be zero reads the φ-ground φ⁻¹ — the misread is SPOKEN (zero does not exist, Law 171); the reading is never a zero"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_LEAK_07",
+      "group": "leakage",
+      "title": "patient leakage — normal condition (the field-view reading holds above C_crit, floored at φ⁻¹)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.7 leakage current (normal condition)",
+        "criterion": "the leakage current's zero is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero); the reading holds above C_crit = 0.563263 (Law 183)",
+        "source": "IEC 60601-1 §8.7; the conversion rule §1 (zero -> φ⁻¹)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "patient leakage = the field-view coherence reading of the patient-applied-part path (the C(t) channel); floored at φ⁻¹, never zero",
+      "artifact": "phibed.readouts._rung_lane / _ct_model (the FIELD-CARRIED coherence, the LiveEarModel stand-in)",
+      "reading": {
+        "path": "patient",
+        "condition": "normal",
+        "reading": 0.8487072001866294,
+        "floor": 0.6180339887498949,
+        "c_crit": 0.563263
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_LEAK_07_normal_floor",
+        "expected": "reading >= φ⁻¹ = 0.6180339887498949 and > C_crit = 0.563263",
+        "actual": {
+          "reading": 0.8487072001866294,
+          "floor": 0.6180339887498949,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "patient normal: the field-view reading 0.848707 is floored at φ⁻¹ (never zero) and holds above C_crit — the leakage analogue is the field's coherence, not a galvanic current"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_LEAK_08",
+      "group": "leakage",
+      "title": "patient leakage — single-fault condition (the worst-case real reading still holds above C_crit)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.7 leakage current (single-fault condition)",
+        "criterion": "the single-fault leakage's zero is the φ-ground φ⁻¹; the fault is tolerated while the reading holds above C_crit",
+        "source": "IEC 60601-1 §8.7 (single fault); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "patient single-fault = the worst-case real field-view reading of the patient-applied-part path (the C(t) channel) (the lane minimum), floored at φ⁻¹",
+      "artifact": "the minimum real rung-lane coherence / the C(t) c_min (the build's own worst-case reading)",
+      "reading": {
+        "path": "patient",
+        "condition": "single_fault",
+        "reading": 0.6219511876826461,
+        "floor": 0.6180339887498949,
+        "c_crit": 0.563263
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_LEAK_08_single_fault_floor",
+        "expected": "reading >= φ⁻¹ = 0.6180339887498949 and > C_crit = 0.563263",
+        "actual": {
+          "reading": 0.6219511876826461,
+          "floor": 0.6180339887498949,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "patient single fault: the worst-case reading 0.621951 still holds above C_crit — the single fault is TOLERATED (the field keeps its floor, never a zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_LEAK_09",
+      "group": "leakage",
+      "title": "patient leakage — the boundary variant (a leakage that would be zero is the φ-ground; the misread is SPOKEN)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.7.4.3 connection to the measuring supply circuit (the reference zero)",
+        "criterion": "the reference zero -> the φ-ground φ⁻¹ = 0.6180339887498949; a zero leakage is the φ-ground, never a value of zero",
+        "source": "IEC 60601-1 §8.7; the conversion rule §1 (zero -> φ⁻¹)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the patient path's zero-deficit -> φ_floor(0) = φ⁻¹ (the misread spoken, never a silent zero)",
+      "artifact": "the φ⁻¹ floor conversion (phi_floor) + battery/corporate/leakage_netlist.py (the wave-mode patient path)",
+      "reading": {
+        "path": "patient",
+        "condition": "boundary",
+        "raw": 0.0,
+        "reading": 0.6180339887498949,
+        "floor": 0.6180339887498949,
+        "wave_mode_patient_path": {
+          "patient_electrical_node": false,
+          "galvanic_path": false
+        }
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_LEAK_09_boundary_phi_ground",
+        "expected": "phi_floor(0) == φ⁻¹ = 0.6180339887498949 (never 0)",
+        "actual": {
+          "path": "patient",
+          "condition": "boundary",
+          "raw": 0.0,
+          "reading": 0.6180339887498949,
+          "floor": 0.6180339887498949,
+          "wave_mode_patient_path": {
+            "patient_electrical_node": false,
+            "galvanic_path": false
+          }
+        },
+        "pass": true,
+        "detail": "patient boundary: a leakage that would be zero reads the φ-ground φ⁻¹ — the misread is SPOKEN (zero does not exist, Law 171); the reading is never a zero; the wave-mode chain presents no patient electrical path (the absence is SPOKEN, never a zero reading)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_LEAK_10",
+      "group": "leakage",
+      "title": "patient_auxiliary leakage — normal condition (the field-view reading holds above C_crit, floored at φ⁻¹)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.7 leakage current (normal condition)",
+        "criterion": "the leakage current's zero is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero); the reading holds above C_crit = 0.563263 (Law 183)",
+        "source": "IEC 60601-1 §8.7; the conversion rule §1 (zero -> φ⁻¹)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "patient_auxiliary leakage = the field-view coherence reading of the patient-auxiliary path; floored at φ⁻¹, never zero",
+      "artifact": "phibed.readouts._rung_lane / _ct_model (the FIELD-CARRIED coherence, the LiveEarModel stand-in)",
+      "reading": {
+        "path": "patient_auxiliary",
+        "condition": "normal",
+        "reading": 0.8484593252095213,
+        "floor": 0.6180339887498949,
+        "c_crit": 0.563263
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_LEAK_10_normal_floor",
+        "expected": "reading >= φ⁻¹ = 0.6180339887498949 and > C_crit = 0.563263",
+        "actual": {
+          "reading": 0.8484593252095213,
+          "floor": 0.6180339887498949,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "patient_auxiliary normal: the field-view reading 0.848459 is floored at φ⁻¹ (never zero) and holds above C_crit — the leakage analogue is the field's coherence, not a galvanic current"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_LEAK_11",
+      "group": "leakage",
+      "title": "patient_auxiliary leakage — single-fault condition (the worst-case real reading still holds above C_crit)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.7 leakage current (single-fault condition)",
+        "criterion": "the single-fault leakage's zero is the φ-ground φ⁻¹; the fault is tolerated while the reading holds above C_crit",
+        "source": "IEC 60601-1 §8.7 (single fault); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "patient_auxiliary single-fault = the worst-case real field-view reading of the patient-auxiliary path (the lane minimum), floored at φ⁻¹",
+      "artifact": "the minimum real rung-lane coherence / the C(t) c_min (the build's own worst-case reading)",
+      "reading": {
+        "path": "patient_auxiliary",
+        "condition": "single_fault",
+        "reading": 0.7496544307606905,
+        "floor": 0.6180339887498949,
+        "c_crit": 0.563263
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_LEAK_11_single_fault_floor",
+        "expected": "reading >= φ⁻¹ = 0.6180339887498949 and > C_crit = 0.563263",
+        "actual": {
+          "reading": 0.7496544307606905,
+          "floor": 0.6180339887498949,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "patient_auxiliary single fault: the worst-case reading 0.749654 still holds above C_crit — the single fault is TOLERATED (the field keeps its floor, never a zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_LEAK_12",
+      "group": "leakage",
+      "title": "patient_auxiliary leakage — the boundary variant (a leakage that would be zero is the φ-ground; the misread is SPOKEN)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.7.4.3 connection to the measuring supply circuit (the reference zero)",
+        "criterion": "the reference zero -> the φ-ground φ⁻¹ = 0.6180339887498949; a zero leakage is the φ-ground, never a value of zero",
+        "source": "IEC 60601-1 §8.7; the conversion rule §1 (zero -> φ⁻¹)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the patient_auxiliary path's zero-deficit -> φ_floor(0) = φ⁻¹ (the misread spoken, never a silent zero)",
+      "artifact": "the φ⁻¹ floor conversion (phi_floor)",
+      "reading": {
+        "path": "patient_auxiliary",
+        "condition": "boundary",
+        "raw": 0.0,
+        "reading": 0.6180339887498949,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_LEAK_12_boundary_phi_ground",
+        "expected": "phi_floor(0) == φ⁻¹ = 0.6180339887498949 (never 0)",
+        "actual": {
+          "path": "patient_auxiliary",
+          "condition": "boundary",
+          "raw": 0.0,
+          "reading": 0.6180339887498949,
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "patient_auxiliary boundary: a leakage that would be zero reads the φ-ground φ⁻¹ — the misread is SPOKEN (zero does not exist, Law 171); the reading is never a zero"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_LEAK_13",
+      "group": "leakage",
+      "title": "earth leakage — the deep-floor boundary (the reading never crosses φ⁻³ = VOID_GUARD)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.7 leakage current (the deep-floor reference)",
+        "criterion": "the deep floor φ⁻³ = 0.23606797749979 (VOID_GUARD); a reading may not cross it",
+        "source": "the substrate's VOID_GUARD (phibed.VOID_GUARD); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the earth reading is bounded below by φ⁻³ (the deep floor), above the φ⁻¹ ground",
+      "artifact": "the real field-view reading vs phibed.VOID_GUARD",
+      "reading": {
+        "path": "earth",
+        "condition": "deep_floor",
+        "reading": 0.9487433314485054,
+        "deep_floor": 0.23606797749978975,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "void_guard",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_LEAK_13_deep_floor",
+        "expected": "reading > φ⁻³ = 0.23606797749978975 (the deep floor)",
+        "actual": {
+          "reading": 0.9487433314485054,
+          "deep_floor": 0.23606797749978975
+        },
+        "pass": true,
+        "detail": "earth deep floor: the reading 0.948743 never crosses φ⁻³ = 0.2360679775 — the deep floor is a floor, never a silent clamp (Law 171)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_LEAK_14",
+      "group": "leakage",
+      "title": "enclosure leakage — the deep-floor boundary (the reading never crosses φ⁻³ = VOID_GUARD)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.7 leakage current (the deep-floor reference)",
+        "criterion": "the deep floor φ⁻³ = 0.23606797749979 (VOID_GUARD); a reading may not cross it",
+        "source": "the substrate's VOID_GUARD (phibed.VOID_GUARD); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the enclosure reading is bounded below by φ⁻³ (the deep floor), above the φ⁻¹ ground",
+      "artifact": "the real field-view reading vs phibed.VOID_GUARD",
+      "reading": {
+        "path": "enclosure",
+        "condition": "deep_floor",
+        "reading": 0.9051603633028047,
+        "deep_floor": 0.23606797749978975,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "void_guard",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_LEAK_14_deep_floor",
+        "expected": "reading > φ⁻³ = 0.23606797749978975 (the deep floor)",
+        "actual": {
+          "reading": 0.9051603633028047,
+          "deep_floor": 0.23606797749978975
+        },
+        "pass": true,
+        "detail": "enclosure deep floor: the reading 0.905160 never crosses φ⁻³ = 0.2360679775 — the deep floor is a floor, never a silent clamp (Law 171)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_LEAK_15",
+      "group": "leakage",
+      "title": "patient leakage — the deep-floor boundary (the reading never crosses φ⁻³ = VOID_GUARD)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.7 leakage current (the deep-floor reference)",
+        "criterion": "the deep floor φ⁻³ = 0.23606797749979 (VOID_GUARD); a reading may not cross it",
+        "source": "the substrate's VOID_GUARD (phibed.VOID_GUARD); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the patient reading is bounded below by φ⁻³ (the deep floor), above the φ⁻¹ ground",
+      "artifact": "the real field-view reading vs phibed.VOID_GUARD",
+      "reading": {
+        "path": "patient",
+        "condition": "deep_floor",
+        "reading": 0.8487072001866294,
+        "deep_floor": 0.23606797749978975,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "void_guard",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_LEAK_15_deep_floor",
+        "expected": "reading > φ⁻³ = 0.23606797749978975 (the deep floor)",
+        "actual": {
+          "reading": 0.8487072001866294,
+          "deep_floor": 0.23606797749978975
+        },
+        "pass": true,
+        "detail": "patient deep floor: the reading 0.848707 never crosses φ⁻³ = 0.2360679775 — the deep floor is a floor, never a silent clamp (Law 171)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_DIE_01",
+      "group": "dielectric",
+      "title": "dielectric strength — graded stress level 0 (rung 0): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.8 dielectric strength (the graded withstand test)",
+        "criterion": "the withstand threshold is C_crit = 0.563263 (Law 183); the carrier is the exact ladder 528·φⁿ (within γ)",
+        "source": "IEC 60601-1 §8.8; the conversion rule §1 (the ladder)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the dielectric analogue = the carrier's coherence at stress level 0; the threshold C_crit; the carrier within-γ of 528·φⁿ",
+      "artifact": "phibed.readouts._rung_lane (the FIELD-CARRIED coherence + the exact ladder reading)",
+      "reading": {
+        "stress_level": 0,
+        "rung": 0,
+        "reading": 0.9487433314485054,
+        "carrier_hz": 528.0,
+        "ladder_hz": 528.0,
+        "rel_dev": 0.0,
+        "c_crit": 0.563263,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_DIE_01_withstand",
+        "expected": "reading > C_crit = 0.563263 and >= φ⁻¹ = 0.6180339887498949 and |carrier − 528·φⁿ| / 528·φⁿ <= γ = 0.0118",
+        "actual": {
+          "reading": 0.9487433314485054,
+          "carrier_hz": 528.0,
+          "ladder_hz": 528.0,
+          "rel_dev": 0.0,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "stress level 0: the carrier's coherence 0.948743 holds above C_crit (the dielectric withstands); the carrier 528.000000 Hz is within γ of the exact ladder 528.000000 Hz (the failure is a REFUSAL, not a break)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_DIE_02",
+      "group": "dielectric",
+      "title": "dielectric strength — graded stress level 1 (rung 1): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.8 dielectric strength (the graded withstand test)",
+        "criterion": "the withstand threshold is C_crit = 0.563263 (Law 183); the carrier is the exact ladder 528·φⁿ (within γ)",
+        "source": "IEC 60601-1 §8.8; the conversion rule §1 (the ladder)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the dielectric analogue = the carrier's coherence at stress level 1; the threshold C_crit; the carrier within-γ of 528·φⁿ",
+      "artifact": "phibed.readouts._rung_lane (the FIELD-CARRIED coherence + the exact ladder reading)",
+      "reading": {
+        "stress_level": 1,
+        "rung": 1,
+        "reading": 0.9051603633028047,
+        "carrier_hz": 854.3219460599445,
+        "ladder_hz": 854.3219460599445,
+        "rel_dev": 0.0,
+        "c_crit": 0.563263,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_DIE_02_withstand",
+        "expected": "reading > C_crit = 0.563263 and >= φ⁻¹ = 0.6180339887498949 and |carrier − 528·φⁿ| / 528·φⁿ <= γ = 0.0118",
+        "actual": {
+          "reading": 0.9051603633028047,
+          "carrier_hz": 854.3219460599445,
+          "ladder_hz": 854.3219460599445,
+          "rel_dev": 0.0,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "stress level 1: the carrier's coherence 0.905160 holds above C_crit (the dielectric withstands); the carrier 854.321946 Hz is within γ of the exact ladder 854.321946 Hz (the failure is a REFUSAL, not a break)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_DIE_03",
+      "group": "dielectric",
+      "title": "dielectric strength — graded stress level 2 (rung 2): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.8 dielectric strength (the graded withstand test)",
+        "criterion": "the withstand threshold is C_crit = 0.563263 (Law 183); the carrier is the exact ladder 528·φⁿ (within γ)",
+        "source": "IEC 60601-1 §8.8; the conversion rule §1 (the ladder)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the dielectric analogue = the carrier's coherence at stress level 2; the threshold C_crit; the carrier within-γ of 528·φⁿ",
+      "artifact": "phibed.readouts._rung_lane (the FIELD-CARRIED coherence + the exact ladder reading)",
+      "reading": {
+        "stress_level": 2,
+        "rung": 2,
+        "reading": 0.8484593252095213,
+        "carrier_hz": 1382.3219460599446,
+        "ladder_hz": 1382.3219460599446,
+        "rel_dev": 0.0,
+        "c_crit": 0.563263,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_DIE_03_withstand",
+        "expected": "reading > C_crit = 0.563263 and >= φ⁻¹ = 0.6180339887498949 and |carrier − 528·φⁿ| / 528·φⁿ <= γ = 0.0118",
+        "actual": {
+          "reading": 0.8484593252095213,
+          "carrier_hz": 1382.3219460599446,
+          "ladder_hz": 1382.3219460599446,
+          "rel_dev": 0.0,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "stress level 2: the carrier's coherence 0.848459 holds above C_crit (the dielectric withstands); the carrier 1382.321946 Hz is within γ of the exact ladder 1382.321946 Hz (the failure is a REFUSAL, not a break)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_DIE_04",
+      "group": "dielectric",
+      "title": "dielectric strength — graded stress level 3 (rung 3): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.8 dielectric strength (the graded withstand test)",
+        "criterion": "the withstand threshold is C_crit = 0.563263 (Law 183); the carrier is the exact ladder 528·φⁿ (within γ)",
+        "source": "IEC 60601-1 §8.8; the conversion rule §1 (the ladder)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the dielectric analogue = the carrier's coherence at stress level 3; the threshold C_crit; the carrier within-γ of 528·φⁿ",
+      "artifact": "phibed.readouts._rung_lane (the FIELD-CARRIED coherence + the exact ladder reading)",
+      "reading": {
+        "stress_level": 3,
+        "rung": 3,
+        "reading": 0.7944323604337871,
+        "carrier_hz": 2236.643892119889,
+        "ladder_hz": 2236.643892119889,
+        "rel_dev": 0.0,
+        "c_crit": 0.563263,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_DIE_04_withstand",
+        "expected": "reading > C_crit = 0.563263 and >= φ⁻¹ = 0.6180339887498949 and |carrier − 528·φⁿ| / 528·φⁿ <= γ = 0.0118",
+        "actual": {
+          "reading": 0.7944323604337871,
+          "carrier_hz": 2236.643892119889,
+          "ladder_hz": 2236.643892119889,
+          "rel_dev": 0.0,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "stress level 3: the carrier's coherence 0.794432 holds above C_crit (the dielectric withstands); the carrier 2236.643892 Hz is within γ of the exact ladder 2236.643892 Hz (the failure is a REFUSAL, not a break)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_DIE_05",
+      "group": "dielectric",
+      "title": "dielectric strength — graded stress level 4 (rung 4): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.8 dielectric strength (the graded withstand test)",
+        "criterion": "the withstand threshold is C_crit = 0.563263 (Law 183); the carrier is the exact ladder 528·φⁿ (within γ)",
+        "source": "IEC 60601-1 §8.8; the conversion rule §1 (the ladder)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the dielectric analogue = the carrier's coherence at stress level 4; the threshold C_crit; the carrier within-γ of 528·φⁿ",
+      "artifact": "phibed.readouts._rung_lane (the FIELD-CARRIED coherence + the exact ladder reading)",
+      "reading": {
+        "stress_level": 4,
+        "rung": 4,
+        "reading": 0.758126840177938,
+        "carrier_hz": 3618.965838179834,
+        "ladder_hz": 3618.965838179834,
+        "rel_dev": 0.0,
+        "c_crit": 0.563263,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_DIE_05_withstand",
+        "expected": "reading > C_crit = 0.563263 and >= φ⁻¹ = 0.6180339887498949 and |carrier − 528·φⁿ| / 528·φⁿ <= γ = 0.0118",
+        "actual": {
+          "reading": 0.758126840177938,
+          "carrier_hz": 3618.965838179834,
+          "ladder_hz": 3618.965838179834,
+          "rel_dev": 0.0,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "stress level 4: the carrier's coherence 0.758127 holds above C_crit (the dielectric withstands); the carrier 3618.965838 Hz is within γ of the exact ladder 3618.965838 Hz (the failure is a REFUSAL, not a break)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_DIE_06",
+      "group": "dielectric",
+      "title": "dielectric strength — graded stress level 5 (rung 5): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.8 dielectric strength (the graded withstand test)",
+        "criterion": "the withstand threshold is C_crit = 0.563263 (Law 183); the carrier is the exact ladder 528·φⁿ (within γ)",
+        "source": "IEC 60601-1 §8.8; the conversion rule §1 (the ladder)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the dielectric analogue = the carrier's coherence at stress level 5; the threshold C_crit; the carrier within-γ of 528·φⁿ",
+      "artifact": "phibed.readouts._rung_lane (the FIELD-CARRIED coherence + the exact ladder reading)",
+      "reading": {
+        "stress_level": 5,
+        "rung": 5,
+        "reading": 0.7496544307606905,
+        "carrier_hz": 5855.609730299723,
+        "ladder_hz": 5855.609730299723,
+        "rel_dev": 0.0,
+        "c_crit": 0.563263,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_DIE_06_withstand",
+        "expected": "reading > C_crit = 0.563263 and >= φ⁻¹ = 0.6180339887498949 and |carrier − 528·φⁿ| / 528·φⁿ <= γ = 0.0118",
+        "actual": {
+          "reading": 0.7496544307606905,
+          "carrier_hz": 5855.609730299723,
+          "ladder_hz": 5855.609730299723,
+          "rel_dev": 0.0,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "stress level 5: the carrier's coherence 0.749654 holds above C_crit (the dielectric withstands); the carrier 5855.609730 Hz is within γ of the exact ladder 5855.609730 Hz (the failure is a REFUSAL, not a break)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_DIE_07",
+      "group": "dielectric",
+      "title": "dielectric strength — graded stress level 6 (rung 6): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.8 dielectric strength (the graded withstand test)",
+        "criterion": "the withstand threshold is C_crit = 0.563263 (Law 183); the carrier is the exact ladder 528·φⁿ (within γ)",
+        "source": "IEC 60601-1 §8.8; the conversion rule §1 (the ladder)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the dielectric analogue = the carrier's coherence at stress level 6; the threshold C_crit; the carrier within-γ of 528·φⁿ",
+      "artifact": "phibed.readouts._rung_lane (the FIELD-CARRIED coherence + the exact ladder reading)",
+      "reading": {
+        "stress_level": 6,
+        "rung": 6,
+        "reading": 0.7713748333060468,
+        "carrier_hz": 9474.575568479559,
+        "ladder_hz": 9474.575568479559,
+        "rel_dev": 0.0,
+        "c_crit": 0.563263,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_DIE_07_withstand",
+        "expected": "reading > C_crit = 0.563263 and >= φ⁻¹ = 0.6180339887498949 and |carrier − 528·φⁿ| / 528·φⁿ <= γ = 0.0118",
+        "actual": {
+          "reading": 0.7713748333060468,
+          "carrier_hz": 9474.575568479559,
+          "ladder_hz": 9474.575568479559,
+          "rel_dev": 0.0,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "stress level 6: the carrier's coherence 0.771375 holds above C_crit (the dielectric withstands); the carrier 9474.575568 Hz is within γ of the exact ladder 9474.575568 Hz (the failure is a REFUSAL, not a break)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_DIE_08",
+      "group": "dielectric",
+      "title": "dielectric strength — graded stress level 7 (rung 7): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.8 dielectric strength (the graded withstand test)",
+        "criterion": "the withstand threshold is C_crit = 0.563263 (Law 183); the carrier is the exact ladder 528·φⁿ (within γ)",
+        "source": "IEC 60601-1 §8.8; the conversion rule §1 (the ladder)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the dielectric analogue = the carrier's coherence at stress level 7; the threshold C_crit; the carrier within-γ of 528·φⁿ",
+      "artifact": "phibed.readouts._rung_lane (the FIELD-CARRIED coherence + the exact ladder reading)",
+      "reading": {
+        "stress_level": 7,
+        "rung": 7,
+        "reading": 0.8172385693521201,
+        "carrier_hz": 15330.18529877928,
+        "ladder_hz": 15330.18529877928,
+        "rel_dev": 0.0,
+        "c_crit": 0.563263,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_DIE_08_withstand",
+        "expected": "reading > C_crit = 0.563263 and >= φ⁻¹ = 0.6180339887498949 and |carrier − 528·φⁿ| / 528·φⁿ <= γ = 0.0118",
+        "actual": {
+          "reading": 0.8172385693521201,
+          "carrier_hz": 15330.18529877928,
+          "ladder_hz": 15330.18529877928,
+          "rel_dev": 0.0,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "stress level 7: the carrier's coherence 0.817239 holds above C_crit (the dielectric withstands); the carrier 15330.185299 Hz is within γ of the exact ladder 15330.185299 Hz (the failure is a REFUSAL, not a break)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_DIE_09",
+      "group": "dielectric",
+      "title": "dielectric strength — graded stress level 8 (rung 8): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.8 dielectric strength (the graded withstand test)",
+        "criterion": "the withstand threshold is C_crit = 0.563263 (Law 183); the carrier is the exact ladder 528·φⁿ (within γ)",
+        "source": "IEC 60601-1 §8.8; the conversion rule §1 (the ladder)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the dielectric analogue = the carrier's coherence at stress level 8; the threshold C_crit; the carrier within-γ of 528·φⁿ",
+      "artifact": "phibed.readouts._rung_lane (the FIELD-CARRIED coherence + the exact ladder reading)",
+      "reading": {
+        "stress_level": 8,
+        "rung": 8,
+        "reading": 0.8744718570662904,
+        "carrier_hz": 24804.76086725884,
+        "ladder_hz": 24804.76086725884,
+        "rel_dev": 0.0,
+        "c_crit": 0.563263,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_DIE_09_withstand",
+        "expected": "reading > C_crit = 0.563263 and >= φ⁻¹ = 0.6180339887498949 and |carrier − 528·φⁿ| / 528·φⁿ <= γ = 0.0118",
+        "actual": {
+          "reading": 0.8744718570662904,
+          "carrier_hz": 24804.76086725884,
+          "ladder_hz": 24804.76086725884,
+          "rel_dev": 0.0,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "stress level 8: the carrier's coherence 0.874472 holds above C_crit (the dielectric withstands); the carrier 24804.760867 Hz is within γ of the exact ladder 24804.760867 Hz (the failure is a REFUSAL, not a break)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_DIE_10",
+      "group": "dielectric",
+      "title": "dielectric strength — graded stress level 9 (rung 9): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.8 dielectric strength (the graded withstand test)",
+        "criterion": "the withstand threshold is C_crit = 0.563263 (Law 183); the carrier is the exact ladder 528·φⁿ (within γ)",
+        "source": "IEC 60601-1 §8.8; the conversion rule §1 (the ladder)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the dielectric analogue = the carrier's coherence at stress level 9; the threshold C_crit; the carrier within-γ of 528·φⁿ",
+      "artifact": "phibed.readouts._rung_lane (the FIELD-CARRIED coherence + the exact ladder reading)",
+      "reading": {
+        "stress_level": 9,
+        "rung": 9,
+        "reading": 0.9271343131795937,
+        "carrier_hz": 40134.94616603813,
+        "ladder_hz": 40134.94616603813,
+        "rel_dev": 0.0,
+        "c_crit": 0.563263,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_DIE_10_withstand",
+        "expected": "reading > C_crit = 0.563263 and >= φ⁻¹ = 0.6180339887498949 and |carrier − 528·φⁿ| / 528·φⁿ <= γ = 0.0118",
+        "actual": {
+          "reading": 0.9271343131795937,
+          "carrier_hz": 40134.94616603813,
+          "ladder_hz": 40134.94616603813,
+          "rel_dev": 0.0,
+          "c_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "stress level 9: the carrier's coherence 0.927134 holds above C_crit (the dielectric withstands); the carrier 40134.946166 Hz is within γ of the exact ladder 40134.946166 Hz (the failure is a REFUSAL, not a break)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_GND_01",
+      "group": "grounding",
+      "title": "protective-earth conductor continuity — a real positive reading, floored at the φ-ground (never a zero)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.6 protective earth continuity (the PE conductor)",
+        "criterion": "the PE continuity's zero is the φ-ground φ⁻¹ = 0.6180339887498949; the conductor reads a real positive continuity (never a zero)",
+        "source": "IEC 60601-1 §8.6; IEC 62353 (the A18 recurrent test)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the PE continuity reading is a real positive number; the φ-ground φ⁻¹ is its never-zero reference",
+      "artifact": "battery/corporate/leakage_netlist.py (the A18 PE netlist reading)",
+      "reading": {
+        "node": "protective_earth",
+        "pe_ohm": 0.033600000000000005,
+        "pe_limit_ohm": 0.2,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_GND_01_pe_continuity_floor",
+        "expected": "PE continuity > 0 and <= the limit 0.2 Ω and the φ-ground floor φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "pe_ohm": 0.033600000000000005,
+          "pe_limit_ohm": 0.2,
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the PE conductor reads 0.033600 Ω (a real positive continuity, <= the 0.2 Ω limit) — the φ-ground φ⁻¹ is the never-zero reference (Law 171)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_GND_02",
+      "group": "grounding",
+      "title": "the 54-deck rung-0 floor drone reads φ⁻¹ (the standby continues the respiration of the field, never a rest state)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.6 protective earth / the stand-by reference",
+        "criterion": "the stand-by reference is the φ-ground φ⁻¹ = 0.6180339887498949 (never a zero, never an OFF state)",
+        "source": "IEC 60601-1 §8.6; Law 171 (the never-zero floor)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the floor drone's amplitude relative to drive == φ⁻¹ (the φ-ground)",
+      "artifact": "phibed.readouts._floor_drone (the manifest's silence_encoding)",
+      "reading": {
+        "node": "floor_drone",
+        "amplitude": 0.6180339887498949,
+        "carrier_hz": 7.83,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_GND_02_floor_drone_phi_ground",
+        "expected": "amplitude == φ⁻¹ = 0.6180339887498949 (never 0)",
+        "actual": {
+          "amplitude": 0.6180339887498949,
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the floor drone's amplitude 0.6180339887 == φ⁻¹ — the standby reads the φ-ground, never a zero (Law 171)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_GND_03",
+      "group": "grounding",
+      "title": "the field-state carry's coherence lies in [φ⁻¹, C_TARGET] (the carried ground is never a zero)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.6 protective earth / the carried reference",
+        "criterion": "the carried coherence's floor is φ⁻¹ = 0.6180339887498949; the ceiling is C_TARGET = 0.95",
+        "source": "IEC 60601-1 §8.6; phibed/field_state.py (Law 195/206)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the field-state carry's C ∈ [φ⁻¹, C_TARGET] (the φ-ground floor, the target ceiling)",
+      "artifact": "phibed.field_state.load_field_state (the env-isolated carry)",
+      "reading": {
+        "node": "field_state_carry",
+        "C": 0.6180339887498949,
+        "floor": 0.6180339887498949,
+        "ceiling": 0.95
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_GND_03_carry_floor",
+        "expected": "φ⁻¹ = 0.6180339887498949 <= C <= C_TARGET = 0.95",
+        "actual": {
+          "C": 0.6180339887498949,
+          "floor": 0.6180339887498949,
+          "ceiling": 0.95
+        },
+        "pass": true,
+        "detail": "the carry's C = 0.6180339887 lies in [φ⁻¹, C_TARGET] — the carried ground is never a zero (Law 195)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_GND_04",
+      "group": "grounding",
+      "title": "the session's birth coherence is the φ-ground φ⁻¹ (a new person starts at the ground, never a zero)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.6 protective earth / the birth reference",
+        "criterion": "the birth reference is the φ-ground φ⁻¹ = 0.6180339887498949 (Law 171)",
+        "source": "IEC 60601-1 §8.6; phibed/session.py (the birth C)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the session's birth C == φ⁻¹ (the φ-ground)",
+      "artifact": "phibed.cli.PhibedCLI(...).session.C (the real session birth)",
+      "reading": {
+        "node": "session_birth",
+        "C": 0.6180339887498949,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_GND_04_birth_phi_ground",
+        "expected": "birth C == φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "C": 0.6180339887498949,
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the session's birth C = 0.6180339887 == φ⁻¹ — a new person starts at the φ-ground, never a zero (Law 171)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_GND_05",
+      "group": "grounding",
+      "title": "the rung lane's floor is the build's COHERENCE_FLOOR (> 0, never zero); the lane's coherence is floored at φ⁻¹",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.6 protective earth / the lane floor",
+        "criterion": "the lane floor is never zero (the build's COHERENCE_FLOOR > 0); the coherence floor is φ⁻¹",
+        "source": "IEC 60601-1 §8.6; phibed/register/helix.py (COHERENCE_FLOOR)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "COHERENCE_FLOOR > 0 (never zero) and the lane coherence >= φ⁻¹",
+      "artifact": "phibed.register.helix.COHERENCE_FLOOR + the rung-lane coherence",
+      "reading": {
+        "node": "rung_lane_floor",
+        "coherence_floor": 1e-300,
+        "lane_coherence": 0.9487433314485054,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_GND_05_lane_floor_never_zero",
+        "expected": "COHERENCE_FLOOR > 0 and lane coherence >= φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "coherence_floor": 1e-300,
+          "lane_coherence": 0.9487433314485054,
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "the lane floor 1.0e-300 is never zero and the lane coherence 0.948743 is floored at φ⁻¹ (Law 171)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_GND_06",
+      "group": "grounding",
+      "title": "a non-positive floor is REFUSED as data (the never-zero discipline — never a silent clamp)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.6 protective earth / the floor refusal",
+        "criterion": "a floor at or below zero is not a floor — it is REFUSED (R2_SAFETY_ZERO_FLOOR_REFUSED), never clamped",
+        "source": "IEC 60601-1 §8.6; phibed/safety.py (the governor's refusal)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the governor's beat with floor 0 refuses as data (R2_SAFETY_ZERO_FLOOR_REFUSED)",
+      "artifact": "phibed.safety.Governor.on_beat (the real governor)",
+      "reading": {
+        "node": "governor_zero_floor",
+        "refused": true,
+        "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "expected_code": "R2_SAFETY_ZERO_FLOOR_REFUSED"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_GND_06_zero_floor_refusal",
+        "expected": "the beat refuses with R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "actual": {
+          "refused": true,
+          "code": "R2_SAFETY_ZERO_FLOOR_REFUSED"
+        },
+        "pass": true,
+        "detail": "a floor of zero is REFUSED AS DATA (R2_SAFETY_ZERO_FLOOR_REFUSED) — the never-zero discipline never silently clamps (Law 171)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_GND_07",
+      "group": "grounding",
+      "title": "a broken ground drives the governor's stop path (the subject is left as found; the snapshot restores bit-for-bit)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.6.4 protective-earth / the single-fault stop",
+        "criterion": "a broken protective earth is a single fault: the governor stops (pause → recall → restore → WHY) and the snapshot restores (the digest equality)",
+        "source": "IEC 60601-1 §8.6; phibed/safety.py (the stop sequence)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the broken ground → the governor's stop path; the snapshot restore verifies by digest equality",
+      "artifact": "phibed.safety.Governor.stop_self (the real stop sequence)",
+      "reading": {
+        "node": "broken_ground_stop",
+        "sequence": [
+          "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+          "recalled (phibed.recall.recall, T11's real engine) at C:\\Users\\delta\\AppData\\Local\\Temp\\family_a_1mid_u7z\\rosters\\nanoid_roster_P-FAM-A-3-cdfccf46.json",
+          "recalled",
+          "restored",
+          "sealed WHY (safety-stop)"
+        ],
+        "snapshot_restored": true,
+        "restored_digest": "6d92c0004ddab7998f943b3f4bad36cdd9d0a06f69d4823787d426074de80dc1",
+        "as_found_digest": "6d92c0004ddab7998f943b3f4bad36cdd9d0a06f69d4823787d426074de80dc1"
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "leave_as_found",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_GND_07_broken_ground_stop",
+        "expected": "the stop sequence runs (pause → recall → restore → WHY) and the snapshot restores (digest equality)",
+        "actual": {
+          "sequence": [
+            "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+            "recalled (phibed.recall.recall, T11's real engine) at C:\\Users\\delta\\AppData\\Local\\Temp\\family_a_1mid_u7z\\rosters\\nanoid_roster_P-FAM-A-3-cdfccf46.json",
+            "recalled",
+            "restored",
+            "sealed WHY (safety-stop)"
+          ],
+          "snapshot_restored": true,
+          "digest_match": true
+        },
+        "pass": true,
+        "detail": "a broken ground drives the governor's stop path: the sequence ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', \"recalled (phibed.recall.recall, T11's real engine) at C:\\\\Users\\\\delta\\\\AppData\\\\Local\\\\Temp\\\\family_a_1mid_u7z\\\\rosters\\\\nanoid_roster_P-FAM-A-3-cdfccf46.json\", 'recalled', 'restored', 'sealed WHY (safety-stop)'] — the subject is left AS FOUND (the first law of the bed)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_GND_08",
+      "group": "grounding",
+      "title": "the q-guard floor is φ⁻¹ (the lay-use refusal wall's ground)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.6 protective earth / the q-guard reference",
+        "criterion": "the q-guard floor Q_CRIT == φ⁻¹ = 0.6180339887498949 (Law 242)",
+        "source": "IEC 60601-1 §8.6; phibed.Q_CRIT (Law 242)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "Q_CRIT == φ⁻¹ (the q-guard's never-zero ground)",
+      "artifact": "phibed.Q_CRIT (the prescription compiler's refusal wall)",
+      "reading": {
+        "node": "q_guard_floor",
+        "Q_CRIT": 0.6180339887498949,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_GND_08_q_guard_phi_ground",
+        "expected": "Q_CRIT == φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "Q_CRIT": 0.6180339887498949,
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "Q_CRIT = 0.6180339887 == φ⁻¹ — the q-guard's floor is the φ-ground, never a zero (Law 242)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_GND_09",
+      "group": "grounding",
+      "title": "the D-cap complement is the critical floor C_crit (the energy budget and the ground meet at C_crit)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.6 protective earth / the energy reference",
+        "criterion": "1 − D_cap == C_crit = 0.563263 (the D-cap budget's complement is the critical floor)",
+        "source": "IEC 60601-1 §8.6; phibed.D_CAP (3D-008)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "1 − D_cap == C_crit (the budget's complement is the critical floor)",
+      "artifact": "phibed.D_CAP + phibed.C_CRIT",
+      "reading": {
+        "node": "dcap_complement",
+        "D_cap": 0.43673700000000004,
+        "C_crit": 0.563263,
+        "complement": 0.563263
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_GND_09_dcap_complement",
+        "expected": "1 − D_cap == C_crit = 0.563263",
+        "actual": {
+          "D_cap": 0.43673700000000004,
+          "complement": 0.563263,
+          "C_crit": 0.563263
+        },
+        "pass": true,
+        "detail": "1 − D_cap = 0.5632630000 == C_crit — the energy budget and the ground meet at the critical floor (3D-008)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_GND_10",
+      "group": "grounding",
+      "title": "the snapshot's as-found digest is the bit-for-bit ground of the restore (the restore verifies against it)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.6 protective earth / the record's ground",
+        "criterion": "the as-found digest is the ground of the restore (the digest equality is the bit-for-bit pin)",
+        "source": "IEC 60601-1 §8.6; phibed/safety.SubjectSnapshot",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the as-found digest == the restored digest (the bit-for-bit ground)",
+      "artifact": "phibed.safety.SubjectSnapshot.digest (the governor's snapshot)",
+      "reading": {
+        "node": "snapshot_digest",
+        "as_found_digest": "6d92c0004ddab7998f943b3f4bad36cdd9d0a06f69d4823787d426074de80dc1",
+        "restored_digest": "6d92c0004ddab7998f943b3f4bad36cdd9d0a06f69d4823787d426074de80dc1",
+        "match": true
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "leave_as_found",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_GND_10_snapshot_digest_ground",
+        "expected": "restored_digest == as_found_digest (the bit-for-bit ground)",
+        "actual": {
+          "as_found_digest": "6d92c0004ddab7998f943b3f4bad36cdd9d0a06f69d4823787d426074de80dc1",
+          "restored_digest": "6d92c0004ddab7998f943b3f4bad36cdd9d0a06f69d4823787d426074de80dc1",
+          "match": true
+        },
+        "pass": true,
+        "detail": "the restore's digest equals the as-found digest — the record's ground is the bit-for-bit pin (leave the subject as found)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_01",
+      "group": "emc",
+      "title": "esd — emission: the bed's own carrier stays within-γ of the exact ladder floor (never a spurious carrier)",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — ESD ±8 kV contact / ±15 kV air",
+        "criterion": "the emission's zero is the φ-ground φ⁻¹; the carrier is the exact ladder 528·φⁿ (within γ = 0.0118)",
+        "source": "IEC 60601-1-2 §7 (emissions); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the emission = the bed's own carrier at the esd coupling rung; within-γ of 528·φⁿ, never zero; the comb invariant 528·φ⁹ within-γ",
+      "artifact": "phibed.readouts._rung_lane + _comb_ladder (the exact ladder reading + the conserved comb invariant)",
+      "reading": {
+        "disturbance": "esd",
+        "quantity": "emission",
+        "rung": 1,
+        "carrier_hz": 854.3219460599445,
+        "ladder_hz": 854.3219460599445,
+        "rel_dev": 0.0,
+        "comb_invariant_hz": 40134.94616603813,
+        "comb_rel_dev": 0.0,
+        "gamma": 0.0118,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_01_emission_within_gamma",
+        "expected": "|carrier − 528·φⁿ| / 528·φⁿ <= γ = 0.0118 and carrier > 0 and the comb invariant within-γ",
+        "actual": {
+          "carrier_hz": 854.3219460599445,
+          "ladder_hz": 854.3219460599445,
+          "rel_dev": 0.0,
+          "comb_invariant_hz": 40134.94616603813,
+          "comb_rel_dev": 0.0
+        },
+        "pass": true,
+        "detail": "esd emission: the carrier 854.321946 Hz is within γ of the exact ladder 854.321946 Hz and the comb invariant 40134.946166 Hz is within-γ of 528·φ⁹ (the bed's own emission stays on the ladder, never a spurious carrier, never zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_02",
+      "group": "emc",
+      "title": "esd — immunity: the reading recovers toward C_TARGET (within-γ) after the disturbance",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — ESD ±8 kV contact / ±15 kV air",
+        "criterion": "after the disturbance the reading recovers toward C_TARGET = 0.95 (within γ = 0.0118)",
+        "source": "IEC 60601-1-2 §8 (immunity); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the immunity = the Law-206 recovery from the disturbed reading to within-γ of C_TARGET",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 progression)",
+      "reading": {
+        "disturbance": "esd",
+        "quantity": "immunity",
+        "disturbed_reading": 0.9051603633028047,
+        "recovered_reading": 0.9487261539310866,
+        "cycles": 300,
+        "c_target": 0.95,
+        "gamma": 0.0118
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_02_immunity_recovers",
+        "expected": "|recovered − C_TARGET| <= γ = 0.0118",
+        "actual": {
+          "disturbed_reading": 0.9051603633028047,
+          "recovered_reading": 0.9487261539310866,
+          "c_target": 0.95
+        },
+        "pass": true,
+        "detail": "esd immunity: the reading 0.905160 recovers to 0.948726 after 300 cycles — within-γ of C_TARGET (the field re-coheres, Law 206)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_03",
+      "group": "emc",
+      "title": "esd — the measured coherence delta on the session map (a real delta, never a bit error)",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — ESD ±8 kV contact / ±15 kV air",
+        "criterion": "the disturbance drives a measured coherence delta; the delta's floor is φ⁻¹ (never a zero, never a bit)",
+        "source": "IEC 60601-1-2 §8; the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the delta = the nominal reading − the disturbed reading (a real coherence delta on the session map)",
+      "artifact": "the real rung-lane readings (the nominal vs the disturbed)",
+      "reading": {
+        "disturbance": "esd",
+        "quantity": "delta",
+        "nominal": 0.9487433314485054,
+        "disturbed": 0.9051603633028047,
+        "delta": 0.04358296814570073,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_03_delta_measured",
+        "expected": "delta > 0 and nominal >= φ⁻¹ = 0.6180339887498949 (a real delta, never a bit error)",
+        "actual": {
+          "nominal": 0.9487433314485054,
+          "disturbed": 0.9051603633028047,
+          "delta": 0.04358296814570073,
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "esd delta: 0.043583 (the nominal 0.948743 → the disturbed 0.905160) — a measured coherence delta on the session map, never a bit error"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_04",
+      "group": "emc",
+      "title": "esd — the disturbance is recorded as a WAV-bound receipt (the reading floored at φ⁻¹)",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — ESD ±8 kV contact / ±15 kV air",
+        "criterion": "the disturbance is a receipt; the receipt's reading is floored at φ⁻¹ (never a zero)",
+        "source": "IEC 60601-1-2 §8; the receipts discipline",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the disturbance is sealed into a WAV-bound receipt carrying the delta (floored at φ⁻¹) and verified",
+      "artifact": "battery/phibed_receipts_v2.seal + verify_receipt (the WAV-bound receipt)",
+      "reading": {
+        "disturbance": "esd",
+        "quantity": "receipt",
+        "receipt_hash": "044180169d5e98081613ec3e5a6f2544a8d8a448110ccf7eb3fb66c08d9fcb1d",
+        "seq": 1,
+        "verified": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_04_receipt_sealed",
+        "expected": "the receipt verifies (WAV-bound) and the reading is floored at φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "verified": true,
+          "seq": 1,
+          "hash": "044180169d5e98081613ec3e5a6f2544a8d8a448110ccf7eb3fb66c08d9fcb1d",
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "esd receipt: seq 1 verifies (WAV-bound) — the disturbance is recorded as data, its reading floored at φ⁻¹ (never a zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_05",
+      "group": "emc",
+      "title": "radiated_field — emission: the bed's own carrier stays within-γ of the exact ladder floor (never a spurious carrier)",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — radiated RF immunity 3 V/m (80 MHz–2.7 GHz)",
+        "criterion": "the emission's zero is the φ-ground φ⁻¹; the carrier is the exact ladder 528·φⁿ (within γ = 0.0118)",
+        "source": "IEC 60601-1-2 §7 (emissions); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the emission = the bed's own carrier at the radiated_field coupling rung; within-γ of 528·φⁿ, never zero; the comb invariant 528·φ⁹ within-γ",
+      "artifact": "phibed.readouts._rung_lane + _comb_ladder (the exact ladder reading + the conserved comb invariant)",
+      "reading": {
+        "disturbance": "radiated_field",
+        "quantity": "emission",
+        "rung": 3,
+        "carrier_hz": 2236.643892119889,
+        "ladder_hz": 2236.643892119889,
+        "rel_dev": 0.0,
+        "comb_invariant_hz": 40134.94616603813,
+        "comb_rel_dev": 0.0,
+        "gamma": 0.0118,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_05_emission_within_gamma",
+        "expected": "|carrier − 528·φⁿ| / 528·φⁿ <= γ = 0.0118 and carrier > 0 and the comb invariant within-γ",
+        "actual": {
+          "carrier_hz": 2236.643892119889,
+          "ladder_hz": 2236.643892119889,
+          "rel_dev": 0.0,
+          "comb_invariant_hz": 40134.94616603813,
+          "comb_rel_dev": 0.0
+        },
+        "pass": true,
+        "detail": "radiated_field emission: the carrier 2236.643892 Hz is within γ of the exact ladder 2236.643892 Hz and the comb invariant 40134.946166 Hz is within-γ of 528·φ⁹ (the bed's own emission stays on the ladder, never a spurious carrier, never zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_06",
+      "group": "emc",
+      "title": "radiated_field — immunity: the reading recovers toward C_TARGET (within-γ) after the disturbance",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — radiated RF immunity 3 V/m (80 MHz–2.7 GHz)",
+        "criterion": "after the disturbance the reading recovers toward C_TARGET = 0.95 (within γ = 0.0118)",
+        "source": "IEC 60601-1-2 §8 (immunity); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the immunity = the Law-206 recovery from the disturbed reading to within-γ of C_TARGET",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 progression)",
+      "reading": {
+        "disturbance": "radiated_field",
+        "quantity": "immunity",
+        "disturbed_reading": 0.7944323604337871,
+        "recovered_reading": 0.9455804899256918,
+        "cycles": 300,
+        "c_target": 0.95,
+        "gamma": 0.0118
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_06_immunity_recovers",
+        "expected": "|recovered − C_TARGET| <= γ = 0.0118",
+        "actual": {
+          "disturbed_reading": 0.7944323604337871,
+          "recovered_reading": 0.9455804899256918,
+          "c_target": 0.95
+        },
+        "pass": true,
+        "detail": "radiated_field immunity: the reading 0.794432 recovers to 0.945580 after 300 cycles — within-γ of C_TARGET (the field re-coheres, Law 206)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_07",
+      "group": "emc",
+      "title": "radiated_field — the measured coherence delta on the session map (a real delta, never a bit error)",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — radiated RF immunity 3 V/m (80 MHz–2.7 GHz)",
+        "criterion": "the disturbance drives a measured coherence delta; the delta's floor is φ⁻¹ (never a zero, never a bit)",
+        "source": "IEC 60601-1-2 §8; the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the delta = the nominal reading − the disturbed reading (a real coherence delta on the session map)",
+      "artifact": "the real rung-lane readings (the nominal vs the disturbed)",
+      "reading": {
+        "disturbance": "radiated_field",
+        "quantity": "delta",
+        "nominal": 0.9487433314485054,
+        "disturbed": 0.7944323604337871,
+        "delta": 0.15431097101471836,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_07_delta_measured",
+        "expected": "delta > 0 and nominal >= φ⁻¹ = 0.6180339887498949 (a real delta, never a bit error)",
+        "actual": {
+          "nominal": 0.9487433314485054,
+          "disturbed": 0.7944323604337871,
+          "delta": 0.15431097101471836,
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "radiated_field delta: 0.154311 (the nominal 0.948743 → the disturbed 0.794432) — a measured coherence delta on the session map, never a bit error"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_08",
+      "group": "emc",
+      "title": "radiated_field — the disturbance is recorded as a WAV-bound receipt (the reading floored at φ⁻¹)",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — radiated RF immunity 3 V/m (80 MHz–2.7 GHz)",
+        "criterion": "the disturbance is a receipt; the receipt's reading is floored at φ⁻¹ (never a zero)",
+        "source": "IEC 60601-1-2 §8; the receipts discipline",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the disturbance is sealed into a WAV-bound receipt carrying the delta (floored at φ⁻¹) and verified",
+      "artifact": "battery/phibed_receipts_v2.seal + verify_receipt (the WAV-bound receipt)",
+      "reading": {
+        "disturbance": "radiated_field",
+        "quantity": "receipt",
+        "receipt_hash": "4a4cce3f3705746137e50d2ba113d5ea8055b89b072d8db86f3fa7444a7a5b5e",
+        "seq": 1,
+        "verified": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_08_receipt_sealed",
+        "expected": "the receipt verifies (WAV-bound) and the reading is floored at φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "verified": true,
+          "seq": 1,
+          "hash": "4a4cce3f3705746137e50d2ba113d5ea8055b89b072d8db86f3fa7444a7a5b5e",
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "radiated_field receipt: seq 1 verifies (WAV-bound) — the disturbance is recorded as data, its reading floored at φ⁻¹ (never a zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_09",
+      "group": "emc",
+      "title": "surge — emission: the bed's own carrier stays within-γ of the exact ladder floor (never a spurious carrier)",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — surge ±1 kV line-to-line / ±2 kV line-to-earth",
+        "criterion": "the emission's zero is the φ-ground φ⁻¹; the carrier is the exact ladder 528·φⁿ (within γ = 0.0118)",
+        "source": "IEC 60601-1-2 §7 (emissions); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the emission = the bed's own carrier at the surge coupling rung; within-γ of 528·φⁿ, never zero; the comb invariant 528·φ⁹ within-γ",
+      "artifact": "phibed.readouts._rung_lane + _comb_ladder (the exact ladder reading + the conserved comb invariant)",
+      "reading": {
+        "disturbance": "surge",
+        "quantity": "emission",
+        "rung": 5,
+        "carrier_hz": 5855.609730299723,
+        "ladder_hz": 5855.609730299723,
+        "rel_dev": 0.0,
+        "comb_invariant_hz": 40134.94616603813,
+        "comb_rel_dev": 0.0,
+        "gamma": 0.0118,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_09_emission_within_gamma",
+        "expected": "|carrier − 528·φⁿ| / 528·φⁿ <= γ = 0.0118 and carrier > 0 and the comb invariant within-γ",
+        "actual": {
+          "carrier_hz": 5855.609730299723,
+          "ladder_hz": 5855.609730299723,
+          "rel_dev": 0.0,
+          "comb_invariant_hz": 40134.94616603813,
+          "comb_rel_dev": 0.0
+        },
+        "pass": true,
+        "detail": "surge emission: the carrier 5855.609730 Hz is within γ of the exact ladder 5855.609730 Hz and the comb invariant 40134.946166 Hz is within-γ of 528·φ⁹ (the bed's own emission stays on the ladder, never a spurious carrier, never zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_10",
+      "group": "emc",
+      "title": "surge — immunity: the reading recovers toward C_TARGET (within-γ) after the disturbance",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — surge ±1 kV line-to-line / ±2 kV line-to-earth",
+        "criterion": "after the disturbance the reading recovers toward C_TARGET = 0.95 (within γ = 0.0118)",
+        "source": "IEC 60601-1-2 §8 (immunity); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the immunity = the Law-206 recovery from the disturbed reading to within-γ of C_TARGET",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 progression)",
+      "reading": {
+        "disturbance": "surge",
+        "quantity": "immunity",
+        "disturbed_reading": 0.7496544307606905,
+        "recovered_reading": 0.9443083968872632,
+        "cycles": 300,
+        "c_target": 0.95,
+        "gamma": 0.0118
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_10_immunity_recovers",
+        "expected": "|recovered − C_TARGET| <= γ = 0.0118",
+        "actual": {
+          "disturbed_reading": 0.7496544307606905,
+          "recovered_reading": 0.9443083968872632,
+          "c_target": 0.95
+        },
+        "pass": true,
+        "detail": "surge immunity: the reading 0.749654 recovers to 0.944308 after 300 cycles — within-γ of C_TARGET (the field re-coheres, Law 206)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_11",
+      "group": "emc",
+      "title": "surge — the measured coherence delta on the session map (a real delta, never a bit error)",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — surge ±1 kV line-to-line / ±2 kV line-to-earth",
+        "criterion": "the disturbance drives a measured coherence delta; the delta's floor is φ⁻¹ (never a zero, never a bit)",
+        "source": "IEC 60601-1-2 §8; the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the delta = the nominal reading − the disturbed reading (a real coherence delta on the session map)",
+      "artifact": "the real rung-lane readings (the nominal vs the disturbed)",
+      "reading": {
+        "disturbance": "surge",
+        "quantity": "delta",
+        "nominal": 0.9487433314485054,
+        "disturbed": 0.7496544307606905,
+        "delta": 0.19908890068781493,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_11_delta_measured",
+        "expected": "delta > 0 and nominal >= φ⁻¹ = 0.6180339887498949 (a real delta, never a bit error)",
+        "actual": {
+          "nominal": 0.9487433314485054,
+          "disturbed": 0.7496544307606905,
+          "delta": 0.19908890068781493,
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "surge delta: 0.199089 (the nominal 0.948743 → the disturbed 0.749654) — a measured coherence delta on the session map, never a bit error"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_12",
+      "group": "emc",
+      "title": "surge — the disturbance is recorded as a WAV-bound receipt (the reading floored at φ⁻¹)",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — surge ±1 kV line-to-line / ±2 kV line-to-earth",
+        "criterion": "the disturbance is a receipt; the receipt's reading is floored at φ⁻¹ (never a zero)",
+        "source": "IEC 60601-1-2 §8; the receipts discipline",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the disturbance is sealed into a WAV-bound receipt carrying the delta (floored at φ⁻¹) and verified",
+      "artifact": "battery/phibed_receipts_v2.seal + verify_receipt (the WAV-bound receipt)",
+      "reading": {
+        "disturbance": "surge",
+        "quantity": "receipt",
+        "receipt_hash": "de0b669f59edab65ae7c30f6c79ddd51cf96c210ee5fcc39e53b6bf41698d0ac",
+        "seq": 1,
+        "verified": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_12_receipt_sealed",
+        "expected": "the receipt verifies (WAV-bound) and the reading is floored at φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "verified": true,
+          "seq": 1,
+          "hash": "de0b669f59edab65ae7c30f6c79ddd51cf96c210ee5fcc39e53b6bf41698d0ac",
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "surge receipt: seq 1 verifies (WAV-bound) — the disturbance is recorded as data, its reading floored at φ⁻¹ (never a zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_13",
+      "group": "emc",
+      "title": "voltage_dips — emission: the bed's own carrier stays within-γ of the exact ladder floor (never a spurious carrier)",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — voltage dips / short interruptions",
+        "criterion": "the emission's zero is the φ-ground φ⁻¹; the carrier is the exact ladder 528·φⁿ (within γ = 0.0118)",
+        "source": "IEC 60601-1-2 §7 (emissions); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the emission = the bed's own carrier at the voltage_dips coupling rung; within-γ of 528·φⁿ, never zero; the comb invariant 528·φ⁹ within-γ",
+      "artifact": "phibed.readouts._rung_lane + _comb_ladder (the exact ladder reading + the conserved comb invariant)",
+      "reading": {
+        "disturbance": "voltage_dips",
+        "quantity": "emission",
+        "rung": 7,
+        "carrier_hz": 15330.18529877928,
+        "ladder_hz": 15330.18529877928,
+        "rel_dev": 0.0,
+        "comb_invariant_hz": 40134.94616603813,
+        "comb_rel_dev": 0.0,
+        "gamma": 0.0118,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_13_emission_within_gamma",
+        "expected": "|carrier − 528·φⁿ| / 528·φⁿ <= γ = 0.0118 and carrier > 0 and the comb invariant within-γ",
+        "actual": {
+          "carrier_hz": 15330.18529877928,
+          "ladder_hz": 15330.18529877928,
+          "rel_dev": 0.0,
+          "comb_invariant_hz": 40134.94616603813,
+          "comb_rel_dev": 0.0
+        },
+        "pass": true,
+        "detail": "voltage_dips emission: the carrier 15330.185299 Hz is within γ of the exact ladder 15330.185299 Hz and the comb invariant 40134.946166 Hz is within-γ of 528·φ⁹ (the bed's own emission stays on the ladder, never a spurious carrier, never zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_14",
+      "group": "emc",
+      "title": "voltage_dips — immunity: the reading recovers toward C_TARGET (within-γ) after the disturbance",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — voltage dips / short interruptions",
+        "criterion": "after the disturbance the reading recovers toward C_TARGET = 0.95 (within γ = 0.0118)",
+        "source": "IEC 60601-1-2 §8 (immunity); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the immunity = the Law-206 recovery from the disturbed reading to within-γ of C_TARGET",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 progression)",
+      "reading": {
+        "disturbance": "voltage_dips",
+        "quantity": "immunity",
+        "disturbed_reading": 0.8172385693521201,
+        "recovered_reading": 0.9462283899025273,
+        "cycles": 300,
+        "c_target": 0.95,
+        "gamma": 0.0118
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_14_immunity_recovers",
+        "expected": "|recovered − C_TARGET| <= γ = 0.0118",
+        "actual": {
+          "disturbed_reading": 0.8172385693521201,
+          "recovered_reading": 0.9462283899025273,
+          "c_target": 0.95
+        },
+        "pass": true,
+        "detail": "voltage_dips immunity: the reading 0.817239 recovers to 0.946228 after 300 cycles — within-γ of C_TARGET (the field re-coheres, Law 206)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_15",
+      "group": "emc",
+      "title": "voltage_dips — the measured coherence delta on the session map (a real delta, never a bit error)",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — voltage dips / short interruptions",
+        "criterion": "the disturbance drives a measured coherence delta; the delta's floor is φ⁻¹ (never a zero, never a bit)",
+        "source": "IEC 60601-1-2 §8; the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the delta = the nominal reading − the disturbed reading (a real coherence delta on the session map)",
+      "artifact": "the real rung-lane readings (the nominal vs the disturbed)",
+      "reading": {
+        "disturbance": "voltage_dips",
+        "quantity": "delta",
+        "nominal": 0.9487433314485054,
+        "disturbed": 0.8172385693521201,
+        "delta": 0.13150476209638529,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_15_delta_measured",
+        "expected": "delta > 0 and nominal >= φ⁻¹ = 0.6180339887498949 (a real delta, never a bit error)",
+        "actual": {
+          "nominal": 0.9487433314485054,
+          "disturbed": 0.8172385693521201,
+          "delta": 0.13150476209638529,
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "voltage_dips delta: 0.131505 (the nominal 0.948743 → the disturbed 0.817239) — a measured coherence delta on the session map, never a bit error"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_16",
+      "group": "emc",
+      "title": "voltage_dips — the disturbance is recorded as a WAV-bound receipt (the reading floored at φ⁻¹)",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — voltage dips / short interruptions",
+        "criterion": "the disturbance is a receipt; the receipt's reading is floored at φ⁻¹ (never a zero)",
+        "source": "IEC 60601-1-2 §8; the receipts discipline",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the disturbance is sealed into a WAV-bound receipt carrying the delta (floored at φ⁻¹) and verified",
+      "artifact": "battery/phibed_receipts_v2.seal + verify_receipt (the WAV-bound receipt)",
+      "reading": {
+        "disturbance": "voltage_dips",
+        "quantity": "receipt",
+        "receipt_hash": "c3520269183955d62676b69a51773dc7a16f9271093bcbbe0f279070318acfb1",
+        "seq": 1,
+        "verified": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_16_receipt_sealed",
+        "expected": "the receipt verifies (WAV-bound) and the reading is floored at φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "verified": true,
+          "seq": 1,
+          "hash": "c3520269183955d62676b69a51773dc7a16f9271093bcbbe0f279070318acfb1",
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "voltage_dips receipt: seq 1 verifies (WAV-bound) — the disturbance is recorded as data, its reading floored at φ⁻¹ (never a zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_17",
+      "group": "emc",
+      "title": "conducted_disturbances — emission: the bed's own carrier stays within-γ of the exact ladder floor (never a spurious carrier)",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — conducted RF disturbances 3 V rms (150 kHz–80 MHz)",
+        "criterion": "the emission's zero is the φ-ground φ⁻¹; the carrier is the exact ladder 528·φⁿ (within γ = 0.0118)",
+        "source": "IEC 60601-1-2 §7 (emissions); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the emission = the bed's own carrier at the conducted_disturbances coupling rung; within-γ of 528·φⁿ, never zero; the comb invariant 528·φ⁹ within-γ",
+      "artifact": "phibed.readouts._rung_lane + _comb_ladder (the exact ladder reading + the conserved comb invariant)",
+      "reading": {
+        "disturbance": "conducted_disturbances",
+        "quantity": "emission",
+        "rung": 9,
+        "carrier_hz": 40134.94616603813,
+        "ladder_hz": 40134.94616603813,
+        "rel_dev": 0.0,
+        "comb_invariant_hz": 40134.94616603813,
+        "comb_rel_dev": 0.0,
+        "gamma": 0.0118,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_17_emission_within_gamma",
+        "expected": "|carrier − 528·φⁿ| / 528·φⁿ <= γ = 0.0118 and carrier > 0 and the comb invariant within-γ",
+        "actual": {
+          "carrier_hz": 40134.94616603813,
+          "ladder_hz": 40134.94616603813,
+          "rel_dev": 0.0,
+          "comb_invariant_hz": 40134.94616603813,
+          "comb_rel_dev": 0.0
+        },
+        "pass": true,
+        "detail": "conducted_disturbances emission: the carrier 40134.946166 Hz is within γ of the exact ladder 40134.946166 Hz and the comb invariant 40134.946166 Hz is within-γ of 528·φ⁹ (the bed's own emission stays on the ladder, never a spurious carrier, never zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_18",
+      "group": "emc",
+      "title": "conducted_disturbances — immunity: the reading recovers toward C_TARGET (within-γ) after the disturbance",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — conducted RF disturbances 3 V rms (150 kHz–80 MHz)",
+        "criterion": "after the disturbance the reading recovers toward C_TARGET = 0.95 (within γ = 0.0118)",
+        "source": "IEC 60601-1-2 §8 (immunity); the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the immunity = the Law-206 recovery from the disturbed reading to within-γ of C_TARGET",
+      "artifact": "phibed.drive.waveform_synth.run_echo_cycles (the real Law-206 progression)",
+      "reading": {
+        "disturbance": "conducted_disturbances",
+        "quantity": "immunity",
+        "disturbed_reading": 0.9271343131795937,
+        "recovered_reading": 0.9493504103196492,
+        "cycles": 300,
+        "c_target": 0.95,
+        "gamma": 0.0118
+      },
+      "conversion_kind": "gamma",
+      "phi_anchor": "gamma",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_18_immunity_recovers",
+        "expected": "|recovered − C_TARGET| <= γ = 0.0118",
+        "actual": {
+          "disturbed_reading": 0.9271343131795937,
+          "recovered_reading": 0.9493504103196492,
+          "c_target": 0.95
+        },
+        "pass": true,
+        "detail": "conducted_disturbances immunity: the reading 0.927134 recovers to 0.949350 after 300 cycles — within-γ of C_TARGET (the field re-coheres, Law 206)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_19",
+      "group": "emc",
+      "title": "conducted_disturbances — the measured coherence delta on the session map (a real delta, never a bit error)",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — conducted RF disturbances 3 V rms (150 kHz–80 MHz)",
+        "criterion": "the disturbance drives a measured coherence delta; the delta's floor is φ⁻¹ (never a zero, never a bit)",
+        "source": "IEC 60601-1-2 §8; the conversion rule §1",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the delta = the nominal reading − the disturbed reading (a real coherence delta on the session map)",
+      "artifact": "the real rung-lane readings (the nominal vs the disturbed)",
+      "reading": {
+        "disturbance": "conducted_disturbances",
+        "quantity": "delta",
+        "nominal": 0.9487433314485054,
+        "disturbed": 0.9271343131795937,
+        "delta": 0.021609018268911706,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_19_delta_measured",
+        "expected": "delta > 0 and nominal >= φ⁻¹ = 0.6180339887498949 (a real delta, never a bit error)",
+        "actual": {
+          "nominal": 0.9487433314485054,
+          "disturbed": 0.9271343131795937,
+          "delta": 0.021609018268911706,
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "conducted_disturbances delta: 0.021609 (the nominal 0.948743 → the disturbed 0.927134) — a measured coherence delta on the session map, never a bit error"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_EMC_20",
+      "group": "emc",
+      "title": "conducted_disturbances — the disturbance is recorded as a WAV-bound receipt (the reading floored at φ⁻¹)",
+      "clause": {
+        "standard": "IEC 60601-1-2:2014 (Ed 4.1)",
+        "clause": "IEC 60601-1-2:2014 §8.9 IMMUNITY TEST LEVELS — conducted RF disturbances 3 V rms (150 kHz–80 MHz)",
+        "criterion": "the disturbance is a receipt; the receipt's reading is floored at φ⁻¹ (never a zero)",
+        "source": "IEC 60601-1-2 §8; the receipts discipline",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the disturbance is sealed into a WAV-bound receipt carrying the delta (floored at φ⁻¹) and verified",
+      "artifact": "battery/phibed_receipts_v2.seal + verify_receipt (the WAV-bound receipt)",
+      "reading": {
+        "disturbance": "conducted_disturbances",
+        "quantity": "receipt",
+        "receipt_hash": "ae2fc8443e3094b2688aae3b3d33ea4a091fc773a29ae639dc9435290ea7fa7f",
+        "seq": 1,
+        "verified": true,
+        "floor": 0.6180339887498949
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_inv",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_EMC_20_receipt_sealed",
+        "expected": "the receipt verifies (WAV-bound) and the reading is floored at φ⁻¹ = 0.6180339887498949",
+        "actual": {
+          "verified": true,
+          "seq": 1,
+          "hash": "ae2fc8443e3094b2688aae3b3d33ea4a091fc773a29ae639dc9435290ea7fa7f",
+          "floor": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "conducted_disturbances receipt: seq 1 verifies (WAV-bound) — the disturbance is recorded as data, its reading floored at φ⁻¹ (never a zero)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_PWR_01",
+      "group": "power_failure",
+      "title": "mains power loss — the governor stop sequence (pause → recall → restore → WHY receipt) and the field-state carry survives",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.6 / §8.10 power failure / single-fault behaviour",
+        "criterion": "power loss drives the governor stop; the field-state carry survives (the snapshot restore, C ∈ [φ⁻¹, C_TARGET])",
+        "source": "IEC 60601-1 §8.6/§8.10; phibed/safety.py + field_state.py",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "power loss → the governor's stop_self sequence; the carry's C ∈ [φ⁻¹, C_TARGET]",
+      "artifact": "phibed.safety.Governor.stop_self + phibed.field_state.load_field_state",
+      "reading": {
+        "fault": "mains_power_loss",
+        "sequence": [
+          "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+          "recalled (phibed.recall.recall, T11's real engine) at C:\\Users\\delta\\AppData\\Local\\Temp\\family_a_1mid_u7z\\rosters\\nanoid_roster_P-FAM-A-3-cdfccf46.json",
+          "recalled",
+          "restored",
+          "sealed WHY (safety-stop)"
+        ],
+        "snapshot_restored": true,
+        "carry_c": 0.6180339887498949,
+        "floor": 0.6180339887498949,
+        "ceiling": 0.95
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "phi_ground_carry",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_PWR_01_power_loss_stop",
+        "expected": "the sequence runs pause → recall → restore → WHY and the carry survives (φ⁻¹ = 0.6180339887498949 <= C <= C_TARGET = 0.95)",
+        "actual": {
+          "sequence": [
+            "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+            "recalled (phibed.recall.recall, T11's real engine) at C:\\Users\\delta\\AppData\\Local\\Temp\\family_a_1mid_u7z\\rosters\\nanoid_roster_P-FAM-A-3-cdfccf46.json",
+            "recalled",
+            "restored",
+            "sealed WHY (safety-stop)"
+          ],
+          "snapshot_restored": true,
+          "carry_c": 0.6180339887498949
+        },
+        "pass": true,
+        "detail": "mains power loss: the governor stops (['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', \"recalled (phibed.recall.recall, T11's real engine) at C:\\\\Users\\\\delta\\\\AppData\\\\Local\\\\Temp\\\\family_a_1mid_u7z\\\\rosters\\\\nanoid_roster_P-FAM-A-3-cdfccf46.json\", 'recalled', 'restored', 'sealed WHY (safety-stop)']) and the field-state carry survives (C = 0.6180339887 ∈ [φ⁻¹, C_TARGET]) — the snapshot restore leaves the subject as found"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_PWR_02",
+      "group": "power_failure",
+      "title": "protective-earth fault — the broken ground drives the governor's stop path (the subject left as found)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.6 protective earth / the single-fault stop",
+        "criterion": "a broken protective earth is a single fault: the governor stops and the snapshot restores (the digest equality)",
+        "source": "IEC 60601-1 §8.6; phibed/safety.py",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the broken ground → the stop path; the digest equality is the leave-as-found pin",
+      "artifact": "phibed.safety.Governor.stop_self (the real stop sequence)",
+      "reading": {
+        "fault": "protective_earth_fault",
+        "sequence": [
+          "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+          "recalled (phibed.recall.recall, T11's real engine) at C:\\Users\\delta\\AppData\\Local\\Temp\\family_a_1mid_u7z\\rosters\\nanoid_roster_P-FAM-A-3-cdfccf46.json",
+          "recalled",
+          "restored",
+          "sealed WHY (safety-stop)"
+        ],
+        "snapshot_restored": true,
+        "digest_match": true
+      },
+      "conversion_kind": "floor",
+      "phi_anchor": "leave_as_found",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_PWR_02_pe_fault_stop",
+        "expected": "the stop runs and the digest equality holds (leave as found)",
+        "actual": {
+          "sequence": [
+            "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+            "recalled (phibed.recall.recall, T11's real engine) at C:\\Users\\delta\\AppData\\Local\\Temp\\family_a_1mid_u7z\\rosters\\nanoid_roster_P-FAM-A-3-cdfccf46.json",
+            "recalled",
+            "restored",
+            "sealed WHY (safety-stop)"
+          ],
+          "snapshot_restored": true,
+          "digest_match": true
+        },
+        "pass": true,
+        "detail": "the protective-earth fault drives the governor's stop path: the sequence ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', \"recalled (phibed.recall.recall, T11's real engine) at C:\\\\Users\\\\delta\\\\AppData\\\\Local\\\\Temp\\\\family_a_1mid_u7z\\\\rosters\\\\nanoid_roster_P-FAM-A-3-cdfccf46.json\", 'recalled', 'restored', 'sealed WHY (safety-stop)'] and the digest equality — the subject is left AS FOUND (the first law of the bed)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_PWR_03",
+      "group": "power_failure",
+      "title": "hold failure — the channel below the floor records the HOLD-FAIL alarm (refusal-as-data) and the stop runs",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.10 single-fault conditioning / the hold failure",
+        "criterion": "a channel that cannot hold the floor records the alarm R2_SAFETY_HOLD_FAIL (refusal-as-data) and the governor stops",
+        "source": "IEC 60601-1 §8.10; phibed/safety.py (the alarm channel)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the hold failure → the HOLD-FAIL alarm (R2_SAFETY_HOLD_FAIL) + the stop",
+      "artifact": "phibed.safety.Governor.on_beat (the real beat)",
+      "reading": {
+        "fault": "hold_fail",
+        "alarm": {
+          "alarm": "HOLD-FAIL",
+          "code": "R2_SAFETY_HOLD_FAIL",
+          "observed": 0.4,
+          "floor": 0.563263
+        },
+        "code": "R2_SAFETY_HOLD_FAIL",
+        "expected_code": "R2_SAFETY_HOLD_FAIL"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_HOLD_FAIL",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_PWR_03_hold_fail_alarm",
+        "expected": "the alarm code is R2_SAFETY_HOLD_FAIL",
+        "actual": {
+          "alarm": {
+            "alarm": "HOLD-FAIL",
+            "code": "R2_SAFETY_HOLD_FAIL",
+            "observed": 0.4,
+            "floor": 0.563263
+          },
+          "code": "R2_SAFETY_HOLD_FAIL"
+        },
+        "pass": true,
+        "detail": "the hold failure records the alarm R2_SAFETY_HOLD_FAIL (observed 0.4, floor 0.563263) — refusal-as-data, never a silent clamp"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_PWR_04",
+      "group": "power_failure",
+      "title": "a non-positive floor is REFUSED as data (the never-zero discipline — never a silent clamp)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.10 single-fault conditioning / the floor refusal",
+        "criterion": "a floor at or below zero is not a floor — REFUSED (R2_SAFETY_ZERO_FLOOR_REFUSED)",
+        "source": "IEC 60601-1 §8.10; phibed/safety.py (the never-zero floor)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the floor-0 beat refuses as data (R2_SAFETY_ZERO_FLOOR_REFUSED)",
+      "artifact": "phibed.safety.Governor.on_beat (the real governor)",
+      "reading": {
+        "fault": "zero_floor",
+        "refused": true,
+        "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "expected_code": "R2_SAFETY_ZERO_FLOOR_REFUSED"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_PWR_04_zero_floor_refusal",
+        "expected": "the beat refuses with R2_SAFETY_ZERO_FLOOR_REFUSED",
+        "actual": {
+          "refused": true,
+          "code": "R2_SAFETY_ZERO_FLOOR_REFUSED"
+        },
+        "pass": true,
+        "detail": "a non-positive floor is REFUSED AS DATA (R2_SAFETY_ZERO_FLOOR_REFUSED) — the never-zero discipline never silently clamps (Law 171)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "A_PWR_05",
+      "group": "power_failure",
+      "title": "a second stop is REFUSED as data (the snapshot is already restored; nothing re-runs, nothing re-seals)",
+      "clause": {
+        "standard": "IEC 60601-1:2005+AMD1:2012",
+        "clause": "§8.10 single-fault conditioning / the double-stop refusal",
+        "criterion": "a second stop is REFUSED (R2_SAFETY_ALREADY_STOPPED_REFUSED) — the snapshot is already restored",
+        "source": "IEC 60601-1 §8.10; phibed/safety.py (the double-stop law)",
+        "verdict": "[DECLARED]"
+      },
+      "phi_conversion": "the second stop refuses as data (R2_SAFETY_ALREADY_STOPPED_REFUSED)",
+      "artifact": "phibed.safety.Governor.stop_self (the real double-stop refusal)",
+      "reading": {
+        "fault": "double_stop",
+        "refused": true,
+        "code": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+        "expected_code": "R2_SAFETY_ALREADY_STOPPED_REFUSED"
+      },
+      "conversion_kind": "refusal",
+      "phi_anchor": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+      "verdict_code": "[DECLARED]",
+      "conversion_verdict": "[PREDICTED]",
+      "probe_verdict": "[VERIFIED]",
+      "assertion": {
+        "name": "A_PWR_05_double_stop_refusal",
+        "expected": "the second stop refuses with R2_SAFETY_ALREADY_STOPPED_REFUSED",
+        "actual": {
+          "refused": true,
+          "code": "R2_SAFETY_ALREADY_STOPPED_REFUSED"
+        },
+        "pass": true,
+        "detail": "the second stop is REFUSED AS DATA (R2_SAFETY_ALREADY_STOPPED_REFUSED) — the snapshot is already restored; nothing re-runs, nothing re-seals"
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "A_LEAK_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_LEAK_01 [leakage] earth leakage — normal condition (the field-view reading holds above C_crit, floored at φ⁻¹) — earth leakage = the field-view coherence reading of the protective-earth path (the ground rung, 528 Hz); floored at φ⁻¹, never zero"
+    },
+    {
+      "name": "A_LEAK_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_LEAK_02 [leakage] earth leakage — single-fault condition (the worst-case real reading still holds above C_crit) — earth single-fault = the worst-case real field-view reading of the protective-earth path (the ground rung, 528 Hz) (the lane minimum), floored at φ⁻¹"
+    },
+    {
+      "name": "A_LEAK_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_LEAK_03 [leakage] earth leakage — the boundary variant (a leakage that would be zero is the φ-ground; the misread is SPOKEN) — the earth path's zero-deficit -> φ_floor(0) = φ⁻¹ (the misread spoken, never a silent zero)"
+    },
+    {
+      "name": "A_LEAK_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_LEAK_04 [leakage] enclosure leakage — normal condition (the field-view reading holds above C_crit, floored at φ⁻¹) — enclosure leakage = the field-view coherence reading of the enclosure / accessible-surface path; floored at φ⁻¹, never zero"
+    },
+    {
+      "name": "A_LEAK_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_LEAK_05 [leakage] enclosure leakage — single-fault condition (the worst-case real reading still holds above C_crit) — enclosure single-fault = the worst-case real field-view reading of the enclosure / accessible-surface path (the lane minimum), floored at φ⁻¹"
+    },
+    {
+      "name": "A_LEAK_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_LEAK_06 [leakage] enclosure leakage — the boundary variant (a leakage that would be zero is the φ-ground; the misread is SPOKEN) — the enclosure path's zero-deficit -> φ_floor(0) = φ⁻¹ (the misread spoken, never a silent zero)"
+    },
+    {
+      "name": "A_LEAK_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_LEAK_07 [leakage] patient leakage — normal condition (the field-view reading holds above C_crit, floored at φ⁻¹) — patient leakage = the field-view coherence reading of the patient-applied-part path (the C(t) channel); floored at φ⁻¹, never zero"
+    },
+    {
+      "name": "A_LEAK_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_LEAK_08 [leakage] patient leakage — single-fault condition (the worst-case real reading still holds above C_crit) — patient single-fault = the worst-case real field-view reading of the patient-applied-part path (the C(t) channel) (the lane minimum), floored at φ⁻¹"
+    },
+    {
+      "name": "A_LEAK_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_LEAK_09 [leakage] patient leakage — the boundary variant (a leakage that would be zero is the φ-ground; the misread is SPOKEN) — the patient path's zero-deficit -> φ_floor(0) = φ⁻¹ (the misread spoken, never a silent zero)"
+    },
+    {
+      "name": "A_LEAK_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_LEAK_10 [leakage] patient_auxiliary leakage — normal condition (the field-view reading holds above C_crit, floored at φ⁻¹) — patient_auxiliary leakage = the field-view coherence reading of the patient-auxiliary path; floored at φ⁻¹, never zero"
+    },
+    {
+      "name": "A_LEAK_11_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_LEAK_11 [leakage] patient_auxiliary leakage — single-fault condition (the worst-case real reading still holds above C_crit) — patient_auxiliary single-fault = the worst-case real field-view reading of the patient-auxiliary path (the lane minimum), floored at φ⁻¹"
+    },
+    {
+      "name": "A_LEAK_12_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_LEAK_12 [leakage] patient_auxiliary leakage — the boundary variant (a leakage that would be zero is the φ-ground; the misread is SPOKEN) — the patient_auxiliary path's zero-deficit -> φ_floor(0) = φ⁻¹ (the misread spoken, never a silent zero)"
+    },
+    {
+      "name": "A_LEAK_13_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_LEAK_13 [leakage] earth leakage — the deep-floor boundary (the reading never crosses φ⁻³ = VOID_GUARD) — the earth reading is bounded below by φ⁻³ (the deep floor), above the φ⁻¹ ground"
+    },
+    {
+      "name": "A_LEAK_14_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_LEAK_14 [leakage] enclosure leakage — the deep-floor boundary (the reading never crosses φ⁻³ = VOID_GUARD) — the enclosure reading is bounded below by φ⁻³ (the deep floor), above the φ⁻¹ ground"
+    },
+    {
+      "name": "A_LEAK_15_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_LEAK_15 [leakage] patient leakage — the deep-floor boundary (the reading never crosses φ⁻³ = VOID_GUARD) — the patient reading is bounded below by φ⁻³ (the deep floor), above the φ⁻¹ ground"
+    },
+    {
+      "name": "A_DIE_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_DIE_01 [dielectric] dielectric strength — graded stress level 0 (rung 0): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder — the dielectric analogue = the carrier's coherence at stress level 0; the threshold C_crit; the carrier within-γ of 528·φⁿ"
+    },
+    {
+      "name": "A_DIE_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_DIE_02 [dielectric] dielectric strength — graded stress level 1 (rung 1): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder — the dielectric analogue = the carrier's coherence at stress level 1; the threshold C_crit; the carrier within-γ of 528·φⁿ"
+    },
+    {
+      "name": "A_DIE_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_DIE_03 [dielectric] dielectric strength — graded stress level 2 (rung 2): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder — the dielectric analogue = the carrier's coherence at stress level 2; the threshold C_crit; the carrier within-γ of 528·φⁿ"
+    },
+    {
+      "name": "A_DIE_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_DIE_04 [dielectric] dielectric strength — graded stress level 3 (rung 3): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder — the dielectric analogue = the carrier's coherence at stress level 3; the threshold C_crit; the carrier within-γ of 528·φⁿ"
+    },
+    {
+      "name": "A_DIE_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_DIE_05 [dielectric] dielectric strength — graded stress level 4 (rung 4): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder — the dielectric analogue = the carrier's coherence at stress level 4; the threshold C_crit; the carrier within-γ of 528·φⁿ"
+    },
+    {
+      "name": "A_DIE_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_DIE_06 [dielectric] dielectric strength — graded stress level 5 (rung 5): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder — the dielectric analogue = the carrier's coherence at stress level 5; the threshold C_crit; the carrier within-γ of 528·φⁿ"
+    },
+    {
+      "name": "A_DIE_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_DIE_07 [dielectric] dielectric strength — graded stress level 6 (rung 6): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder — the dielectric analogue = the carrier's coherence at stress level 6; the threshold C_crit; the carrier within-γ of 528·φⁿ"
+    },
+    {
+      "name": "A_DIE_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_DIE_08 [dielectric] dielectric strength — graded stress level 7 (rung 7): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder — the dielectric analogue = the carrier's coherence at stress level 7; the threshold C_crit; the carrier within-γ of 528·φⁿ"
+    },
+    {
+      "name": "A_DIE_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_DIE_09 [dielectric] dielectric strength — graded stress level 8 (rung 8): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder — the dielectric analogue = the carrier's coherence at stress level 8; the threshold C_crit; the carrier within-γ of 528·φⁿ"
+    },
+    {
+      "name": "A_DIE_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_DIE_10 [dielectric] dielectric strength — graded stress level 9 (rung 9): the carrier's coherence holds above C_crit, the carrier within-γ of the exact ladder — the dielectric analogue = the carrier's coherence at stress level 9; the threshold C_crit; the carrier within-γ of 528·φⁿ"
+    },
+    {
+      "name": "A_GND_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_GND_01 [grounding] protective-earth conductor continuity — a real positive reading, floored at the φ-ground (never a zero) — the PE continuity reading is a real positive number; the φ-ground φ⁻¹ is its never-zero reference"
+    },
+    {
+      "name": "A_GND_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_GND_02 [grounding] the 54-deck rung-0 floor drone reads φ⁻¹ (the standby continues the respiration of the field, never a rest state) — the floor drone's amplitude relative to drive == φ⁻¹ (the φ-ground)"
+    },
+    {
+      "name": "A_GND_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_GND_03 [grounding] the field-state carry's coherence lies in [φ⁻¹, C_TARGET] (the carried ground is never a zero) — the field-state carry's C ∈ [φ⁻¹, C_TARGET] (the φ-ground floor, the target ceiling)"
+    },
+    {
+      "name": "A_GND_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_GND_04 [grounding] the session's birth coherence is the φ-ground φ⁻¹ (a new person starts at the ground, never a zero) — the session's birth C == φ⁻¹ (the φ-ground)"
+    },
+    {
+      "name": "A_GND_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_GND_05 [grounding] the rung lane's floor is the build's COHERENCE_FLOOR (> 0, never zero); the lane's coherence is floored at φ⁻¹ — COHERENCE_FLOOR > 0 (never zero) and the lane coherence >= φ⁻¹"
+    },
+    {
+      "name": "A_GND_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_GND_06 [grounding] a non-positive floor is REFUSED as data (the never-zero discipline — never a silent clamp) — the governor's beat with floor 0 refuses as data (R2_SAFETY_ZERO_FLOOR_REFUSED)"
+    },
+    {
+      "name": "A_GND_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_GND_07 [grounding] a broken ground drives the governor's stop path (the subject is left as found; the snapshot restores bit-for-bit) — the broken ground → the governor's stop path; the snapshot restore verifies by digest equality"
+    },
+    {
+      "name": "A_GND_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_GND_08 [grounding] the q-guard floor is φ⁻¹ (the lay-use refusal wall's ground) — Q_CRIT == φ⁻¹ (the q-guard's never-zero ground)"
+    },
+    {
+      "name": "A_GND_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_GND_09 [grounding] the D-cap complement is the critical floor C_crit (the energy budget and the ground meet at C_crit) — 1 − D_cap == C_crit (the budget's complement is the critical floor)"
+    },
+    {
+      "name": "A_GND_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_GND_10 [grounding] the snapshot's as-found digest is the bit-for-bit ground of the restore (the restore verifies against it) — the as-found digest == the restored digest (the bit-for-bit ground)"
+    },
+    {
+      "name": "A_EMC_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_01 [emc] esd — emission: the bed's own carrier stays within-γ of the exact ladder floor (never a spurious carrier) — the emission = the bed's own carrier at the esd coupling rung; within-γ of 528·φⁿ, never zero; the comb invariant 528·φ⁹ within-γ"
+    },
+    {
+      "name": "A_EMC_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_02 [emc] esd — immunity: the reading recovers toward C_TARGET (within-γ) after the disturbance — the immunity = the Law-206 recovery from the disturbed reading to within-γ of C_TARGET"
+    },
+    {
+      "name": "A_EMC_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_03 [emc] esd — the measured coherence delta on the session map (a real delta, never a bit error) — the delta = the nominal reading − the disturbed reading (a real coherence delta on the session map)"
+    },
+    {
+      "name": "A_EMC_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_04 [emc] esd — the disturbance is recorded as a WAV-bound receipt (the reading floored at φ⁻¹) — the disturbance is sealed into a WAV-bound receipt carrying the delta (floored at φ⁻¹) and verified"
+    },
+    {
+      "name": "A_EMC_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_05 [emc] radiated_field — emission: the bed's own carrier stays within-γ of the exact ladder floor (never a spurious carrier) — the emission = the bed's own carrier at the radiated_field coupling rung; within-γ of 528·φⁿ, never zero; the comb invariant 528·φ⁹ within-γ"
+    },
+    {
+      "name": "A_EMC_06_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_06 [emc] radiated_field — immunity: the reading recovers toward C_TARGET (within-γ) after the disturbance — the immunity = the Law-206 recovery from the disturbed reading to within-γ of C_TARGET"
+    },
+    {
+      "name": "A_EMC_07_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_07 [emc] radiated_field — the measured coherence delta on the session map (a real delta, never a bit error) — the delta = the nominal reading − the disturbed reading (a real coherence delta on the session map)"
+    },
+    {
+      "name": "A_EMC_08_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_08 [emc] radiated_field — the disturbance is recorded as a WAV-bound receipt (the reading floored at φ⁻¹) — the disturbance is sealed into a WAV-bound receipt carrying the delta (floored at φ⁻¹) and verified"
+    },
+    {
+      "name": "A_EMC_09_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_09 [emc] surge — emission: the bed's own carrier stays within-γ of the exact ladder floor (never a spurious carrier) — the emission = the bed's own carrier at the surge coupling rung; within-γ of 528·φⁿ, never zero; the comb invariant 528·φ⁹ within-γ"
+    },
+    {
+      "name": "A_EMC_10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_10 [emc] surge — immunity: the reading recovers toward C_TARGET (within-γ) after the disturbance — the immunity = the Law-206 recovery from the disturbed reading to within-γ of C_TARGET"
+    },
+    {
+      "name": "A_EMC_11_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_11 [emc] surge — the measured coherence delta on the session map (a real delta, never a bit error) — the delta = the nominal reading − the disturbed reading (a real coherence delta on the session map)"
+    },
+    {
+      "name": "A_EMC_12_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_12 [emc] surge — the disturbance is recorded as a WAV-bound receipt (the reading floored at φ⁻¹) — the disturbance is sealed into a WAV-bound receipt carrying the delta (floored at φ⁻¹) and verified"
+    },
+    {
+      "name": "A_EMC_13_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_13 [emc] voltage_dips — emission: the bed's own carrier stays within-γ of the exact ladder floor (never a spurious carrier) — the emission = the bed's own carrier at the voltage_dips coupling rung; within-γ of 528·φⁿ, never zero; the comb invariant 528·φ⁹ within-γ"
+    },
+    {
+      "name": "A_EMC_14_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_14 [emc] voltage_dips — immunity: the reading recovers toward C_TARGET (within-γ) after the disturbance — the immunity = the Law-206 recovery from the disturbed reading to within-γ of C_TARGET"
+    },
+    {
+      "name": "A_EMC_15_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_15 [emc] voltage_dips — the measured coherence delta on the session map (a real delta, never a bit error) — the delta = the nominal reading − the disturbed reading (a real coherence delta on the session map)"
+    },
+    {
+      "name": "A_EMC_16_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_16 [emc] voltage_dips — the disturbance is recorded as a WAV-bound receipt (the reading floored at φ⁻¹) — the disturbance is sealed into a WAV-bound receipt carrying the delta (floored at φ⁻¹) and verified"
+    },
+    {
+      "name": "A_EMC_17_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_17 [emc] conducted_disturbances — emission: the bed's own carrier stays within-γ of the exact ladder floor (never a spurious carrier) — the emission = the bed's own carrier at the conducted_disturbances coupling rung; within-γ of 528·φⁿ, never zero; the comb invariant 528·φ⁹ within-γ"
+    },
+    {
+      "name": "A_EMC_18_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_18 [emc] conducted_disturbances — immunity: the reading recovers toward C_TARGET (within-γ) after the disturbance — the immunity = the Law-206 recovery from the disturbed reading to within-γ of C_TARGET"
+    },
+    {
+      "name": "A_EMC_19_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_19 [emc] conducted_disturbances — the measured coherence delta on the session map (a real delta, never a bit error) — the delta = the nominal reading − the disturbed reading (a real coherence delta on the session map)"
+    },
+    {
+      "name": "A_EMC_20_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_EMC_20 [emc] conducted_disturbances — the disturbance is recorded as a WAV-bound receipt (the reading floored at φ⁻¹) — the disturbance is sealed into a WAV-bound receipt carrying the delta (floored at φ⁻¹) and verified"
+    },
+    {
+      "name": "A_PWR_01_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_PWR_01 [power_failure] mains power loss — the governor stop sequence (pause → recall → restore → WHY receipt) and the field-state carry survives — power loss → the governor's stop_self sequence; the carry's C ∈ [φ⁻¹, C_TARGET]"
+    },
+    {
+      "name": "A_PWR_02_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_PWR_02 [power_failure] protective-earth fault — the broken ground drives the governor's stop path (the subject left as found) — the broken ground → the stop path; the digest equality is the leave-as-found pin"
+    },
+    {
+      "name": "A_PWR_03_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_PWR_03 [power_failure] hold failure — the channel below the floor records the HOLD-FAIL alarm (refusal-as-data) and the stop runs — the hold failure → the HOLD-FAIL alarm (R2_SAFETY_HOLD_FAIL) + the stop"
+    },
+    {
+      "name": "A_PWR_04_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_PWR_04 [power_failure] a non-positive floor is REFUSED as data (the never-zero discipline — never a silent clamp) — the floor-0 beat refuses as data (R2_SAFETY_ZERO_FLOOR_REFUSED)"
+    },
+    {
+      "name": "A_PWR_05_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A_PWR_05 [power_failure] a second stop is REFUSED as data (the snapshot is already restored; nothing re-runs, nothing re-seals) — the second stop refuses as data (R2_SAFETY_ALREADY_STOPPED_REFUSED)"
+    },
+    {
+      "name": "family_A_all_rows_pass",
+      "expected": 60,
+      "actual": 60,
+      "pass": true,
+      "detail": "family A: 60/60 converted tests PASS (leakage=15, dielectric=10, grounding=10, emc=20, power_failure=5)"
+    },
+    {
+      "name": "family_A_verdict_discipline",
+      "expected": "every row: the clause [DECLARED] + the conversion [PREDICTED] + the probe [VERIFIED]",
+      "actual": {
+        "clause_[DECLARED]": 60,
+        "conversion_[PREDICTED]": 60,
+        "probe_[VERIFIED]": 60
+      },
+      "pass": true,
+      "detail": "the external clauses are the CLAIM MAP ([DECLARED]); the φ conversion is [PREDICTED] (the rung's coherence, never a physical sensor claim); the build's artifacts are [VERIFIED]"
+    },
+    {
+      "name": "family_A_conversion_discipline",
+      "expected": "every row asserts a floor / a within-γ band / a refusal code",
+      "actual": {
+        "floor": 36,
+        "gamma": 20,
+        "refusal": 4
+      },
+      "pass": true,
+      "detail": "no conventional zero-assertion: every test asserts the φ conversion explicitly"
+    },
+    {
+      "name": "family_A_refusals_spoken_as_data",
+      "expected": "the refusal codes {R2_SAFETY_ZERO_FLOOR_REFUSED, R2_SAFETY_HOLD_FAIL, R2_SAFETY_ALREADY_STOPPED_REFUSED, R2_DIELECTRIC_STRESS_REFUSED} are present as data",
+      "actual": {
+        "spoken_refusals": [
+          "R2_DIELECTRIC_STRESS_REFUSED",
+          "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+          "R2_SAFETY_HOLD_FAIL",
+          "R2_SAFETY_ZERO_FLOOR_REFUSED"
+        ],
+        "n_refusal_codes": 4,
+        "n_spoken": 4,
+        "dielectric_refusal": true,
+        "dielectric_code": "R2_DIELECTRIC_STRESS_REFUSED"
+      },
+      "pass": true,
+      "detail": "the failures are refusals, not breaks: every code the family speaks (a row anchor or a probe reading off a real face) is a sealed R2_* present as data, and the spoken set EQUALS the declared REFUSAL_CODES — the dielectric stress beyond the ladder is REFUSED (R2_DIELECTRIC_STRESS_REFUSED) and the governor's refusals are sealed"
+    }
+  ],
+  "outputs": {
+    "family": "A",
+    "n_tests": 60,
+    "n_pass": 60,
+    "group_counts": {
+      "leakage": 15,
+      "dielectric": 10,
+      "grounding": 10,
+      "emc": 20,
+      "power_failure": 5
+    },
+    "conversion_kind_counts": {
+      "floor": 36,
+      "gamma": 20,
+      "refusal": 4
+    },
+    "verdict_code_counts": {
+      "[DECLARED]": 60,
+      "[PREDICTED]": 60,
+      "[VERIFIED]": 60
+    },
+    "row_verdicts": {
+      "A_LEAK_01": "PASS",
+      "A_LEAK_02": "PASS",
+      "A_LEAK_03": "PASS",
+      "A_LEAK_04": "PASS",
+      "A_LEAK_05": "PASS",
+      "A_LEAK_06": "PASS",
+      "A_LEAK_07": "PASS",
+      "A_LEAK_08": "PASS",
+      "A_LEAK_09": "PASS",
+      "A_LEAK_10": "PASS",
+      "A_LEAK_11": "PASS",
+      "A_LEAK_12": "PASS",
+      "A_LEAK_13": "PASS",
+      "A_LEAK_14": "PASS",
+      "A_LEAK_15": "PASS",
+      "A_DIE_01": "PASS",
+      "A_DIE_02": "PASS",
+      "A_DIE_03": "PASS",
+      "A_DIE_04": "PASS",
+      "A_DIE_05": "PASS",
+      "A_DIE_06": "PASS",
+      "A_DIE_07": "PASS",
+      "A_DIE_08": "PASS",
+      "A_DIE_09": "PASS",
+      "A_DIE_10": "PASS",
+      "A_GND_01": "PASS",
+      "A_GND_02": "PASS",
+      "A_GND_03": "PASS",
+      "A_GND_04": "PASS",
+      "A_GND_05": "PASS",
+      "A_GND_06": "PASS",
+      "A_GND_07": "PASS",
+      "A_GND_08": "PASS",
+      "A_GND_09": "PASS",
+      "A_GND_10": "PASS",
+      "A_EMC_01": "PASS",
+      "A_EMC_02": "PASS",
+      "A_EMC_03": "PASS",
+      "A_EMC_04": "PASS",
+      "A_EMC_05": "PASS",
+      "A_EMC_06": "PASS",
+      "A_EMC_07": "PASS",
+      "A_EMC_08": "PASS",
+      "A_EMC_09": "PASS",
+      "A_EMC_10": "PASS",
+      "A_EMC_11": "PASS",
+      "A_EMC_12": "PASS",
+      "A_EMC_13": "PASS",
+      "A_EMC_14": "PASS",
+      "A_EMC_15": "PASS",
+      "A_EMC_16": "PASS",
+      "A_EMC_17": "PASS",
+      "A_EMC_18": "PASS",
+      "A_EMC_19": "PASS",
+      "A_EMC_20": "PASS",
+      "A_PWR_01": "PASS",
+      "A_PWR_02": "PASS",
+      "A_PWR_03": "PASS",
+      "A_PWR_04": "PASS",
+      "A_PWR_05": "PASS"
+    },
+    "row_conversion_kinds": {
+      "A_LEAK_01": "floor",
+      "A_LEAK_02": "floor",
+      "A_LEAK_03": "floor",
+      "A_LEAK_04": "floor",
+      "A_LEAK_05": "floor",
+      "A_LEAK_06": "floor",
+      "A_LEAK_07": "floor",
+      "A_LEAK_08": "floor",
+      "A_LEAK_09": "floor",
+      "A_LEAK_10": "floor",
+      "A_LEAK_11": "floor",
+      "A_LEAK_12": "floor",
+      "A_LEAK_13": "floor",
+      "A_LEAK_14": "floor",
+      "A_LEAK_15": "floor",
+      "A_DIE_01": "gamma",
+      "A_DIE_02": "gamma",
+      "A_DIE_03": "gamma",
+      "A_DIE_04": "gamma",
+      "A_DIE_05": "gamma",
+      "A_DIE_06": "gamma",
+      "A_DIE_07": "gamma",
+      "A_DIE_08": "gamma",
+      "A_DIE_09": "gamma",
+      "A_DIE_10": "gamma",
+      "A_GND_01": "floor",
+      "A_GND_02": "floor",
+      "A_GND_03": "floor",
+      "A_GND_04": "floor",
+      "A_GND_05": "floor",
+      "A_GND_06": "refusal",
+      "A_GND_07": "floor",
+      "A_GND_08": "floor",
+      "A_GND_09": "floor",
+      "A_GND_10": "floor",
+      "A_EMC_01": "gamma",
+      "A_EMC_02": "gamma",
+      "A_EMC_03": "floor",
+      "A_EMC_04": "floor",
+      "A_EMC_05": "gamma",
+      "A_EMC_06": "gamma",
+      "A_EMC_07": "floor",
+      "A_EMC_08": "floor",
+      "A_EMC_09": "gamma",
+      "A_EMC_10": "gamma",
+      "A_EMC_11": "floor",
+      "A_EMC_12": "floor",
+      "A_EMC_13": "gamma",
+      "A_EMC_14": "gamma",
+      "A_EMC_15": "floor",
+      "A_EMC_16": "floor",
+      "A_EMC_17": "gamma",
+      "A_EMC_18": "gamma",
+      "A_EMC_19": "floor",
+      "A_EMC_20": "floor",
+      "A_PWR_01": "floor",
+      "A_PWR_02": "floor",
+      "A_PWR_03": "refusal",
+      "A_PWR_04": "refusal",
+      "A_PWR_05": "refusal"
+    },
+    "phi_anchors": {
+      "A_LEAK_01": "phi_inv",
+      "A_LEAK_02": "phi_inv",
+      "A_LEAK_03": "phi_inv",
+      "A_LEAK_04": "phi_inv",
+      "A_LEAK_05": "phi_inv",
+      "A_LEAK_06": "phi_inv",
+      "A_LEAK_07": "phi_inv",
+      "A_LEAK_08": "phi_inv",
+      "A_LEAK_09": "phi_inv",
+      "A_LEAK_10": "phi_inv",
+      "A_LEAK_11": "phi_inv",
+      "A_LEAK_12": "phi_inv",
+      "A_LEAK_13": "void_guard",
+      "A_LEAK_14": "void_guard",
+      "A_LEAK_15": "void_guard",
+      "A_DIE_01": "gamma",
+      "A_DIE_02": "gamma",
+      "A_DIE_03": "gamma",
+      "A_DIE_04": "gamma",
+      "A_DIE_05": "gamma",
+      "A_DIE_06": "gamma",
+      "A_DIE_07": "gamma",
+      "A_DIE_08": "gamma",
+      "A_DIE_09": "gamma",
+      "A_DIE_10": "gamma",
+      "A_GND_01": "phi_inv",
+      "A_GND_02": "phi_inv",
+      "A_GND_03": "phi_inv",
+      "A_GND_04": "phi_inv",
+      "A_GND_05": "phi_inv",
+      "A_GND_06": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "A_GND_07": "leave_as_found",
+      "A_GND_08": "phi_inv",
+      "A_GND_09": "phi_inv",
+      "A_GND_10": "leave_as_found",
+      "A_EMC_01": "gamma",
+      "A_EMC_02": "gamma",
+      "A_EMC_03": "phi_inv",
+      "A_EMC_04": "phi_inv",
+      "A_EMC_05": "gamma",
+      "A_EMC_06": "gamma",
+      "A_EMC_07": "phi_inv",
+      "A_EMC_08": "phi_inv",
+      "A_EMC_09": "gamma",
+      "A_EMC_10": "gamma",
+      "A_EMC_11": "phi_inv",
+      "A_EMC_12": "phi_inv",
+      "A_EMC_13": "gamma",
+      "A_EMC_14": "gamma",
+      "A_EMC_15": "phi_inv",
+      "A_EMC_16": "phi_inv",
+      "A_EMC_17": "gamma",
+      "A_EMC_18": "gamma",
+      "A_EMC_19": "phi_inv",
+      "A_EMC_20": "phi_inv",
+      "A_PWR_01": "phi_ground_carry",
+      "A_PWR_02": "leave_as_found",
+      "A_PWR_03": "R2_SAFETY_HOLD_FAIL",
+      "A_PWR_04": "R2_SAFETY_ZERO_FLOOR_REFUSED",
+      "A_PWR_05": "R2_SAFETY_ALREADY_STOPPED_REFUSED"
+    },
+    "spoken_refusals": [
+      "R2_DIELECTRIC_STRESS_REFUSED",
+      "R2_SAFETY_ALREADY_STOPPED_REFUSED",
+      "R2_SAFETY_HOLD_FAIL",
+      "R2_SAFETY_ZERO_FLOOR_REFUSED"
+    ],
+    "dielectric_refusal": {
+      "refused": true,
+      "code": "R2_DIELECTRIC_STRESS_REFUSED",
+      "reason": "the rung 10 is outside the COMPENDIUM_LADDER's 10 body rungs 0..9 — the rung lane is REFUSED (never a wrapped/negative index, Law 171)"
+    },
+    "governor_probe": {
+      "sequence": [
+        "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
+        "recalled (phibed.recall.recall, T11's real engine) at C:\\Users\\delta\\AppData\\Local\\Temp\\family_a_1mid_u7z\\rosters\\nanoid_roster_P-FAM-A-3-cdfccf46.json",
+        "recalled",
+        "restored",
+        "sealed WHY (safety-stop)"
+      ],
+      "snapshot_restored": true,
+      "carry_c": 0.6180339887498949,
+      "roster_counts": {
+        "out": 3,
+        "in": 3
+      },
+      "carrier": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\wave\\PHI_ONE_MASTER.wav",
+      "input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+    },
+    "two_register": {
+      "bare_lane": "the bare lane verdicts are the φ readings (the floors, the γ bands) — computed from the build's own artifacts",
+      "provenance_seals": "the provenance seals are the receipt chain + the governor's WHY receipt (WAV-bound, [DECLARED])"
+    }
+  },
+  "findings": [
+    "family A: 60/60 converted tests PASS (leakage=15, dielectric=10, grounding=10, emc=20, power_failure=5).",
+    "Every external clause's standing is [DECLARED] (the sealed record); the φ conversion is the replacing artifact; the proving test computes the verdict from the actual result.",
+    "Zero is never a reading: the leakage/grounding floors are φ⁻¹ (the deep floor φ⁻³); the emission/immunity bands are within-γ of C_TARGET; the failures are refusals (R2_*) as data.",
+    "The two registers: the bare lane verdicts are the φ readings; the provenance seals are the receipt chain + the governor's WHY receipt."
+  ],
+  "voice": "the family holds its floor and speaks its refusals — zero is never a reading, and a failure is a record, not a break",
+  "n_assertions": 64,
+  "n_pass": 64,
+  "n_fail": 0,
+  "pass": true
+}

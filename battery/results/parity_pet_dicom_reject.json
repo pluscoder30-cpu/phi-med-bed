@@ -1,0 +1,84 @@
+{
+  "id": "parity_pet_dicom_reject",
+  "title": "row 33 — the non-DICOM source reject + the session SR emit",
+  "assertions": [
+    {
+      "name": "PARITY_non_dicom_source_rejected",
+      "expected": "non_dicom_rejected == True and sr_emitted == True",
+      "actual": {
+        "non_dicom_rejected": true,
+        "sr_emitted": true
+      },
+      "pass": true,
+      "detail": "a JSON record, a text file and a WAV are all rejected as non-DICOM (no DICM); the session record is emitted as a valid DICOM SR (1802 bytes)"
+    },
+    {
+      "name": "PARITY_non_dicom_magic_check",
+      "expected": "no DICM",
+      "actual": {
+        "guest_pet_record.json": false,
+        "guest_note.txt": false,
+        "guest.wav": false
+      },
+      "pass": true,
+      "detail": "the guard checks the 128-byte preamble + DICM magic"
+    },
+    {
+      "name": "PARITY_sr_emitted_from_session_record",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the session's dose/energy record is emitted as a parseable SR at PHIBED_SESSION_SR.dcm"
+    },
+    {
+      "name": "PARITY_sr_rejects_non_dicom_and_keeps_the_record",
+      "expected": true,
+      "actual": {
+        "non_dicom_rejected": true,
+        "sr_emitted": true
+      },
+      "pass": true,
+      "detail": "a non-DICOM source is refused AND the session record is still emitted as a DICOM SR (F7 lossless-only discipline)"
+    },
+    {
+      "name": "PARITY_chain_verify_before_reject",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "verify_chain: n=800 errors=[]"
+    }
+  ],
+  "outputs": {
+    "non_dicom_rejected": true,
+    "sr_emitted": true,
+    "sources": {
+      "guest_pet_record.json": {
+        "is_dicom": false
+      },
+      "guest_note.txt": {
+        "is_dicom": false
+      },
+      "guest.wav": {
+        "is_dicom": false
+      }
+    },
+    "sr_bytes": 1802,
+    "sr_path": "C:\\Users\\delta\\AppData\\Local\\Temp\\phibed_nondicom_9tei3qsq\\PHIBED_SESSION_SR.dcm",
+    "chain_verify_ok": true
+  },
+  "findings": [
+    "Row 33 (DICOM): a non-DICOM source (JSON/text/WAV) is rejected by the DICM guard; the session record is emitted as a parseable DICOM SR (1802 bytes)."
+  ],
+  "inputs": {
+    "chain": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\receipts\\PHI_BED_CHAIN.jsonl",
+    "sr_path": "C:\\Users\\delta\\AppData\\Local\\Temp\\phibed_nondicom_9tei3qsq\\PHIBED_SESSION_SR.dcm"
+  },
+  "n_assertions": 5,
+  "n_pass": 5,
+  "n_fail": 0,
+  "pass": true,
+  "row": "33",
+  "module": "battery/corporate_parity/dicom_sr.py",
+  "function": "run_pet_dicom_reject",
+  "elapsed_s": 0.619
+}

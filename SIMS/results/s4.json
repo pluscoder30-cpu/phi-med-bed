@@ -1,0 +1,258 @@
+{
+  "id": "s4",
+  "title": "box_grid (PT4a/PT4b, 3D-008 D-cap)",
+  "inputs": {
+    "solver": "phi_fdtd-2D-TMz",
+    "grid": {
+      "nx": 400,
+      "ny": 400,
+      "dx_m": 0.005,
+      "extent_m": [
+        2.0,
+        2.0
+      ]
+    },
+    "steps": 2000,
+    "source": {
+      "i": 200,
+      "j": 200,
+      "freq_hz": 2997924580.0,
+      "wavelength_cells": 20.0
+    },
+    "voxel_set": {
+      "shape": "ellipse",
+      "semi_axes_cells": [
+        100,
+        40
+      ],
+      "centre": [
+        200,
+        200
+      ],
+      "extent_m": [
+        1.0,
+        0.4
+      ]
+    },
+    "D_cap": 0.43673700000000004,
+    "C_crit": 0.563263
+  },
+  "outputs": {
+    "solver": "phi_fdtd-2D-TMz",
+    "runs": {
+      "kappa0": {
+        "kappa": 0.0,
+        "c_vacuum": 0.7,
+        "inject": true,
+        "steps": 2000,
+        "dt_s": 5.89663584187421e-12,
+        "c_phi_over_c": 1.0,
+        "n_voxel_cells": 12545,
+        "C_mean_voxel": 0.7,
+        "C_min_voxel": 0.7,
+        "C_max_voxel": 0.7,
+        "D_mean": 0.30000000000000004,
+        "D_max": 0.30000000000000004,
+        "D_cap": 0.43673700000000004,
+        "pass": true,
+        "energy": 2.1646700935601266e-13,
+        "ez_peak": 0.0017524013692657534
+      },
+      "kappa1": {
+        "kappa": 1.0,
+        "c_vacuum": 0.7,
+        "inject": true,
+        "steps": 2000,
+        "dt_s": 4.9743420958101856e-12,
+        "c_phi_over_c": 1.1854101966249684,
+        "n_voxel_cells": 12545,
+        "C_mean_voxel": 0.7020606809828767,
+        "C_min_voxel": 0.7000005454453014,
+        "C_max_voxel": 0.7142574818245028,
+        "D_mean": 0.29793931901712334,
+        "D_max": 0.29999945455469856,
+        "D_cap": 0.43673700000000004,
+        "pass": true,
+        "energy": 8.214651547302795e-13,
+        "ez_peak": 0.003963504454611752
+      },
+      "kappa1_no_source": {
+        "kappa": 1.0,
+        "c_vacuum": 0.7,
+        "inject": false,
+        "steps": 2000,
+        "dt_s": 4.9743420958101856e-12,
+        "c_phi_over_c": 1.1854101966249684,
+        "n_voxel_cells": 12545,
+        "C_mean_voxel": 0.7,
+        "C_min_voxel": 0.7,
+        "C_max_voxel": 0.7,
+        "D_mean": 0.30000000000000004,
+        "D_max": 0.30000000000000004,
+        "D_cap": 0.43673700000000004,
+        "pass": true,
+        "energy": 0.0,
+        "ez_peak": 0.0
+      },
+      "kappa1_low_cvac": {
+        "kappa": 1.0,
+        "c_vacuum": 0.5,
+        "inject": true,
+        "steps": 2000,
+        "dt_s": 4.504628944630195e-12,
+        "c_phi_over_c": 1.3090169943749475,
+        "n_voxel_cells": 12545,
+        "C_mean_voxel": 0.5040673640071287,
+        "C_min_voxel": 0.5000006205049478,
+        "C_max_voxel": 0.5210360351933245,
+        "D_mean": 0.4959326359928713,
+        "D_max": 0.49999937949505224,
+        "D_cap": 0.43673700000000004,
+        "pass": false,
+        "energy": 1.4462218523092915e-12,
+        "ez_peak": 0.005655064405400153
+      }
+    },
+    "lock_rows": [
+      {
+        "case": "3 CSI + 1 manual",
+        "expected": true,
+        "actual": true,
+        "pass": true,
+        "n_csi_reflectors": 3,
+        "n_uwb_anchors": 0,
+        "n_manual_bearings": 1,
+        "total_anchor_class_sources": 4,
+        "box_claim_ok": true,
+        "rule": ">=3 anchor-class sources and >=2 stationary CSI reflectors (05:116-118,126)"
+      },
+      {
+        "case": "2 CSI + 1 UWB",
+        "expected": true,
+        "actual": true,
+        "pass": true,
+        "n_csi_reflectors": 2,
+        "n_uwb_anchors": 1,
+        "n_manual_bearings": 0,
+        "total_anchor_class_sources": 3,
+        "box_claim_ok": true,
+        "rule": ">=3 anchor-class sources and >=2 stationary CSI reflectors (05:116-118,126)"
+      },
+      {
+        "case": "only 1 CSI reflector",
+        "expected": false,
+        "actual": false,
+        "pass": true,
+        "n_csi_reflectors": 1,
+        "n_uwb_anchors": 1,
+        "n_manual_bearings": 1,
+        "total_anchor_class_sources": 3,
+        "box_claim_ok": false,
+        "rule": ">=3 anchor-class sources and >=2 stationary CSI reflectors (05:116-118,126)"
+      },
+      {
+        "case": "only 2 sources total",
+        "expected": false,
+        "actual": false,
+        "pass": true,
+        "n_csi_reflectors": 2,
+        "n_uwb_anchors": 0,
+        "n_manual_bearings": 0,
+        "total_anchor_class_sources": 2,
+        "box_claim_ok": false,
+        "rule": ">=3 anchor-class sources and >=2 stationary CSI reflectors (05:116-118,126)"
+      },
+      {
+        "case": "no CSI reflector",
+        "expected": false,
+        "actual": false,
+        "pass": true,
+        "n_csi_reflectors": 0,
+        "n_uwb_anchors": 3,
+        "n_manual_bearings": 0,
+        "total_anchor_class_sources": 3,
+        "box_claim_ok": false,
+        "rule": ">=3 anchor-class sources and >=2 stationary CSI reflectors (05:116-118,126)"
+      }
+    ],
+    "voxel_set": {
+      "shape": "ellipse",
+      "semi_axes_cells": [
+        100,
+        40
+      ],
+      "centre": [
+        200,
+        200
+      ],
+      "extent_m": [
+        1.0,
+        0.4
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "name": "D_cap_holds_kappa0",
+      "expected": 0.43673700000000004,
+      "actual": 0.30000000000000004,
+      "pass": true,
+      "detail": "C_mean=0.700000 over 12545 cells"
+    },
+    {
+      "name": "D_cap_holds_kappa1",
+      "expected": 0.43673700000000004,
+      "actual": 0.29793931901712334,
+      "pass": true,
+      "detail": "C_mean=0.702061"
+    },
+    {
+      "name": "D_cap_holds_no_source",
+      "expected": 0.43673700000000004,
+      "actual": 0.30000000000000004,
+      "pass": true,
+      "detail": "C_mean=0.700000 (floors continue)"
+    },
+    {
+      "name": "D_cap_trips_on_decoherent_room",
+      "expected": 0.43673700000000004,
+      "actual": 0.4959326359928713,
+      "pass": true,
+      "detail": "C_vac=0.5 -> C_mean=0.504067, D=0.495933 > 0.43673700000000004 -> EMIT refused"
+    },
+    {
+      "name": "solver_recorded_as_2D_TMz",
+      "expected": "phi_fdtd-2D-TMz",
+      "actual": "phi_fdtd-2D-TMz",
+      "pass": true,
+      "detail": "MAP.md R9/O6: 2D-solver-backed projection until 3D exists"
+    },
+    {
+      "name": "lock_box_claim_requires_3_anchors_and_2_csi",
+      "expected": 5,
+      "actual": 5,
+      "pass": true,
+      "detail": "O7 counting: CSI reflector=1, UWB anchor=1, manual bearing=1"
+    },
+    {
+      "name": "classical_limit_C_is_C_vacuum",
+      "expected": 0.7,
+      "actual": 0.7,
+      "pass": true,
+      "detail": "kappa=0 fixed point of the Eq-1 recursion is C_vacuum"
+    }
+  ],
+  "physics_findings": [
+    "phi_fdtd-2D-TMz over a 2.0 m x 2.0 m grid: the voxel D-cap is 0.297939 at kappa=1 (cap 0.43673700000000004) and 0.300000 at kappa=0.",
+    "The D-cap is a DENSITY cap (3D-008 clause 1): it is not a total. The solver's coherence fixed point at kappa=0 is exactly C_vacuum=0.7, so the baseline deficit is 0.30 < 0.436737.",
+    "A decoherent room (C_vacuum=0.5 < C_crit) trips the guard: D=0.495933 > 0.43673700000000004 -> the box receipt is refused and EMIT cannot fire. This is the D-cap doing its job.",
+    "Law 2900 deviation (MAP.md R8): the phi-array gain claim is NOT used anywhere in this sim; the lock uses source counting only.",
+    "Zero-forcing walls remain V2 (05:99,131); this sim makes no zero-force claim."
+  ],
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 7,
+  "n_pass": 7,
+  "n_fail": 0,
+  "pass": true
+}

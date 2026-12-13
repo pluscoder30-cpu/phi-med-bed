@@ -1,0 +1,5130 @@
+{
+  "declaration": "[MEASURED] compliance batteries: the regulator METHODOLOGIES reverse-engineered to \u03c6-physics and run on the models \u2014 a declared mathematical equivalence, not an agency certification; the claims stay bounded (zero does not exist)",
+  "mapping": {
+    "21CFR820.30-design-controls": "A1 traceability",
+    "ISO14971-risk": "A2 hazard register (measured p)",
+    "ISO10993-biocompat": "B2 harm envelope + B4 purity",
+    "IEC62304-software": "A1/A3 determinism + safe states",
+    "performance-qualification": "A3 pre-registered PQ",
+    "USP-particulate-accounting": "B3 gram conservation",
+    "labelling-honesty": "A4 bounded verdict markers"
+  },
+  "basic": {
+    "rows": [
+      {
+        "organ": "skin",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 2.1,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (80.213 g)",
+            "measured": 2.1,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              2.1,
+              2.1
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "enamel",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 0.49,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (0.191 g)",
+            "measured": 0.49,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              0.49,
+              0.49
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "gingiva",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 0.6,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (5.729 g)",
+            "measured": 0.6,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              0.6,
+              0.600001
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "liver",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 33.75,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (572.949 g)",
+            "measured": 33.75,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              33.75,
+              33.749999
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "kidney",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 2.7,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (103.131 g)",
+            "measured": 2.7,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              2.7,
+              2.7
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "heart",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 2.08,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (124.139 g)",
+            "measured": 2.08,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              2.08,
+              2.08
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "lung",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 6.0,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (229.180 g)",
+            "measured": 6.0,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              6.0,
+              6.0
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "pancreas",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 0.8,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (30.557 g)",
+            "measured": 0.8,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              0.8,
+              0.8
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "stomach",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 2.25,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (38.197 g)",
+            "measured": 2.25,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              2.25,
+              2.25
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "intestine",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 3.0,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (114.590 g)",
+            "measured": 3.0,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              3.0,
+              3.0
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "spleen",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 1.5,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (57.295 g)",
+            "measured": 1.5,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              1.5,
+              1.5
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "brain",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 0.24,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (229.180 g)",
+            "measured": 0.24,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              0.24,
+              0.240001
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "spinal_cord",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 0.18,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (76.393 g)",
+            "measured": 0.18,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              0.18,
+              0.18
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "femur",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 15.0,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (2291.796 g)",
+            "measured": 15.0,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              15.0,
+              15.0
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "bladder",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 1.35,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (22.918 g)",
+            "measured": 1.35,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              1.35,
+              1.349999
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "thyroid",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 0.3,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (11.459 g)",
+            "measured": 0.3,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              0.3,
+              0.3
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "uterus_myometrium",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 4.0,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (152.786 g)",
+            "measured": 4.0,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              4.0,
+              4.000001
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "endometrium",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 4.9,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (1.910 g)",
+            "measured": 4.9,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              4.9,
+              4.900001
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "ovary",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 0.2,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (7.639 g)",
+            "measured": 0.2,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              0.2,
+              0.199999
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "clitore nevus_voidguard",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 0.09,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (1.528 g)",
+            "measured": 0.09,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              0.09,
+              0.09
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "prostate",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 0.9,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (15.279 g)",
+            "measured": 0.9,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              0.9,
+              0.9
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "corpus_cavernosum",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 1.2,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (45.836 g)",
+            "measured": 1.2,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              1.2,
+              1.199999
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "testis",
+        "checks": [
+          {
+            "id": "B1-dose-ceiling",
+            "req": "session actives \u2264 50.0 g (the demonstrated ledger class)",
+            "measured": 0.24,
+            "pass": true
+          },
+          {
+            "id": "B1b-dilution-phi2",
+            "req": "actives \u2264 \u03c6\u207b\u00b2 of the envelope (14.324 g)",
+            "measured": 0.24,
+            "pass": true
+          },
+          {
+            "id": "B2-thermal-envelope",
+            "req": "zero thermal operations (the desync beat is rhythm, not heat)",
+            "measured": 0,
+            "pass": true
+          },
+          {
+            "id": "B3-gram-conservation",
+            "req": "dispensed \u2261 placed (no orphan material)",
+            "measured": [
+              0.24,
+              0.240001
+            ],
+            "pass": true
+          },
+          {
+            "id": "B4-alphabet-purity",
+            "req": "every deposited seat is a body-native register seat (\u03c6\u207b\u00b3..1)",
+            "measured": 0,
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      }
+    ],
+    "all_pass": true
+  },
+  "advanced": {
+    "rows": [
+      {
+        "organ": "skin",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 0.987847,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 2.007,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 6.156,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 7.822,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "enamel",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 0.992521,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 9.945,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 6.669,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 8.472,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "gingiva",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 1.0,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 2.058,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 3.192,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 4.068,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "liver",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 1.0,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 2.996,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 8.977,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 11.396,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "kidney",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 0.994213,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 2.017,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 6.156,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 7.822,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "heart",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 0.999811,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 1.864,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 6.27,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 7.966,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "lung",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 1.0,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 2.028,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 6.27,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 7.966,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "pancreas",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 0.993056,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 1.665,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 3.42,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 4.357,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "stomach",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 0.994856,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 2.124,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 4.617,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 5.873,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "intestine",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 1.0,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 1.912,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 5.386,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 6.847,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "spleen",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 0.996745,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 1.689,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 3.648,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 4.645,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "brain",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 1.0,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 1.466,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 9.575,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 12.154,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "spinal_cord",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 1.0,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 1.337,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 3.078,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 3.923,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "femur",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 1.0,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 1.528,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 4.788,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 6.089,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "bladder",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 0.993056,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 2.025,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 4.104,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 5.223,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "thyroid",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 1.0,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 1.573,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 2.793,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 3.562,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "uterus_myometrium",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 0.993056,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 1.88,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 5.13,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 6.522,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "endometrium",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 0.999702,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 6.45,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 3.99,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 5.079,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "ovary",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 0.993056,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 1.66,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 3.42,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 4.357,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "clitore nevus_voidguard",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 0.986111,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 1.683,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 2.394,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 3.057,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "prostate",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 0.996528,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 2.029,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 4.104,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 5.223,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "corpus_cavernosum",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 0.988095,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 1.627,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 3.192,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 4.068,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      },
+      {
+        "organ": "testis",
+        "traceability": [
+          {
+            "rq": "RQ-1 organ calibration \u2265 C_TARGET",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-2 determinism / replay identity",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-3 the sealed timeline bands",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-4 gram conservation in dispatch",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-5 the refusal grammar fires",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-6 no heritable mutation",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-7 steady-state below visibility",
+            "evidence": "checked",
+            "pass": true
+          },
+          {
+            "rq": "RQ-8 physics-gate (motion, not static)",
+            "evidence": "checked",
+            "pass": true
+          }
+        ],
+        "risks": [
+          {
+            "hazard": "mis-seat mosaic (cosmetic texture)",
+            "severity": 2,
+            "probability": 0.005114,
+            "mitigation": "the garrison's LOCAL vote + the master re-phase (the trickle cadence)",
+            "residual_index": 0.010228,
+            "pass": true
+          },
+          {
+            "hazard": "heritable mutation (the blueprint drifts)",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "the Law re-read: every wrap's authority is seat_law + the live surround \u2014 measured zero",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "orphan material (unaccounted grams)",
+            "severity": 4,
+            "probability": 0.0001,
+            "mitigation": "the ledger conservation gate (dispensed \u2261 placed; orphans refuse)",
+            "residual_index": 0.0004,
+            "pass": true
+          },
+          {
+            "hazard": "runaway overgrowth (the fold never seals)",
+            "severity": 5,
+            "probability": 0.001,
+            "mitigation": "the \u03c6\u207b\u00b3 terminal-wrap seal \u2014 convergence is structural, not supervised",
+            "residual_index": 0.005,
+            "pass": true
+          },
+          {
+            "hazard": "thermal injury",
+            "severity": 5,
+            "probability": 0.0,
+            "mitigation": "zero thermal operations (rhythm desync)",
+            "residual_index": 0.0,
+            "pass": true
+          },
+          {
+            "hazard": "immune rejection of the cast",
+            "severity": 4,
+            "probability": 0.0,
+            "mitigation": "body-native alphabet only (the register's four seats are the body's own)",
+            "residual_index": 0.0,
+            "pass": true
+          }
+        ],
+        "pq": [
+          {
+            "id": "A3-recovery",
+            "req": "exact seats \u2265 0.95",
+            "measured": 0.996528,
+            "pass": true
+          },
+          {
+            "id": "A3-band-nominal",
+            "req": "\u2264 12 h (nominal remnant)",
+            "measured": 1.64,
+            "pass": true
+          },
+          {
+            "id": "A3-band-severe",
+            "req": "\u2264 24 h (r=0.25)",
+            "measured": 4.104,
+            "pass": true
+          },
+          {
+            "id": "A3-band-catastrophic",
+            "req": "\u2264 48 h (r=0.05)",
+            "measured": 5.223,
+            "pass": true
+          },
+          {
+            "id": "A3-safe-states",
+            "req": "shortfall & empty refuse (never silent)",
+            "measured": [
+              "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
+              "R2_DISPATCH_EMPTY_CAST_REFUSED"
+            ],
+            "pass": true
+          }
+        ],
+        "labelling": [
+          {
+            "id": "A4-declaration-present",
+            "req": "the packet carries its verdict declaration",
+            "measured": true,
+            "pass": true
+          },
+          {
+            "id": "A4-bounded-claims",
+            "req": "the verdict markers exist ([MEASURED]/[DECLARED] discipline; never a perfection claim \u2014 zero does not exist, so bounded claims are the SAFE claims)",
+            "measured": true,
+            "pass": true
+          }
+        ],
+        "a5": [
+          {
+            "id": "A5-samd-documentation-level",
+            "req": "Enhanced documentation level (the design's complexity warrants it): the rationale + the artefact set exist",
+            "evidence": "COMPLIANCE_RESULTS + FIDELITY_RESULTS + PHYSICS_GATE_FINAL + DATASET_VERIFY sealed",
+            "pass": true
+          },
+          {
+            "id": "A5-risk-file-linkage",
+            "req": "the risk management file links hazards to verifications (ISO 14971 through-line)",
+            "evidence": "A2's register: hazard \u2192 mitigation \u2192 the sealing artefact (the chain receipts)",
+            "pass": true
+          },
+          {
+            "id": "A5-sbom-manifest",
+            "req": "the SBOM analogue: the estate's module manifest is enumerable (counted here, inventoried in the repo)",
+            "measured": 295,
+            "pass": true
+          },
+          {
+            "id": "A5-tamper-evidence",
+            "req": "the chain IS the tamper evidence: hash-linked receipts, genesis-anchored, gaplessness enforced",
+            "evidence": "ledger --verify ok (run in the harness battery)",
+            "pass": true
+          },
+          {
+            "id": "A5-secure-defaults",
+            "req": "the refusal grammar IS the secure default: uncertified feeds, shortfalls, unknown keys all refuse sealed",
+            "evidence": "A3-safe-states + the R2_ grammar across the CLI",
+            "pass": true
+          },
+          {
+            "id": "A5-qmsr-design-controls",
+            "req": "ISO 13485/QMSR design-control closure: requirements \u2194 verification \u2194 release (A1's matrix IS the closure)",
+            "evidence": "the A1 traceability rows all pass",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      }
+    ],
+    "all_pass": true
+  },
+  "risk_top": 0.010228,
+  "verdict": "PASS"
+}

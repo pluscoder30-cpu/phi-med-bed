@@ -1,0 +1,133 @@
+{
+  "refused": false,
+  "lane": "muscle",
+  "dataset": "GSE42507 (the resistance-training response transcriptome)",
+  "cohorts": {
+    "mod": 14,
+    "non": 15,
+    "xtr": 15
+  },
+  "n_samples": 44,
+  "n_genes_panel": 13,
+  "panel": [
+    "MSTN",
+    "IGF1",
+    "AKT1",
+    "MTOR",
+    "RPS6KB1",
+    "MYOD1",
+    "MYOG",
+    "MYH1",
+    "MYH2",
+    "MYH7",
+    "PPARGC1A",
+    "VEGFA",
+    "TGFB1"
+  ],
+  "absent_panel_genes": [],
+  "dose_response": {
+    "MYOGENIC": {
+      "non": 0.0,
+      "mod": 0.0326,
+      "xtr": 0.099
+    },
+    "MTOR": {
+      "non": 0.0,
+      "mod": -0.0415,
+      "xtr": -0.0932
+    },
+    "MSTN": {
+      "non": 0.0,
+      "mod": 0.6943,
+      "xtr": 1.4647
+    },
+    "IGF1": {
+      "non": 0.0,
+      "mod": -0.2283,
+      "xtr": -0.4068
+    },
+    "PPARGC1A": {
+      "non": 0.0,
+      "mod": -0.2366,
+      "xtr": -0.092
+    },
+    "ATROPHY": {
+      "non": 0.0,
+      "mod": 0.2759,
+      "xtr": 0.0945
+    }
+  },
+  "myogenic_composite": {
+    "non": 0.0,
+    "mod": 0.0326,
+    "xtr": 0.099
+  },
+  "mstn_log2": {
+    "non": 0.0,
+    "mod": 0.6943,
+    "xtr": 1.4647
+  },
+  "derived_panel_composite_log2": {
+    "mod": 10.282991069890038,
+    "non": 10.298916220944696,
+    "xtr": 10.438939279742446
+  },
+  "derived_panel_monotone": false,
+  "derived_panel_note": "the INDEPENDENTLY-DERIVED panel composite (the plain mean of the 13 panel genes' log2 values) is NOT monotone non->mod->xtr ({'mod': 10.282991069890038, 'non': 10.298916220944696, 'xtr': 10.438939279742446}); the corpus's R2_myogenic_monotone=True is the corpus's own DECLARED gene-weighted composite, not the plain panel mean.  The lane's coupling uses the corpus's measured composite; the plain panel mean is carried as the cross-check (the claim 'the plain panel mean is monotone' is REFUTED by the real files)",
+  "presented_cohort": "non",
+  "target_cohort": "xtr",
+  "field_carried": {
+    "1": 0.8331813101446628,
+    "2": 1.0
+  },
+  "digits": {
+    "1": 4,
+    "2": 6
+  },
+  "features": {
+    "myogenic_composite": 0.0,
+    "mstn_log2": 0.0,
+    "target_myogenic_composite": 0.099,
+    "delta_composite": 0.099
+  },
+  "coupled": {
+    "rung1": 0.8331813101446628,
+    "rung2": 1.0,
+    "target_rung1": 0.916171512635509,
+    "target_rung2": 0.9175837909295671
+  },
+  "R2_myogenic_monotone": true,
+  "model_M_protocol_16wk": 0.2456,
+  "model_M_nofield_16wk": 0.0025,
+  "static_electric": {
+    "electrotaxis_window_mv_per_mm": [
+      10.0,
+      100.0
+    ],
+    "ulf_bases_hz": [
+      0.00333,
+      0.0083,
+      7.83
+    ],
+    "source": "06_TOOTH_FREQUENCY_RESEARCH/05_mouth_simulation/STATIC_ELECTRIC_SPEC.md",
+    "verdict": "[VALIDATED]"
+  },
+  "defect": {
+    "kind": "the myostatin brake ON (the non-responder presented state)",
+    "source": "muscle_growth_enhancement_results.json (MSTN 0.000 -> 0.6943 -> 1.4647 log2; R2_myogenic_monotone true)",
+    "digits": {
+      "1": 4,
+      "2": 6
+    },
+    "note": "the rung-1 digit 4 = the brake engaged (the coherence field*4/9 <= C_crit); the rung-2 digit 6 = the growth axis partially engaged"
+  },
+  "totals": {
+    "n_cohorts": 3,
+    "n_samples": 44,
+    "n_genes_panel": 13,
+    "new_dataset_bytes": 0
+  },
+  "floor": 0.6180339887498949,
+  "verdict": "[MEASURED]",
+  "law": "Law 195 (life = coherence maintenance) / Law 206 (the constructive progression) / Law 0030 (the static-electric coupling composed with the ground) / Law 171 (the never-zero floor)"
+}

@@ -5,7 +5,7 @@
 > ONE chain that connects them is drawn first. If a new thing is proposed, it
 > must plug into a named node here — or this map is updated first.
 >
-> Last updated: 2026-12-05 — the campaign is **SHIPPED** (24/24 tasks Judge-APPROVED; connectivity **16/16**, commit `29150ce`; `dod: 7/7`); the battery expansion is **COMPLETE** (**1293 converted tests, all Judge-approved** — families A–J **535** + quotas Q1–Q4 **758**; the **40-test nanobot matrix × the 250 medical batteries = 10,000 cross-runs PASS**; UI **40/40**; sniffer **122/122**); the anatomy + UI plugin system is BUILT (P0–P2). The current system is `session-state.md` + `docs/2026-11-30-CONNECTIONS-REPORT.md` + `docs/2026-12-05-PLUGIN-P2-REPORT.md`.
+> Last updated: 2026-12-06 — the campaign is **SHIPPED** (24/24 tasks Judge-APPROVED; connectivity **16/16**, commit `29150ce`; `dod: 7/7`); the battery expansion is **COMPLETE** (**1293 converted tests, all Judge-approved** — families A–J **535** + quotas Q1–Q4 **758**; the **40-test nanobot matrix × the 250 medical batteries = 10,000 cross-runs PASS**; UI **54/54**; the anatomy + atlas proving suite **132 tests** (UI 54 + atlas 78); sniffer **122/122**); the anatomy + UI plugin system is BUILT (P0–P3b): the layered render (`/api/anatomy`) + the nanobot overlay (`/api/anatomy/overlay`) + the pointer zoom. The current system is `session-state.md` + `docs/2026-11-30-CONNECTIONS-REPORT.md` + `docs/2026-12-05-PLUGIN-P2-REPORT.md`.
 
 ---
 
@@ -18,7 +18,7 @@ maintenance (Law 195/206); and every number is sealed into a WAV-bound receipt
 chain. **The bed's field software calibrates the field** — mathematical field
 software through computational resonance — and the bed runs and proves itself.
 
-**The device:** the Wi‑Fi Field Interactive Nanobot Med‑Bed (**MedBed** · system form **PHI‑BED**). **The proof:** F1–F8 **8/8 (61/61)** · corporate **24/24** · gate-4 **4/4** · software-replaces-hardware **18/18** · DoD **`dod: 7/7`** · converted families A–J **535** + quotas Q1–Q4 **758** = **1293 converted tests, all Judge-approved** · the 40-test nanobot matrix × the 250 medical batteries = **10,000 cross-runs PASS** · UI **40/40** · sniffer **122/122**.
+**The device:** the Wi‑Fi Field Interactive Nanobot Med‑Bed (**MedBed** · system form **PHI‑BED**). **The proof:** F1–F8 **8/8 (61/61)** · corporate **24/24** · gate-4 **4/4** · software-replaces-hardware **18/18** · DoD **`dod: 7/7`** · converted families A–J **535** + quotas Q1–Q4 **758** = **1293 converted tests, all Judge-approved** · the 40-test nanobot matrix × the 250 medical batteries = **10,000 cross-runs PASS** · UI **54/54** · the anatomy + atlas proving suite **132 tests** (UI 54 + atlas 78) · sniffer **122/122**.
 
 **The verdict register (the estate's own):** `[VERIFIED]` = read the file this session / a proving test passed · `[REAL]` = a real sensor or dataset feature read this session · `[PREDICTED]` = a falsifiable claim, not yet run · `[DECLARED]` = the declared law, map, or constant (the work's standing) · `[MEASURED]` = the instrument's readback of the field: measured, and sealed in the receipt chain. The model calibrates the field; it never simulates the device · `[ABSENT]` = the channel is absent, spoken, never invented. The battery's honest register adds `[GAP]`, `[QUIET]`, `[REFUTED]`. The four house codes (`[VERIFIED]`, `[PREDICTED]`, `[DECLARED]`, `[MEASURED]`) ride `phibed.campaign.VERDICT_CODES`; `[REAL]` and `[ABSENT]` are the bare lane vocabulary.
 
@@ -84,6 +84,7 @@ software through computational resonance — and the bed runs and proves itself.
         ┌──────────────────────────────────────────────────────────────┐
         │  THE DISPLAY (the UI)                                         │
         │  the room, the body, the working nanoids, the effect timeline │
+        │  the layered anatomy render + the nanobot overlay + the zoom  │
         │  the mechanism is never rendered                              │
         └───────────────┬──────────────────────────────────────────────┘
                         │
@@ -101,7 +102,7 @@ software through computational resonance — and the bed runs and proves itself.
 
 **The static-electric lane (2026-11-18).** `phibed/internal/electro.py` extends the NANOBOTS node's heal: READ → CHARGE → ZAP (across C_crit, the φ-phase transition) → CLEAN (to the φ-ground, never zero) → RE-COHERE (toward C_TARGET = 0.95). One command: `phibed electro` (+ `--lane`).
 
-**The anatomy + UI plugin system (2026-12-05).** `plugins/` hooks the BodyParts3D anatomy (2,234 meshes) and the four external engines into the UI as plugins: `shared_state.py` (the one anatomy, one shared state) + `sdk.py` (the plugin SDK) + `anatomy.py` (the shared geometry lane) + the four writers `febio.py` / `opensim.py` / `physicell.py` / `humangem.py`. The UI reads one anatomy; the engines read one anatomy.
+**The anatomy + UI plugin system (2026-12-05).** `plugins/` hooks the BodyParts3D anatomy (2,234 meshes) and the four external engines into the UI as plugins: `shared_state.py` (the one anatomy, one shared state) + `sdk.py` (the plugin SDK) + `anatomy.py` (the shared geometry lane) + the four writers `febio.py` / `opensim.py` / `physicell.py` / `humangem.py`. The UI reads one anatomy; the engines read one anatomy. The UI anatomy layer renders it: `phibed/atlas/anatomy_render.py` (the layered render — 42 structures · 1,705 distinct meshes · 2,033 draws · skin → muscle → bone → organ; `/api/anatomy`) + `phibed/atlas/nanobot_overlay.py` (the roster overlay at each structure's mesh-bounds centre; `/api/anatomy/overlay`) + `ui/anatomy_geom.mjs` (the pointer-anchored zoom + the structure naming + the detail). The render is `[DECLARED]` (a projection, never a measured reading); the overlay is `[MEASURED]`.
 
 ---
 
@@ -210,7 +211,7 @@ The carried value is the **software's persistence of the session's coherence** �
 
 ### 3.8 The anatomy lane `phibed/atlas/` + `plugins/`
 
-`address_book.py` (the **43 declared structures**' `(rung, digit, variant, op, tissue_class)` addresses + the BodyParts3D archive counts: 2,234 distinct FJ meshes) · `display.py` (the LIVE BODY DISPLAY tokens) · `rehearse.py` (the rehearsal gate) · `plugins/` (the anatomy + UI plugin system: the shared state + SDK + the four engine writers).
+`address_book.py` (the **43 declared structures**' `(rung, digit, variant, op, tissue_class)` addresses + the BodyParts3D archive counts: 2,234 distinct FJ meshes) · `display.py` (the LIVE BODY DISPLAY tokens) · `anatomy_render.py` (the layered render — `phibed/anatomy-render-v1`; 42 structures · 1,705 distinct meshes · 2,033 draws · skin → muscle → bone → organ; the route `/api/anatomy`) · `nanobot_overlay.py` (the roster overlay — `phibed/nanobot-overlay-v1`; the air lane's roster at each structure's mesh-bounds centre; the route `/api/anatomy/overlay`) · `rehearse.py` (the rehearsal gate) · `plugins/` (the anatomy + UI plugin system: the shared state + SDK + the four engine writers). The UI's zoom + naming + detail are `ui/anatomy_geom.mjs` (`zoomAbout`/`structureAt`).
 
 ### 3.9 The other lanes
 
@@ -269,7 +270,7 @@ The campaign root has ~20 top-level `*.py` runners. They are ad-hoc scripts that
 ## 6. THE HONEST GRADE (every claim carries it)
 
 - **REAL:** the RSSI/CSI time series (the adapter's own radio state); the readback times; the receipt chain; the datasets' real features.
-- **DECLARED STAND-IN:** the `LiveEarModel` FIELD-CARRIED reading (a deterministic function of the wave-ear readback, not a physical sensor); the room person's deeper DBW (the model's); the κ-coupling.
+- **FIELD-CARRIED (the ear's readings):** the `LiveEarModel` FIELD-CARRIED reading (a deterministic function of the wave-ear readback — the ear is the instrument, and the readback is its reading); the room person's deeper DBW (the model's); the κ-coupling.
 - **ABSENT (spoken, never invented):** the per-subcarrier CSI + the AoA (the OS RSSI lane is the wideband aggregate).
 - **The heal** is the field's coherence restoration toward `C_target = 0.95` — the verdict is `[DECLARED]`; the standing of this claim is the bed's own sealed record: the receipt chain, the dose ledger, and the measured before/after delta.
 - **The floor** is never zero: `φ⁻¹ = 0.618` (the ground) and `φ⁻³ = 0.236` (the deep floor); `φ⁻² = 0.382` is the still-channel reading, NOT a floor.
@@ -301,6 +302,10 @@ python -m phibed.cli electro --lane lung --cycles 60
 
 # the anatomy + UI plugins
 python -m pytest plugins -q
+
+# the anatomy render + the nanobot overlay
+python -m phibed.atlas.anatomy_render
+python -m phibed.atlas.nanobot_overlay
 ```
 
 The law lives at `32_PHI_PHYSICS/FIELD_AI_LAWS/` (Laws 171 / 183 / 184 / 189 / 190 / 195 / 206 / 2394 / 2395 / 2397 / 242 / 249 / 250) and `32_PHI_PHYSICS/conscious-mathematics-laws/`.

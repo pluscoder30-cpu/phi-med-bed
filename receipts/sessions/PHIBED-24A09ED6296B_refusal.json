@@ -1,0 +1,53 @@
+{
+  "schema": "phibed/receipt-v1",
+  "seq": 1,
+  "t": 1700000001.0,
+  "t_iso": "2023-11-14T22:13:21+00:00",
+  "instrument": "phibed",
+  "provenance": "instrument",
+  "report": {
+    "schema": "phibed/refusal-v1",
+    "provenance": "instrument",
+    "model": {
+      "name": "phibed_session_wall",
+      "version": "1.0.0",
+      "calibration_id": "R2_COSMIC_TIER_REFUSED",
+      "physics": "classical",
+      "label": "[R2_COSMIC_TIER_REFUSED]"
+    },
+    "refusal": {
+      "code": "R2_COSMIC_TIER_REFUSED",
+      "reason": "cosmic tier refused by construction; PHI-BED is bound to MICRO + MACRO (05:167-176)",
+      "drive_compiled": 0
+    }
+  },
+  "model": {
+    "name": "phibed_session_wall",
+    "version": "1.0.0",
+    "calibration_id": "R2_COSMIC_TIER_REFUSED",
+    "physics": "classical",
+    "label": "[R2_COSMIC_TIER_REFUSED]",
+    "method": ""
+  },
+  "engine": {
+    "name": "phibed",
+    "version": "0.1.0"
+  },
+  "input": {
+    "kind": "wave",
+    "sha256": "5246e078182a88a854ebb8cc5407901e1a77d9bf01cb43c99f5e888a99d05ba9"
+  },
+  "prev_hash": "3558849c34c41912866ba9c64ed582f610a704385113cf3fefb02a1dbf6fecb5",
+  "attestation": {
+    "alg": "ES256",
+    "signer": "field-trust-root",
+    "units": "dimensionless",
+    "one_claim": true,
+    "gapless": true,
+    "model_bound": true,
+    "note": "the signature attests to the report bytes AND to the model version / calibration id AND to the bound input hash inside the signed body; it does not attest that the model describes the world"
+  },
+  "hash": "4944b424365440e0305772dc07878bbb985d93714655f05b45768c3d9c8cafdf",
+  "signature": "ad3b6a8bc116325a2af3761f0ac07eff6ce19eadba4d73036e8107e0dc9ada5bb4549ce0e2935bfc678e9b705d2abe10e1759d46a36da04b63a552c2096fcebf",
+  "public_key": "030d1dc6168677a72bacfe181233aae134044555fb4cc420377362229bb08ca2dc"
+}

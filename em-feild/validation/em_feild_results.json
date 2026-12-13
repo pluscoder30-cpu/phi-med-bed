@@ -1,0 +1,98 @@
+{
+  "module": "em-feild",
+  "stages": {
+    "fdtd_propagation": {
+      "sweep": {
+        "0.0": {
+          "c_used": 299792458.0,
+          "v_measured": 297523200.0005379,
+          "error": 0.007569429913617532,
+          "lag_steps": 570,
+          "final_coherence": 0.7
+        },
+        "0.25": {
+          "c_used": 313688602.64611566,
+          "v_measured": 311314158.7536853,
+          "error": 0.007569429913617447,
+          "lag_steps": 570,
+          "final_coherence": 0.7001686185443431
+        },
+        "0.5": {
+          "c_used": 327584747.29223126,
+          "v_measured": 325105117.5068326,
+          "error": 0.007569429913617553,
+          "lag_steps": 570,
+          "final_coherence": 0.7003372370886859
+        },
+        "0.75": {
+          "c_used": 341480891.938347,
+          "v_measured": 338896076.2599801,
+          "error": 0.007569429913617473,
+          "lag_steps": 570,
+          "final_coherence": 0.7005058556330288
+        },
+        "1.0": {
+          "c_used": 355377036.5844626,
+          "v_measured": 352687035.01312745,
+          "error": 0.007569429913617402,
+          "lag_steps": 570,
+          "final_coherence": 0.7006744741773717
+        }
+      },
+      "classical_pass": true
+    },
+    "antenna": {
+      "array_factor": {
+        "n_elements": 8,
+        "af_phi": 8.0,
+        "af_uniform": 8.000000000000002,
+        "gain_ratio_measured": 0.9999999999999998,
+        "law2900_prediction": 1.618033988749895,
+        "law2900_error": 0.3819660112501053
+      },
+      "grid_radiation": {
+        "elements": 5,
+        "kappa": 0.0,
+        "ring_mean_amplitude": 0.1523761709007945,
+        "ring_peak_amplitude": 0.2392864712653251,
+        "total_energy": 1.674719480441492e-08,
+        "steps": 800
+      },
+      "law2900_pass": false
+    },
+    "coils": {
+      "ladder": {
+        "B_total": 0.003219888555103927,
+        "ladder_sum": 2.5623058987490532,
+        "phi_identity": 1.618033988749895,
+        "segments": 8,
+        "I0": 1.0
+      },
+      "single_B": 0.0012566370614359172,
+      "chain_final": 46.9787137637478
+    },
+    "super_field": {
+      "target_T": 0.00025,
+      "design": {
+        "B_target": 0.00025,
+        "segments": 8,
+        "I0": 1.0,
+        "ladder_sum": 2.5623058987490532,
+        "turns_per_m": 77.64243877438511,
+        "total_turns": 7.764243877438512,
+        "segment_currents": [
+          1.0,
+          0.6180339887498948,
+          0.38196601125010515,
+          0.23606797749978967,
+          0.14589803375031543,
+          0.09016994374947422,
+          0.0557280900008412,
+          0.03444185374863302
+        ],
+        "vs_single_coil_savings": 0.6097265355833543
+      },
+      "verified": true
+    }
+  }
+}

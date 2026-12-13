@@ -1,0 +1,156 @@
+{
+  "started": "2026-11-24T22:19:20",
+  "census": {
+    "heart": {
+      "tier": "A",
+      "fma": "FMA7088",
+      "name": "heart",
+      "rung": 5
+    },
+    "liver": {
+      "tier": "B",
+      "fma": "FMA7197",
+      "name": "liver",
+      "rung": null
+    },
+    "kidney": {
+      "tier": "A",
+      "fma": "FMA7203",
+      "name": "kidney",
+      "rung": 1
+    },
+    "lung": {
+      "tier": "A",
+      "fma": "FMA7309",
+      "name": "right lung",
+      "rung": 6
+    },
+    "brain": {
+      "tier": "A",
+      "fma": "FMA50801",
+      "name": "brain",
+      "rung": 4
+    },
+    "femur": {
+      "tier": "A",
+      "fma": "FMA9611",
+      "name": "femur",
+      "rung": 3
+    },
+    "stomach": {
+      "tier": "A",
+      "fma": "FMA7148",
+      "name": "Stomach",
+      "rung": 1
+    },
+    "spleen": {
+      "tier": "A",
+      "fma": "FMA7196",
+      "name": "Spleen",
+      "rung": 6
+    },
+    "pancreas": {
+      "tier": "A",
+      "fma": "FMA7198",
+      "name": "Pancreas",
+      "rung": 1
+    },
+    "thyroid": {
+      "tier": "C",
+      "clause": "only thyroid CARTILAGE/vessels are archived; the gland itself is not meshed in this build \u2014 the neck compartment's live phase vote carries it"
+    },
+    "bladder": {
+      "tier": "B",
+      "fma": "FMA15900",
+      "name": "Urinary bladder",
+      "rung": null
+    },
+    "uterus_myometrium": {
+      "tier": "C",
+      "clause": "ABSENT from this 4.0 build's part lists (the internal female organs are not in the archive) \u2014 the pelvic surround + the live scan carry the cast"
+    },
+    "ovary": {
+      "tier": "C",
+      "clause": "ABSENT from this 4.0 build (same clause) \u2014 the live scan's pelvic phase vote carries it"
+    },
+    "prostate": {
+      "tier": "A",
+      "fma": "FMA9600",
+      "name": "Prostate",
+      "rung": 1
+    },
+    "testis": {
+      "tier": "A",
+      "fma": "FMA7212",
+      "name": "Left testis",
+      "rung": 1
+    },
+    "corpus_cavernosum": {
+      "tier": "A",
+      "fma": "FMA19618",
+      "name": "Corpus cavernosum of penis",
+      "rung": 1
+    },
+    "clitore nevus_voidguard": {
+      "tier": "C",
+      "clause": "BodyParts3D-4.0 meshes no clitoral structures (the archive's known incompleteness) \u2014 the Foundry casts it against the LIVE surround (the standing baseline + the persons lane)"
+    },
+    "intestine": {
+      "tier": "B",
+      "fma": "FMA7208",
+      "name": "ileum",
+      "rung": null
+    },
+    "spinal_cord": {
+      "tier": "B",
+      "fma": "FMA7647",
+      "name": "spinal cord",
+      "rung": null
+    },
+    "gingiva": {
+      "tier": "A",
+      "fma": "FMA59762",
+      "name": "gingiva",
+      "rung": 1
+    },
+    "enamel": {
+      "tier": "A",
+      "fma": "FMA12823",
+      "name": "incisor tooth",
+      "rung": 3
+    },
+    "endometrium": {
+      "tier": "C",
+      "clause": "the uterine lining is not meshed (interior surfaces) \u2014 the uterine/vaginal vestibule neighbours carry the phase vote; the live scan supplies the interior references"
+    },
+    "skin": {
+      "tier": "A",
+      "fma": "FMA7163",
+      "name": "Skin",
+      "rung": 7
+    }
+  },
+  "volumes_cm3": {
+    "heart": 453.76,
+    "liver": 1704.45,
+    "kidney": 210.62,
+    "lung": 87.36,
+    "brain": 1219.29,
+    "femur": 1001.14,
+    "stomach": 566.46,
+    "spleen": 112.68,
+    "pancreas": 129.78,
+    "bladder": 76.48,
+    "prostate": 11.59,
+    "testis": 6.72,
+    "corpus_cavernosum": 39.44,
+    "intestine": 411.11,
+    "spinal_cord": 0.08,
+    "gingiva": 44.42,
+    "enamel": 4.26,
+    "skin": 3432.0
+  },
+  "presence": "PERSON DETECTED",
+  "verdict": "PASS",
+  "fails": []
+}

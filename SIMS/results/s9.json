@@ -1,0 +1,294 @@
+{
+  "id": "s9",
+  "title": "chapter_map (PT1/F4)",
+  "inputs": {
+    "weights_1dp_percent": [
+      6.1,
+      9.9,
+      16.0,
+      25.9,
+      42.0
+    ],
+    "weight_rule": "normalized phi^-k, ch1 = k4 ... ch5 = k0 (05:85-91)",
+    "duration_min": 60.0,
+    "golden_point_frac": 0.6180339887498949
+  },
+  "outputs": {
+    "chapter_map": {
+      "duration_min": 60.0,
+      "weights_exact": [
+        0.06125109806824876,
+        0.0991063585226795,
+        0.16035745659092823,
+        0.2594638151136077,
+        0.4198212717045359
+      ],
+      "weights_percent_1dp": [
+        6.1,
+        9.9,
+        16.0,
+        25.9,
+        42.0
+      ],
+      "weights_rounded_sum_pct": 99.9,
+      "chapters": [
+        {
+          "index": 1,
+          "name": "ch1 rung-0 / standby",
+          "k": 4,
+          "weight_exact": 0.06125109806824876,
+          "weight_percent_1dp": 6.1,
+          "start_min": 0.0,
+          "end_min": 3.6750658840949253
+        },
+        {
+          "index": 2,
+          "name": "ch2 biocouple ceremony",
+          "k": 3,
+          "weight_exact": 0.0991063585226795,
+          "weight_percent_1dp": 9.9,
+          "start_min": 3.6750658840949253,
+          "end_min": 9.621447395455696
+        },
+        {
+          "index": 3,
+          "name": "ch3 micro band",
+          "k": 2,
+          "weight_exact": 0.16035745659092823,
+          "weight_percent_1dp": 16.0,
+          "start_min": 9.621447395455696,
+          "end_min": 19.242894790911393
+        },
+        {
+          "index": 4,
+          "name": "ch4 macro band",
+          "k": 1,
+          "weight_exact": 0.2594638151136077,
+          "weight_percent_1dp": 25.9,
+          "start_min": 19.242894790911393,
+          "end_min": 34.81072369772785
+        },
+        {
+          "index": 5,
+          "name": "ch5 release / return",
+          "k": 0,
+          "weight_exact": 0.4198212717045359,
+          "weight_percent_1dp": 42.0,
+          "start_min": 34.81072369772785,
+          "end_min": 60.0
+        }
+      ],
+      "golden_point_min": 37.082039324993694,
+      "golden_point_chapter": 5,
+      "climax_event": {
+        "name": "CLIMAX reprise (golden point)",
+        "t_min": 37.082039324993694,
+        "chapter": 5
+      },
+      "ch3_silence_windows": {
+        "start_min": 9.621447395455696,
+        "end_min": 19.242894790911393,
+        "duty": 0.1
+      }
+    },
+    "ch3": {
+      "index": 3,
+      "name": "ch3 micro band",
+      "k": 2,
+      "weight_exact": 0.16035745659092823,
+      "weight_percent_1dp": 16.0,
+      "start_min": 9.621447395455696,
+      "end_min": 19.242894790911393
+    },
+    "ch5": {
+      "index": 5,
+      "name": "ch5 release / return",
+      "k": 0,
+      "weight_exact": 0.4198212717045359,
+      "weight_percent_1dp": 42.0,
+      "start_min": 34.81072369772785,
+      "end_min": 60.0
+    },
+    "golden_point_min": 37.082039324993694,
+    "climax_event": {
+      "name": "CLIMAX reprise (golden point)",
+      "t_min": 37.082039324993694,
+      "chapter": 5
+    },
+    "exact_weights": [
+      0.06125109806824876,
+      0.0991063585226795,
+      0.16035745659092823,
+      0.2594638151136077,
+      0.4198212717045359
+    ],
+    "weights_1dp_percent": [
+      6.1,
+      9.9,
+      16.0,
+      25.9,
+      42.0
+    ],
+    "boundaries_min": [
+      [
+        0.0,
+        3.6750658840949253
+      ],
+      [
+        3.6750658840949253,
+        9.621447395455696
+      ],
+      [
+        9.621447395455696,
+        19.242894790911393
+      ],
+      [
+        19.242894790911393,
+        34.81072369772785
+      ],
+      [
+        34.81072369772785,
+        60.0
+      ]
+    ],
+    "lookup_table": [
+      {
+        "t_min": 0.0,
+        "expected": 1,
+        "actual": 1
+      },
+      {
+        "t_min": 3.0,
+        "expected": 1,
+        "actual": 1
+      },
+      {
+        "t_min": 5.0,
+        "expected": 2,
+        "actual": 2
+      },
+      {
+        "t_min": 12.0,
+        "expected": 3,
+        "actual": 3
+      },
+      {
+        "t_min": 25.0,
+        "expected": 4,
+        "actual": 4
+      },
+      {
+        "t_min": 40.0,
+        "expected": 5,
+        "actual": 5
+      },
+      {
+        "t_min": 59.999,
+        "expected": 5,
+        "actual": 5
+      },
+      {
+        "t_min": 37.082039324993694,
+        "expected": 5,
+        "actual": 5
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "name": "ch3_start_9.62_min",
+      "expected": 9.62,
+      "actual": 9.62,
+      "pass": true,
+      "detail": "ch3 start = 9.621447 min"
+    },
+    {
+      "name": "ch3_end_19.24_min",
+      "expected": 19.24,
+      "actual": 19.24,
+      "pass": true,
+      "detail": "ch3 end = 19.242895 min"
+    },
+    {
+      "name": "ch3_span_min",
+      "expected": 9.62,
+      "actual": 9.62,
+      "pass": true,
+      "detail": "ch3 carries the micro-band drive bursts + silence windows"
+    },
+    {
+      "name": "golden_point_37.082_min_in_ch5",
+      "expected": 5,
+      "actual": 5,
+      "pass": true,
+      "detail": "golden point 37.082039 min -> ch5 [34.8107, 60.0000]"
+    },
+    {
+      "name": "golden_point_value",
+      "expected": 37.0820393249937,
+      "actual": 37.082039324993694,
+      "pass": true,
+      "detail": "61.8033988749895 % of 60 min"
+    },
+    {
+      "name": "weights_1dp_sum_99.9_percent",
+      "expected": 99.9,
+      "actual": 99.9,
+      "pass": true,
+      "detail": "the manifest's 1-dp rounded weights sum to 99.9 %"
+    },
+    {
+      "name": "weights_exact_sum_100_percent",
+      "expected": 100.0,
+      "actual": 100.0,
+      "pass": true,
+      "detail": "the exact normalized weights sum to exactly 1"
+    },
+    {
+      "name": "exact_weights_match_research_table",
+      "expected": 1e-06,
+      "actual": 4.340907175381936e-08,
+      "pass": true,
+      "detail": "RESEARCH.md §2 exact normalized weights reproduced"
+    },
+    {
+      "name": "chapter_boundaries_match_research_table",
+      "expected": 0.01,
+      "actual": 0.00044739545569605355,
+      "pass": true,
+      "detail": "RESEARCH.md §2 boundaries reproduced"
+    },
+    {
+      "name": "climax_distinct_from_ch3",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "climax at 37.0820 min (ch5) vs ch3 [9.6214, 19.2429]"
+    },
+    {
+      "name": "ch3_silence_windows_inside_ch3",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "chapter_lookup_table",
+      "expected": 8,
+      "actual": 8,
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "physics_findings": [
+    "ch3 = 9.6214-19.2429 min (weight 16.0 %) carries the micro-band drive bursts and the encoded silence windows.",
+    "The golden point 37.082039 min (61.8034 %) falls in ch5 [34.8107-60.0000] and is a DISTINCT event from ch3 — the climax reprise opens chapter 5.",
+    "The weights sum to 99.9 % at 1 dp and exactly 100 % at full precision (normalized phi^-k)."
+  ],
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 12,
+  "n_pass": 12,
+  "n_fail": 0,
+  "pass": true
+}

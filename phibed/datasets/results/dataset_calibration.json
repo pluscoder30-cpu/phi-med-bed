@@ -1,0 +1,219 @@
+{
+  "id": "dataset_calibration",
+  "title": "the dataset-driven phi-physics calibration",
+  "constants": {
+    "PHI": 1.618033988749895,
+    "PHI_INV": 0.6180339887498949,
+    "C_CRIT": 0.563263,
+    "D_CAP": 0.43673700000000004,
+    "F_BASE": 528.0,
+    "GAMMA": 0.0118,
+    "C_TARGET": 0.95,
+    "SESSION_CYCLES": 3600,
+    "ladder": "528*phi^n (Law 2394/2395)"
+  },
+  "categories": {
+    "healthy_control": {
+      "n": 3710,
+      "baseline_mean": 0.9081759951486389,
+      "baseline_spread": 0.019177785147529817,
+      "baseline_min": 0.84104898403332,
+      "baseline_max": 0.9889183091244829,
+      "source_datasets": [
+        {
+          "dataset": "brugada_huca",
+          "cohort": "healthy_control",
+          "n": 287
+        },
+        {
+          "dataset": "sph_mini",
+          "cohort": "healthy_control",
+          "n": 57
+        },
+        {
+          "dataset": "fracatlas",
+          "cohort": "healthy_control",
+          "n": 3366
+        }
+      ],
+      "source_counts": {
+        "brugada_huca:healthy_control": 287,
+        "sph_mini:healthy_control": 57,
+        "fracatlas:healthy_control": 3366
+      },
+      "restored_baseline_mean": 0.9499999999999997,
+      "restored_baseline_spread": 2.220446049250313e-16,
+      "restored_baseline_min": 0.95,
+      "restored_baseline_max": 0.95,
+      "heal_delta": 0.04182400485136084,
+      "deviation_from_healthy_mean": 0.0,
+      "deviation_from_healthy_spread": 0.0,
+      "mean_deviation": 0.0,
+      "spread_deviation": 0.0,
+      "separation": 0.0,
+      "separation_in_spread_units": 0.0,
+      "delta_to_healthy": 0.0,
+      "delta_in_spread_units": 0.0,
+      "restored_separation": 0.0,
+      "separation_closed": 0.0,
+      "separation_closed_frac": 0.0,
+      "heal_verdict": "the baseline (the healthy control); the field's program restores it by +0.041824 [CALIBRATED]"
+    },
+    "brugada": {
+      "n": 76,
+      "baseline_mean": 0.8757352431994696,
+      "baseline_spread": 0.026610038162346115,
+      "baseline_min": 0.8441981636454264,
+      "baseline_max": 0.9477709898460531,
+      "source_datasets": [
+        {
+          "dataset": "brugada_huca",
+          "cohort": "brugada",
+          "n": 76
+        }
+      ],
+      "source_counts": {
+        "brugada_huca:brugada": 76
+      },
+      "restored_baseline_mean": 0.9500000000000002,
+      "restored_baseline_spread": 2.220446049250313e-16,
+      "restored_baseline_min": 0.95,
+      "restored_baseline_max": 0.95,
+      "heal_delta": 0.07426475680053057,
+      "deviation_from_healthy_mean": -0.03244075194916929,
+      "deviation_from_healthy_spread": 0.007432253014816297,
+      "mean_deviation": -0.03244075194916929,
+      "spread_deviation": 0.007432253014816297,
+      "separation": -0.03244075194916929,
+      "separation_in_spread_units": -1.6915796949236237,
+      "delta_to_healthy": 0.03244075194916929,
+      "delta_in_spread_units": 1.6915796949236237,
+      "restored_separation": 4.440892098500626e-16,
+      "separation_closed": -0.03244075194916973,
+      "separation_closed_frac": 1.0000000000000138,
+      "heal_verdict": "the category's coupled baseline reads 0.032441 BELOW the healthy baseline (-1.692 sigma) — the field's coherence-restoration program restores it by +0.074265 -> the restored separation +0.000000 (-0.032441 closed) [CALIBRATED]"
+    },
+    "arrhythmia": {
+      "n": 93,
+      "baseline_mean": 0.8990509967408417,
+      "baseline_spread": 0.043165488047662424,
+      "baseline_min": 0.8385026758576444,
+      "baseline_max": 0.9823456215273605,
+      "source_datasets": [
+        {
+          "dataset": "mitdb",
+          "cohort": "arrhythmia",
+          "n": 48
+        },
+        {
+          "dataset": "sph_mini",
+          "cohort": "arrhythmia",
+          "n": 43
+        },
+        {
+          "dataset": "cachet_cadb_mini",
+          "cohort": "arrhythmia",
+          "n": 2
+        }
+      ],
+      "source_counts": {
+        "mitdb:arrhythmia": 48,
+        "sph_mini:arrhythmia": 43,
+        "cachet_cadb_mini:arrhythmia": 2
+      },
+      "restored_baseline_mean": 0.9500000000000001,
+      "restored_baseline_spread": 1.1102230246251565e-16,
+      "restored_baseline_min": 0.95,
+      "restored_baseline_max": 0.95,
+      "heal_delta": 0.05094900325915841,
+      "deviation_from_healthy_mean": -0.009124998407797236,
+      "deviation_from_healthy_spread": 0.023987702900132607,
+      "mean_deviation": -0.009124998407797236,
+      "spread_deviation": 0.023987702900132607,
+      "separation": -0.009124998407797236,
+      "separation_in_spread_units": -0.4758108581153114,
+      "delta_to_healthy": 0.009124998407797236,
+      "delta_in_spread_units": 0.4758108581153114,
+      "restored_separation": 3.3306690738754696e-16,
+      "separation_closed": -0.009124998407797569,
+      "separation_closed_frac": 1.0000000000000364,
+      "heal_verdict": "the category's coupled baseline is 0.009125 BELOW the healthy baseline (-0.476 sigma) — WITHIN the healthy spread; the field's coherence-restoration program restores it by +0.050949 -> the restored separation +0.000000 (-0.009125 closed) [CALIBRATED]"
+    },
+    "fracture": {
+      "n": 719,
+      "baseline_mean": 0.9060022618062767,
+      "baseline_spread": 0.019501345933586576,
+      "baseline_min": 0.867527014565421,
+      "baseline_max": 0.9936946309844448,
+      "source_datasets": [
+        {
+          "dataset": "fracatlas",
+          "cohort": "fracture",
+          "n": 719
+        }
+      ],
+      "source_counts": {
+        "fracatlas:fracture": 719
+      },
+      "restored_baseline_mean": 0.95,
+      "restored_baseline_spread": 0.0,
+      "restored_baseline_min": 0.95,
+      "restored_baseline_max": 0.95,
+      "heal_delta": 0.04399773819372321,
+      "deviation_from_healthy_mean": -0.0021737333423621497,
+      "deviation_from_healthy_spread": 0.0003235607860567584,
+      "mean_deviation": -0.0021737333423621497,
+      "spread_deviation": 0.0003235607860567584,
+      "separation": -0.0021737333423621497,
+      "separation_in_spread_units": -0.11334642273026695,
+      "delta_to_healthy": 0.0021737333423621497,
+      "delta_in_spread_units": 0.11334642273026695,
+      "restored_separation": 2.220446049250313e-16,
+      "separation_closed": -0.0021737333423623717,
+      "separation_closed_frac": 1.0000000000001021,
+      "heal_verdict": "the category's coupled baseline is 0.002174 BELOW the healthy baseline (-0.113 sigma) — WITHIN the healthy spread; the field's coherence-restoration program restores it by +0.043998 -> the restored separation +0.000000 (-0.002174 closed) [CALIBRATED]"
+    },
+    "viral": {
+      "n": 19625,
+      "baseline_mean": 0.9121035385955786,
+      "baseline_spread": 0.007919915239825687,
+      "baseline_min": 0.8769431780086672,
+      "baseline_max": 0.9350145419303872,
+      "source_datasets": [
+        {
+          "dataset": "viral_genomes",
+          "cohort": "viral",
+          "n": 19625
+        }
+      ],
+      "source_counts": {
+        "viral_genomes:viral": 19625
+      },
+      "restored_baseline_mean": 0.9500000000000002,
+      "restored_baseline_spread": 2.220446049250313e-16,
+      "restored_baseline_min": 0.95,
+      "restored_baseline_max": 0.95,
+      "heal_delta": 0.0378964614044216,
+      "deviation_from_healthy_mean": 0.003927543446939685,
+      "deviation_from_healthy_spread": -0.01125786990770413,
+      "mean_deviation": 0.003927543446939685,
+      "spread_deviation": -0.01125786990770413,
+      "separation": 0.003927543446939685,
+      "separation_in_spread_units": 0.20479650891518983,
+      "delta_to_healthy": -0.003927543446939685,
+      "delta_in_spread_units": -0.20479650891518983,
+      "restored_separation": 4.440892098500626e-16,
+      "separation_closed": 0.003927543446939241,
+      "separation_closed_frac": 0.999999999999887,
+      "heal_verdict": "the category's coupled baseline is 0.003928 ABOVE the healthy baseline (+0.205 sigma) — WITHIN the healthy spread; the field's coherence-restoration program restores it by +0.037896 -> the restored separation +0.000000 (+0.003928 closed) [CALIBRATED]"
+    }
+  },
+  "healthy_baseline": {
+    "n": 3710,
+    "mean": 0.9081759951486389,
+    "spread": 0.019177785147529817,
+    "restored_mean": 0.9499999999999997
+  },
+  "verdict": "[CALIBRATED]",
+  "declaration": "the baselines are DECLARED DATASET-DRIVEN — the phi physics's DEEPER COUPLING (the sample's REAL physiological features -> the rung coherence via the saturating map C = C_crit + (1 - C_crit)*g(feature), floored at phi^-1) over the REAL dataset samples, aggregated per calibration category; the RESTORED baselines are the field's COHERENCE-RESTORATION PROGRAM (Law 195/206, C_echo = C + gamma*(C_target - C), gamma = 0.0118, C_target = 0.95) run for the session's cycles (the chapter map) on the same samples; NOT a conventional ML fit (no training, no parameters, no held-out set); the heal delta is restored_baseline_mean - coupled_baseline_mean (the field's restoration); the separation is the category's coupled baseline vs. the healthy coupled baseline (before) and the restored baseline vs. the healthy restored baseline (after); the verdict is [CALIBRATED] — the calibration is a computation over the datasets, never a medical cure claim; the floor is never zero (Law 171)"
+}

@@ -1,0 +1,873 @@
+{
+  "refused": false,
+  "datasets": {
+    "GSE10334": {
+      "key": "GSE10334",
+      "kind": "geo_expression",
+      "format": "GEO series matrix",
+      "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\06_TOOTH_FREQUENCY_RESEARCH\\03_open_source_datasets\\downloads\\GSE10334_series_matrix.txt.gz",
+      "soft_path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\04_GENOME_DATA\\gene_expression\\datasets\\GSE10334_family.soft.gz",
+      "platform": "GPL570",
+      "n": 247,
+      "n_probes": 54675,
+      "cohorts": {
+        "healthy": 64,
+        "diseased": 183
+      },
+      "cohort_rule": "the !Sample_characteristics_ch1 phenotype row: 'Gingival tissue phenotype: Diseased ...' -> diseased; '... Healthy ...' -> healthy",
+      "verdict": "[VALIDATED]",
+      "source": "NCBI GEO — Transcriptomes in Healthy and Diseased Gingival Tissues (90 patients, 247 papillae)",
+      "license": "NCBI GEO (public domain) [DECLARED]"
+    },
+    "GSE16134": {
+      "key": "GSE16134",
+      "kind": "geo_expression",
+      "format": "GEO series matrix",
+      "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\06_TOOTH_FREQUENCY_RESEARCH\\03_open_source_datasets\\downloads\\GSE16134_series_matrix.txt.gz",
+      "soft_path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\04_GENOME_DATA\\gene_expression\\datasets\\GSE16134_family.soft.gz",
+      "platform": "GPL570",
+      "n": 310,
+      "n_probes": 54675,
+      "cohorts": {
+        "healthy": 69,
+        "diseased": 241
+      },
+      "cohort_rule": "the !Sample_characteristics_ch1 phenotype row: 'gingival tissue phenotype: Diseased ...' -> diseased; '... Healthy ...' -> healthy",
+      "verdict": "[VALIDATED]",
+      "source": "NCBI GEO — Bacterial Correlates of Gingival Gene Expression (131 patients, 310 papillae)",
+      "license": "NCBI GEO (public domain) [DECLARED]"
+    },
+    "GSE63289": {
+      "key": "GSE63289",
+      "kind": "geo_expression",
+      "format": "GEO series matrix",
+      "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\06_TOOTH_FREQUENCY_RESEARCH\\03_open_source_datasets\\downloads\\GSE63289_series_matrix.txt.gz",
+      "soft_path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\04_GENOME_DATA\\gene_expression\\datasets\\GSE63289_family.soft.gz",
+      "platform": "GPL4133",
+      "n": 12,
+      "n_probes": 45015,
+      "cohorts": {
+        "Odontoblast": 4,
+        "Pre-Secretory Ameloblast": 4,
+        "Secretory Ameloblast": 4
+      },
+      "cohort_rule": "the !Sample_characteristics_ch1 'cell type' row: Odontoblast / Pre-Secretory Ameloblast / Secretory Ameloblast",
+      "verdict": "[VALIDATED]",
+      "source": "NCBI GEO — Transcriptome of human odontoblast, pre-secretory ameloblast and secretory ameloblast",
+      "license": "NCBI GEO (public domain) [DECLARED]"
+    },
+    "GSE77459": {
+      "key": "GSE77459",
+      "kind": "geo_expression",
+      "format": "GEO series matrix",
+      "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\06_TOOTH_FREQUENCY_RESEARCH\\03_open_source_datasets\\downloads\\GSE77459_series_matrix.txt.gz",
+      "soft_path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\04_GENOME_DATA\\gene_expression\\datasets\\GSE77459_family.soft.gz",
+      "platform": "GPL17692",
+      "n": 12,
+      "n_probes": 53617,
+      "cohorts": {
+        "normal pulp": 6,
+        "irreversible pulpitis": 6
+      },
+      "cohort_rule": "the !Sample_characteristics_ch1 'tissue type' row: 'normal pulp' / 'irreversible pulpitis'",
+      "verdict": "[VALIDATED]",
+      "source": "NCBI GEO — Gene Expression Profile of Pulpitis",
+      "license": "NCBI GEO (public domain) [DECLARED]"
+    },
+    "GSE9560": {
+      "key": "GSE9560",
+      "kind": "geo_expression",
+      "format": "GEO series matrix",
+      "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\06_TOOTH_FREQUENCY_RESEARCH\\03_open_source_datasets\\downloads\\GSE9560_series_matrix.txt.gz",
+      "soft_path": null,
+      "platform": "GPL3865",
+      "n": 24,
+      "n_probes": 101,
+      "cohorts": {
+        "odontoblast-like": 3,
+        "odontoblast-like + LTA": 3,
+        "odontoblast-like + poly(I:C)": 3,
+        "odontoblast-like + LPS": 3,
+        "pulp fibroblast": 3,
+        "pulp fibroblast + LTA": 3,
+        "pulp fibroblast + poly(I:C)": 3,
+        "pulp fibroblast + LPS": 3
+      },
+      "cohort_rule": "the !Sample_title: the cell type (odontoblast-like / dental pulp fibroblasts) x the stimulus (unstimulated / LTA / poly(I:C) / LPS), triplicates",
+      "verdict": "[VALIDATED]",
+      "source": "NCBI GEO — Odontoblast-like cells and dental pulp fibroblasts stimulated with LTA, poly(I:C) and LPS",
+      "license": "NCBI GEO (public domain) [DECLARED]",
+      "note": "the on-disk series matrix carries 101 probe rows (a curated subset) and NO platform table; the probe->gene map is ABSENT (spoken) — the cohort table is real, the gene panel is not computed for this GSE"
+    },
+    "HOMD_16S": {
+      "key": "HOMD_16S",
+      "kind": "microbiome",
+      "format": "FASTA",
+      "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\06_TOOTH_FREQUENCY_RESEARCH\\03_open_source_datasets\\downloads\\HOMD_16S_rRNA_RefSeq_V16.03_full.fasta",
+      "n": 6600,
+      "n_species": 802,
+      "n_bases": 10053039,
+      "cohorts": {},
+      "verdict": "[VALIDATED]",
+      "source": "eHOMD — HOMD 16S rRNA RefSeq V16.03 (the full reference)",
+      "license": "eHOMD (public) [DECLARED]"
+    },
+    "HAP_CIF": {
+      "key": "HAP_CIF",
+      "kind": "crystal",
+      "format": "CIF",
+      "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\06_TOOTH_FREQUENCY_RESEARCH\\03_open_source_datasets\\downloads\\hydroxyapatite_9011091.cif",
+      "n": 8,
+      "n_formula_units_Z": 2,
+      "cohorts": {},
+      "verdict": "[VALIDATED]",
+      "source": "Crystallography Open Database 9011091 — Holly Springs hydroxylapatite (Sudarsanan & Young 1969)",
+      "license": "COD (CC, scientific attribution) [DECLARED]"
+    },
+    "COLLAGEN_PDB": {
+      "key": "COLLAGEN_PDB",
+      "kind": "structure",
+      "format": "PDB",
+      "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\06_TOOTH_FREQUENCY_RESEARCH\\03_open_source_datasets\\downloads\\collagen_1CAG.pdb",
+      "n": 674,
+      "n_chains": 3,
+      "n_residues": 88,
+      "cohorts": {},
+      "verdict": "[VALIDATED]",
+      "source": "RCSB PDB 1CAG — the collagen-like peptide (Bella 1994)",
+      "license": "RCSB PDB (public) [DECLARED]"
+    }
+  },
+  "features": {
+    "GSE10334": {
+      "kind": "geo_expression",
+      "gse": "GSE10334",
+      "cohorts": {
+        "diseased": 183,
+        "healthy": 64
+      },
+      "gene_expression": {
+        "DSPP": {
+          "diseased": 4.3832163934426225,
+          "healthy": 4.36822234375
+        },
+        "DMP1": {
+          "diseased": 3.1131609836065577,
+          "healthy": 3.1276457031250002
+        },
+        "AMELX": {
+          "diseased": 3.3067705464480874,
+          "healthy": 3.3093779687499993
+        },
+        "ENAM": {
+          "diseased": 3.92844316939891,
+          "healthy": 3.8791669531250017
+        },
+        "COL1A1": {
+          "diseased": 10.209757202185797,
+          "healthy": 9.932062406250001
+        },
+        "MSX1": {
+          "diseased": 6.6554887978142,
+          "healthy": 6.465337187499999
+        },
+        "PAX9": {
+          "diseased": 6.073819016393444,
+          "healthy": 6.306731015625002
+        },
+        "RUNX2": {
+          "diseased": 5.790357112932608,
+          "healthy": 5.546435598958326
+        },
+        "TNF": {
+          "diseased": 5.397226174863387,
+          "healthy": 5.327470000000001
+        },
+        "MMP1": {
+          "diseased": 7.029223989071037,
+          "healthy": 6.098851562500001
+        },
+        "BMP2": {
+          "diseased": 8.01884677595629,
+          "healthy": 7.845036328124998
+        }
+      },
+      "gene_probes": {
+        "DSPP": [
+          "221681_s_at"
+        ],
+        "DMP1": [
+          "208175_s_at",
+          "217067_s_at"
+        ],
+        "AMELX": [
+          "208410_x_at"
+        ],
+        "ENAM": [
+          "223893_at",
+          "240586_at"
+        ],
+        "COL1A1": [
+          "1556499_s_at",
+          "202310_s_at",
+          "202311_s_at",
+          "202312_s_at",
+          "217430_x_at"
+        ],
+        "MSX1": [
+          "205932_s_at",
+          "228473_at"
+        ],
+        "PAX9": [
+          "207059_at",
+          "231145_at"
+        ],
+        "RUNX2": [
+          "216994_s_at",
+          "221282_x_at",
+          "221283_at",
+          "232231_at",
+          "236858_s_at",
+          "236859_at"
+        ],
+        "TNF": [
+          "207113_s_at"
+        ],
+        "MMP1": [
+          "204475_at"
+        ],
+        "BMP2": [
+          "205289_at",
+          "205290_s_at"
+        ]
+      },
+      "n_samples": 247,
+      "n_probes": 54675,
+      "platform": "GPL570",
+      "sample_stats": null
+    },
+    "GSE16134": {
+      "kind": "geo_expression",
+      "gse": "GSE16134",
+      "cohorts": {
+        "diseased": 241,
+        "healthy": 69
+      },
+      "gene_expression": {
+        "DSPP": {
+          "diseased": 4.250304771784235,
+          "healthy": 4.290917971014494
+        },
+        "DMP1": {
+          "diseased": 2.996750892116181,
+          "healthy": 3.032275652173913
+        },
+        "AMELX": {
+          "diseased": 3.1914630290456447,
+          "healthy": 3.2108785507246376
+        },
+        "ENAM": {
+          "diseased": 3.660133257261413,
+          "healthy": 3.681339202898553
+        },
+        "COL1A1": {
+          "diseased": 10.087048580912862,
+          "healthy": 9.73890576811594
+        },
+        "MSX1": {
+          "diseased": 6.513894771784229,
+          "healthy": 6.319859855072464
+        },
+        "PAX9": {
+          "diseased": 5.9038178838174336,
+          "healthy": 6.093927536231888
+        },
+        "RUNX2": {
+          "diseased": 5.675116514522817,
+          "healthy": 5.445739420289856
+        },
+        "TNF": {
+          "diseased": 5.139132323651457,
+          "healthy": 5.105631159420289
+        },
+        "MMP1": {
+          "diseased": 7.035553070539421,
+          "healthy": 5.935474927536234
+        },
+        "BMP2": {
+          "diseased": 7.817002738589209,
+          "healthy": 7.632375362318841
+        }
+      },
+      "gene_probes": {
+        "DSPP": [
+          "221681_s_at"
+        ],
+        "DMP1": [
+          "208175_s_at",
+          "217067_s_at"
+        ],
+        "AMELX": [
+          "208410_x_at"
+        ],
+        "ENAM": [
+          "223893_at",
+          "240586_at"
+        ],
+        "COL1A1": [
+          "1556499_s_at",
+          "202310_s_at",
+          "202311_s_at",
+          "202312_s_at",
+          "217430_x_at"
+        ],
+        "MSX1": [
+          "205932_s_at",
+          "228473_at"
+        ],
+        "PAX9": [
+          "207059_at",
+          "231145_at"
+        ],
+        "RUNX2": [
+          "216994_s_at",
+          "221282_x_at",
+          "221283_at",
+          "232231_at",
+          "236858_s_at",
+          "236859_at"
+        ],
+        "TNF": [
+          "207113_s_at"
+        ],
+        "MMP1": [
+          "204475_at"
+        ],
+        "BMP2": [
+          "205289_at",
+          "205290_s_at"
+        ]
+      },
+      "n_samples": 310,
+      "n_probes": 54675,
+      "platform": "GPL570",
+      "sample_stats": null
+    },
+    "GSE63289": {
+      "kind": "geo_expression",
+      "gse": "GSE63289",
+      "cohorts": {
+        "Odontoblast": 4,
+        "Pre-Secretory Ameloblast": 4,
+        "Secretory Ameloblast": 4
+      },
+      "gene_expression": {
+        "DSPP": {
+          "Odontoblast": -2.6344999999999996,
+          "Pre-Secretory Ameloblast": -0.1375,
+          "Secretory Ameloblast": -2.1925
+        },
+        "DMP1": {
+          "Odontoblast": -2.282,
+          "Pre-Secretory Ameloblast": -0.746725,
+          "Secretory Ameloblast": -3.0375
+        },
+        "AMELX": {
+          "Odontoblast": -1.397,
+          "Pre-Secretory Ameloblast": -2.53,
+          "Secretory Ameloblast": -3.4050000000000002
+        },
+        "ENAM": {
+          "Odontoblast": -0.003250000000000003,
+          "Pre-Secretory Ameloblast": 0.0012500000000000011,
+          "Secretory Ameloblast": -2.5002500000000003
+        },
+        "COL1A1": {
+          "Odontoblast": -2.61925,
+          "Pre-Secretory Ameloblast": -0.447525,
+          "Secretory Ameloblast": -1.4691250000000002
+        },
+        "MSX1": {
+          "Odontoblast": -1.3821625000000002,
+          "Pre-Secretory Ameloblast": -0.309625,
+          "Secretory Ameloblast": -0.700275
+        },
+        "PAX9": {
+          "Odontoblast": 0.03597499999999999,
+          "Pre-Secretory Ameloblast": -0.013249999999999977,
+          "Secretory Ameloblast": 0.271575
+        },
+        "RUNX2": {
+          "Odontoblast": -0.7607416666666665,
+          "Pre-Secretory Ameloblast": 0.26191666666666663,
+          "Secretory Ameloblast": -0.34933333333333333
+        },
+        "TNF": {
+          "Odontoblast": -0.4257136363636363,
+          "Pre-Secretory Ameloblast": -0.42047727272727276,
+          "Secretory Ameloblast": -0.43435
+        },
+        "MMP1": {
+          "Odontoblast": 0.8013,
+          "Pre-Secretory Ameloblast": 0.87905,
+          "Secretory Ameloblast": 1.1768500000000002
+        },
+        "BMP2": {
+          "Odontoblast": -0.8907499999999998,
+          "Pre-Secretory Ameloblast": 0.2556475,
+          "Secretory Ameloblast": -0.44300000000000006
+        }
+      },
+      "gene_probes": {
+        "DSPP": [
+          "36476"
+        ],
+        "DMP1": [
+          "10741"
+        ],
+        "AMELX": [
+          "3409"
+        ],
+        "ENAM": [
+          "26382"
+        ],
+        "COL1A1": [
+          "1938",
+          "4535",
+          "19536",
+          "20508",
+          "22224",
+          "27444",
+          "31512",
+          "35609",
+          "40032",
+          "40515"
+        ],
+        "MSX1": [
+          "31638",
+          "37318"
+        ],
+        "PAX9": [
+          "11051",
+          "40733"
+        ],
+        "RUNX2": [
+          "8260",
+          "13380",
+          "34141"
+        ],
+        "TNF": [
+          "1311",
+          "10879",
+          "13025",
+          "17908",
+          "21146",
+          "22720",
+          "30207",
+          "31802",
+          "32445",
+          "33075",
+          "42554"
+        ],
+        "MMP1": [
+          "3475",
+          "9048",
+          "9643",
+          "15638",
+          "19908",
+          "20886",
+          "33013",
+          "38540",
+          "39320",
+          "40767"
+        ],
+        "BMP2": [
+          "30308"
+        ]
+      },
+      "n_samples": 12,
+      "n_probes": 45015,
+      "platform": "GPL4133",
+      "sample_stats": null
+    },
+    "GSE77459": {
+      "kind": "geo_expression",
+      "gse": "GSE77459",
+      "cohorts": {
+        "normal pulp": 6,
+        "irreversible pulpitis": 6
+      },
+      "gene_expression": {
+        "DSPP": {
+          "normal pulp": 10.096055333333334,
+          "irreversible pulpitis": 8.802631333333332
+        },
+        "DMP1": {
+          "normal pulp": 10.546293333333333,
+          "irreversible pulpitis": 10.017503833333334
+        },
+        "AMELX": {
+          "normal pulp": 3.892226833333334,
+          "irreversible pulpitis": 5.027977166666666
+        },
+        "ENAM": {
+          "normal pulp": 3.3975571666666666,
+          "irreversible pulpitis": 4.016630666666667
+        },
+        "COL1A1": {
+          "normal pulp": 9.783810666666668,
+          "irreversible pulpitis": 9.1841575
+        },
+        "MSX1": {
+          "normal pulp": 9.035768333333333,
+          "irreversible pulpitis": 8.7826615
+        },
+        "PAX9": {
+          "normal pulp": 5.8359855,
+          "irreversible pulpitis": 5.147505
+        },
+        "RUNX2": {
+          "normal pulp": 9.932988666666667,
+          "irreversible pulpitis": 9.568193500000001
+        },
+        "TNF": {
+          "normal pulp": 4.951524604166666,
+          "irreversible pulpitis": 6.0190490625
+        },
+        "MMP1": {
+          "normal pulp": 3.2291961666666666,
+          "irreversible pulpitis": 3.2836155
+        },
+        "BMP2": {
+          "normal pulp": 7.558488000000001,
+          "irreversible pulpitis": 8.001802166666666
+        }
+      },
+      "gene_probes": {
+        "DSPP": [
+          "16968638"
+        ],
+        "DMP1": [
+          "16968645"
+        ],
+        "AMELX": [
+          "17101457"
+        ],
+        "ENAM": [
+          "16967539"
+        ],
+        "COL1A1": [
+          "16846587"
+        ],
+        "MSX1": [
+          "16964584"
+        ],
+        "PAX9": [
+          "16783473"
+        ],
+        "RUNX2": [
+          "17009289"
+        ],
+        "TNF": [
+          "17006659",
+          "17026267",
+          "17027794",
+          "17030620",
+          "17033337",
+          "17035418",
+          "17038117",
+          "17040712"
+        ],
+        "MMP1": [
+          "16743721"
+        ],
+        "BMP2": [
+          "16911261"
+        ]
+      },
+      "n_samples": 12,
+      "n_probes": 53617,
+      "platform": "GPL17692",
+      "sample_stats": [
+        {
+          "sample": "GSM2052371",
+          "mean": 4.6106144237555045,
+          "std": 2.245441494559954,
+          "n": 53617
+        },
+        {
+          "sample": "GSM2052372",
+          "mean": 4.6063724771825685,
+          "std": 2.263045253414378,
+          "n": 53617
+        },
+        {
+          "sample": "GSM2052373",
+          "mean": 4.621706512031631,
+          "std": 2.2301660934498093,
+          "n": 53617
+        },
+        {
+          "sample": "GSM2052374",
+          "mean": 4.60681608834141,
+          "std": 2.228641272027175,
+          "n": 53617
+        },
+        {
+          "sample": "GSM2052375",
+          "mean": 4.60064485762724,
+          "std": 2.236422091763404,
+          "n": 53617
+        },
+        {
+          "sample": "GSM2052376",
+          "mean": 4.594563358710796,
+          "std": 2.247174998511623,
+          "n": 53617
+        },
+        {
+          "sample": "GSM2052377",
+          "mean": 4.632625064427288,
+          "std": 2.1727441556612197,
+          "n": 53617
+        },
+        {
+          "sample": "GSM2052378",
+          "mean": 4.6250156798795805,
+          "std": 2.168573574867391,
+          "n": 53617
+        },
+        {
+          "sample": "GSM2052379",
+          "mean": 4.615989737200875,
+          "std": 2.1965468013830822,
+          "n": 53617
+        },
+        {
+          "sample": "GSM2052380",
+          "mean": 4.602931382781553,
+          "std": 2.229622241866581,
+          "n": 53617
+        },
+        {
+          "sample": "GSM2052381",
+          "mean": 4.593619863705557,
+          "std": 2.247671196489994,
+          "n": 53617
+        },
+        {
+          "sample": "GSM2052382",
+          "mean": 4.5978925449428045,
+          "std": 2.233640260671548,
+          "n": 53617
+        }
+      ]
+    },
+    "GSE9560": {
+      "kind": "geo_expression",
+      "gse": "GSE9560",
+      "cohorts": {
+        "odontoblast-like": 3,
+        "odontoblast-like + LTA": 3,
+        "odontoblast-like + poly(I:C)": 3,
+        "odontoblast-like + LPS": 3,
+        "pulp fibroblast": 3,
+        "pulp fibroblast + LTA": 3,
+        "pulp fibroblast + poly(I:C)": 3,
+        "pulp fibroblast + LPS": 3
+      },
+      "gene_expression": {
+        "DSPP": null,
+        "DMP1": null,
+        "AMELX": null,
+        "ENAM": null,
+        "COL1A1": null,
+        "MSX1": null,
+        "PAX9": null,
+        "RUNX2": null,
+        "TNF": null,
+        "MMP1": null,
+        "BMP2": null
+      },
+      "gene_probes": {},
+      "n_samples": 24,
+      "n_probes": 101,
+      "platform": "GPL3865",
+      "sample_stats": null
+    },
+    "HOMD_16S": {
+      "kind": "microbiome",
+      "n_seq": 6600,
+      "n_species": 802,
+      "n_bases": 10053039,
+      "gc_fraction": 0.5307796975621004,
+      "mean_length": 1523.1877272727272,
+      "pathogen_counts": {
+        "Porphyromonas gingivalis": 64,
+        "Tannerella forsythia": 6,
+        "Treponema denticola": 16,
+        "Aggregatibacter actinomycetemcomitans": 25,
+        "Prevotella intermedia": 54,
+        "Fusobacterium nucleatum": 0,
+        "Streptococcus mutans": 30
+      },
+      "n_pathogen_seq": 195,
+      "pathogen_fraction": 0.029545454545454545,
+      "top_species": {
+        "Fusobacterium animalis": 169,
+        "Staphylococcus epidermidis": 155,
+        "Haemophilus influenzae": 139,
+        "Fusobacterium polymorphum": 130,
+        "Staphylococcus aureus": 118,
+        "Streptococcus pneumoniae": 115,
+        "Streptococcus oralis": 102,
+        "Staphylococcus haemolyticus": 87,
+        "Haemophilus parainfluenzae": 79,
+        "Neisseria meningitidis": 72
+      }
+    },
+    "HAP_CIF": {
+      "kind": "crystal",
+      "formula": "Ca5 H O13 P3",
+      "name": "Hydroxylapatite",
+      "spacegroup_it": "176",
+      "a": 9.424,
+      "b": 9.424,
+      "c": 6.879,
+      "volume_a3": 529.0862754437751,
+      "volume_declared_a3": 529.086,
+      "volume_rel_dev": 5.206030306621801e-07,
+      "z": 2,
+      "density": 3.153,
+      "ac_ratio": 1.36996656490769,
+      "ca_ratio": 0.7299448217317487,
+      "n_atom_sites": 8,
+      "atom_types": {
+        "Ca": 2,
+        "P": 1,
+        "O": 4,
+        "H": 1
+      }
+    },
+    "COLLAGEN_PDB": {
+      "kind": "structure",
+      "n_atoms": 674,
+      "n_chains": 3,
+      "chains": [
+        "A",
+        "B",
+        "C"
+      ],
+      "ca_per_chain": {
+        "A": 29,
+        "B": 30,
+        "C": 29
+      },
+      "n_residues": 88,
+      "mean_ca_rise_a": 3.7998250532869,
+      "min_ca_rise_a": 2.9032357809864493,
+      "max_ca_rise_a": 3.95617972291452,
+      "resnames": [
+        "ACY",
+        "ALA",
+        "GLY",
+        "HOH",
+        "HYP",
+        "PRO"
+      ]
+    }
+  },
+  "tooth_fields": {
+    "enamel": {
+      "layer": "enamel",
+      "rung": 3,
+      "rung_role": "Crystal lattice, DNA helix, bone healing",
+      "feature": "hap_ac_ratio",
+      "value": 1.36996656490769,
+      "half_scale": 1.37,
+      "direction": 1,
+      "coupled": 0.9165896372500035,
+      "coupled_floor": 0.8331813101446628,
+      "floor": 0.6180339887498949,
+      "source": "06_TOOTH_FREQUENCY_RESEARCH/03_open_source_datasets/downloads/hydroxyapatite_9011091.cif",
+      "law": "Law 195 (coherence maintenance) / Law 206 (saturating)",
+      "note": "the HAP a/c axis ratio (the corpus's 1.370 structural signature); the half-scale 1.370 is the DECLARED HAP a/c",
+      "verdict": "[VALIDATED]"
+    },
+    "dentin": {
+      "layer": "dentin",
+      "rung": 2,
+      "rung_role": "Bond stretching, protein folding, drug binding",
+      "feature": "collagen_rise_a",
+      "value": 3.7998250532869,
+      "half_scale": 3.8,
+      "direction": 1,
+      "coupled": 0.9165887350030358,
+      "coupled_floor": 0.8331813101446628,
+      "floor": 0.6180339887498949,
+      "source": "06_TOOTH_FREQUENCY_RESEARCH/03_open_source_datasets/downloads/collagen_1CAG.pdb",
+      "law": "Law 195 (coherence maintenance) / Law 206 (saturating)",
+      "note": "the collagen triple-helix rise per residue (A); the half-scale 3.8 A is the DECLARED collagen rise",
+      "verdict": "[VALIDATED]"
+    },
+    "pulp": {
+      "layer": "pulp",
+      "rung": 5,
+      "rung_role": "Reaction rate, synapse, heart rhythm",
+      "feature": "pulp_panel_mean",
+      "value": 9.533456333333334,
+      "half_scale": 10.0,
+      "direction": 1,
+      "coupled": 0.9145984781143595,
+      "coupled_floor": 0.8331813101446628,
+      "floor": 0.6180339887498949,
+      "source": "06_TOOTH_FREQUENCY_RESEARCH/03_open_source_datasets/downloads/GSE77459_series_matrix.txt.gz (+ the SOFT GPL17692 platform)",
+      "law": "Law 195 (coherence maintenance) / Law 206 (saturating)",
+      "note": "the pulp panel (DSPP/DMP1/RUNX2/BMP2) mean log2 expression in the NORMAL pulp (GSE77459); the half-scale 10.0 is the DECLARED log2 scale",
+      "verdict": "[VALIDATED]"
+    },
+    "periodontal": {
+      "layer": "periodontal",
+      "rung": 1,
+      "rung_role": "Molecular vibration, cell membrane, tissue repair",
+      "feature": "mmp1_healthy",
+      "value": 6.098851562500001,
+      "half_scale": 6.0,
+      "direction": -1,
+      "coupled": 0.9159091735258715,
+      "coupled_floor": 0.8331813101446628,
+      "floor": 0.6180339887498949,
+      "source": "06_TOOTH_FREQUENCY_RESEARCH/03_open_source_datasets/downloads/GSE10334_series_matrix.txt.gz (+ the SOFT GPL570 platform)",
+      "law": "Law 195 (coherence maintenance) / Law 206 (saturating)",
+      "note": "the gingival MMP1 (the collagenase) in the HEALTHY cohort (GSE10334), direction -1 (more MMP1 = more matrix breakdown = LOWER coherence); the half-scale 6.0 is the DECLARED log2 scale",
+      "verdict": "[VALIDATED]"
+    },
+    "alveolar_bone": {
+      "layer": "alveolar_bone",
+      "rung": 3,
+      "rung_role": "Crystal lattice, DNA helix, bone healing",
+      "feature": "hap_density",
+      "value": 3.153,
+      "half_scale": 3.15,
+      "direction": 1,
+      "coupled": 0.9166303549033299,
+      "coupled_floor": 0.8331813101446628,
+      "floor": 0.6180339887498949,
+      "source": "06_TOOTH_FREQUENCY_RESEARCH/03_open_source_datasets/downloads/hydroxyapatite_9011091.cif",
+      "law": "Law 195 (coherence maintenance) / Law 206 (saturating)",
+      "note": "the HAP crystal density (g/cm3, the CIF); the half-scale 3.15 is the DECLARED HAP density",
+      "verdict": "[VALIDATED]"
+    }
+  },
+  "totals": {
+    "n_datasets": 8,
+    "n_expression_samples": 605,
+    "n_expression_probes": 208083,
+    "n_microbiome_seq": 6600,
+    "new_dataset_bytes": 0
+  },
+  "floor": 0.6180339887498949,
+  "coupled_floor": 0.8331813101446628,
+  "verdict": "[MEASURED]",
+  "declaration": "every number is read from a file on disk: the GEO series matrices (GSE10334 247 samples/54,675 probes; GSE16134 310/54,675; GSE63289 12/45,015; GSE77459 12/53,617; GSE9560 24/101), the SOFT platform tables (GPL570/GPL4133/GPL17692; the 11 tooth genes ALL present), the HOMD 16S rRNA RefSeq V16.03 FASTA (6,600 sequences, 802 species, 10,053,039 bases), the COD hydroxyapatite CIF 9011091 (P6_3/m, a=9.424, c=6.879 A, Z=2), the PDB 1CAG collagen triple helix (674 atoms, 3 chains, 88 residues); NO byte is downloaded (0 new dataset bytes); the counts + features are [VALIDATED] (read this session); the coupling is [DECLARED] — the corpus's saturating map C = C_crit + (1 - C_crit)*g(feature) with the DECLARED half-scales (the HAP a/c 1.370, the collagen rise 3.8 A, the log2 10.0/6.0, the HAP density 3.15), NOT fitted (no training, no parameters, no held-out set); the coupled floor is 0.8331813101 and every FIELD reading is floored at phi^-1 = 0.6180339887 (Law 171: the field never rests at zero); a feature that cannot be computed reads the floor, never a synthesized value; the field readings are the DECLARED reading (a deterministic function of the files' bytes, NOT a physical sensor reading of a living tooth); the verdict is [MEASURED]"
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "phibed/internal-carry-v1",
+  "lane": "dna",
+  "person_id": "PHIBED-DNA",
+  "mean_coherence": 0.8875679631885209,
+  "healed_digits": [
+    9,
+    9
+  ],
+  "rebuilt_digits": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+  ],
+  "rebuild_delta": 0.46436911648477647,
+  "floor": 0.6180339887498949,
+  "law": "Law 195 (life = coherence maintenance) / Law 171 (the floor)"
+}

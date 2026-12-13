@@ -1,0 +1,322 @@
+{
+  "id": "s3",
+  "title": "cli_state (PT2/F5/F6/F7)",
+  "inputs": {
+    "states": [
+      "STANDBY",
+      "SCAN",
+      "LOCK",
+      "PRESCRIBE",
+      "EMIT",
+      "RELEASE"
+    ],
+    "gates": [
+      "G1_LOCK",
+      "G2_BOX",
+      "G3_REGISTER",
+      "G4_BIOCOUPLE"
+    ],
+    "law_anchors": {
+      "G1": "05:116-118,126",
+      "G2": "3D-008; 05:132",
+      "G3": "R2; 05:53",
+      "G4": "05:133-135",
+      "stop": "R7; 05:58,186",
+      "C_ground": 0.6180339887498949,
+      "D_cap": 0.43673700000000004,
+      "q_crit": 0.6180339887498949
+    }
+  },
+  "outputs": {
+    "state_enum": [
+      "STANDBY",
+      "SCAN",
+      "LOCK",
+      "PRESCRIBE",
+      "EMIT",
+      "RELEASE"
+    ],
+    "happy_path": {
+      "transitions": [
+        {
+          "state": "SCAN",
+          "event": "SESSION_START",
+          "detail": "scale=['micro', 'macro'] mode=bedside",
+          "rung": 0,
+          "C": 0.6180339887498949
+        },
+        {
+          "state": "SCAN",
+          "event": "LOCK",
+          "detail": "csi=3 uwb=0 manual=1 -> G1=True",
+          "rung": 0,
+          "C": 0.6180339887498949
+        },
+        {
+          "state": "LOCK",
+          "event": "BOX_RECEIPT",
+          "detail": "D=0.300000 cap=0.436737 -> G2=True",
+          "rung": 0,
+          "C": 0.6180339887498949
+        },
+        {
+          "state": "LOCK",
+          "event": "REGISTER",
+          "detail": "rows=2 sourced=True display=True -> G3=True",
+          "rung": 0,
+          "C": 0.6180339887498949
+        },
+        {
+          "state": "PRESCRIBE",
+          "event": "BIOCOUPLE",
+          "detail": "handshake=True -> G4=True",
+          "rung": 0,
+          "C": 0.6180339887498949
+        },
+        {
+          "state": "EMIT",
+          "event": "EMIT",
+          "detail": "all gates met; drive row compiled",
+          "rung": 1,
+          "C": 0.6180339887498949
+        }
+      ],
+      "final_state": "EMIT"
+    },
+    "gate_block_rows": [
+      {
+        "gate": "G1_LOCK",
+        "emit_allowed": false,
+        "n_drive_rows": 0,
+        "state": "PRESCRIBE"
+      },
+      {
+        "gate": "G2_BOX",
+        "emit_allowed": false,
+        "n_drive_rows": 0,
+        "state": "PRESCRIBE"
+      },
+      {
+        "gate": "G3_REGISTER",
+        "emit_allowed": false,
+        "n_drive_rows": 0,
+        "state": "PRESCRIBE"
+      },
+      {
+        "gate": "G4_BIOCOUPLE",
+        "emit_allowed": false,
+        "n_drive_rows": 0,
+        "state": "PRESCRIBE"
+      }
+    ],
+    "f5_resume": {
+      "persisted_C": 0.6371631761429102,
+      "resumed_C": 0.6371631761429102,
+      "dC": 0.0,
+      "dOmega": 0.0
+    },
+    "f6_scale_wall": {
+      "refused": true,
+      "receipt_hash": "ef684b3b4bca760b4abf15858f0af8e1f9908807ebc221fad248d7b5913958b4",
+      "verify_ok": true,
+      "drive_rows": 0
+    },
+    "f7_lossy": {
+      "receipt_hash": "e72a3a29850cb327d85ba566187121e9a7f2c8fc898e8b8a700c42cd9ff612a4",
+      "verify_ok": true,
+      "drive_rows": 0
+    },
+    "lock_loss": {
+      "state": "EMIT",
+      "C": 0.6180339887498949,
+      "gates": {
+        "G1_LOCK": false,
+        "G2_BOX": true,
+        "G3_REGISTER": true,
+        "G4_BIOCOUPLE": true
+      }
+    },
+    "ear_drops": [
+      {
+        "ear": "mag",
+        "status": "DROPPED",
+        "reason": "no RM3100 dongle present"
+      },
+      {
+        "ear": "uwb",
+        "status": "DROPPED",
+        "reason": "no UWB anchors present"
+      }
+    ],
+    "trace": [
+      {
+        "state": "SCAN",
+        "event": "SESSION_START",
+        "detail": "scale=['micro', 'macro'] mode=bedside",
+        "rung": 0,
+        "C": 0.6180339887498949
+      },
+      {
+        "state": "SCAN",
+        "event": "LOCK",
+        "detail": "csi=3 uwb=0 manual=1 -> G1=True",
+        "rung": 0,
+        "C": 0.6180339887498949
+      },
+      {
+        "state": "LOCK",
+        "event": "BOX_RECEIPT",
+        "detail": "D=0.300000 cap=0.436737 -> G2=True",
+        "rung": 0,
+        "C": 0.6180339887498949
+      },
+      {
+        "state": "LOCK",
+        "event": "REGISTER",
+        "detail": "rows=2 sourced=True display=True -> G3=True",
+        "rung": 0,
+        "C": 0.6180339887498949
+      },
+      {
+        "state": "PRESCRIBE",
+        "event": "BIOCOUPLE",
+        "detail": "handshake=True -> G4=True",
+        "rung": 0,
+        "C": 0.6180339887498949
+      },
+      {
+        "state": "EMIT",
+        "event": "EMIT",
+        "detail": "all gates met; drive row compiled",
+        "rung": 1,
+        "C": 0.6180339887498949
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "name": "no_off_or_zero_state_in_enum",
+      "expected": [],
+      "actual": [],
+      "pass": true,
+      "detail": "the enum is STANDBY, SCAN, LOCK, PRESCRIBE, EMIT, RELEASE"
+    },
+    {
+      "name": "rung0_is_standby_not_off",
+      "expected": "STANDBY",
+      "actual": "STANDBY",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "happy_path_reaches_EMIT",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "STANDBY->SCAN->LOCK->PRESCRIBE->EMIT"
+    },
+    {
+      "name": "each_gate_blocks_emit_when_unmet",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": "G1..G4 each refuse EMIT and compile zero drive"
+    },
+    {
+      "name": "stop_from_EMIT_goes_to_STANDBY_rung0",
+      "expected": [
+        "STANDBY",
+        0
+      ],
+      "actual": [
+        "STANDBY",
+        0
+      ],
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stop_clears_drive_but_keeps_floors",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": "drive table empty; C still at the phi-ground (never zero)"
+    },
+    {
+      "name": "F5_resume_matches_persisted_within_1e-9",
+      "expected": 1e-09,
+      "actual": 0.0,
+      "pass": true,
+      "detail": "state-machine model (the REAL disk/restart F5 is battery/_f5_worker.py); resumed C/Omega_C == persisted"
+    },
+    {
+      "name": "F5_resumed_C_never_zero",
+      "expected": "> 0",
+      "actual": 0.6371631761429102,
+      "pass": true,
+      "detail": "resumed C=0.637163176 at the phi-ground"
+    },
+    {
+      "name": "F6_scale_cosmic_refused",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F6_sealed_refusal_receipt",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F6_zero_drive_compiled",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F7_lossy_source_sealed_refusal",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F7_no_playback_no_drive",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "lock_loss_holds_not_resets",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "EMIT holds; C stays at the phi-ground; no hard reset"
+    },
+    {
+      "name": "ear_drops_spoken_never_invented",
+      "expected": 2,
+      "actual": 2,
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "physics_findings": [
+    "The state enum has no OFF/ZERO member; rung-0 IS the standby state (R7 never-off). The machine cannot be turned off, only de-cohered.",
+    "Each of G1-G4 independently blocks EMIT and compiles zero drive rows.",
+    "F5 reboot-from-floor: a kill -9 mid-emit resumes C/Omega_C from the persisted anchor to 0.0e+00 (<= 1e-9); C never returns to zero, it returns to the phi-ground. TRANCHE-2 GATE FIX 1: the S3 kill -9 is a state-machine model; the REAL disk/restart falsifier is battery/_f5_worker.py (write -> kill -9 -> fresh process rebuilds).",
+    "F6/F7 are sealed-refusal events with an empty drive table, not console messages.",
+    "Lock loss holds the envelope and continues the floors; it never hard-resets the session (R7)."
+  ],
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 15,
+  "n_pass": 15,
+  "n_fail": 0,
+  "pass": true
+}

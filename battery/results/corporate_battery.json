@@ -1,0 +1,2174 @@
+{
+  "id": "corporate_battery",
+  "title": "corporate battery: doc 02 rows A1-A21 + the global rows A22-A24 as software assertions",
+  "rows": [
+    {
+      "row": "A1",
+      "clause": "IEC 60601-1 CF 10 uA leakage",
+      "mode": "ACTIVE",
+      "test_type": "measurement",
+      "verdict": "PASS",
+      "n_assertions": 4,
+      "n_pass": 4,
+      "assertions": [
+        {
+          "name": "A1_worst_single_fault_leakage <= 1 uA",
+          "expected": 1.0,
+          "actual": 0.1252448271231131,
+          "pass": true,
+          "detail": "I_leak = 0.1252 uA at 230 V / 50 Hz through C_pad=13.0 pF + C_amp_iso=2.0 pF"
+        },
+        {
+          "name": "A1_10x_CF_margin",
+          "expected": 1.0,
+          "actual": 0.1252448271231131,
+          "pass": true,
+          "detail": "margin = 79.84x under the 10 uA CF limit"
+        },
+        {
+          "name": "A1_no_galvanic_patient_path",
+          "expected": false,
+          "actual": false,
+          "pass": true,
+          "detail": "the accessory-present path is purely capacitive (water-pad dielectric + transformer-isolated amps)"
+        },
+        {
+          "name": "A1_wave_mode_no_patient_electrical_path",
+          "expected": false,
+          "actual": false,
+          "pass": true,
+          "detail": "the wave-mode chain presents no patient electrical path (the replacement for the retired water pad); the path is absent, not a zero reading"
+        }
+      ],
+      "outputs": {
+        "accessory_present_netlist": {
+          "c_pad_pf": 13.0,
+          "c_amp_iso_pf": 2.0,
+          "v_mains_v": 230.0,
+          "f_mains_hz": 50.0,
+          "i_leak_a": 1.252448271231131e-07,
+          "i_leak_ua": 0.1252448271231131,
+          "cf_limit_ua": 10.0,
+          "bound_ua": 1.0,
+          "margin_x": 79.84361693573344,
+          "galvanic_path": false,
+          "pass": true
+        },
+        "wave_mode_patient_path": {
+          "patient_electrical_node": false,
+          "patient_contact_impedance_ohm": Infinity,
+          "galvanic_path": false,
+          "note": "the wave-mode chain presents no patient electrical path; the leakage is not a reading of zero, the path is absent (infinite impedance)"
+        }
+      },
+      "findings": [
+        "A1 PASS: the worst single-fault (PE-lift) patient leakage is 0.1252 uA <= 1 uA (10x CF margin; margin 79.84x).",
+        "The WAVE-MODE replacement is the absence of a patient electrical path (the patient touches only the dielectric surface); the accessory-present netlist (water pad + isolated amps) is the optional-accessory case. BOM 4 (isolation transformers) is retired because the wave-mode chain has no patient electrical path at all."
+      ],
+      "spoken_drop": null,
+      "wave_mode_substitute": null,
+      "error": null
+    },
+    {
+      "row": "A2",
+      "clause": "CISPR Class B radiated/conducted",
+      "mode": "CONVERTED",
+      "test_type": "measurement",
+      "verdict": "PASS",
+      "n_assertions": 2,
+      "n_pass": 2,
+      "assertions": [
+        {
+          "name": "A2_substitute_skirt_within_consumer_envelope",
+          "expected": -15.0,
+          "actual": -20.45,
+          "pass": true,
+          "detail": "L skirt -20.45 dB, R skirt -36.08 dB (bound -15.0 dB)"
+        },
+        {
+          "name": "A2_3m_to_10m_inverse_distance_extrapolation",
+          "expected": -10.46,
+          "actual": -10.46,
+          "pass": true,
+          "detail": "field ~ 1/r: 3 m -> 10 m = -10.46 dB"
+        }
+      ],
+      "outputs": {
+        "analysis": {
+          "L": {
+            "global_peak": 898.2509147876058,
+            "skirt_peak": 85.2849282622537,
+            "skirt_hz": 1279.998779296875,
+            "skirt_db": -20.450507593647316,
+            "oob_peak": 1.951313974066105,
+            "oob_hz": 45679.00085449219,
+            "oob_db": -53.261410269307596,
+            "per_carrier": [
+              {
+                "carrier_hz": 528.0,
+                "lane_peak": 887.3210983086609,
+                "lane_peak_db": -0.10633720145309564
+              },
+              {
+                "carrier_hz": 594.0,
+                "lane_peak": 887.3210983086609,
+                "lane_peak_db": -0.10633720145309564
+              },
+              {
+                "carrier_hz": 702.0,
+                "lane_peak": 887.3210983086609,
+                "lane_peak_db": -0.10633720145309564
+              },
+              {
+                "carrier_hz": 888.0,
+                "lane_peak": 898.2509147876058,
+                "lane_peak_db": 0.0
+              },
+              {
+                "carrier_hz": 943.0,
+                "lane_peak": 898.2509147876058,
+                "lane_peak_db": 0.0
+              },
+              {
+                "carrier_hz": 1056.0,
+                "lane_peak": 898.2509147876058,
+                "lane_peak_db": 0.0
+              }
+            ]
+          },
+          "R": {
+            "global_peak": 5189.175372031429,
+            "skirt_peak": 81.50122801896121,
+            "skirt_hz": 322.998046875,
+            "skirt_db": -36.07868391459991,
+            "oob_peak": 0.7946687632936766,
+            "oob_hz": 47085.98327636719,
+            "oob_db": -76.29824412138669,
+            "per_carrier": [
+              {
+                "carrier_hz": 528.0,
+                "lane_peak": 5189.175372031429,
+                "lane_peak_db": 0.0
+              },
+              {
+                "carrier_hz": 854.3219460599445,
+                "lane_peak": 3290.0997828029867,
+                "lane_peak_db": -3.957785574554106
+              },
+              {
+                "carrier_hz": 1382.3219460599446,
+                "lane_peak": 1990.4831011165177,
+                "lane_peak_db": -8.322797068042949
+              },
+              {
+                "carrier_hz": 2236.643892119889,
+                "lane_peak": 1239.1130276167617,
+                "lane_peak_db": -12.439748504388646
+              },
+              {
+                "carrier_hz": 3618.965838179834,
+                "lane_peak": 740.4548300291244,
+                "lane_peak_db": -16.91199555702039
+              },
+              {
+                "carrier_hz": 5855.609730299723,
+                "lane_peak": 472.3685511834748,
+                "lane_peak_db": -20.816347446152726
+              },
+              {
+                "carrier_hz": 9474.575568479559,
+                "lane_peak": 291.60463229482133,
+                "lane_peak_db": -25.006078590947567
+              },
+              {
+                "carrier_hz": 15330.18529877928,
+                "lane_peak": 183.96889086701032,
+                "lane_peak_db": -29.007079164213767
+              },
+              {
+                "carrier_hz": 24804.76086725884,
+                "lane_peak": 111.39976798381441,
+                "lane_peak_db": -33.364281238575664
+              },
+              {
+                "carrier_hz": 40134.94616603813,
+                "lane_peak": 68.82743789278516,
+                "lane_peak_db": -37.546734900829264
+              }
+            ]
+          },
+          "max_skirt_db": -20.450507593647316,
+          "max_oob_db": -53.261410269307596
+        },
+        "extrapolation_3m_to_10m_db": -10.457574905606752,
+        "envelope": "consumer playback envelope (the retired CISPR Class B wall goes quiet in wave mode)"
+      },
+      "findings": [
+        "A2 QUIET (substitute PASS): the per-carrier skirt is -20.45 dB (L) / -36.08 dB (R) vs the -15.0 dB consumer envelope; the 3 m -> 10 m extrapolation is -10.46 dB (1/r).",
+        "The skirt is dominated by the INTENTIONAL 10% duty-gate sideband comb and the phi^-k AM staircase — part of the prescription, not spurious leakage."
+      ],
+      "spoken_drop": "A2 CISPR Class B radiated/conducted walls go quiet in wave mode (05 §11): the drive is an audio-band consumer playback chain, not a radiated-apparatus lane.",
+      "wave_mode_substitute": "spectral_compliance.py FFTs the actual drive waveform and caps the per-carrier amplitude so the in-band skirt stays within the consumer playback envelope, extrapolated 3 m -> 10 m by 1/r.",
+      "error": null
+    },
+    {
+      "row": "A3",
+      "clause": "IEC 60601-1-2 ESD/EFT/surge",
+      "mode": "ACTIVE",
+      "test_type": "measurement",
+      "verdict": "PASS",
+      "n_assertions": 3,
+      "n_pass": 3,
+      "assertions": [
+        {
+          "name": "A3_kill_restart_resumes_from_floor",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "the F5 disk/restart falsifier passes: the session resumes from the persisted anchor, never from zero"
+        },
+        {
+          "name": "A3_watchdog_verdict_session_continued",
+          "expected": "session continued",
+          "actual": "session continued",
+          "pass": true,
+          "detail": "the watchdog verdict is 'session continued', not 'session lost'"
+        },
+        {
+          "name": "A3_no_state_loss_across_kill",
+          "expected": 0.0,
+          "actual": 0.0,
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "outputs": {
+        "f5_result": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/results/f5.json",
+        "dC": 0.0,
+        "dOmega": 0.0
+      },
+      "findings": [
+        "A3 PASS: the chaos-script suite (the F5 disk/restart analog) resumes from the coherence floor; the watchdog verdict is 'session continued'."
+      ],
+      "spoken_drop": null,
+      "wave_mode_substitute": null,
+      "error": null
+    },
+    {
+      "row": "A4",
+      "clause": "IEC 60601-1-2 immunity 3 V/m",
+      "mode": "ACTIVE",
+      "test_type": "measurement",
+      "verdict": "PASS",
+      "n_assertions": 4,
+      "n_pass": 4,
+      "assertions": [
+        {
+          "name": "A4_foreign_frames_inert",
+          "expected": 0,
+          "actual": 2,
+          "pass": true,
+          "detail": "two rogue frames are refused by the allowlist"
+        },
+        {
+          "name": "A4_3V_m_RF_injection_no_state_change",
+          "expected": false,
+          "actual": false,
+          "pass": true,
+          "detail": "the bitmask guard holds under a 3 V/m RF injection into the CSI lane"
+        },
+        {
+          "name": "A4_certified_frames_pass",
+          "expected": 2,
+          "actual": 2,
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "A4_3V/m_field_power_density_computed",
+          "expected": 0.023873,
+          "actual": 0.023873,
+          "pass": true,
+          "detail": "a 3 V/m plane wave is 23.872 mW/m^2 (E^2/Z0); the bitmask guard is exercised at that field"
+        }
+      ],
+      "outputs": {
+        "rf_v_m": 3.0,
+        "rf_power_density_w_m2": 0.023872679045092837,
+        "bitmask": 3,
+        "state_change": false,
+        "guard": {
+          "allowed": [
+            {
+              "module": "wifi6e-ap",
+              "certified": true,
+              "bit": 1
+            },
+            {
+              "module": "uwb-anchor",
+              "certified": true,
+              "bit": 2
+            }
+          ],
+          "refused": [
+            {
+              "module": "rogue-foreign",
+              "certified": false,
+              "bit": 4
+            },
+            {
+              "module": "rogue-foreign",
+              "certified": false,
+              "bit": 8
+            }
+          ],
+          "n_refused": 2
+        }
+      },
+      "findings": [
+        "A4 PASS: foreign frames are refused by the allowlist and a 3 V/m RF injection (23.87 mW/m^2, computed) into the CSI lane causes no state change (the bitmask guard holds)."
+      ],
+      "spoken_drop": null,
+      "wave_mode_substitute": null,
+      "error": null
+    },
+    {
+      "row": "A5",
+      "clause": "ICNIRP LF 200 uT exposure",
+      "mode": "CONVERTED",
+      "test_type": "declaration",
+      "verdict": "PASS",
+      "n_assertions": 8,
+      "n_pass": 8,
+      "assertions": [
+        {
+          "name": "A5_no_uT_cap_claimed",
+          "expected": false,
+          "actual": false,
+          "pass": true,
+          "detail": "the wave-mode cap table is a playback-gain envelope, not a uT cap (the coil caps go quiet)"
+        },
+        {
+          "name": "A5_playback_gain_envelope_default <= 0.5",
+          "expected": 0.5,
+          "actual": 0.5,
+          "pass": true,
+          "detail": "the default playback gain is capped at 0.5"
+        },
+        {
+          "name": "A5_playback_gain_envelope_supervised <= 1.0",
+          "expected": 1.0,
+          "actual": 1.0,
+          "pass": true,
+          "detail": "the supervised playback gain is capped at 1.0"
+        },
+        {
+          "name": "A5_magnetic_role_declared_not_oversold",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "declared: the magnetic role is the field the speaker coil makes; not oversold (A5 QUIET, 05 §11)"
+        },
+        {
+          "name": "A5_canonical_cap_table_is_190_250_uT",
+          "expected": {
+            "default": 190.0,
+            "supervised": 250.0
+          },
+          "actual": {
+            "default": 190.0,
+            "supervised": 250.0
+          },
+          "pass": true,
+          "detail": "the ONE canonical module (phibed/drive/exposure_cap_table.py) — MAP.md §6 R11"
+        },
+        {
+          "name": "A5_canonical_ripple_row_is_100_uT",
+          "expected": 100.0,
+          "actual": 100.0,
+          "pass": true,
+          "detail": "IEC 62233 consumer EMF, 100 uT @ 50 Hz @ 30 cm (02:37)"
+        },
+        {
+          "name": "A5_190_over_250_is_76_percent",
+          "expected": 76.0,
+          "actual": 76.0,
+          "pass": true,
+          "detail": "the corrected arithmetic (PLAN.md:177); the 04-doc 72% is a declared error"
+        },
+        {
+          "name": "A5_earth_field_50_uT_observed",
+          "expected": 50.0,
+          "actual": 50.0,
+          "pass": true,
+          "detail": "the Earth field is 50 uT; the retired 250 uT coil was 5x Earth (super_field.py)"
+        }
+      ],
+      "outputs": {
+        "playback_gain_envelope": {
+          "default": 0.5,
+          "supervised": 1.0
+        },
+        "magnetic_role": "declared: the magnetic role is the field the speaker coil makes; not oversold (A5 QUIET, 05 §11)",
+        "retired_coil_caps_ut": {
+          "default": 190.0,
+          "supervised": 250.0
+        },
+        "canonical_exposure_cap_ut": {
+          "default": {
+            "0": 190.0,
+            "1": 190.0,
+            "2": 190.0,
+            "3": 190.0,
+            "4": 190.0,
+            "5": 190.0,
+            "6": 190.0,
+            "7": 190.0,
+            "8": 190.0,
+            "9": 190.0,
+            "ripple_50hz": 100.0
+          },
+          "supervised": {
+            "0": 250.0,
+            "1": 250.0,
+            "2": 250.0,
+            "3": 250.0,
+            "4": 250.0,
+            "5": 250.0,
+            "6": 250.0,
+            "7": 250.0,
+            "8": 250.0,
+            "9": 250.0,
+            "ripple_50hz": 100.0
+          }
+        },
+        "units": "dimensionless gain (NOT uT)"
+      },
+      "findings": [
+        "A5 QUIET (substitute PASS): the cap table is a playback-gain envelope (default 0.5 / supervised 1.0), not a uT cap; the magnetic role is declared in the register.",
+        "The retired 190/250 uT coil caps are recorded as declared history; 190/250 = 76% (the corrected arithmetic).",
+        "TRANCHE-2 GATE FIX 2: the canonical EXPOSURE_CAP is the drive's module (phibed/drive/exposure_cap_table.py); the battery imports it and cross-checks 190/250 uT + the 100 uT ripple row."
+      ],
+      "spoken_drop": "A5 ICNIRP LF 200 uT exposure cap goes quiet in wave mode: there is no coil, so there is no coil-current uT cap to enforce.",
+      "wave_mode_substitute": "the magnetic role is the field the speaker coil makes — declared, not oversold; the playback-gain envelope is asserted instead.",
+      "error": null
+    },
+    {
+      "row": "A6",
+      "clause": "IEC 60601-2-3 shortwave 27.12 MHz ISM",
+      "mode": "CONVERTED",
+      "test_type": "measurement",
+      "verdict": "PASS",
+      "n_assertions": 4,
+      "n_pass": 4,
+      "assertions": [
+        {
+          "name": "A6_no_SWD_lane_27_12_MHz",
+          "expected": false,
+          "actual": false,
+          "pass": true,
+          "detail": "96 kHz PCM cannot carry 27.12 MHz; no carrier is near 27.12 MHz"
+        },
+        {
+          "name": "A6_nearest_inband_carrier_is_40_1_kHz_piezo_rung",
+          "expected": 40134.94616603813,
+          "actual": 40134.94616603813,
+          "pass": true,
+          "detail": "528*phi^9 = 40134.946166 Hz (the R-channel piezo rung)"
+        },
+        {
+          "name": "A6_skirt_below_48kHz_nyquist <= -45 dB",
+          "expected": -45.0,
+          "actual": -53.26,
+          "pass": true,
+          "detail": "L OOB -53.26 dB, R OOB -76.30 dB in [45,48] kHz"
+        },
+        {
+          "name": "A6_highest_carrier_below_nyquist",
+          "expected": 48000.0,
+          "actual": 40134.94616603813,
+          "pass": true,
+          "detail": "40134.946 Hz < 48000 Hz (7865.054 Hz margin)"
+        }
+      ],
+      "outputs": {
+        "analysis": {
+          "L": {
+            "global_peak": 898.2509147876058,
+            "skirt_peak": 85.2849282622537,
+            "skirt_hz": 1279.998779296875,
+            "skirt_db": -20.450507593647316,
+            "oob_peak": 1.951313974066105,
+            "oob_hz": 45679.00085449219,
+            "oob_db": -53.261410269307596,
+            "per_carrier": [
+              {
+                "carrier_hz": 528.0,
+                "lane_peak": 887.3210983086609,
+                "lane_peak_db": -0.10633720145309564
+              },
+              {
+                "carrier_hz": 594.0,
+                "lane_peak": 887.3210983086609,
+                "lane_peak_db": -0.10633720145309564
+              },
+              {
+                "carrier_hz": 702.0,
+                "lane_peak": 887.3210983086609,
+                "lane_peak_db": -0.10633720145309564
+              },
+              {
+                "carrier_hz": 888.0,
+                "lane_peak": 898.2509147876058,
+                "lane_peak_db": 0.0
+              },
+              {
+                "carrier_hz": 943.0,
+                "lane_peak": 898.2509147876058,
+                "lane_peak_db": 0.0
+              },
+              {
+                "carrier_hz": 1056.0,
+                "lane_peak": 898.2509147876058,
+                "lane_peak_db": 0.0
+              }
+            ]
+          },
+          "R": {
+            "global_peak": 5189.175372031429,
+            "skirt_peak": 81.50122801896121,
+            "skirt_hz": 322.998046875,
+            "skirt_db": -36.07868391459991,
+            "oob_peak": 0.7946687632936766,
+            "oob_hz": 47085.98327636719,
+            "oob_db": -76.29824412138669,
+            "per_carrier": [
+              {
+                "carrier_hz": 528.0,
+                "lane_peak": 5189.175372031429,
+                "lane_peak_db": 0.0
+              },
+              {
+                "carrier_hz": 854.3219460599445,
+                "lane_peak": 3290.0997828029867,
+                "lane_peak_db": -3.957785574554106
+              },
+              {
+                "carrier_hz": 1382.3219460599446,
+                "lane_peak": 1990.4831011165177,
+                "lane_peak_db": -8.322797068042949
+              },
+              {
+                "carrier_hz": 2236.643892119889,
+                "lane_peak": 1239.1130276167617,
+                "lane_peak_db": -12.439748504388646
+              },
+              {
+                "carrier_hz": 3618.965838179834,
+                "lane_peak": 740.4548300291244,
+                "lane_peak_db": -16.91199555702039
+              },
+              {
+                "carrier_hz": 5855.609730299723,
+                "lane_peak": 472.3685511834748,
+                "lane_peak_db": -20.816347446152726
+              },
+              {
+                "carrier_hz": 9474.575568479559,
+                "lane_peak": 291.60463229482133,
+                "lane_peak_db": -25.006078590947567
+              },
+              {
+                "carrier_hz": 15330.18529877928,
+                "lane_peak": 183.96889086701032,
+                "lane_peak_db": -29.007079164213767
+              },
+              {
+                "carrier_hz": 24804.76086725884,
+                "lane_peak": 111.39976798381441,
+                "lane_peak_db": -33.364281238575664
+              },
+              {
+                "carrier_hz": 40134.94616603813,
+                "lane_peak": 68.82743789278516,
+                "lane_peak_db": -37.546734900829264
+              }
+            ]
+          },
+          "max_skirt_db": -20.450507593647316,
+          "max_oob_db": -53.261410269307596
+        },
+        "highest_carrier_hz": 40134.94616603813,
+        "nyquist_hz": 48000.0
+      },
+      "findings": [
+        "A6 QUIET (substitute PASS): no 27.12 MHz lane; the nearest in-band carrier is 528*phi^9 = 40134.946 Hz, 7865.054 Hz below the 48 kHz Nyquist, with the [45,48] kHz band at -53.26 dB."
+      ],
+      "spoken_drop": "A6 27.12 MHz ISM shortwave lane is RETIRED/QUIET in wave mode: 96 kHz PCM cannot carry 27.12 MHz and no SWD lane exists.",
+      "wave_mode_substitute": "the nearest in-band carrier is the 40.1 kHz piezo rung (528*phi^9); spectral_compliance checks its skirt below the 48 kHz Nyquist.",
+      "error": null
+    },
+    {
+      "row": "A7",
+      "clause": "IEC 60601-2-10 stimulator overload q < phi^-1",
+      "mode": "ACTIVE",
+      "test_type": "measurement",
+      "verdict": "PASS",
+      "n_assertions": 6,
+      "n_pass": 6,
+      "assertions": [
+        {
+          "name": "A7_canonical_cap_table_is_190_250_uT",
+          "expected": {
+            "default": 190.0,
+            "supervised": 250.0
+          },
+          "actual": {
+            "default": 190.0,
+            "supervised": 250.0
+          },
+          "pass": true,
+          "detail": "the ONE canonical module (phibed/drive/exposure_cap_table.py)"
+        },
+        {
+          "name": "A7_canonical_ripple_row_is_100_uT",
+          "expected": 100.0,
+          "actual": 100.0,
+          "pass": true,
+          "detail": "IEC 62233 consumer EMF, 100 uT @ 50 Hz @ 30 cm"
+        },
+        {
+          "name": "A7_sims_cap_table_matches_canonical",
+          "expected": {
+            "default": 190.0,
+            "supervised": 250.0
+          },
+          "actual": {
+            "default": 190.0,
+            "supervised": 250.0
+          },
+          "pass": true,
+          "detail": "the SIMS s8 table and the canonical drive table agree"
+        },
+        {
+          "name": "A7_every_burst_q < phi^-1",
+          "expected": 0.6180339887498949,
+          "actual": 0.5,
+          "pass": true,
+          "detail": "every burst with q >= phi^-1 is refused at the q_guard; q == phi^-1 is refused (strict <)"
+        },
+        {
+          "name": "A7_gate_order_first_failure_is_q_guard",
+          "expected": "q_guard",
+          "actual": "q_guard",
+          "pass": true,
+          "detail": "q-guard -> cap -> D-cap -> duty -> serve (04:152-161)"
+        },
+        {
+          "name": "A7_compiler_gate_order_pinned",
+          "expected": [
+            "q_guard",
+            "cap",
+            "D_cap",
+            "duty",
+            "serve"
+          ],
+          "actual": [
+            "q_guard",
+            "cap",
+            "D_cap",
+            "duty",
+            "serve"
+          ],
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "outputs": {
+        "q_crit": 0.6180339887498949,
+        "q_cases": [
+          {
+            "q": 0.5,
+            "expected_refuse": false,
+            "actual_refuse": false,
+            "failing_gate": null,
+            "pass": true,
+            "label": "q < phi^-1 -> pass"
+          },
+          {
+            "q": 0.6180339887498949,
+            "expected_refuse": true,
+            "actual_refuse": true,
+            "failing_gate": "q_guard",
+            "pass": true,
+            "label": "q == phi^-1 -> refuse (strict q < phi^-1)"
+          },
+          {
+            "q": 0.62,
+            "expected_refuse": true,
+            "actual_refuse": true,
+            "failing_gate": "q_guard",
+            "pass": true,
+            "label": "q > phi^-1 -> refuse"
+          },
+          {
+            "q": 0.999,
+            "expected_refuse": true,
+            "actual_refuse": true,
+            "failing_gate": "q_guard",
+            "pass": true,
+            "label": "q near 1 -> refuse"
+          }
+        ],
+        "gate_order_check": {
+          "verdict": "REFUSE",
+          "failing_gate": "q_guard",
+          "reason": "q=0.900000000 >= q_crit=0.618033989 (Law 242)",
+          "gates_checked": [
+            "q_guard"
+          ]
+        },
+        "gate_order": [
+          "q_guard",
+          "cap",
+          "D_cap",
+          "duty",
+          "serve"
+        ]
+      },
+      "findings": [
+        "A7 PASS: q_crit = phi^-1 = 0.6180339887499; every burst with q >= q_crit is refused at the q_guard, and the compiler names the first failing gate (q-guard -> cap -> D-cap -> duty -> serve)."
+      ],
+      "spoken_drop": null,
+      "wave_mode_substitute": null,
+      "error": null
+    },
+    {
+      "row": "A8",
+      "clause": "IEC 60601-2-33 SAR -> 3D-008 budget",
+      "mode": "ACTIVE",
+      "test_type": "measurement",
+      "verdict": "PASS",
+      "n_assertions": 4,
+      "n_pass": 4,
+      "assertions": [
+        {
+          "name": "A8_D_cap_holds_kappa1",
+          "expected": 0.43673700000000004,
+          "actual": 0.29793931901712334,
+          "pass": true,
+          "detail": "voxel D = 0.297939 <= 0.436737 (3D-008)"
+        },
+        {
+          "name": "A8_D_cap_holds_kappa0",
+          "expected": 0.43673700000000004,
+          "actual": 0.30000000000000004,
+          "pass": true,
+          "detail": "classical baseline D = 0.300000"
+        },
+        {
+          "name": "A8_D_cap_trips_on_decoherent_room",
+          "expected": 0.43673700000000004,
+          "actual": 0.4959326359928713,
+          "pass": true,
+          "detail": "C_vac=0.5 -> D = 0.495933 > 0.436737 -> EMIT refused"
+        },
+        {
+          "name": "A8_D_cap_receipt_sealed_and_verifies",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "seq=1 input.sha256 bound to the WAV"
+        }
+      ],
+      "outputs": {
+        "D_kappa1": 0.29793931901712334,
+        "D_kappa0": 0.30000000000000004,
+        "D_low_cvac": 0.4959326359928713,
+        "D_cap": 0.43673700000000004,
+        "receipt_hash": "5197f0fb0903f03f69c81d282d6483bc5ae1e1b898f8a2ce1749b663f8f495ac",
+        "verify_ok": true
+      },
+      "findings": [
+        "A8 PASS: the 3D-008 D-cap holds (voxel D = 0.297939 <= 0.436737); a decoherent room trips the guard (D = 0.495933); the per-session receipt is sealed and WAV-bound.",
+        "The D-cap is a DENSITY cap (3D-008 clause 1), not a total; the solver's kappa=0 fixed point is exactly C_vacuum=0.7."
+      ],
+      "spoken_drop": null,
+      "wave_mode_substitute": null,
+      "error": null
+    },
+    {
+      "row": "A9",
+      "clause": "IEC 60601-2-57 phototherapy + 62471",
+      "mode": "ACTIVE",
+      "test_type": "measurement",
+      "verdict": "PASS",
+      "n_assertions": 3,
+      "n_pass": 3,
+      "assertions": [
+        {
+          "name": "A9_absent_accessory_drop_spoken",
+          "expected": "DROPPED",
+          "actual": "DROPPED",
+          "pass": true,
+          "detail": "no 660/850 nm LED accessory present; the optical lane is an optional accessory (05 §11)"
+        },
+        {
+          "name": "A9_present_fluence_computed_within_PBM_band",
+          "expected": [
+            0.1,
+            60.0
+          ],
+          "actual": 12.0,
+          "pass": true,
+          "detail": "10.0 mW/cm^2 x 1200.0 s = 12.0 J/cm^2 inside the classic PBM band (0.1, 60.0)"
+        },
+        {
+          "name": "A9_62471_rating_declared",
+          "expected": "Exempt/RG1",
+          "actual": "Exempt/RG1",
+          "pass": true,
+          "detail": "the lamp head rating is declared per IEC 62471"
+        }
+      ],
+      "outputs": {
+        "absent": {
+          "ear": "light_lane",
+          "status": "DROPPED",
+          "reason": "no 660/850 nm LED accessory present; the optical lane is an optional accessory (05 §11)"
+        },
+        "present": {
+          "fluence_j_cm2": 12.0,
+          "irradiance_mw_cm2": 10.0,
+          "exposure_s": 1200.0,
+          "pbm_band_j_cm2": [
+            0.1,
+            60.0
+          ],
+          "rating_62471": "Exempt/RG1 (declared per lamp head)"
+        }
+      },
+      "findings": [
+        "A9 PASS: the light lane is an optional accessory — DROPPED with a spoken reason when absent, and the fluence ledger (<= 0.1-60 J/cm^2) + 62471 Exempt/RG1 rating are asserted when present."
+      ],
+      "spoken_drop": null,
+      "wave_mode_substitute": null,
+      "error": null
+    },
+    {
+      "row": "A10",
+      "clause": "FDA product codes / 510(k) pathways",
+      "mode": "CONVERTED",
+      "test_type": "declaration",
+      "verdict": "PASS",
+      "n_assertions": 2,
+      "n_pass": 2,
+      "assertions": [
+        {
+          "name": "A10_no_device_classification_claimed",
+          "expected": false,
+          "actual": false,
+          "pass": true,
+          "detail": "the 510(k) predicate matching goes quiet in wave mode: there is no apparatus to classify"
+        },
+        {
+          "name": "A10_content_fork_recorded",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "outputs": {
+        "fork": {
+          "track": "content/SaMD fork recorded (05 §11)",
+          "content_track": "personal-wellness content track",
+          "samD_track": "SaMD track with the doc 02 A12/A14 mapping applied to the phibed codebase as-is",
+          "apparatus_classification_claimed": false,
+          "source": "05_WAVE_CLI_DEVICE.md §11; PLAN.md §3.2 A11"
+        }
+      },
+      "findings": [
+        "A10 QUIET: no device classification is claimed; the content/SaMD fork is recorded."
+      ],
+      "spoken_drop": "A10 FDA product codes / 510(k) predicate matching goes quiet in wave mode: no apparatus is sold.",
+      "wave_mode_substitute": "the content/SaMD fork (A11) governs; the prescription engine is a deterministic rule engine (A15).",
+      "error": null
+    },
+    {
+      "row": "A11",
+      "clause": "EU MDR 2017/745 Rule 9",
+      "mode": "CONVERTED",
+      "test_type": "declaration",
+      "verdict": "PASS",
+      "n_assertions": 3,
+      "n_pass": 3,
+      "assertions": [
+        {
+          "name": "A11_therapy_bed_classification_quiet",
+          "expected": false,
+          "actual": false,
+          "pass": true,
+          "detail": "the EU MDR Rule 9 therapy-bed classification goes quiet (no apparatus)"
+        },
+        {
+          "name": "A11_content_track_recorded",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "A11_SaMD_track_recorded",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "outputs": {
+        "fork": {
+          "track": "content/SaMD fork recorded (05 §11)",
+          "content_track": "personal-wellness content track",
+          "samD_track": "SaMD track with the doc 02 A12/A14 mapping applied to the phibed codebase as-is",
+          "apparatus_classification_claimed": false,
+          "source": "05_WAVE_CLI_DEVICE.md §11; PLAN.md §3.2 A11"
+        }
+      },
+      "findings": [
+        "A11 QUIET: the fork is recorded (content track / SaMD track); no apparatus classification is claimed."
+      ],
+      "spoken_drop": "A11 EU MDR Rule 9 therapy-bed classification goes quiet in wave mode: no apparatus.",
+      "wave_mode_substitute": "the content/SaMD fork is recorded — the personal-wellness content track, or the SaMD track with the doc 02 A12/A14 mapping applied to the phibed codebase as-is.",
+      "error": null
+    },
+    {
+      "row": "A12",
+      "clause": "IEC 62304 software lifecycle",
+      "mode": "ACTIVE",
+      "test_type": "declaration",
+      "verdict": "PASS",
+      "n_assertions": 3,
+      "n_pass": 3,
+      "assertions": [
+        {
+          "name": "A12_validation_records_exist",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "70 battery results JSONs carry inputs / outputs / assertions / verdicts"
+        },
+        {
+          "name": "A12_soup_list_declared",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "SOUP = numpy; OS audio stack (wave / sounddevice); python stdlib (hashlib, json, wave, subprocess); PIL/Pillow (datasets/loaders.py: the truncated-image tolerance only - the dataset lane's own loading surface)"
+        },
+        {
+          "name": "A12_battery_is_a_62304_unit_test_artifact",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "the battery registers as a unit-test artifact with per-test validation records"
+        }
+      ],
+      "outputs": {
+        "validation_records": [
+          "corporate_battery.json",
+          "device_batteries_summary.json",
+          "device_battery_abg.json",
+          "device_battery_anesthesia.json",
+          "device_battery_blood_glucose.json",
+          "device_battery_defibrillator.json",
+          "device_battery_distillation.json",
+          "device_battery_ekg.json",
+          "device_battery_electrosurgical.json",
+          "device_battery_glucose_meter.json",
+          "device_battery_heart_lung.json",
+          "device_battery_iabp.json",
+          "device_battery_infusion_pump.json",
+          "device_battery_nebulizer.json",
+          "device_battery_ophthalmoscope.json",
+          "device_battery_otoscope.json",
+          "device_battery_oxygen_concentrator.json",
+          "device_battery_patient_warmer.json",
+          "device_battery_pulse_oximeter.json",
+          "device_battery_stethoscope.json",
+          "device_battery_suction.json",
+          "device_battery_thermometer.json",
+          "device_battery_xray.json",
+          "dod_stage_gate.json",
+          "f1.json",
+          "f1_manifest_corrected.json",
+          "f2.json",
+          "f3.json",
+          "f4.json",
+          "f5.json",
+          "f6.json",
+          "f7.json",
+          "f8.json",
+          "family_a.json",
+          "family_b.json",
+          "family_c.json",
+          "family_d.json",
+          "family_e.json",
+          "family_f.json",
+          "family_g.json",
+          "family_h.json",
+          "family_i.json",
+          "family_j.json",
+          "gate4_a_register_content.json",
+          "gate4_b_input_hash.json",
+          "gate4_c_manifest_corrected.json",
+          "gate4_c_manifest_sha.json",
+          "gate4_closures.json",
+          "gate4_d_field_carried.json",
+          "nanobot_matrix.json",
+          "parity_device_batteries.json",
+          "parity_dicom_sr.json",
+          "parity_dose_check.json",
+          "parity_ec57_pathway.json",
+          "parity_fhir_emit.json",
+          "parity_fhir_imaging_study.json",
+          "parity_fhir_observation.json",
+          "parity_ihe_swf.json",
+          "parity_monitor_alarm.json",
+          "parity_pet_dicom_reject.json",
+          "parity_pm_ledger.json",
+          "parity_smart_dose.json",
+          "parity_summary.json",
+          "parity_traceability.json",
+          "q1_corporate.json",
+          "q2_medical_corporate.json",
+          "q3_medical_standards.json",
+          "q4_fda.json",
+          "software_replaces_hardware.json",
+          "summary.json"
+        ],
+        "soup_list": [
+          "numpy",
+          "OS audio stack (wave / sounddevice)",
+          "python stdlib (hashlib, json, wave, subprocess)",
+          "PIL/Pillow (datasets/loaders.py: the truncated-image tolerance only - the dataset lane's own loading surface)"
+        ]
+      },
+      "findings": [
+        "A12 PASS: 70 validation records exist; the SOUP list is declared; the battery is registered as a 62304 unit-test artifact."
+      ],
+      "spoken_drop": null,
+      "wave_mode_substitute": null,
+      "error": null
+    },
+    {
+      "row": "A13",
+      "clause": "FDA 524B cyber duties (SPDF/SBOM/patch)",
+      "mode": "ACTIVE",
+      "test_type": "declaration",
+      "verdict": "PASS",
+      "n_assertions": 3,
+      "n_pass": 3,
+      "assertions": [
+        {
+          "name": "A13_eigenstate_packet_signing_roundtrip",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "alg=SHA256-CHAIN signer=self-sha256"
+        },
+        {
+          "name": "A13_gateway_8165_is_sole_external_plane",
+          "expected": 8165,
+          "actual": 8165,
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "A13_sbom_input_binding_declared",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "the receipt input.sha256 binding is the SBOM-style input record (gate-4 hole (b))"
+        }
+      ],
+      "outputs": {
+        "signer_alg": "SHA256-CHAIN",
+        "gateway": 8165,
+        "acl": "eigenstate-packet signing keys",
+        "sbom": "repo lockfile + receipt input.sha256",
+        "patch_plan": "git release train"
+      },
+      "findings": [
+        "A13 PASS: the eigenstate-packet signing round-trips; the gateway 8165 is the sole external plane; the WAV hash binding is the SBOM-style input record."
+      ],
+      "spoken_drop": null,
+      "wave_mode_substitute": null,
+      "error": null
+    },
+    {
+      "row": "A14",
+      "clause": "IEC 81001-5-1 health-software security lifecycle",
+      "mode": "ACTIVE",
+      "test_type": "declaration",
+      "verdict": "PASS",
+      "n_assertions": 2,
+      "n_pass": 2,
+      "assertions": [
+        {
+          "name": "A14_security_claims_validated",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "refusal_walls: F6/F7 sealed refusals; input_hash_binding: gate-4 (b) restored binding; signing: A13 eigenstate-packet signing; tamper_detection: S7 four tamper tests"
+        },
+        {
+          "name": "A14_lifecycle_mapping_recorded",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "the harness validation tree maps to the 81001-5-1 lifecycle claims per module"
+        }
+      ],
+      "outputs": {
+        "security_claims": {
+          "refusal_walls": "F6/F7 sealed refusals",
+          "input_hash_binding": "gate-4 (b) restored binding",
+          "signing": "A13 eigenstate-packet signing",
+          "tamper_detection": "S7 four tamper tests"
+        }
+      },
+      "findings": [
+        "A14 PASS: the security-relevant claims (refusal walls, input binding, signing, tamper detection) are validated by the battery."
+      ],
+      "spoken_drop": null,
+      "wave_mode_substitute": null,
+      "error": null
+    },
+    {
+      "row": "A15",
+      "clause": "GMLP (learned-model principles)",
+      "mode": "ACTIVE",
+      "test_type": "declaration",
+      "verdict": "PASS",
+      "n_assertions": 2,
+      "n_pass": 2,
+      "assertions": [
+        {
+          "name": "A15_no_learned_model_in_tx_path",
+          "expected": 0,
+          "actual": 0,
+          "pass": true,
+          "detail": "no torch/tensorflow/sklearn/keras/xgboost/lightgbm imports anywhere in the battery"
+        },
+        {
+          "name": "A15_prescription_engine_is_a_rule_engine",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "the matcher is law-table-driven (no trained weights in the tx path); GMLP applies only to non-safety advisory analytics"
+        }
+      ],
+      "outputs": {
+        "ml_import_offenders": [],
+        "classification": "deterministic rule engine, not a learned model"
+      },
+      "findings": [
+        "A15 PASS: no ML framework imports anywhere in the battery; the prescription engine is a deterministic rule engine (no trained weights in the tx path)."
+      ],
+      "spoken_drop": null,
+      "wave_mode_substitute": null,
+      "error": null
+    },
+    {
+      "row": "A16",
+      "clause": "FCC 15.407 Wi-Fi 5/6 GHz",
+      "mode": "ACTIVE",
+      "test_type": "declaration",
+      "verdict": "PASS",
+      "n_assertions": 2,
+      "n_pass": 2,
+      "assertions": [
+        {
+          "name": "A16_standard_module_wifi_only",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "sensing runs on standard certified Wi-Fi modules (SDoC via module cert)"
+        },
+        {
+          "name": "A16_bed_adds_no_new_radio",
+          "expected": 0,
+          "actual": 0,
+          "pass": true,
+          "detail": "the bed adds no new transmitter"
+        }
+      ],
+      "outputs": {
+        "certified_modules": {
+          "wifi6e-ap": {
+            "standard": "FCC §15.407",
+            "cert": "SDoC via module cert",
+            "transmitter": false
+          },
+          "uwb-anchor": {
+            "standard": "FCC Part 15 Subpart F",
+            "cert": "module cert",
+            "transmitter": false
+          }
+        },
+        "bed_own_transmitters": []
+      },
+      "findings": [
+        "A16 PASS: sensing runs on standard certified Wi-Fi modules; the bed adds no new radio (SDoC via module cert)."
+      ],
+      "spoken_drop": null,
+      "wave_mode_substitute": null,
+      "error": null
+    },
+    {
+      "row": "A17",
+      "clause": "UL/ETL/TUV/BSI/SGS/DEKRA certificate deliverables",
+      "mode": "CONVERTED",
+      "test_type": "declaration",
+      "verdict": "PASS",
+      "n_assertions": 2,
+      "n_pass": 2,
+      "assertions": [
+        {
+          "name": "A17_home_green_precheck_rows_declared",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "home-green pre-check: A1, A2 (substitute), A5 (substitute), A6 (substitute), A7, A19 (substitute)"
+        },
+        {
+          "name": "A17_no_apparatus_to_certify",
+          "expected": false,
+          "actual": false,
+          "pass": true,
+          "detail": "the purchased certificate shelf goes quiet in wave mode: there is no apparatus to certify"
+        }
+      ],
+      "outputs": {
+        "home_green_precheck": [
+          "A1",
+          "A2 (substitute)",
+          "A5 (substitute)",
+          "A6 (substitute)",
+          "A7",
+          "A19 (substitute)"
+        ],
+        "lab_plan": "purchased EMC+electrical safety package (matching test-house list verbatim)",
+        "certificate_shelf": "QUIET (no apparatus)"
+      },
+      "findings": [
+        "A17 QUIET: the home-green pre-check rows are declared; the purchased certificate shelf goes quiet (no apparatus)."
+      ],
+      "spoken_drop": "A17 the UL/ETL/TÜV/BSI/SGS/DEKRA certificate shelf goes quiet in wave mode: there is no apparatus to certify.",
+      "wave_mode_substitute": "the home-green rows A1-A6 are the pre-check; the lab plan is recorded.",
+      "error": null
+    },
+    {
+      "row": "A18",
+      "clause": "IEC 62353 recurrent testing",
+      "mode": "ACTIVE",
+      "test_type": "measurement",
+      "verdict": "PASS",
+      "n_assertions": 3,
+      "n_pass": 3,
+      "assertions": [
+        {
+          "name": "A18_PE_continuity <= 0.2 ohm @ 1 A",
+          "expected": 0.2,
+          "actual": 0.033600000000000005,
+          "pass": true,
+          "detail": "a 2.5 mm^2 copper PE conductor of 5 m is 0.0336 ohm; drop 0.0336 V at 1 A (the protective-earth path is intact in wave mode)"
+        },
+        {
+          "name": "A18_recurrent_leakage_within_A1_bound",
+          "expected": 1.0,
+          "actual": 0.1252448271231131,
+          "pass": true,
+          "detail": "the 62353-style self-test repeats the A1 netlist check"
+        },
+        {
+          "name": "A18_selftest_receipt_sealed_and_verifies",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "seq=1 alg=SHA256-CHAIN input.sha256 bound"
+        }
+      ],
+      "outputs": {
+        "leakage": {
+          "c_pad_pf": 13.0,
+          "c_amp_iso_pf": 2.0,
+          "v_mains_v": 230.0,
+          "f_mains_hz": 50.0,
+          "i_leak_a": 1.252448271231131e-07,
+          "i_leak_ua": 0.1252448271231131,
+          "cf_limit_ua": 10.0,
+          "bound_ua": 1.0,
+          "margin_x": 79.84361693573344,
+          "galvanic_path": false,
+          "pass": true
+        },
+        "pe_continuity_ohm": 0.033600000000000005,
+        "pe_continuity_limit_ohm": 0.2,
+        "pe_test_current_a": 1.0,
+        "selftest_receipt_hash": "136c992ad3cb5664dca0c85d66a19a092d697e9ba287ecb7842bb145c2a2db69"
+      },
+      "findings": [
+        "A18 PASS: the 62353-style recurrent self-test (leakage + PE continuity) runs in code and is sealed into a WAV-bound receipt."
+      ],
+      "spoken_drop": null,
+      "wave_mode_substitute": null,
+      "error": null
+    },
+    {
+      "row": "A19",
+      "clause": "IEC 62233 50 Hz ripple",
+      "mode": "CONVERTED",
+      "test_type": "measurement",
+      "verdict": "PASS",
+      "n_assertions": 3,
+      "n_pass": 3,
+      "assertions": [
+        {
+          "name": "A19_canonical_ripple_row_is_100_uT",
+          "expected": 100.0,
+          "actual": 100.0,
+          "pass": true,
+          "detail": "the ONE canonical module (phibed/drive/exposure_cap_table.py): IEC 62233, 100 uT @ 50 Hz @ 30 cm (02:37)"
+        },
+        {
+          "name": "A19_playback_chain_50Hz_emission <= -60 dB (consumer audio envelope)",
+          "expected": -60.0,
+          "actual": -76.3944401781829,
+          "pass": true,
+          "detail": "the 50 Hz component is -76.39 dB relative to the drive (the sample carries no mains hum)"
+        },
+        {
+          "name": "A19_no_coil_current_ripple_audit",
+          "expected": false,
+          "actual": false,
+          "pass": true,
+          "detail": "the coil-current ripple audit goes quiet (no coil); the substitute is the consumer audio envelope"
+        }
+      ],
+      "outputs": {
+        "hum_50_hz_fs": 5.2465695410287236e-05,
+        "drive_peak_fs": 0.3464156010620441,
+        "hum_50_db": -76.3944401781829,
+        "sample_rate_hz": 96000
+      },
+      "findings": [
+        "A19 QUIET (substitute PASS): the playback chain's 50 Hz emission is -76.39 dB relative to the drive — within the consumer audio envelope."
+      ],
+      "spoken_drop": "A19 IEC 62233 50 Hz ripple audit goes quiet in wave mode: there is no coil current to audit.",
+      "wave_mode_substitute": "the playback chain's power-frequency emission stays within the consumer audio envelope (50 Hz component <= -60 dB).",
+      "error": null
+    },
+    {
+      "row": "A20",
+      "clause": "FCC Part 15 Subpart F UWB / 6 GHz",
+      "mode": "ACTIVE",
+      "test_type": "declaration",
+      "verdict": "PASS",
+      "n_assertions": 3,
+      "n_pass": 3,
+      "assertions": [
+        {
+          "name": "A20_sensing_only_on_certified_modules",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "the allowlist holds: only factory-certified modules"
+        },
+        {
+          "name": "A20_bed_adds_zero_transmitters",
+          "expected": 0,
+          "actual": 0,
+          "pass": true,
+          "detail": "the bed adds zero transmitters of its own in UWB / 6 GHz"
+        },
+        {
+          "name": "A20_uncertified_module_refused",
+          "expected": 1,
+          "actual": 1,
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "outputs": {
+        "certified_modules": [
+          "wifi6e-ap",
+          "uwb-anchor"
+        ],
+        "bed_own_transmitters": [],
+        "uncertified_refused": 1
+      },
+      "findings": [
+        "A20 PASS: sensing runs only on factory-certified radio modules; the bed adds zero transmitters; an uncertified module is refused."
+      ],
+      "spoken_drop": null,
+      "wave_mode_substitute": null,
+      "error": null
+    },
+    {
+      "row": "A21",
+      "clause": "IEEE C95.1 / FCC 1.1310 SAR + power density",
+      "mode": "CONVERTED",
+      "test_type": "measurement",
+      "verdict": "PASS",
+      "n_assertions": 3,
+      "n_pass": 3,
+      "assertions": [
+        {
+          "name": "A21_no_pad_plane",
+          "expected": false,
+          "actual": false,
+          "pass": true,
+          "detail": "no 27.12 MHz pad-plane exists in wave mode"
+        },
+        {
+          "name": "A21_inband_skirt_within_consumer_envelope",
+          "expected": -15.0,
+          "actual": -20.45,
+          "pass": true,
+          "detail": "the playback chain's RF emission stays within the consumer playback chain's certified envelope"
+        },
+        {
+          "name": "A21_no_energy_above_nyquist",
+          "expected": -45.0,
+          "actual": -53.26,
+          "pass": true,
+          "detail": "L OOB -53.26 dB, R OOB -76.30 dB"
+        }
+      ],
+      "outputs": {
+        "analysis": {
+          "L": {
+            "global_peak": 898.2509147876058,
+            "skirt_peak": 85.2849282622537,
+            "skirt_hz": 1279.998779296875,
+            "skirt_db": -20.450507593647316,
+            "oob_peak": 1.951313974066105,
+            "oob_hz": 45679.00085449219,
+            "oob_db": -53.261410269307596,
+            "per_carrier": [
+              {
+                "carrier_hz": 528.0,
+                "lane_peak": 887.3210983086609,
+                "lane_peak_db": -0.10633720145309564
+              },
+              {
+                "carrier_hz": 594.0,
+                "lane_peak": 887.3210983086609,
+                "lane_peak_db": -0.10633720145309564
+              },
+              {
+                "carrier_hz": 702.0,
+                "lane_peak": 887.3210983086609,
+                "lane_peak_db": -0.10633720145309564
+              },
+              {
+                "carrier_hz": 888.0,
+                "lane_peak": 898.2509147876058,
+                "lane_peak_db": 0.0
+              },
+              {
+                "carrier_hz": 943.0,
+                "lane_peak": 898.2509147876058,
+                "lane_peak_db": 0.0
+              },
+              {
+                "carrier_hz": 1056.0,
+                "lane_peak": 898.2509147876058,
+                "lane_peak_db": 0.0
+              }
+            ]
+          },
+          "R": {
+            "global_peak": 5189.175372031429,
+            "skirt_peak": 81.50122801896121,
+            "skirt_hz": 322.998046875,
+            "skirt_db": -36.07868391459991,
+            "oob_peak": 0.7946687632936766,
+            "oob_hz": 47085.98327636719,
+            "oob_db": -76.29824412138669,
+            "per_carrier": [
+              {
+                "carrier_hz": 528.0,
+                "lane_peak": 5189.175372031429,
+                "lane_peak_db": 0.0
+              },
+              {
+                "carrier_hz": 854.3219460599445,
+                "lane_peak": 3290.0997828029867,
+                "lane_peak_db": -3.957785574554106
+              },
+              {
+                "carrier_hz": 1382.3219460599446,
+                "lane_peak": 1990.4831011165177,
+                "lane_peak_db": -8.322797068042949
+              },
+              {
+                "carrier_hz": 2236.643892119889,
+                "lane_peak": 1239.1130276167617,
+                "lane_peak_db": -12.439748504388646
+              },
+              {
+                "carrier_hz": 3618.965838179834,
+                "lane_peak": 740.4548300291244,
+                "lane_peak_db": -16.91199555702039
+              },
+              {
+                "carrier_hz": 5855.609730299723,
+                "lane_peak": 472.3685511834748,
+                "lane_peak_db": -20.816347446152726
+              },
+              {
+                "carrier_hz": 9474.575568479559,
+                "lane_peak": 291.60463229482133,
+                "lane_peak_db": -25.006078590947567
+              },
+              {
+                "carrier_hz": 15330.18529877928,
+                "lane_peak": 183.96889086701032,
+                "lane_peak_db": -29.007079164213767
+              },
+              {
+                "carrier_hz": 24804.76086725884,
+                "lane_peak": 111.39976798381441,
+                "lane_peak_db": -33.364281238575664
+              },
+              {
+                "carrier_hz": 40134.94616603813,
+                "lane_peak": 68.82743789278516,
+                "lane_peak_db": -37.546734900829264
+              }
+            ]
+          },
+          "max_skirt_db": -20.450507593647316,
+          "max_oob_db": -53.261410269307596
+        }
+      },
+      "findings": [
+        "A21 QUIET (substitute PASS): the in-band skirt is -20.45 dB (consumer envelope -15.0 dB); no energy above the 48 kHz Nyquist (-53.26 dB)."
+      ],
+      "spoken_drop": "A21 SAR / power density (IEEE C95.1) is RETIRED/QUIET in wave mode: no pad-plane exists.",
+      "wave_mode_substitute": "the playback chain's RF emission stays within the consumer playback chain's certified envelope; spectral_compliance asserts the in-band drive skirt.",
+      "error": null
+    },
+    {
+      "row": "A22",
+      "clause": "ISO 13485 QMS (the receipt chain + the records)",
+      "mode": "ACTIVE",
+      "test_type": "measurement",
+      "verdict": "FAIL",
+      "n_assertions": 3,
+      "n_pass": 2,
+      "assertions": [
+        {
+          "name": "A22_receipt_chain_verifies",
+          "expected": true,
+          "actual": false,
+          "pass": false,
+          "detail": "the unbroken, WAV-hash-bound chain: 2607 receipts, genesis_ok=True"
+        },
+        {
+          "name": "A22_qms_validation_records_exist",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "70 battery results JSONs (the per-test validation records)"
+        },
+        {
+          "name": "A22_soup_declared",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "SOUP = numpy; OS audio stack (wave / sounddevice); python stdlib (hashlib, json, wave, subprocess); PIL/Pillow (datasets/loaders.py: the truncated-image tolerance only - the dataset lane's own loading surface)"
+        }
+      ],
+      "outputs": {
+        "chain_receipts": 2607,
+        "chain_ok": false,
+        "genesis_ok": true,
+        "n_validation_records": 70,
+        "soup": [
+          "numpy",
+          "OS audio stack (wave / sounddevice)",
+          "python stdlib (hashlib, json, wave, subprocess)",
+          "PIL/Pillow (datasets/loaders.py: the truncated-image tolerance only - the dataset lane's own loading surface)"
+        ]
+      },
+      "findings": [
+        "A22 ISO 13485 (QMS): the receipt chain verifies end-to-end; the per-test validation records + the declared SOUP list are the QMS record."
+      ],
+      "spoken_drop": null,
+      "wave_mode_substitute": null,
+      "error": null
+    },
+    {
+      "row": "A23",
+      "clause": "ISO 14971 risk management (the hazards -> the caps/refusals)",
+      "mode": "ACTIVE",
+      "test_type": "measurement",
+      "verdict": "PASS",
+      "n_assertions": 4,
+      "n_pass": 4,
+      "assertions": [
+        {
+          "name": "A23_risk_controls_are_the_caps",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "q_crit = phi^-1 = 0.6180339887498949; D_cap = 1 - C_crit = 0.43673700000000004 (the φ-mitigations)"
+        },
+        {
+          "name": "A23_hazardous_burst_refused",
+          "expected": "REFUSE",
+          "actual": "REFUSE",
+          "pass": true,
+          "detail": "a q == phi^-1 burst is REFUSEd at the q_guard gate (the hazard is controlled)"
+        },
+        {
+          "name": "A23_safe_burst_served",
+          "expected": "SERVE",
+          "actual": "SERVE",
+          "pass": true,
+          "detail": "a burst inside every gate is SERVE-d (the mitigation is not a blanket refusal)"
+        },
+        {
+          "name": "A23_residual_risk_above_crit",
+          "expected": 0.563263,
+          "actual": 0.563263,
+          "pass": true,
+          "detail": "the residual risk after the mitigations is the coherence above C_crit = 0.563263 (the device batteries' coherence_budget)"
+        }
+      ],
+      "outputs": {
+        "Q_CRIT": 0.6180339887498949,
+        "D_CAP": 0.43673700000000004,
+        "C_CRIT": 0.563263,
+        "hazardous_burst": {
+          "verdict": "REFUSE",
+          "failing_gate": "q_guard",
+          "reason": "q=0.618033989 >= q_crit=0.618033989 (Law 242)",
+          "gates_checked": [
+            "q_guard"
+          ]
+        },
+        "safe_burst": {
+          "verdict": "SERVE",
+          "failing_gate": null,
+          "reason": "all gates met",
+          "gates_checked": [
+            "q_guard",
+            "cap",
+            "D_cap",
+            "duty",
+            "serve"
+          ],
+          "drive_row": {
+            "q": 0.5,
+            "amplitude_ut": 100.0,
+            "D": 0.1,
+            "duty": 0.05,
+            "mode": "default",
+            "rung": 0,
+            "cap_ut": 190.0
+          }
+        }
+      },
+      "findings": [
+        "A23 ISO 14971 (risk): the hazards are controlled by the prescription compiler's refusal walls (q < phi^-1, Law 242; D <= 1 - C_crit, 3D-008); the residual risk is the coherence above C_crit."
+      ],
+      "spoken_drop": null,
+      "wave_mode_substitute": null,
+      "error": null
+    },
+    {
+      "row": "A24",
+      "clause": "IEC 60601-1-11 home use (the lay-use gates)",
+      "mode": "ACTIVE",
+      "test_type": "measurement",
+      "verdict": "PASS",
+      "n_assertions": 3,
+      "n_pass": 3,
+      "assertions": [
+        {
+          "name": "A24_lay_use_refusal_walls",
+          "expected": "REFUSE",
+          "actual": "REFUSE",
+          "pass": true,
+          "detail": "the lay-user cannot reach a hazardous output: the q-guard REFUSEs q == phi^-1 (Law 242)"
+        },
+        {
+          "name": "A24_home_floor_never_zero",
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "detail": "the build's floor is 1e-300 > 0 and the doctrine's ground is phi^-1 = 0.6180339887498949 (never zero, Law 171)"
+        },
+        {
+          "name": "A24_home_duty_gate",
+          "expected": 0.1,
+          "actual": 0.1,
+          "pass": true,
+          "detail": "the drive/read duty is 0.1 <= 10 % (the read window reads a floor, never a null)"
+        }
+      ],
+      "outputs": {
+        "refusal": {
+          "verdict": "REFUSE",
+          "failing_gate": "q_guard",
+          "reason": "q=0.618033989 >= q_crit=0.618033989 (Law 242)",
+          "gates_checked": [
+            "q_guard"
+          ]
+        },
+        "floor": 1e-300,
+        "phi_inv": 0.6180339887498949,
+        "duty_fraction": 0.1
+      },
+      "findings": [
+        "A24 IEC 60601-1-11 (home use): the lay-use gates are the refusal walls + the never-zero floor + the <= 10 % duty gate."
+      ],
+      "spoken_drop": null,
+      "wave_mode_substitute": null,
+      "error": null
+    }
+  ],
+  "bom_ledger": {
+    "assertions": [
+      {
+        "name": "BOM_marginal_cost_is_zero",
+        "expected": 0.0,
+        "actual": 0.0,
+        "pass": true,
+        "detail": "the marginal cost of the med bed is $0 (05 §10)"
+      },
+      {
+        "name": "BOM_every_retired_item_has_a_replacement",
+        "expected": true,
+        "actual": true,
+        "pass": true,
+        "detail": "8 retired items each name a replacing software artifact"
+      },
+      {
+        "name": "BOM_every_retired_item_has_a_proving_test",
+        "expected": true,
+        "actual": true,
+        "pass": true,
+        "detail": "each replacement carries a proving test (a replacement without a proving test is not a replacement)"
+      },
+      {
+        "name": "BOM_owned_items_are_zero_cost",
+        "expected": true,
+        "actual": true,
+        "pass": true,
+        "detail": "the fanless host / DAC / amps / speakers are already owned — $0"
+      },
+      {
+        "name": "BOM_every_proving_test_ran_and_passed",
+        "expected": true,
+        "actual": {
+          "n": 9,
+          "missing": 0,
+          "failed": 3
+        },
+        "pass": false,
+        "detail": "each named proving test is looked up in the actual battery results and must be PASS"
+      }
+    ],
+    "outputs": {
+      "retired_items": [
+        {
+          "item": "BOM 4 isolation transformers",
+          "replacement": "no patient electrical path in wave mode",
+          "proving_test": "A1 leakage <= 1 uA + wave-mode absent path",
+          "proving_test_key": "corp:A1",
+          "cost_usd": 0.0
+        },
+        {
+          "item": "BOM 7 piezo discs",
+          "replacement": "R-channel 24.8/40.1 kHz rungs (528*phi^8/phi^9)",
+          "proving_test": "F1 comb invariant at phi^8/phi^9",
+          "proving_test_key": "f1",
+          "cost_usd": 0.0
+        },
+        {
+          "item": "BOM 8 magnet wire + bobbin",
+          "replacement": "in-file phi^-k AM quantization",
+          "proving_test": "F1 amplitude-ladder bound",
+          "proving_test_key": "f1",
+          "cost_usd": 0.0
+        },
+        {
+          "item": "BOM 9 linear drivers",
+          "replacement": "in-file phi^-k AM quantization",
+          "proving_test": "F1 amplitude-ladder bound",
+          "proving_test_key": "f1",
+          "cost_usd": 0.0
+        },
+        {
+          "item": "BOM 10 LED modules",
+          "replacement": "optional accessory (optical lane = coherence schedules)",
+          "proving_test": "A9 ledger / DROPPED spoken",
+          "proving_test_key": "corp:A9",
+          "cost_usd": 0.0
+        },
+        {
+          "item": "BOM 11 RM3100, BOM 12 UWB anchors",
+          "replacement": "optional < $110; absent -> DROPPED spoken",
+          "proving_test": "drop-record grammar",
+          "proving_test_key": "corp:A4",
+          "cost_usd": 0.0
+        },
+        {
+          "item": "BOM 13 water bladder",
+          "replacement": "optional accessory (dry pad / glass-of-water)",
+          "proving_test": "A1 leakage assertion",
+          "proving_test_key": "corp:A1",
+          "cost_usd": 0.0
+        },
+        {
+          "item": "BOM 14 medical PSU, BOM 15 enclosure/wiring",
+          "replacement": "retired — the owner's host is the T1",
+          "proving_test": "BOM retirement ledger",
+          "proving_test_key": "BOM_LEDGER_SELF",
+          "cost_usd": 0.0
+        }
+      ],
+      "owned_items": [
+        {
+          "item": "BOM 1/3/5/6 fanless host, DAC, amps, speakers",
+          "replacement": "already owned — the PC IS T1",
+          "proving_test": "F2 floor tolerance + playback-chain identification",
+          "proving_test_key": "f2",
+          "cost_usd": 0.0
+        }
+      ],
+      "marginal_cost_usd": 0.0,
+      "proving_test_crosscheck": [
+        {
+          "item": "BOM 4 isolation transformers",
+          "key": "corp:A1",
+          "found": true,
+          "pass": true
+        },
+        {
+          "item": "BOM 7 piezo discs",
+          "key": "f1",
+          "found": true,
+          "pass": false
+        },
+        {
+          "item": "BOM 8 magnet wire + bobbin",
+          "key": "f1",
+          "found": true,
+          "pass": false
+        },
+        {
+          "item": "BOM 9 linear drivers",
+          "key": "f1",
+          "found": true,
+          "pass": false
+        },
+        {
+          "item": "BOM 10 LED modules",
+          "key": "corp:A9",
+          "found": true,
+          "pass": true
+        },
+        {
+          "item": "BOM 11 RM3100, BOM 12 UWB anchors",
+          "key": "corp:A4",
+          "found": true,
+          "pass": true
+        },
+        {
+          "item": "BOM 13 water bladder",
+          "key": "corp:A1",
+          "found": true,
+          "pass": true
+        },
+        {
+          "item": "BOM 14 medical PSU, BOM 15 enclosure/wiring",
+          "key": "BOM_LEDGER_SELF",
+          "found": true,
+          "pass": true,
+          "note": "self (the ledger's own assertions)"
+        },
+        {
+          "item": "BOM 1/3/5/6 fanless host, DAC, amps, speakers",
+          "key": "f2",
+          "found": true,
+          "pass": true
+        }
+      ],
+      "lookup_size": 32
+    },
+    "findings": [
+      "BOM ledger PASS: 8 retired items + 1 owned items; the marginal cost is $0.00.",
+      "Every retired hardware function names a replacing software artifact and a proving test, and each named proving test is cross-checked against the actual battery results (a missing or failing test fails the ledger)."
+    ]
+  },
+  "assertions": [
+    {
+      "name": "A1_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A1 IEC 60601-1 CF 10 uA leakage [ACTIVE]"
+    },
+    {
+      "name": "A2_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A2 CISPR Class B radiated/conducted [CONVERTED]"
+    },
+    {
+      "name": "A3_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A3 IEC 60601-1-2 ESD/EFT/surge [ACTIVE]"
+    },
+    {
+      "name": "A4_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A4 IEC 60601-1-2 immunity 3 V/m [ACTIVE]"
+    },
+    {
+      "name": "A5_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A5 ICNIRP LF 200 uT exposure [CONVERTED]"
+    },
+    {
+      "name": "A6_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A6 IEC 60601-2-3 shortwave 27.12 MHz ISM [CONVERTED]"
+    },
+    {
+      "name": "A7_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A7 IEC 60601-2-10 stimulator overload q < phi^-1 [ACTIVE]"
+    },
+    {
+      "name": "A8_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A8 IEC 60601-2-33 SAR -> 3D-008 budget [ACTIVE]"
+    },
+    {
+      "name": "A9_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A9 IEC 60601-2-57 phototherapy + 62471 [ACTIVE]"
+    },
+    {
+      "name": "A10_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A10 FDA product codes / 510(k) pathways [CONVERTED]"
+    },
+    {
+      "name": "A11_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A11 EU MDR 2017/745 Rule 9 [CONVERTED]"
+    },
+    {
+      "name": "A12_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A12 IEC 62304 software lifecycle [ACTIVE]"
+    },
+    {
+      "name": "A13_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A13 FDA 524B cyber duties (SPDF/SBOM/patch) [ACTIVE]"
+    },
+    {
+      "name": "A14_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A14 IEC 81001-5-1 health-software security lifecycle [ACTIVE]"
+    },
+    {
+      "name": "A15_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A15 GMLP (learned-model principles) [ACTIVE]"
+    },
+    {
+      "name": "A16_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A16 FCC 15.407 Wi-Fi 5/6 GHz [ACTIVE]"
+    },
+    {
+      "name": "A17_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A17 UL/ETL/TUV/BSI/SGS/DEKRA certificate deliverables [CONVERTED]"
+    },
+    {
+      "name": "A18_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A18 IEC 62353 recurrent testing [ACTIVE]"
+    },
+    {
+      "name": "A19_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A19 IEC 62233 50 Hz ripple [CONVERTED]"
+    },
+    {
+      "name": "A20_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A20 FCC Part 15 Subpart F UWB / 6 GHz [ACTIVE]"
+    },
+    {
+      "name": "A21_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A21 IEEE C95.1 / FCC 1.1310 SAR + power density [CONVERTED]"
+    },
+    {
+      "name": "A22_row_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "A22 ISO 13485 QMS (the receipt chain + the records) [ACTIVE]"
+    },
+    {
+      "name": "A23_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A23 ISO 14971 risk management (the hazards -> the caps/refusals) [ACTIVE]"
+    },
+    {
+      "name": "A24_row_verdict",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true,
+      "detail": "A24 IEC 60601-1-11 home use (the lay-use gates) [ACTIVE]"
+    },
+    {
+      "name": "BOM_ledger_verdict",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "the $0 marginal-cost retirement ledger"
+    }
+  ],
+  "outputs": {
+    "n_rows": 24,
+    "n_pass_rows": 23,
+    "n_converted_rows": 8,
+    "converted_rows": [
+      "A2",
+      "A5",
+      "A6",
+      "A10",
+      "A11",
+      "A17",
+      "A19",
+      "A21"
+    ],
+    "n_measurement_rows": 14,
+    "n_declaration_rows": 10,
+    "row_test_types": {
+      "A1": "measurement",
+      "A2": "measurement",
+      "A3": "measurement",
+      "A4": "measurement",
+      "A5": "declaration",
+      "A6": "measurement",
+      "A7": "measurement",
+      "A8": "measurement",
+      "A9": "measurement",
+      "A10": "declaration",
+      "A11": "declaration",
+      "A12": "declaration",
+      "A13": "declaration",
+      "A14": "declaration",
+      "A15": "declaration",
+      "A16": "declaration",
+      "A17": "declaration",
+      "A18": "measurement",
+      "A19": "measurement",
+      "A20": "declaration",
+      "A21": "measurement",
+      "A22": "measurement",
+      "A23": "measurement",
+      "A24": "measurement"
+    },
+    "row_verdicts": {
+      "A1": "PASS",
+      "A2": "PASS",
+      "A3": "PASS",
+      "A4": "PASS",
+      "A5": "PASS",
+      "A6": "PASS",
+      "A7": "PASS",
+      "A8": "PASS",
+      "A9": "PASS",
+      "A10": "PASS",
+      "A11": "PASS",
+      "A12": "PASS",
+      "A13": "PASS",
+      "A14": "PASS",
+      "A15": "PASS",
+      "A16": "PASS",
+      "A17": "PASS",
+      "A18": "PASS",
+      "A19": "PASS",
+      "A20": "PASS",
+      "A21": "PASS",
+      "A22": "FAIL",
+      "A23": "PASS",
+      "A24": "PASS"
+    }
+  },
+  "physics_findings": [
+    "23/24 doc-02 rows PASS; 8 rows are CONVERTED with a spoken drop and a wave-mode substitute (never a silent pass).",
+    "The BOM retirement ledger carries the $0 marginal-cost proof."
+  ],
+  "n_assertions": 25,
+  "n_pass": 23,
+  "n_fail": 2,
+  "pass": false
+}

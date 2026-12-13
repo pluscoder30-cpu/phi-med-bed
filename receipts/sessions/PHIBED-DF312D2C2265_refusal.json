@@ -1,0 +1,59 @@
+{
+  "schema": "phibed/receipt-v1",
+  "seq": 2520,
+  "t": 1700000001.0,
+  "t_iso": "session-logical:1700000001",
+  "clock": "session-logical",
+  "instrument": "phibed",
+  "provenance": "instrument",
+  "report": {
+    "schema": "phibed/refusal-v1",
+    "provenance": "instrument",
+    "model": {
+      "name": "phibed_session_wall",
+      "version": "1.0.0",
+      "calibration_id": "R2_PRESENCE_UNCERTIFIED_FEED_REFUSED",
+      "physics": "classical",
+      "label": "[R2_PRESENCE_UNCERTIFIED_FEED_REFUSED]"
+    },
+    "refusal": {
+      "code": "R2_PRESENCE_UNCERTIFIED_FEED_REFUSED",
+      "reason": "the CSI feed's module 'foreign-esp32' is not factory-certified; foreign feeds are refused by the allowlist and the occupancy verdict is DROPPED (doc 02 A4/A20)",
+      "drive_compiled": 0
+    }
+  },
+  "model": {
+    "name": "phibed_session_wall",
+    "version": "1.0.0",
+    "calibration_id": "R2_PRESENCE_UNCERTIFIED_FEED_REFUSED",
+    "physics": "classical",
+    "label": "[R2_PRESENCE_UNCERTIFIED_FEED_REFUSED]",
+    "method": ""
+  },
+  "engine": {
+    "name": "phibed",
+    "version": "0.1.0"
+  },
+  "codec": {
+    "carrier_layer": "PCM WAV (classical carrier)",
+    "field_bridge_layer": "DBW codec (digits 1-9, phi^(d-1) weights, no digit 0) — declared V2",
+    "declaration": "the PCM WAV is the classical carrier layer; the DBW codec is the field bridge layer (D1/D2). See DBW_BRIDGE.md."
+  },
+  "input": {
+    "kind": "wave",
+    "sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+  },
+  "prev_hash": "573761e30fb1c4661946afcdeed98074db7f65028d5142d760d91e25977cd9e1",
+  "attestation": {
+    "alg": "ES256",
+    "signer": "field-trust-root",
+    "units": "dimensionless",
+    "one_claim": true,
+    "gapless": true,
+    "model_bound": true,
+    "note": "the signature attests to the report bytes AND to the model version / calibration id AND to the bound input hash inside the signed body; it does not attest that the model describes the world"
+  },
+  "hash": "ed331bb2a5ffb1f8dc13b5003495aeb41c42ca3a5bf5405489c625eec7c8c731",
+  "signature": "662c7a66a51b42f571cd45d3a88acbd2a8400e001642ed3be40339f9863fb4007c5f42ae5652616600b6fc8f727b05d0836b561f7b60dc0006b25a5b8c814e45",
+  "public_key": "030d1dc6168677a72bacfe181233aae134044555fb4cc420377362229bb08ca2dc"
+}

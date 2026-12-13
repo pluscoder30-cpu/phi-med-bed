@@ -1,0 +1,127 @@
+{
+  "id": "parity_monitor_alarm",
+  "title": "row 42 — IEC 60601-2-49 monitor display integrity + sealed refusals",
+  "assertions": [
+    {
+      "name": "PARITY_monitor_alarm_display_integrity",
+      "expected": "state_match_after_operation_sequence == True and refusal_receipt_coverage == 1.0",
+      "actual": {
+        "state_match_after_operation_sequence": true,
+        "refusal_receipt_coverage": 1.0
+      },
+      "pass": true,
+      "detail": "stats() matches the live session on 19/19 fields after refuse->stop->resume; 1/1 refusal receipts verify"
+    },
+    {
+      "name": "PARITY_state_match_after_operation_sequence",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "19/19 stats fields match: all"
+    },
+    {
+      "name": "PARITY_refusal_receipt_coverage",
+      "expected": 1.0,
+      "actual": 1.0,
+      "pass": true,
+      "detail": "1/1 refusals carry a sealed, WAV-bound receipt that re-derives"
+    },
+    {
+      "name": "PARITY_operation_sequence_refuse_stop_resume",
+      "expected": "refuse -> stop -> resume",
+      "actual": {
+        "refused": true,
+        "refusal_code": "R2_COSMIC_TIER_REFUSED",
+        "stopped": true,
+        "resumed": true,
+        "final_state": "PRESCRIBE",
+        "final_rung": 0
+      },
+      "pass": true,
+      "detail": "cosmic scale refused by the R2 wall; stop de-cohered to STANDBY rung-0 (floors + receipts continue); the session resumed"
+    },
+    {
+      "name": "PARITY_refusal_is_sealed",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "refusal codes: ['R2_COSMIC_TIER_REFUSED']"
+    },
+    {
+      "name": "PARITY_stats_reports_every_state_field",
+      "expected": 19,
+      "actual": 19,
+      "pass": true,
+      "detail": "state/rung/scale/mode/chapter/C/omega_C/gates/counters/quarantine all match the live session"
+    }
+  ],
+  "outputs": {
+    "operation_sequence": {
+      "refused": true,
+      "refusal_code": "R2_COSMIC_TIER_REFUSED",
+      "stopped": true,
+      "resumed": true
+    },
+    "state_match": true,
+    "state_match_checks": {
+      "session_id": true,
+      "state": true,
+      "rung": true,
+      "scale": true,
+      "mode": true,
+      "chapter": true,
+      "C": true,
+      "omega_C": true,
+      "C_crit": true,
+      "target": true,
+      "gamma": true,
+      "gates": true,
+      "n_drive_rows": true,
+      "n_receipts": true,
+      "n_refusals": true,
+      "n_cycles": true,
+      "wav_sha256": true,
+      "quarantined": true,
+      "drop_records": true
+    },
+    "n_state_fields": 19,
+    "n_state_fields_matched": 19,
+    "n_refusals": 1,
+    "n_refusals_verified": 1,
+    "refusal_receipt_coverage": 1.0,
+    "refusal_details": [
+      {
+        "seq": 1,
+        "hash": "532b6b0f4725507c91d767afcda17074501a17339bb154e61377ba2906501bf1",
+        "code": "R2_COSMIC_TIER_REFUSED",
+        "verify_ok": true,
+        "errors": []
+      }
+    ],
+    "final_state": "PRESCRIBE",
+    "final_rung": 0,
+    "final_gates": {
+      "LOCK": true,
+      "BOX": false,
+      "REGISTER": true,
+      "BIOCOUPLE": false
+    },
+    "n_receipts": 3
+  },
+  "findings": [
+    "Row 42 (IEC 60601-2-49): after refuse->stop->resume the console's stats() matches the live session on 19/19 state fields.",
+    "1/1 refusals produce a sealed, WAV-bound receipt that re-derives — a refusal is never a console message."
+  ],
+  "inputs": {
+    "wav": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\SIMS\\results\\s1_sample.wav",
+    "sequence": "refuse -> stop -> resume"
+  },
+  "n_assertions": 6,
+  "n_pass": 6,
+  "n_fail": 0,
+  "pass": true,
+  "row": "42",
+  "module": "battery/corporate_parity/monitor_alarm.py",
+  "function": "run_monitor_alarm",
+  "elapsed_s": 0.628
+}

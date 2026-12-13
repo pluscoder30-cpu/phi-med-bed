@@ -1,0 +1,24 @@
+{
+  "schema": "phibed/internal-carry-v1",
+  "lane": "countercurrent_assist",
+  "person_id": "PHIBED-COUNTERCURRENT_ASSIST",
+  "mean_coherence": 0.95,
+  "healed_digits": [
+    9,
+    9
+  ],
+  "rebuilt_digits": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+  ],
+  "rebuild_delta": 0.45805231803546326,
+  "floor": 0.6180339887498949,
+  "law": "Law 195 (life = coherence maintenance) / Law 171 (the floor)"
+}

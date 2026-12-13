@@ -1,0 +1,208 @@
+{
+  "assertions": [
+    {
+      "name": "(d)_live_ear_model_is_the_shipped_class",
+      "expected": "phibed.register.dna_register.LiveEarModel",
+      "actual": "phibed.register.dna_register.LiveEarModel",
+      "pass": true,
+      "detail": "TRANCHE-2 GATE FIX 3: the battery imports the shipped model; it does not re-implement it"
+    },
+    {
+      "name": "(d)_every_reading_above_crit",
+      "expected": 0.563263,
+      "actual": 0.7496544307606905,
+      "pass": true,
+      "detail": "every live reading is > C_crit (0.563263)"
+    },
+    {
+      "name": "(d)_every_reading_le_one",
+      "expected": 1.0,
+      "actual": 0.9487433314485054,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "(d)_every_reading_never_zero",
+      "expected": "> 0",
+      "actual": 0.7496544307606905,
+      "pass": true,
+      "detail": "Law 171: the live reading is never a bare zero"
+    },
+    {
+      "name": "(d)_reading_is_deterministic_in_the_readback",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "the reading is a pure function of the wave-ear readback (chapter/lane/frame)"
+    },
+    {
+      "name": "(d)_reading_tracks_the_readback",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "ch1 reading 0.792550 != ch5 reading 0.879897 — the reading depends on the readback lane"
+    },
+    {
+      "name": "(d)_readback_sourced_from_manifest_ch5",
+      "expected": 5,
+      "actual": 5,
+      "pass": true,
+      "detail": "the wave-ear readback at the golden point reads ch5 (the S11 manifest readback)"
+    },
+    {
+      "name": "(d)_live_ear_model_declared_stand_in",
+      "expected": "DECLARED READING",
+      "actual": "DECLARED READING",
+      "pass": true,
+      "detail": "the LiveEarModel maps the wave-ear readback (chapter/lane/frame) to a coherence reading in (C_crit, 1]"
+    },
+    {
+      "name": "(d)_s6_stand_in_declared",
+      "expected": "DECLARED READING",
+      "actual": "DECLARED READING",
+      "pass": true,
+      "detail": "S6 FIELD-CARRIED was a SHA-256 of the row mapped into (C_crit,1]"
+    }
+  ],
+  "outputs": {
+    "live_readings": [
+      {
+        "target_hz": 66.0,
+        "genes": [
+          "TNF",
+          "IL6",
+          "IL1B",
+          "NFKB1",
+          "IFNG",
+          "RELA",
+          "JUN",
+          "FOS"
+        ],
+        "t_master_s": 577.2868437273418,
+        "chapter": 3,
+        "lane": "ch3",
+        "frame": 55419537,
+        "FIELD-CARRIED": 0.9487433314485054
+      },
+      {
+        "target_hz": 174.0,
+        "genes": [
+          "FOXP3",
+          "TGFB1",
+          "IL10",
+          "CTLA4",
+          "TIGIT"
+        ],
+        "t_master_s": 577.7868437273418,
+        "chapter": 3,
+        "lane": "ch3",
+        "frame": 55467537,
+        "FIELD-CARRIED": 0.9051603633028047
+      },
+      {
+        "target_hz": 360.0,
+        "genes": [
+          "MMP1",
+          "MMP3",
+          "MMP13",
+          "ADAMTS4",
+          "ADAMTS5"
+        ],
+        "t_master_s": 578.2868437273418,
+        "chapter": 3,
+        "lane": "ch3",
+        "frame": 55515537,
+        "FIELD-CARRIED": 0.8484593252095213
+      },
+      {
+        "target_hz": 415.0,
+        "genes": [
+          "SOX9",
+          "COL2A1",
+          "ACAN",
+          "COL9A1",
+          "COL11A1"
+        ],
+        "t_master_s": 578.7868437273418,
+        "chapter": 3,
+        "lane": "ch3",
+        "frame": 55563537,
+        "FIELD-CARRIED": 0.7944323604337871
+      },
+      {
+        "target_hz": 528.0,
+        "genes": [
+          "COL1A1",
+          "COL1A2",
+          "VEGFA",
+          "PDGFB",
+          "FGF2"
+        ],
+        "t_master_s": 579.2868437273418,
+        "chapter": 3,
+        "lane": "ch3",
+        "frame": 55611537,
+        "FIELD-CARRIED": 0.758126840177938
+      },
+      {
+        "target_hz": 528.0,
+        "genes": [
+          "BRCA1",
+          "ATM",
+          "RAD51",
+          "XRCC5",
+          "ERCC1"
+        ],
+        "t_master_s": 579.7868437273418,
+        "chapter": 3,
+        "lane": "ch3",
+        "frame": 55659537,
+        "FIELD-CARRIED": 0.7496544307606905
+      },
+      {
+        "target_hz": 201.0,
+        "genes": [
+          "RUNX2",
+          "ALPL",
+          "BGLAP",
+          "SPP1",
+          "COL1A1"
+        ],
+        "t_master_s": 580.2868437273418,
+        "chapter": 3,
+        "lane": "ch3",
+        "frame": 55707537,
+        "FIELD-CARRIED": 0.7713748333060468
+      }
+    ],
+    "s6_stand_in": {
+      "what": "S6 FIELD-CARRIED was a SHA-256 of the row mapped into (C_crit,1]",
+      "status": "DECLARED READING — replaced in the battery by the live ear model",
+      "source": "SIMS/README.md §6 item 7"
+    },
+    "declared_convention": {
+      "label": "COL1A1-BMP2 174",
+      "status": "DECLARED CONVENTION — not a sourced gene mapping",
+      "reason": "04_DEVICE_DESIGN.md:59 labels 174 Hz 'bone/COL1A1'; the gene sheet maps 174 Hz to FOXP3/TGFB1/IL10/CTLA4/TIGIT (immune) and COL1A1 to 528 Hz (tissue) / 201 Hz (bone). The register keeps immune-174 and structural-201 as separate rows.",
+      "source": "05_WAVE_CLI_DEVICE.md:142; PLAN.md:113; MAP.md:175"
+    },
+    "live_ear_provenance": {
+      "model": "phibed.register.dna_register.LiveEarModel",
+      "source": "the SHIPPED register module (BUILD_PLAN Task 2)",
+      "was": "re-implemented in battery/gate4_closures.py (the tranche-2 gate review found the duplicate)",
+      "fix": "imported from the shipped module; the battery exercises it on the S6 SOURCED_ROWS"
+    }
+  },
+  "findings": [
+    "(d) CLOSED: the FIELD-CARRIED column is sourced from the live ear model (the wave-ear readback); every reading is in (C_crit, 1] and never zero. The LiveEarModel is a DECLARED READING (as S6 was): a deterministic function of the S11 readback, not a physical sensor.",
+    "(d) PROVENANCE (tranche-2 gate fix 3): the model is the SHIPPED phibed.register.dna_register.LiveEarModel, imported — the battery no longer re-implements it."
+  ],
+  "id": "gate4_d_field_carried",
+  "title": "(d) FIELD-CARRIED live ear model",
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 9,
+  "n_pass": 9,
+  "n_fail": 0,
+  "pass": true
+}

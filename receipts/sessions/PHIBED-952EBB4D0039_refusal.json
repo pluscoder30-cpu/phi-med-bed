@@ -1,0 +1,59 @@
+{
+  "schema": "phibed/receipt-v1",
+  "seq": 2576,
+  "t": 1700000001.0,
+  "t_iso": "session-logical:1700000001",
+  "clock": "session-logical",
+  "instrument": "phibed",
+  "provenance": "instrument",
+  "report": {
+    "schema": "phibed/refusal-v1",
+    "provenance": "instrument",
+    "model": {
+      "name": "phibed_session_wall",
+      "version": "1.0.0",
+      "calibration_id": "R2_REGEN_UNKNOWN_ORGAN_REFUSED",
+      "physics": "classical",
+      "label": "[R2_REGEN_UNKNOWN_ORGAN_REFUSED]"
+    },
+    "refusal": {
+      "code": "R2_REGEN_UNKNOWN_ORGAN_REFUSED",
+      "reason": "unknown organ 'spleen xyz'; the registry: ['skin', 'enamel', 'gingiva', 'liver', 'kidney', 'heart', 'lung', 'pancreas', 'stomach', 'intestine', 'spleen', 'brain', 'spinal_cord', 'femur', 'bladder', 'thyroid', 'uterus_myometrium', 'endometrium', 'ovary', 'clitore nevus_voidguard', 'prostate', 'corpus_cavernosum', 'testis']",
+      "drive_compiled": 0
+    }
+  },
+  "model": {
+    "name": "phibed_session_wall",
+    "version": "1.0.0",
+    "calibration_id": "R2_REGEN_UNKNOWN_ORGAN_REFUSED",
+    "physics": "classical",
+    "label": "[R2_REGEN_UNKNOWN_ORGAN_REFUSED]",
+    "method": ""
+  },
+  "engine": {
+    "name": "phibed",
+    "version": "0.1.0"
+  },
+  "codec": {
+    "carrier_layer": "PCM WAV (classical carrier)",
+    "field_bridge_layer": "DBW codec (digits 1-9, phi^(d-1) weights, no digit 0) — declared V2",
+    "declaration": "the PCM WAV is the classical carrier layer; the DBW codec is the field bridge layer (D1/D2). See DBW_BRIDGE.md."
+  },
+  "input": {
+    "kind": "report-only",
+    "sha256": null
+  },
+  "prev_hash": "94efd91c06197b649c3f87000c78df59bc2f149f36ec67031984d49f256c191b",
+  "attestation": {
+    "alg": "SHA256-CHAIN",
+    "signer": "self-sha256",
+    "units": "dimensionless",
+    "one_claim": true,
+    "gapless": true,
+    "model_bound": true,
+    "note": "the signature attests to the report bytes AND to the model version / calibration id AND to the bound input hash inside the signed body; it does not attest that the model describes the world"
+  },
+  "hash": "f1b02da290ac0f8d41172125ed581fd2b6da4b34c9b5af1914db69186d705dbf",
+  "signature": "edb28264b9d6ff2c9ba453c069619eb24cbfc4fe70b1b166d2314cde2e34be32",
+  "public_key": "self-sha256"
+}

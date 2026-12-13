@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="phibed-token" content="__PHIBED_TOKEN__">
+  <meta name="phibed-console" content="__PHIBED_CONSOLE_ID__">
+  <meta name="phibed-ws-port" content="__PHIBED_WS_PORT__">
+  <title>PHI-BED CONSOLE</title>
+  <link rel="stylesheet" href="vendor/xterm.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#terminal">Skip to the console</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">φ</span>
+      <span class="brand-name">PHI-BED CONSOLE</span>
+    </div>
+    <div class="header-chips" aria-label="Session summary">
+      <span class="chip chip-session" id="hdr-session" title="session id">—</span>
+      <span class="chip chip-state" id="hdr-state">LOADING</span>
+      <span class="chip chip-scale" id="hdr-scale">—</span>
+      <span class="chip chip-mode" id="hdr-mode">—</span>
+    </div>
+    <!-- a live region that announces ONLY state changes (the 1 s stats push
+         updates the chips above; it must not be a 1 s live region) -->
+    <span class="sr-only" id="hdr-live" role="status" aria-live="polite"
+          aria-atomic="true"></span>
+    <div class="header-right">
+      <span class="verdict-tag" title="Every number on this console is a real value from the built phibed tree, tagged with its verdict code.">[DECLARED]</span>
+      <button id="motion-toggle" class="icon-btn" aria-label="Reduce motion" aria-pressed="false" title="Reduce motion">◐</button>
+    </div>
+  </header>
+
+  <nav class="tabbar" role="tablist" aria-label="Pane selector">
+    <button class="tab" id="tab-terminal" role="tab" data-tab="terminal"
+            aria-selected="true" aria-controls="pane-terminal">TERMINAL</button>
+    <button class="tab" id="tab-session" role="tab" data-tab="session"
+            aria-selected="false" aria-controls="pane-panels">SESSION</button>
+    <button class="tab" id="tab-ears" role="tab" data-tab="ears"
+            aria-selected="false" aria-controls="pane-panels">EARS</button>
+    <button class="tab" id="tab-register" role="tab" data-tab="register"
+            aria-selected="false" aria-controls="pane-panels">REGISTER</button>
+  </nav>
+
+  <main class="layout">
+    <!-- ── the terminal (the primary control surface) ─────────────────── -->
+    <section class="pane pane-terminal active" id="pane-terminal"
+             role="tabpanel" aria-labelledby="tab-terminal">
+      <div class="pane-header">
+        <h2 class="pane-title">TERMINAL</h2>
+        <span class="pane-hint">the CLI is the security boundary — no shell</span>
+      </div>
+      <div class="terminal-wrap" id="terminal-wrap">
+        <div id="terminal" role="region" aria-label="PHI-BED console" tabindex="0"></div>
+        <div class="terminal-overlay" id="terminal-overlay" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="terminal-overlay-text">connecting…</span>
+        </div>
+      </div>
+      <div class="chips" role="group" aria-label="Command templates">
+        <button class="cmd-chip" data-cmd="session --scale micro,macro">session</button>
+        <button class="cmd-chip" data-cmd="play --chapter 3">play</button>
+        <button class="cmd-chip" data-cmd="couple">couple</button>
+        <button class="cmd-chip" data-cmd="register">register</button>
+        <button class="cmd-chip" data-cmd="stats">stats</button>
+        <button class="cmd-chip" data-cmd="ledger --verify">ledger</button>
+        <button class="cmd-chip" data-cmd="battery --full">battery</button>
+        <button class="cmd-chip" data-cmd="stop">stop</button>
+      </div>
+    </section>
+
+    <!-- ── the live panels ────────────────────────────────────────────── -->
+    <section class="pane pane-panels" id="pane-panels"
+             role="tabpanel" aria-labelledby="tab-session">
+      <div class="panels-scroll">
+
+        <section class="panel" id="panel-session" aria-labelledby="pnl-session-title">
+          <h3 class="panel-title" id="pnl-session-title">SESSION</h3>
+          <dl class="kv" id="session-kv">
+            <div class="kv-row"><dt>session</dt><dd id="sess-id">loading…</dd></div>
+            <div class="kv-row"><dt>state</dt><dd id="sess-state">—</dd></div>
+            <div class="kv-row"><dt>rung</dt><dd id="sess-rung">—</dd></div>
+            <div class="kv-row"><dt>chapter</dt><dd id="sess-chapter">—</dd></div>
+            <div class="kv-row"><dt>mode</dt><dd id="sess-mode">—</dd></div>
+            <div class="kv-row"><dt>scale</dt><dd id="sess-scale">—</dd></div>
+            <div class="kv-row"><dt>C</dt><dd id="sess-c" class="num">—</dd></div>
+            <div class="kv-row"><dt>Ω_C</dt><dd id="sess-omega" class="num">—</dd></div>
+            <div class="kv-row"><dt>cycles</dt><dd id="sess-cycles" class="num">—</dd></div>
+            <div class="kv-row"><dt>quarantine</dt><dd id="sess-quarantine">—</dd></div>
+            <div class="kv-row"><dt>last refusal</dt><dd id="sess-refusal">—</dd></div>
+          </dl>
+          <p class="panel-note">Ω_C is a dose accumulator: 0.01 per drive cycle
+            (1.0 s) = 0.6 per session minute; zero at session start by definition.</p>
+          <p class="verdict-line">[VERIFIED — session.stats() read from the built
+            tree this session; the refusal line is the console's last sealed refusal]</p>
+        </section>
+
+        <section class="panel" id="panel-coherence" aria-labelledby="pnl-coherence-title">
+          <h3 class="panel-title" id="pnl-coherence-title">COHERENCE C(t)</h3>
+          <div class="chart-wrap">
+            <canvas id="coherence-chart" role="img"
+                    aria-label="Strip chart of the sampled session coherence C. The device stores no C series; this is a client-side sample of session.stats().C."></canvas>
+          </div>
+          <div class="chart-meta">
+            <span>C_crit <b class="num">0.563263</b></span>
+            <span>C_target <b class="num">0.95</b></span>
+            <span>γ <b class="num">0.0118</b>/cycle</span>
+          </div>
+          <p class="verdict-line">[DECLARED — saturating model, γ=0.0118/cycle, C_target = 0.95]</p>
+        </section>
+
+        <section class="panel" id="panel-gates" aria-labelledby="pnl-gates-title">
+          <h3 class="panel-title" id="pnl-gates-title">GATES</h3>
+          <div class="pill-row" id="gates-row">
+            <span class="pill pill-off" data-gate="LOCK">LOCK —</span>
+            <span class="pill pill-off" data-gate="BOX">BOX —</span>
+            <span class="pill pill-off" data-gate="REGISTER">REGISTER —</span>
+            <span class="pill pill-off" data-gate="BIOCOUPLE">BIOCOUPLE —</span>
+          </div>
+          <p class="panel-note">The four session gates are LOCK / BOX / REGISTER /
+            BIOCOUPLE (never G1..G4; MAP.md R10).</p>
+          <p class="verdict-line">[VERIFIED — the four gate booleans from
+            session.stats()["gates"]]</p>
+        </section>
+
+        <section class="panel" id="panel-ears" aria-labelledby="pnl-ears-title">
+          <h3 class="panel-title" id="pnl-ears-title">EARS</h3>
+          <ul class="ear-list" id="ear-list"></ul>
+          <p class="panel-note">LIVE/DROPPED + the spoken reason; a DROPPED ear
+            carries no reading (phibed/ears/contract.py).</p>
+          <p class="verdict-line">[VERIFIED — the five *.read() reports, each
+            re-checked against the ear contract]</p>
+        </section>
+
+        <section class="panel" id="panel-sniffer" aria-labelledby="pnl-sniffer-title">
+          <h3 class="panel-title" id="pnl-sniffer-title">WI-FI SNIFFER READOUT</h3>
+          <div id="sniffer-body" class="panel-body">
+            <p class="state-line state-dim">loading…</p>
+          </div>
+          <p class="verdict-line">[DECLARED — presence / people count (±1, a declared
+            heuristic) / coarse AoA+range position (AoA decimeter-class; RSSI range
+            meter-class, EIRP-dependent) · NO room mesh, NO point cloud, NO body image ·
+            the range resolution c/2B is reported · tolerances declared from synthetic
+            fixtures; a real 802.11bf hardware capture is required for field validation]</p>
+        </section>
+
+        <section class="panel" id="panel-register" aria-labelledby="pnl-register-title">
+          <h3 class="panel-title" id="pnl-register-title">DNA REGISTER</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="DNA register rows">
+            <table class="data-table" id="register-table">
+              <thead>
+                <tr>
+                  <th scope="col">QUANTIZED</th>
+                  <th scope="col">FIELD-CARRIED</th>
+                  <th scope="col">CLASSIC LIMIT</th>
+                  <th scope="col">genes / source</th>
+                </tr>
+              </thead>
+              <tbody id="register-body">
+                <tr><td colspan="4" class="state-line state-dim">loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="verdict-line">[VERIFIED — sourced from the corpus gene tables;
+            FIELD-CARRIED is a declared stand-in]</p>
+        </section>
+
+        <section class="panel" id="panel-drive" aria-labelledby="pnl-drive-title">
+          <h3 class="panel-title" id="pnl-drive-title">DRIVE (ch3)</h3>
+          <div id="drive-body" class="panel-body">
+            <p class="state-line state-dim">no drive table yet — run <code>play --chapter 3</code></p>
+          </div>
+          <p class="verdict-line">[VERIFIED — the session's drive/receipt counters;
+            the table is compiled from the sourced register]</p>
+        </section>
+
+        <section class="panel" id="panel-chain" aria-labelledby="pnl-chain-title">
+          <h3 class="panel-title" id="pnl-chain-title">RECEIPT CHAIN</h3>
+          <div id="chain-body" class="panel-body">
+            <p class="state-line state-dim">loading…</p>
+          </div>
+          <p class="verdict-line">[VERIFIED — the chain's own hash + signature
+            verify; the current-master binding count is spoken]</p>
+        </section>
+
+        <section class="panel" id="panel-battery" aria-labelledby="pnl-battery-title">
+          <h3 class="panel-title" id="pnl-battery-title">BATTERY F1-F8</h3>
+          <div id="battery-body" class="panel-body">
+            <p class="state-line state-dim">run <code>battery --full</code> in the terminal</p>
+          </div>
+          <p class="verdict-line">[VERIFIED — the real battery.f_tests run
+            against the built parts]</p>
+        </section>
+
+        <section class="panel" id="panel-field" aria-labelledby="pnl-field-title">
+          <h3 class="panel-title" id="pnl-field-title">FIELD VIEW</h3>
+          <div class="field-wrap">
+            <canvas id="field-heatmap" role="img"
+                    aria-label="Heatmap of the real 2D-TMz coherence field over the person-sized voxel set. This is a projection, not a room scan."></canvas>
+          </div>
+          <p class="field-caption" id="field-caption">computing the 2D-TMz projection…</p>
+          <p class="verdict-line">[VERIFIED — phi_fdtd-2D-TMz · the same solver the box receipt seals]</p>
+        </section>
+
+        <section class="panel" id="panel-anatomy" aria-labelledby="pnl-anatomy-title">
+          <h3 class="panel-title" id="pnl-anatomy-title">ANATOMY (BODYPARTS3D)</h3>
+          <div class="field-wrap">
+            <canvas id="anatomy-canvas" role="img"
+                    aria-label="The layered BodyParts3D anatomy: skin, muscle, bone and organs, projected orthographically. A render of the named meshes, not a scan."></canvas>
+          </div>
+          <p class="field-caption" id="anatomy-caption">rendering the layered anatomy…</p>
+          <p class="panel-note" id="anatomy-structure">move the pointer over the body — the structure names itself.</p>
+          <p class="panel-note" id="anatomy-growth">binding the holographic regrowth…</p>
+          <div id="anatomy-detail" class="panel-body" tabindex="0"
+               role="region" aria-label="The nanobots riding the structure under the pointer, and its regrowth"></div>
+          <p class="panel-note">scroll to zoom about the pointer · the structure under the pointer names itself · the nanobots at it enlarge and show the technique, the target rung, and the measured reading · the regrown tissue reads as growth.</p>
+          <p class="verdict-line">[DECLARED · the BodyParts3D meshes, projected · a render, not a measured reading · the overlay is the roster's OWN verdicts + the session map's OWN readings · the regrowth is family H's OWN growth render — the growth is visible, the mechanism never]</p>
+        </section>
+
+        <section class="panel" id="panel-calibration" aria-labelledby="pnl-calibration-title">
+          <h3 class="panel-title" id="pnl-calibration-title">CALIBRATION</h3>
+          <div id="calibration-body" class="panel-body" tabindex="0"
+               role="region" aria-label="The calibration of every plugin output to the body's own references">calibrating…</div>
+          <p class="panel-note">the mesh ↔ the atlas 43 ↔ the rung lanes ↔ the DBW seed · the references sealed (a folder hash) · a drift is [ABSENT]-spoken, never clamped.</p>
+          <p class="verdict-line">[CALIBRATED · every plugin's output bound to the body's OWN references · the seal is a guard, not a claim · a drifted output is [ABSENT]-spoken, never a silent clamp]</p>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

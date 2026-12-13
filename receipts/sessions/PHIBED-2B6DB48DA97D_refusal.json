@@ -1,0 +1,61 @@
+{
+  "schema": "phibed/receipt-v1",
+  "seq": 104,
+  "t": 1700000002.0,
+  "t_iso": "2023-11-14T22:13:22+00:00",
+  "instrument": "phibed",
+  "provenance": "instrument",
+  "report": {
+    "schema": "phibed/refusal-v1",
+    "provenance": "instrument",
+    "model": {
+      "name": "phibed_session_wall",
+      "version": "1.0.0",
+      "calibration_id": "R2_GATE_REFUSED",
+      "physics": "classical",
+      "label": "[R2_GATE_REFUSED]"
+    },
+    "refusal": {
+      "code": "R2_GATE_REFUSED",
+      "reason": "EMIT refused: unmet gates ['BIOCOUPLE'] (all four LOCK/BOX/REGISTER/BIOCOUPLE must hold before any drive fires)",
+      "drive_compiled": 0,
+      "unmet": [
+        "BIOCOUPLE"
+      ]
+    }
+  },
+  "model": {
+    "name": "phibed_session_wall",
+    "version": "1.0.0",
+    "calibration_id": "R2_GATE_REFUSED",
+    "physics": "classical",
+    "label": "[R2_GATE_REFUSED]",
+    "method": ""
+  },
+  "engine": {
+    "name": "phibed",
+    "version": "0.1.0"
+  },
+  "codec": {
+    "carrier_layer": "PCM WAV (classical carrier)",
+    "field_bridge_layer": "DBW codec (digits 1-9, phi^(d-1) weights, no digit 0) — declared V2",
+    "declaration": "the PCM WAV is the classical carrier layer; the DBW codec is the field bridge layer (D1/D2).  See DBW_BRIDGE.md."
+  },
+  "input": {
+    "kind": "wave",
+    "sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+  },
+  "prev_hash": "a9caea41dc8ea4e77102c871202ed365e63a978c76186221f79f12b64ff7aea3",
+  "attestation": {
+    "alg": "ES256",
+    "signer": "field-trust-root",
+    "units": "dimensionless",
+    "one_claim": true,
+    "gapless": true,
+    "model_bound": true,
+    "note": "the signature attests to the report bytes AND to the model version / calibration id AND to the bound input hash inside the signed body; it does not attest that the model describes the world"
+  },
+  "hash": "d984ce620a727c78f6206efe1e50c6ded4386acdffef6fa75b084bc916cb375c",
+  "signature": "c92293ef0462479180af162e6de709e7ed1a6fa817e4c20729198f34e34d1d1b106868c050e7fbfba3c9abb526b3fc0420d229ce080641fae1d007358fa8c98c",
+  "public_key": "030d1dc6168677a72bacfe181233aae134044555fb4cc420377362229bb08ca2dc"
+}

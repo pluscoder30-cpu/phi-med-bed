@@ -1,0 +1,26 @@
+# Runtime artifacts (regenerable — never staged)
+wave/*.wav
+__pycache__/
+*.pyc
+*.tmp
+.pytest_cache/
+reports/model/
+datasets/live/
+battery/results/_*.log
+battery/results/_*_pytest.log
+*.log
+# The plugin writers' runtime artefacts (regenerable; the receipt's read-back is
+# the verification, never the file's presence in a commit)
+plugins/out/
+# Third-party engine sources/wheels (large; fetched, never staged — the P0 record
+# is docs/2026-12-05-EXTERNALS-VERIFICATION.md + plugins/externals.py)
+externals/
+# The acquired lane's BIG PUBLIC CORPORA — fetched, not carried
+# (phibed/datasets/fetch.py restores them from their published sources; the
+# pins are computed in phibed/datasets/fetch_pins.json). The repo carries the
+# medbed: the anatomy archive (datasets/bodyparts3d/), the owner-curated minis
+# (datasets/zenodo/), the owner's captures (datasets/body_move/) stay IN.
+datasets/physionet/
+datasets/genomes/
+datasets/viruses/
+datasets/bones/

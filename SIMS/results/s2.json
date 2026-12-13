@@ -1,0 +1,221 @@
+{
+  "id": "s2",
+  "title": "lossy_refusal (PT2/F7)",
+  "inputs": {
+    "lossless_codecs": [
+      "flac",
+      "wav"
+    ],
+    "lossy_codecs": [
+      "aac",
+      "aac_adts",
+      "m4a",
+      "mp3",
+      "ogg",
+      "opus",
+      "wma"
+    ],
+    "rule": "R6 lossless-only playback (05:57)"
+  },
+  "outputs": {
+    "cases": [
+      {
+        "case": "WAV by content",
+        "path": "PHI_ONE_MASTER.wav",
+        "probe": "5249464624080000",
+        "expected": "ACCEPT",
+        "actual": "ACCEPT",
+        "codec": "wav",
+        "pass": true
+      },
+      {
+        "case": "FLAC by content",
+        "path": "PHI_ONE_MASTER.flac",
+        "probe": "664c614300000022",
+        "expected": "ACCEPT",
+        "actual": "ACCEPT",
+        "codec": "flac",
+        "pass": true
+      },
+      {
+        "case": "MP3 by ID3",
+        "path": "PHI_ONE_MASTER.mp3",
+        "probe": "49443303000000",
+        "expected": "REFUSE",
+        "actual": "REFUSE",
+        "codec": "mp3",
+        "pass": true
+      },
+      {
+        "case": "MP3 by frame sync",
+        "path": "PHI_ONE_MASTER.mp3",
+        "probe": "fffb9000",
+        "expected": "REFUSE",
+        "actual": "REFUSE",
+        "codec": "mp3",
+        "pass": true
+      },
+      {
+        "case": "AAC ADTS",
+        "path": "PHI_ONE_MASTER.aac",
+        "probe": "fff15080",
+        "expected": "REFUSE",
+        "actual": "REFUSE",
+        "codec": "aac_adts",
+        "pass": true
+      },
+      {
+        "case": "OGG",
+        "path": "PHI_ONE_MASTER.ogg",
+        "probe": "4f6767530002",
+        "expected": "REFUSE",
+        "actual": "REFUSE",
+        "codec": "ogg",
+        "pass": true
+      },
+      {
+        "case": "WMA",
+        "path": "PHI_ONE_MASTER.wma",
+        "probe": "3026b2758e66cf11",
+        "expected": "REFUSE",
+        "actual": "REFUSE",
+        "codec": "wma",
+        "pass": true
+      },
+      {
+        "case": "WAV by extension",
+        "path": "master.wav",
+        "probe": null,
+        "expected": "ACCEPT",
+        "actual": "ACCEPT",
+        "codec": "wav",
+        "pass": true
+      },
+      {
+        "case": "FLAC by extension",
+        "path": "master.flac",
+        "probe": null,
+        "expected": "ACCEPT",
+        "actual": "ACCEPT",
+        "codec": "flac",
+        "pass": true
+      },
+      {
+        "case": "MP3 by extension",
+        "path": "master.mp3",
+        "probe": null,
+        "expected": "REFUSE",
+        "actual": "REFUSE",
+        "codec": "mp3",
+        "pass": true
+      },
+      {
+        "case": "AAC by extension",
+        "path": "master.aac",
+        "probe": null,
+        "expected": "REFUSE",
+        "actual": "REFUSE",
+        "codec": "aac",
+        "pass": true
+      },
+      {
+        "case": "MP3 content named .wav",
+        "path": "renamed.wav",
+        "probe": "49443303000000",
+        "expected": "REFUSE",
+        "actual": "REFUSE",
+        "codec": "mp3",
+        "pass": true
+      },
+      {
+        "case": "WAV content named .mp3",
+        "path": "renamed.mp3",
+        "probe": "5249464624080000",
+        "expected": "ACCEPT",
+        "actual": "ACCEPT",
+        "codec": "wav",
+        "pass": true
+      }
+    ],
+    "n_accept": 5,
+    "n_refuse": 8,
+    "refusal_receipt": {
+      "seq": 1,
+      "schema": "phibed/receipt-v1",
+      "instrument": "phibed",
+      "units": "dimensionless",
+      "alg": "ES256",
+      "hash": "f4feea883162d27a8b2654bb8a07de67efa1c2173dd50b89efc3aef25e389105",
+      "verify_ok": true,
+      "verify_errors": []
+    }
+  },
+  "assertions": [
+    {
+      "name": "all_source_classifications_correct",
+      "expected": 13,
+      "actual": 13,
+      "pass": true,
+      "detail": "WAV/FLAC accepted; MP3/AAC/OGG/WMA refused; content beats label"
+    },
+    {
+      "name": "wav_accepted",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flac_accepted",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mp3_refused",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "aac_refused",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "refusal_receipt_seals_and_verifies",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "seq=1 alg=ES256 schema=phibed/receipt-v1"
+    },
+    {
+      "name": "refusal_receipt_schema_is_phibed",
+      "expected": "phibed/receipt-v1",
+      "actual": "phibed/receipt-v1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "refusal_receipt_names_the_source",
+      "expected": "PHI_ONE_MASTER.mp3",
+      "actual": "PHI_ONE_MASTER.mp3",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "physics_findings": [
+    "The F7 wall is a pure content classifier: it sniffs the magic bytes first and falls back to the extension, so a lossy file renamed .wav is still refused and a lossless file renamed .mp3 is still accepted.",
+    "Every refusal carries a sealed phibed receipt (schema phibed/receipt-v1, alg ES256); the refusal is an artifact, not a console message."
+  ],
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 8,
+  "n_pass": 8,
+  "n_fail": 0,
+  "pass": true
+}

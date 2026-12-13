@@ -1,0 +1,92 @@
+{
+  "schema": "phibed/calibration-plugin-rung-lane-v1",
+  "n_body_rungs": 10,
+  "body_lane": [
+    {
+      "rung": 0,
+      "rung_hz": 528.0,
+      "depth": 76.01315561749645,
+      "coherence": 0.9487433314485054,
+      "floor": 1e-300,
+      "role": "Water, carrier anchor, healing base"
+    },
+    {
+      "rung": 1,
+      "rung_hz": 854.3219460599445,
+      "depth": 46.978713763747805,
+      "coherence": 0.9051603633028047,
+      "floor": 1e-300,
+      "role": "Molecular vibration, cell membrane, tissue repair"
+    },
+    {
+      "rung": 2,
+      "rung_hz": 1382.3219460599446,
+      "depth": 29.03444185374864,
+      "coherence": 0.8484593252095213,
+      "floor": 1e-300,
+      "role": "Bond stretching, protein folding, drug binding"
+    },
+    {
+      "rung": 3,
+      "rung_hz": 2236.643892119889,
+      "depth": 17.944271909999163,
+      "coherence": 0.7944323604337871,
+      "floor": 1e-300,
+      "role": "Crystal lattice, DNA helix, bone healing"
+    },
+    {
+      "rung": 4,
+      "rung_hz": 3618.965838179834,
+      "depth": 11.090169943749476,
+      "coherence": 0.758126840177938,
+      "floor": 1e-300,
+      "role": "Phonon modes, neural axon, nerve regeneration"
+    },
+    {
+      "rung": 5,
+      "rung_hz": 5855.609730299723,
+      "depth": 6.854101966249686,
+      "coherence": 0.7496544307606905,
+      "floor": 1e-300,
+      "role": "Reaction rate, synapse, heart rhythm"
+    },
+    {
+      "rung": 6,
+      "rung_hz": 9474.575568479559,
+      "depth": 4.23606797749979,
+      "coherence": 0.7713748333060468,
+      "floor": 1e-300,
+      "role": "Electron orbital, gamma brain wave, immune response"
+    },
+    {
+      "rung": 7,
+      "rung_hz": 15330.18529877928,
+      "depth": 2.618033988749895,
+      "coherence": 0.8172385693521201,
+      "floor": 1e-300,
+      "role": "Photon energy, consciousness, wound healing"
+    },
+    {
+      "rung": 8,
+      "rung_hz": 24804.76086725884,
+      "depth": 1.618033988749895,
+      "coherence": 0.8744718570662904,
+      "floor": 1e-300,
+      "role": "Nuclear transition, self-recognition, anti-aging"
+    },
+    {
+      "rung": 9,
+      "rung_hz": 40134.94616603813,
+      "depth": 1.0,
+      "coherence": 0.9271343131795937,
+      "floor": 1e-300,
+      "role": "Vacuum state, void return, death/rebirth"
+    }
+  ],
+  "floors": {
+    "ground": 0.6180339887498949,
+    "deep_floor": 0.23606797749978975
+  },
+  "invariant_hz": 40134.94616603813,
+  "max_invariant_dev": 7.275957614183426e-12
+}

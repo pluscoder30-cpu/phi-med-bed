@@ -1,0 +1,96 @@
+{
+  "id": "f7",
+  "title": "F7 lossless-only source",
+  "inputs": {
+    "lossy": "MP3 (ID3 magic)",
+    "lossless": [
+      "WAV (RIFF)",
+      "FLAC (fLaC)"
+    ]
+  },
+  "outputs": {
+    "mp3_verdict": "mp3",
+    "refusal_hash": "d38627581464684a9d69578d31a12d0a1fa36dbf0399892716c489273446c869",
+    "verify_ok": true,
+    "input_kind": "wave",
+    "input_sha256_prefix": "8bbb891807a5b290...",
+    "wav_accepted": true,
+    "flac_accepted": true,
+    "drive_rows": 0
+  },
+  "assertions": [
+    {
+      "name": "F7_lossy_source_refused",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F7_lossy_sealed_refusal",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "seq=1 codec=mp3"
+    },
+    {
+      "name": "F7_lossy_no_playback",
+      "expected": null,
+      "actual": null,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F7_lossy_no_drive",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F7_lossy_receipt_wav_bound",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F7_wav_accepted",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F7_flac_accepted",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F7_lossy_content_named_wav_refused",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "detail": "an MP3 named .wav is still refused (content wins)"
+    },
+    {
+      "name": "F7_lossless_content_named_mp3_accepted",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "a WAV named .mp3 is still accepted (content wins)"
+    }
+  ],
+  "physics_findings": [
+    "F7 PASS: an MP3 --source is refused with a sealed receipt and no playback; WAV and FLAC are accepted (R6 lossless-only).",
+    "The classifier is content-first: the magic bytes decide, so a lossy file renamed .wav is still refused."
+  ],
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 9,
+  "n_pass": 9,
+  "n_fail": 0,
+  "pass": true
+}

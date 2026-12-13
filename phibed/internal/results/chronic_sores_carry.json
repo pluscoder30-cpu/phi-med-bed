@@ -1,0 +1,26 @@
+{
+  "schema": "phibed/internal-carry-v1",
+  "lane": "chronic_sores",
+  "person_id": "PHIBED-CHRONIC_SORES",
+  "mean_coherence": 0.9233379654126646,
+  "healed_digits": [
+    9,
+    9,
+    9,
+    9
+  ],
+  "rebuilt_digits": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+  ],
+  "rebuild_delta": 0.4418279910508478,
+  "floor": 0.6180339887498949,
+  "law": "Law 195 (life = coherence maintenance) / Law 171 (the floor)"
+}

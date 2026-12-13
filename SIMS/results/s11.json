@@ -1,0 +1,373 @@
+{
+  "id": "s11",
+  "title": "wave_ear (PT3)",
+  "inputs": {
+    "manifest": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\SIMS\\results\\s1_manifest.json",
+    "offset_s": 577.2868437273418,
+    "source_chapter": 3,
+    "declared_lanes": {
+      "L_room_field": {
+        "carriers_hz": [
+          528.0,
+          594.0,
+          702.0,
+          888.0,
+          943.0,
+          1056.0
+        ],
+        "pairs": {
+          "66": [
+            594.0,
+            528.0
+          ],
+          "174": [
+            702.0,
+            528.0
+          ],
+          "360": [
+            888.0,
+            528.0
+          ],
+          "415": [
+            943.0,
+            528.0
+          ],
+          "528": [
+            1056.0,
+            528.0
+          ]
+        },
+        "am": "temporal phi^-k staircase, 8 steps of 12.5 ms"
+      },
+      "R_contact_bone": {
+        "carriers_hz": [
+          528.0,
+          854.3219460599445,
+          1382.3219460599446,
+          2236.643892119889,
+          3618.965838179834,
+          5855.609730299723,
+          9474.575568479559,
+          15330.18529877928,
+          24804.76086725884,
+          40134.94616603813
+        ],
+        "ladder_invariant_hz": 40134.94616603813,
+        "am": "static amplitude ladder A_k = A0*phi^-k"
+      }
+    },
+    "sample_rate_hz": 96000
+  },
+  "outputs": {
+    "offset_s": 577.2868437273418,
+    "source_chapter": 3,
+    "sample_readback": [
+      {
+        "t_sample_s": 0.0,
+        "expected_chapter": 3,
+        "actual_chapter": 3,
+        "lane": "gene_pair_lanes + ladder_comb",
+        "frame": 55419537,
+        "pass": true
+      },
+      {
+        "t_sample_s": 0.5,
+        "expected_chapter": 3,
+        "actual_chapter": 3,
+        "lane": "gene_pair_lanes + ladder_comb",
+        "frame": 55467537,
+        "pass": true
+      },
+      {
+        "t_sample_s": 1.0,
+        "expected_chapter": 3,
+        "actual_chapter": 3,
+        "lane": "gene_pair_lanes + ladder_comb",
+        "frame": 55515537,
+        "pass": true
+      },
+      {
+        "t_sample_s": 2.5,
+        "expected_chapter": 3,
+        "actual_chapter": 3,
+        "lane": "gene_pair_lanes + ladder_comb",
+        "frame": 55659537,
+        "pass": true
+      },
+      {
+        "t_sample_s": 5.0,
+        "expected_chapter": 3,
+        "actual_chapter": 3,
+        "lane": "gene_pair_lanes + ladder_comb",
+        "frame": 55899537,
+        "pass": true
+      },
+      {
+        "t_sample_s": 7.5,
+        "expected_chapter": 3,
+        "actual_chapter": 3,
+        "lane": "gene_pair_lanes + ladder_comb",
+        "frame": 56139537,
+        "pass": true
+      },
+      {
+        "t_sample_s": 9.0,
+        "expected_chapter": 3,
+        "actual_chapter": 3,
+        "lane": "gene_pair_lanes + ladder_comb",
+        "frame": 56283537,
+        "pass": true
+      },
+      {
+        "t_sample_s": 9.999,
+        "expected_chapter": 3,
+        "actual_chapter": 3,
+        "lane": "gene_pair_lanes + ladder_comb",
+        "frame": 56379441,
+        "pass": true
+      }
+    ],
+    "master_readback": [
+      {
+        "label": "ch1 start",
+        "t_min": 0.0,
+        "expected_chapter": 1,
+        "actual_chapter": 1,
+        "lane": "schumann_7.83Hz_standby_floor",
+        "frame": 0,
+        "pass": true
+      },
+      {
+        "label": "ch1 mid",
+        "t_min": 3.0,
+        "expected_chapter": 1,
+        "actual_chapter": 1,
+        "lane": "schumann_7.83Hz_standby_floor",
+        "frame": 17280000,
+        "pass": true
+      },
+      {
+        "label": "ch2 start",
+        "t_min": 3.6750668840949254,
+        "expected_chapter": 2,
+        "actual_chapter": 2,
+        "lane": "biocouple_handshake_carriers",
+        "frame": 21168385,
+        "pass": true
+      },
+      {
+        "label": "ch2 mid",
+        "t_min": 5.0,
+        "expected_chapter": 2,
+        "actual_chapter": 2,
+        "lane": "biocouple_handshake_carriers",
+        "frame": 28800000,
+        "pass": true
+      },
+      {
+        "label": "ch3 start",
+        "t_min": 9.621448395455696,
+        "expected_chapter": 3,
+        "actual_chapter": 3,
+        "lane": "gene_pair_lanes + ladder_comb",
+        "frame": 55419543,
+        "pass": true
+      },
+      {
+        "label": "ch3 mid",
+        "t_min": 12.0,
+        "expected_chapter": 3,
+        "actual_chapter": 3,
+        "lane": "gene_pair_lanes + ladder_comb",
+        "frame": 69120000,
+        "pass": true
+      },
+      {
+        "label": "ch4 start",
+        "t_min": 19.242895790911394,
+        "expected_chapter": 4,
+        "actual_chapter": 4,
+        "lane": "schumann_ladder_loops_12.67-963.07Hz",
+        "frame": 110839080,
+        "pass": true
+      },
+      {
+        "label": "ch4 mid",
+        "t_min": 25.0,
+        "expected_chapter": 4,
+        "actual_chapter": 4,
+        "lane": "schumann_ladder_loops_12.67-963.07Hz",
+        "frame": 144000000,
+        "pass": true
+      },
+      {
+        "label": "ch5 start",
+        "t_min": 34.81072469772785,
+        "expected_chapter": 5,
+        "actual_chapter": 5,
+        "lane": "composite_standdown_rung_descent",
+        "frame": 200509774,
+        "pass": true
+      },
+      {
+        "label": "golden point (climax)",
+        "t_min": 37.082039324993694,
+        "expected_chapter": 5,
+        "actual_chapter": 5,
+        "lane": "composite_standdown_rung_descent",
+        "frame": 213592547,
+        "pass": true
+      },
+      {
+        "label": "ch5 mid",
+        "t_min": 40.0,
+        "expected_chapter": 5,
+        "actual_chapter": 5,
+        "lane": "composite_standdown_rung_descent",
+        "frame": 230400000,
+        "pass": true
+      },
+      {
+        "label": "ch5 end",
+        "t_min": 59.999,
+        "expected_chapter": 5,
+        "actual_chapter": 5,
+        "lane": "composite_standdown_rung_descent",
+        "frame": 345594240,
+        "pass": true
+      }
+    ],
+    "golden_point_readback": {
+      "t_master_s": 2224.9223594996215,
+      "t_min": 37.082039324993694,
+      "chapter": 5,
+      "lane": "composite_standdown_rung_descent",
+      "frame": 213592547
+    },
+    "chapter_map": {
+      "duration_min": 60.0,
+      "weights_exact": [
+        0.06125109806824876,
+        0.0991063585226795,
+        0.16035745659092823,
+        0.2594638151136077,
+        0.4198212717045359
+      ],
+      "weights_percent_1dp": [
+        6.1,
+        9.9,
+        16.0,
+        25.9,
+        42.0
+      ],
+      "weights_rounded_sum_pct": 99.9,
+      "chapters": [
+        {
+          "index": 1,
+          "name": "ch1 rung-0 / standby",
+          "k": 4,
+          "weight_exact": 0.06125109806824876,
+          "weight_percent_1dp": 6.1,
+          "start_min": 0.0,
+          "end_min": 3.6750658840949253
+        },
+        {
+          "index": 2,
+          "name": "ch2 biocouple ceremony",
+          "k": 3,
+          "weight_exact": 0.0991063585226795,
+          "weight_percent_1dp": 9.9,
+          "start_min": 3.6750658840949253,
+          "end_min": 9.621447395455696
+        },
+        {
+          "index": 3,
+          "name": "ch3 micro band",
+          "k": 2,
+          "weight_exact": 0.16035745659092823,
+          "weight_percent_1dp": 16.0,
+          "start_min": 9.621447395455696,
+          "end_min": 19.242894790911393
+        },
+        {
+          "index": 4,
+          "name": "ch4 macro band",
+          "k": 1,
+          "weight_exact": 0.2594638151136077,
+          "weight_percent_1dp": 25.9,
+          "start_min": 19.242894790911393,
+          "end_min": 34.81072369772785
+        },
+        {
+          "index": 5,
+          "name": "ch5 release / return",
+          "k": 0,
+          "weight_exact": 0.4198212717045359,
+          "weight_percent_1dp": 42.0,
+          "start_min": 34.81072369772785,
+          "end_min": 60.0
+        }
+      ],
+      "golden_point_min": 37.082039324993694,
+      "golden_point_chapter": 5,
+      "climax_event": {
+        "name": "CLIMAX reprise (golden point)",
+        "t_min": 37.082039324993694,
+        "chapter": 5
+      },
+      "ch3_silence_windows": {
+        "start_min": 9.621447395455696,
+        "end_min": 19.242894790911393,
+        "duty": 0.1
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "sample_readback_all_positions_in_ch3",
+      "expected": 8,
+      "actual": 8,
+      "pass": true,
+      "detail": "the chapter-3 excerpt reads back as chapter 3 at every sample position"
+    },
+    {
+      "name": "frame_readback_exact",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "frame = round((offset + t_sample) * 96000)"
+    },
+    {
+      "name": "master_readback_matches_chapter_map",
+      "expected": 12,
+      "actual": 12,
+      "pass": true,
+      "detail": "chapter/lane readback at every boundary and the golden point"
+    },
+    {
+      "name": "golden_point_readback_ch5",
+      "expected": 5,
+      "actual": 5,
+      "pass": true,
+      "detail": "golden point 37.082039 min -> ch5 (composite_standdown_rung_descent)"
+    },
+    {
+      "name": "ch3_lane_matches_manifest_lanes",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "readback lane 'gene_pair_lanes + ladder_comb' matches the manifest's L/R lane declarations"
+    }
+  ],
+  "physics_findings": [
+    "The chapter-3 excerpt (offset 577.287 s) reads back as chapter 3 at every sample position; the frame readback is exact.",
+    "The master readback matches the 60-min chapter map at every boundary and at the golden point (37.082 min -> ch5, the climax reprise).",
+    "The wave ear is the actuator's own drive-integrity readback (05:115): it reports chapter / lane / frame and never invents a position."
+  ],
+  "stdout": "",
+  "stderr": "",
+  "n_assertions": 5,
+  "n_pass": 5,
+  "n_fail": 0,
+  "pass": true
+}

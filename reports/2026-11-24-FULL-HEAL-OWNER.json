@@ -1,0 +1,346 @@
+{
+  "invariant_hz": 40134.94616603813,
+  "live_source": "datasets\\live\\live_wifi_heal_owner_1124.json",
+  "presence": {
+    "occupancy": "PERSON DETECTED",
+    "grade": "[REAL] (the radio's own per-poll reads)",
+    "activity": 0.0,
+    "n_events": 1,
+    "breath": {
+      "detected": false,
+      "hz": 0.1340058640966135,
+      "conf": 0.0
+    },
+    "auto": "the-den-2026-11",
+    "seq": 1470
+  },
+  "people": {
+    "count": 1,
+    "auto": "the-den-2026-11",
+    "seq": 1471
+  },
+  "room": {
+    "bounded": true,
+    "reflectors": 1,
+    "decay_m": 0.08356147917568912,
+    "seq": 1472
+  },
+  "levels_before": [
+    {
+      "code": "A00.0",
+      "chapter": 1,
+      "rung": 6,
+      "C": 0.851339
+    },
+    {
+      "code": "C00.0",
+      "chapter": 2,
+      "rung": 3,
+      "C": 0.862868
+    },
+    {
+      "code": "D50.0",
+      "chapter": 3,
+      "rung": 6,
+      "C": 0.851339
+    },
+    {
+      "code": "E00.0",
+      "chapter": 4,
+      "rung": 1,
+      "C": 0.918232
+    },
+    {
+      "code": "F01.50",
+      "chapter": 5,
+      "rung": 4,
+      "C": 0.844715
+    },
+    {
+      "code": "G00.0",
+      "chapter": 6,
+      "rung": 4,
+      "C": 0.844715
+    },
+    {
+      "code": "H00.011",
+      "chapter": 7,
+      "rung": 7,
+      "C": 0.874271
+    },
+    {
+      "code": "H60.00",
+      "chapter": 8,
+      "rung": 1,
+      "C": 0.918232
+    },
+    {
+      "code": "I00",
+      "chapter": 9,
+      "rung": 5,
+      "C": 0.840479
+    },
+    {
+      "code": "J00",
+      "chapter": 10,
+      "rung": 5,
+      "C": 0.840479
+    },
+    {
+      "code": "K00.0",
+      "chapter": 11,
+      "rung": 1,
+      "C": 0.918232
+    },
+    {
+      "code": "L00",
+      "chapter": 12,
+      "rung": 1,
+      "C": 0.918232
+    },
+    {
+      "code": "M00.00",
+      "chapter": 13,
+      "rung": 3,
+      "C": 0.862868
+    },
+    {
+      "code": "N00.0",
+      "chapter": 14,
+      "rung": 1,
+      "C": 0.918232
+    },
+    {
+      "code": "O00.00",
+      "chapter": 15,
+      "rung": 3,
+      "C": 0.862868
+    },
+    {
+      "code": "P00.0",
+      "chapter": 16,
+      "rung": 4,
+      "C": 0.844715
+    },
+    {
+      "code": "Q00.0",
+      "chapter": 17,
+      "rung": 3,
+      "C": 0.862868
+    },
+    {
+      "code": "R00.0",
+      "chapter": 18,
+      "rung": 7,
+      "C": 0.874271
+    },
+    {
+      "code": "S00.00XA",
+      "chapter": 19,
+      "rung": 7,
+      "C": 0.874271
+    },
+    {
+      "code": "V00.01XA",
+      "chapter": 20,
+      "rung": 1,
+      "C": 0.918232
+    },
+    {
+      "code": "Z00.00",
+      "chapter": 21,
+      "rung": 7,
+      "C": 0.874271
+    },
+    {
+      "code": "U07.0",
+      "chapter": 22,
+      "rung": 6,
+      "C": 0.851339
+    }
+  ],
+  "comparison": {
+    "J00_last": 0.840479,
+    "J00_now": 0.840479,
+    "delta": 0.0
+  },
+  "coupled": true,
+  "channel_before": 0.9499999999999953,
+  "teeth": {
+    "n": 2,
+    "before": 0.610637,
+    "after": 0.916063,
+    "ok": true,
+    "seq": 1479
+  },
+  "infection": {
+    "n": 2,
+    "before": 0.516139,
+    "after": 0.89381,
+    "ok": true,
+    "seq": 1480
+  },
+  "families": {
+    "cleanse": {
+      "n_modules": 5,
+      "n_targeted": 12,
+      "ok": true,
+      "seq": 1481,
+      "elapsed_s": 0.8
+    },
+    "reshape": {
+      "n_modules": 3,
+      "n_targeted": 3,
+      "ok": true,
+      "seq": 1482,
+      "elapsed_s": 0.9
+    },
+    "deliver": {
+      "n_modules": 2,
+      "n_targeted": 3,
+      "ok": true,
+      "seq": 1483,
+      "elapsed_s": 0.9
+    },
+    "heart": {
+      "n_modules": 4,
+      "n_targeted": 10,
+      "ok": true,
+      "seq": 1484,
+      "elapsed_s": 0.8
+    },
+    "liver": {
+      "n_modules": 3,
+      "n_targeted": 8,
+      "ok": true,
+      "seq": 1485,
+      "elapsed_s": 0.8
+    },
+    "kidney": {
+      "n_modules": 3,
+      "n_targeted": 9,
+      "ok": true,
+      "seq": 1486,
+      "elapsed_s": 0.8
+    },
+    "skin": {
+      "n_modules": 3,
+      "n_targeted": 3,
+      "ok": true,
+      "seq": 1487,
+      "elapsed_s": 0.9
+    },
+    "brain": {
+      "n_modules": 6,
+      "n_targeted": 6,
+      "ok": true,
+      "seq": 1488,
+      "elapsed_s": 0.9
+    },
+    "other": {
+      "n_modules": 3,
+      "n_targeted": 3,
+      "ok": true,
+      "seq": 1489,
+      "elapsed_s": 0.8
+    },
+    "advanced": {
+      "n_modules": 30,
+      "n_targeted": 48,
+      "ok": true,
+      "seq": 1490,
+      "elapsed_s": 1.3
+    },
+    "rebuild/bones": {
+      "n_modules": 1,
+      "n_targeted": 0,
+      "ok": true,
+      "seq": 1491,
+      "elapsed_s": 0.8
+    },
+    "rebuild/nerve": {
+      "n_modules": 1,
+      "n_targeted": 1,
+      "ok": true,
+      "seq": 1492,
+      "elapsed_s": 0.8
+    },
+    "rebuild/cartilage": {
+      "n_modules": 1,
+      "n_targeted": 2,
+      "ok": true,
+      "seq": 1493,
+      "elapsed_s": 0.8
+    },
+    "rebuild/wounds": {
+      "n_modules": 1,
+      "n_targeted": 2,
+      "ok": true,
+      "seq": 1494,
+      "elapsed_s": 0.8
+    },
+    "rebuild/scar": {
+      "n_modules": 1,
+      "n_targeted": 2,
+      "ok": true,
+      "seq": 1495,
+      "elapsed_s": 0.8
+    },
+    "rebuild/teeth": {
+      "n_modules": 1,
+      "n_targeted": 0,
+      "ok": true,
+      "seq": 1496,
+      "elapsed_s": 2.8
+    }
+  },
+  "internal": {
+    "n_lanes": 8,
+    "ok": true,
+    "seq": 1497
+  },
+  "nanobots": {
+    "refused": false,
+    "structures": 10,
+    "tasks": 11,
+    "snapshot": "PERSON DETECTED",
+    "seq": 1498
+  },
+  "treatments": {
+    "doc": "nanobot-treatment-matrix",
+    "seq": 1499
+  },
+  "nanoweaver": {
+    "model": true,
+    "data": true,
+    "seq": 1500
+  },
+  "heal": {
+    "cycles": 776,
+    "C": 0.9499999999999953,
+    "carried": true,
+    "person": null,
+    "snapshot": "[REAL] (the radio's own per-poll reads)",
+    "seq": 1501
+  },
+  "hold": {
+    "held": true,
+    "row": {
+      "t_s": 1,
+      "C": 0.9499999999999953,
+      "held": true,
+      "above_c_crit": true,
+      "carried": true,
+      "n_cycles": 0,
+      "C_target": 0.95,
+      "floor": 0.6180339887498949,
+      "field_state": "PHIBED-DF312D2C2265",
+      "live": null
+    }
+  },
+  "channel_after": 0.9499999999999953,
+  "ledger": {
+    "ok": true,
+    "n": 1502
+  }
+}

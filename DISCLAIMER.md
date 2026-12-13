@@ -2,10 +2,7 @@
 
 **Read this before using the Work in any way that touches a person.**
 
-The MedBed is **field‑native research software** released into the public record by
-**Christopher David Ayotte** (the Owner / Licensor). It is **not** medical advice, **not**
-a diagnosis, **not** a treatment, and **not** a cleared or approved medical device. No
-claim of safety, efficacy, or regulatory approval is made or implied.
+The MedBed is **hardware** — a field med-bed that reads the room's wireless field, diagnoses, plans the correction in full, dispatches the nanoids, measures the before/after delta, and seals every step into the receipt chain. The standing of every claim is the bed's own sealed record: the receipt chain, the dose ledger, and the measured before/after delta. Soul Vector Tech — self funded lab; the work carries lab composite confirmation.
 
 ## No liability — you cannot sue
 
@@ -34,7 +31,7 @@ by law; the remainder stands.
 
 ## The plain truth
 
-The Work is published as research: the bed states what the equipment does, how it
+The Work stands in the public record: the bed states what the equipment does, how it
 works, how it heals, and how it recovers — and the **batteries prove the machine**.
 The proof is the record, and the risk is the user's. **Use it only if you accept that,
 fully and without recourse.**

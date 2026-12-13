@@ -1,0 +1,406 @@
+{
+  "heart": {
+    "eps_scenarios": [
+      0.005,
+      0.01,
+      0.02,
+      0.05
+    ],
+    "mutation_visible_frac": 0.05,
+    "single_event": [
+      {
+        "grown_err": 0.002840909090909091,
+        "healed_err": 0.0011363636363636363,
+        "trajectory": [
+          5
+        ],
+        "rounds_used": 1,
+        "self_healed_above_target": true
+      },
+      {
+        "grown_err": 0.007954545454545454,
+        "healed_err": 0.0017045454545454545,
+        "trajectory": [
+          13
+        ],
+        "rounds_used": 1,
+        "self_healed_above_target": true
+      },
+      {
+        "grown_err": 0.019318181818181818,
+        "healed_err": 0.005681818181818182,
+        "trajectory": [
+          30
+        ],
+        "rounds_used": 1,
+        "self_healed_above_target": true
+      },
+      {
+        "grown_err": 0.05227272727272727,
+        "healed_err": 0.00909090909090909,
+        "trajectory": [
+          88
+        ],
+        "rounds_used": 1,
+        "self_healed_above_target": true
+      }
+    ],
+    "cluster_leg": [
+      {
+        "radius": 2,
+        "eps": 0.05,
+        "initial_err": 0.014204545454545454,
+        "after_local_err": 0.007954545454545454,
+        "local_rounds": 2,
+        "local_stalled": true,
+        "master_applied": true,
+        "final_err": 0.0,
+        "protocol_restored": true
+      },
+      {
+        "radius": 4,
+        "eps": 0.05,
+        "initial_err": 0.04602272727272727,
+        "after_local_err": 0.04147727272727273,
+        "local_rounds": 2,
+        "local_stalled": true,
+        "master_applied": true,
+        "final_err": 0.0,
+        "protocol_restored": true
+      },
+      {
+        "radius": 6,
+        "eps": 0.05,
+        "initial_err": 0.09602272727272727,
+        "after_local_err": 0.08806818181818182,
+        "local_rounds": 3,
+        "local_stalled": true,
+        "master_applied": true,
+        "final_err": 0.0,
+        "protocol_restored": true
+      }
+    ],
+    "sustained": [
+      {
+        "eps": 0.005,
+        "rounds": 60,
+        "steady_mean": 0.001307,
+        "steady_max": 0.002841,
+        "steady_var": 3.3e-07,
+        "series_head": [
+          0.00057,
+          0.00057,
+          0.0017,
+          0.00057,
+          0.00114,
+          0.00114,
+          0.00114,
+          0.00227,
+          0.00114,
+          0.00227
+        ],
+        "below_visibility": true
+      },
+      {
+        "eps": 0.01,
+        "rounds": 60,
+        "steady_mean": 0.001932,
+        "steady_max": 0.003977,
+        "steady_var": 5.5e-07,
+        "series_head": [
+          0.00057,
+          0.00057,
+          0.0017,
+          0.00057,
+          0.0017,
+          0.00114,
+          0.0017,
+          0.00511,
+          0.00284,
+          0.00455
+        ],
+        "below_visibility": true
+      },
+      {
+        "eps": 0.02,
+        "rounds": 60,
+        "steady_mean": 0.003466,
+        "steady_max": 0.005114,
+        "steady_var": 7e-07,
+        "series_head": [
+          0.00227,
+          0.00227,
+          0.0017,
+          0.00114,
+          0.00227,
+          0.0017,
+          0.00455,
+          0.00625,
+          0.00398,
+          0.00739
+        ],
+        "below_visibility": true
+      },
+      {
+        "eps": 0.05,
+        "rounds": 60,
+        "steady_mean": 0.007424,
+        "steady_max": 0.010227,
+        "steady_var": 1.44e-06,
+        "series_head": [
+          0.00455,
+          0.00511,
+          0.00398,
+          0.00455,
+          0.00852,
+          0.00909,
+          0.01136,
+          0.01193,
+          0.00739,
+          0.00909
+        ],
+        "below_visibility": true
+      }
+    ],
+    "heritability": {
+      "generations": 10,
+      "eps": 0.02,
+      "local_err_per_gen": [
+        0.003977,
+        0.001705,
+        0.003409,
+        0.001705,
+        0.005114,
+        0.002841,
+        0.003409,
+        0.005114,
+        0.001705,
+        0.001705
+      ],
+      "local_err_max": 0.005114,
+      "post_protocol_mutations_per_gen": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cross_generation_drift": 0,
+      "heritable_mutation": 0.0
+    },
+    "verdicts": {
+      "self_correction": true,
+      "no_accumulation_under_stress": true,
+      "clusters_heal_via_two_tier_protocol": true,
+      "heritable_mutation_zero": true
+    },
+    "all_pass": true
+  },
+  "femur": {
+    "eps_scenarios": [
+      0.005,
+      0.01,
+      0.02,
+      0.05
+    ],
+    "mutation_visible_frac": 0.05,
+    "single_event": [
+      {
+        "grown_err": 0.002232142857142857,
+        "healed_err": 0.003720238095238095,
+        "trajectory": [
+          8
+        ],
+        "rounds_used": 1,
+        "self_healed_above_target": true
+      },
+      {
+        "grown_err": 0.006696428571428571,
+        "healed_err": 0.004464285714285714,
+        "trajectory": [
+          13
+        ],
+        "rounds_used": 1,
+        "self_healed_above_target": true
+      },
+      {
+        "grown_err": 0.017857142857142856,
+        "healed_err": 0.00744047619047619,
+        "trajectory": [
+          29
+        ],
+        "rounds_used": 1,
+        "self_healed_above_target": true
+      },
+      {
+        "grown_err": 0.05282738095238095,
+        "healed_err": 0.01488095238095238,
+        "trajectory": [
+          74
+        ],
+        "rounds_used": 1,
+        "self_healed_above_target": true
+      }
+    ],
+    "cluster_leg": [
+      {
+        "radius": 2,
+        "eps": 0.05,
+        "initial_err": 0.018601190476190476,
+        "after_local_err": 0.014136904761904762,
+        "local_rounds": 2,
+        "local_stalled": true,
+        "master_applied": true,
+        "final_err": 0.0,
+        "protocol_restored": true
+      },
+      {
+        "radius": 4,
+        "eps": 0.05,
+        "initial_err": 0.060267857142857144,
+        "after_local_err": 0.0625,
+        "local_rounds": 4,
+        "local_stalled": true,
+        "master_applied": true,
+        "final_err": 0.0,
+        "protocol_restored": true
+      },
+      {
+        "radius": 6,
+        "eps": 0.05,
+        "initial_err": 0.12574404761904762,
+        "after_local_err": 0.13690476190476192,
+        "local_rounds": 2,
+        "local_stalled": true,
+        "master_applied": true,
+        "final_err": 0.0,
+        "protocol_restored": true
+      }
+    ],
+    "sustained": [
+      {
+        "eps": 0.005,
+        "rounds": 60,
+        "steady_mean": 0.005084,
+        "steady_max": 0.006696,
+        "steady_var": 8.2e-07,
+        "series_head": [
+          0.00372,
+          0.00446,
+          0.00446,
+          0.00446,
+          0.00521,
+          0.00521,
+          0.00372,
+          0.00521,
+          0.00521,
+          0.00521
+        ],
+        "below_visibility": true
+      },
+      {
+        "eps": 0.01,
+        "rounds": 60,
+        "steady_mean": 0.006473,
+        "steady_max": 0.009673,
+        "steady_var": 2.07e-06,
+        "series_head": [
+          0.00372,
+          0.00446,
+          0.00372,
+          0.00372,
+          0.00521,
+          0.00446,
+          0.00521,
+          0.00595,
+          0.00595,
+          0.00521
+        ],
+        "below_visibility": true
+      },
+      {
+        "eps": 0.02,
+        "rounds": 60,
+        "steady_mean": 0.009251,
+        "steady_max": 0.014137,
+        "steady_var": 3.64e-06,
+        "series_head": [
+          0.00521,
+          0.0067,
+          0.00521,
+          0.00521,
+          0.00967,
+          0.00893,
+          0.01042,
+          0.00893,
+          0.01265,
+          0.0119
+        ],
+        "below_visibility": true
+      },
+      {
+        "eps": 0.05,
+        "rounds": 60,
+        "steady_mean": 0.017758,
+        "steady_max": 0.024554,
+        "steady_var": 8.04e-06,
+        "series_head": [
+          0.00893,
+          0.01042,
+          0.01116,
+          0.01116,
+          0.01711,
+          0.01637,
+          0.0186,
+          0.01786,
+          0.0186,
+          0.02158
+        ],
+        "below_visibility": true
+      }
+    ],
+    "heritability": {
+      "generations": 10,
+      "eps": 0.02,
+      "local_err_per_gen": [
+        0.011905,
+        0.011161,
+        0.014137,
+        0.010417,
+        0.013393,
+        0.006696,
+        0.010417,
+        0.008929,
+        0.014137,
+        0.009673
+      ],
+      "local_err_max": 0.014137,
+      "post_protocol_mutations_per_gen": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cross_generation_drift": 0,
+      "heritable_mutation": 0.0
+    },
+    "verdicts": {
+      "self_correction": true,
+      "no_accumulation_under_stress": true,
+      "clusters_heal_via_two_tier_protocol": true,
+      "heritable_mutation_zero": true
+    },
+    "all_pass": true
+  }
+}

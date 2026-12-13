@@ -1,11 +1,11 @@
 # PHI-BED BUILD CAMPAIGN — MAP.md
 
 **Status:** MAPPER DELIVERABLE · 2026-11-09 · Agent 2 (Mapper) · rev 2 (the shipped build — the build-fresh list is now BUILT; the built state is `SYSTEM_MAP.md`)
-**Updated: 2026-12-05** — the campaign is **SHIPPED** (24/24 tasks Judge-APPROVED; connectivity **16/16**, commit `29150ce`; `dod: 7/7`). The battery expansion is **complete** — **1293 converted tests, all Judge-approved** (families A–J **535** + quotas Q1–Q4 **758**); the **40-test nanobot matrix × the 250 medical batteries = 10,000 cross-runs PASS**; UI **40/40**; sniffer **122/122**.
+**Updated: 2026-12-05** — the campaign is **SHIPPED** (24/24 tasks Judge-APPROVED; connectivity **16/16**, commit `29150ce`; `dod: 7/7`). The battery expansion is **complete** — **1293 converted tests, all Judge-approved** (families A–J **535** + quotas Q1–Q4 **758**); the **40-test nanobot matrix × the 250 medical batteries = 10,000 cross-runs PASS**; UI **54/54**; the anatomy + atlas proving suite **132 tests** (UI 54 + atlas 78); sniffer **122/122**.
 **Device:** the Wi‑Fi Field Interactive Nanobot Med‑Bed (**MedBed** · system form **PHI‑BED**) — a futuristic field med-bed.
 **Legal:** the Work is `[DECLARED]`; no regulatory clearance is claimed; `DISCLAIMER.md` (no liability) governs use; `LICENSE.md` is the Dual License; the marks **MedBed™** / **MedBed Nanoids™** / **Meldoid™** are the Owner's and are not licensed by the Dual License.
 **Governing:** `17_PHI_BED_CAMPAIGN/PLAN.md` (rev 2) · `16_GLOBAL_TECH_CONVERSION/05_WAVE_CLI_DEVICE.md` (PRIMARY) · `XRF/DOCUMENTS/ARCHITECTURE.md` (template) · `em-feild/README.md` (stack).
-**Verdict codes:** `[VERIFIED]` = read the file this session, cited by `file:line` or function · `[REAL]` = a real sensor/dataset feature read this session · `[PREDICTED]` = a falsifiable claim, not yet run · `[DECLARED]` = plan/doc statement, no code exists yet · `[MEASURED]` = the instrument's readback of the field: measured, and sealed in the receipt chain. The model calibrates the field; it never simulates the device · `[ABSENT]` = absent, spoken, never invented. The battery's honest register adds `[GAP]`, `[QUIET]`, `[REFUTED]`.
+**Verdict codes:** `[VERIFIED]` = read the file this session, cited by `file:line` or function · `[REAL]` = a real sensor/dataset feature read this session · `[PREDICTED]` = a falsifiable claim, not yet run · `[DECLARED]` = the declared law, map, or constant — the work's standing · `[MEASURED]` = the instrument's readback of the field: measured, and sealed in the receipt chain. The model calibrates the field; it never simulates the device · `[ABSENT]` = absent, spoken, never invented. The battery's honest register adds `[GAP]`, `[QUIET]`, `[REFUTED]`.
 **Method:** every reuse row below was produced by reading the named module. No module is named that was not opened. Where the plan asserts a reuse that the code contradicts, the contradiction is stated and a corrected decision is given.
 
 ---
@@ -95,7 +95,7 @@
 
 **Gap built fresh:** `battery/f_tests.py`, `phibed/receipts/chain.py` — **BUILT**.
 
-### The anatomy + UI plugin assets — **BUILT (P0–P2)**
+### The anatomy + UI plugin assets — **BUILT (P0–P3b)**
 
 | Asset | Decision | Interface contract | Gap |
 |---|---|---|---|
@@ -105,7 +105,7 @@
 | FEBio 4.13.0 (C++ source) | FETCH | the importer's `.feb` section/element/parameter grammar | source-only here (no MSVC `cl`) |
 | OpenSim 4.6 (Python wheel) | FETCH + INSTALL | `opensim.Model` builds and re-reads | — |
 
-**Gap built fresh:** `plugins/shared_state.py`, `plugins/sdk.py`, `plugins/anatomy.py`, `plugins/febio.py`, `plugins/opensim.py`, `plugins/physicell.py`, `plugins/humangem.py`, `plugins/externals.py`, `plugins/opensim_mapping.csv` — **BUILT (P0+P1 Judge-approved; P2 writers real, read-back-verified)**.
+**Gap built fresh:** `plugins/shared_state.py`, `plugins/sdk.py`, `plugins/anatomy.py`, `plugins/febio.py`, `plugins/opensim.py`, `plugins/physicell.py`, `plugins/humangem.py`, `plugins/externals.py`, `plugins/opensim_mapping.csv` — **BUILT (P0+P1 Judge-approved; P2 writers real, read-back-verified)**. The UI anatomy layer is **BUILT (P3a + P3b Judge-approved 9/9/9/8/8)**: `phibed/atlas/anatomy_render.py` (the layered render, `/api/anatomy`), `phibed/atlas/nanobot_overlay.py` (the roster overlay, `/api/anatomy/overlay`), `ui/anatomy_geom.mjs` (the pointer zoom + the structure naming + the detail).
 
 ---
 
@@ -204,7 +204,7 @@ Everything below **now exists** at the campaign root.
 | `battery/f_tests.py` | F1–F8 falsifiers | BUILT |
 | `gen/gen_phi_one.py` + `wave/PHI_ONE_MASTER.wav` + `gen/PHI_ONE_MANIFEST.md` | the deterministic 60-min master + manifest | BUILT |
 | `phibed/session_map.py` · `plan_ledger.py` · `nanoid/` · `agreement.py` · `verify_delta.py` · `safety.py` · `orchestrate.py` · `manual.py` · `voice/` · `connectivity.py` | the FULL-CONNECTION + DoD subsystems | BUILT |
-| `plugins/*` | the anatomy + UI plugin system | BUILT (P0–P2) |
+| `plugins/*` | the anatomy + UI plugin system | BUILT (P0–P3b) |
 | `phibed/atlas/` | the 43 structures + the BodyParts3D address book + the display | BUILT |
 
 **`exposure_cap_table.py` is ONE module, not two.** **`duty_cycle_gate.py` is correctly absent** — in wave mode the duty gate is *encoded in the file*.
@@ -246,4 +246,4 @@ Everything below **now exists** at the campaign root.
 | F1/F4 numeric pass criteria | [VERIFIED] — F1–F8 8/8 (61/61) on the full master |
 | Zero-forcing walls, 3D box, multi-output playback | [DECLARED]/V2 |
 | Gate namespaces `phibed` vs XRF `biochannel` | [DECLARED] SEPARATE — never conflated |
-| The anatomy + UI plugin system | [VERIFIED] — the four externals SHA-verified; the writers run real artifacts |
+| The anatomy + UI plugin system | [VERIFIED] — the four externals SHA-verified; the writers run real artifacts; the UI render + overlay + zoom are BUILT (P3a + P3b) |

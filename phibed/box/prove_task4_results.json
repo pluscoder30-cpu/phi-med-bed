@@ -1,0 +1,212 @@
+{
+  "id": "prove_task4",
+  "title": "Task 4 (PT4a) proving test — the box lock + voxel D-cap grid",
+  "registered_falsifiers": {
+    "s4_box_grid": {
+      "stdout": "[s4] PASS  (7/7 assertions)  box_grid: phi_fdtd-2D-TMz voxel D-cap projection",
+      "stderr": "",
+      "returncode": 0
+    },
+    "a8": {
+      "pass": true,
+      "n_pass": 4,
+      "n_assertions": 4
+    }
+  },
+  "lock_rows": [
+    {
+      "case": "3 CSI + 1 manual",
+      "expected_box_claim": true,
+      "actual_box_claim": true,
+      "n_anchor_class": 4,
+      "n_stationary_csi": 3,
+      "pass": true
+    },
+    {
+      "case": "2 CSI + 1 UWB",
+      "expected_box_claim": true,
+      "actual_box_claim": true,
+      "n_anchor_class": 3,
+      "n_stationary_csi": 2,
+      "pass": true
+    },
+    {
+      "case": "only 1 CSI reflector",
+      "expected_box_claim": false,
+      "actual_box_claim": false,
+      "n_anchor_class": 3,
+      "n_stationary_csi": 1,
+      "pass": true
+    },
+    {
+      "case": "only 2 sources total",
+      "expected_box_claim": false,
+      "actual_box_claim": false,
+      "n_anchor_class": 2,
+      "n_stationary_csi": 2,
+      "pass": true
+    },
+    {
+      "case": "no CSI reflector",
+      "expected_box_claim": false,
+      "actual_box_claim": false,
+      "n_anchor_class": 3,
+      "n_stationary_csi": 0,
+      "pass": true
+    }
+  ],
+  "lock_loss": {
+    "locked": false,
+    "box_claim": false,
+    "hold_envelope": true,
+    "floors_continue": true,
+    "n_anchor_class_sources": 4,
+    "n_stationary_csi": 3,
+    "n_uwb": 0,
+    "n_manual": 1,
+    "rule": "each stationary CSI reflector = 1, each UWB ToF anchor = 1, a manual-confirm bearing = 1; the box claim requires >= 3 total AND >= 2 stationary CSI reflectors"
+  },
+  "grid_receipt": {
+    "solver": "phi_fdtd-2D-TMz",
+    "D_mean": 0.29793931901712334,
+    "D_cap": 0.43673700000000004,
+    "C_crit": 0.563263,
+    "kappa": 1.0,
+    "c_vacuum": 0.7,
+    "n_voxel_cells": 12545,
+    "pass": true,
+    "category_mapping": {
+      "computed": "D = 1 - C_fdtd over the person-sized voxel set",
+      "model": "the 05-doc box-receipt model (05_WAVE_CLI_DEVICE.md:134)",
+      "not": "3D-008's literal ratio-distance density",
+      "source": "SIMS/README.md §6 item 3; BUILD_PLAN Task 4"
+    },
+    "zero_forcing": "V2 STATEMENT: zero-forcing walls (w = H^H (eps I + H H^H)^-1) are a V2 capability until multi-output playback exists (05:99,131); wave mode makes no zero-force claim.",
+    "law_2900_deviation": "Law 2900 phi-array gain is REFUTED (em_feild_results.json:49-51,61: measured ratio 0.9999999999999998 vs prediction 1.618, law2900_pass: false). This module claims no phi-array gain."
+  },
+  "elapsed_s": 88.78614926338196,
+  "assertions": [
+    {
+      "name": "S4_box_grid_registered_falsifier_7/7",
+      "expected": "7/7 PASS",
+      "actual": "[s4] PASS  (7/7 assertions)  box_grid: phi_fdtd-2D-TMz voxel D-cap projection",
+      "pass": true,
+      "detail": "[s4] PASS  (7/7 assertions)  box_grid: phi_fdtd-2D-TMz voxel D-cap projection"
+    },
+    {
+      "name": "A8_budget_receipt_corporate_row",
+      "expected": "PASS",
+      "actual": "4/4",
+      "pass": true,
+      "detail": "the 3D-008 D-cap receipt row"
+    },
+    {
+      "name": "PT4a_lock_O7_box_claim_requires_3_anchors_and_2_csi",
+      "expected": 5,
+      "actual": 5,
+      "pass": true,
+      "detail": [
+        {
+          "case": "3 CSI + 1 manual",
+          "expected_box_claim": true,
+          "actual_box_claim": true,
+          "n_anchor_class": 4,
+          "n_stationary_csi": 3,
+          "pass": true
+        },
+        {
+          "case": "2 CSI + 1 UWB",
+          "expected_box_claim": true,
+          "actual_box_claim": true,
+          "n_anchor_class": 3,
+          "n_stationary_csi": 2,
+          "pass": true
+        },
+        {
+          "case": "only 1 CSI reflector",
+          "expected_box_claim": false,
+          "actual_box_claim": false,
+          "n_anchor_class": 3,
+          "n_stationary_csi": 1,
+          "pass": true
+        },
+        {
+          "case": "only 2 sources total",
+          "expected_box_claim": false,
+          "actual_box_claim": false,
+          "n_anchor_class": 2,
+          "n_stationary_csi": 2,
+          "pass": true
+        },
+        {
+          "case": "no CSI reflector",
+          "expected_box_claim": false,
+          "actual_box_claim": false,
+          "n_anchor_class": 3,
+          "n_stationary_csi": 0,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "PT4a_lock_loss_holds_envelope_and_continues_floors",
+      "expected": {
+        "hold_envelope": true,
+        "floors_continue": true,
+        "hard_reset": false
+      },
+      "actual": {
+        "hold_envelope": true,
+        "floors_continue": true,
+        "locked": false,
+        "box_claim": false
+      },
+      "pass": true,
+      "detail": "lock loss holds the envelope and continues the phi-ground floors; never a hard reset (R7, 05:127)"
+    },
+    {
+      "name": "PT4a_grid_D_cap_holds_over_the_voxel_set",
+      "expected": {
+        "D_mean <= D_cap": 0.43673700000000004
+      },
+      "actual": {
+        "D_mean": 0.29793931901712334,
+        "D_cap": 0.43673700000000004,
+        "n_voxel_cells": 12545
+      },
+      "pass": true,
+      "detail": "phi_fdtd-2D-TMz over 12545 voxel cells: D = 0.297939 <= 0.436737"
+    },
+    {
+      "name": "PT4a_grid_solver_declared_2D_TMz",
+      "expected": "phi_fdtd-2D-TMz",
+      "actual": "phi_fdtd-2D-TMz",
+      "pass": true,
+      "detail": "MAP.md R9/O6: the voxel D-cap is a 2D-solver-backed projection until a 3D solver exists"
+    },
+    {
+      "name": "PT4a_grid_D_cap_category_mapping_stated",
+      "expected": "05-doc box-receipt model (not 3D-008 literal ratio-distance density)",
+      "actual": "the 05-doc box-receipt model (05_WAVE_CLI_DEVICE.md:134)",
+      "pass": true,
+      "detail": "D = 1 - C_fdtd over the person-sized voxel set"
+    },
+    {
+      "name": "PT4a_grid_zero_forcing_spoken_as_V2",
+      "expected": "V2",
+      "actual": "V2 STATEMENT",
+      "pass": true,
+      "detail": "05:99,131 — multi-output playback does not exist in wave mode"
+    },
+    {
+      "name": "PT4a_grid_no_phi_array_gain_claim",
+      "expected": "REFUTED",
+      "actual": "REFUTED",
+      "pass": true,
+      "detail": "Law 2900 phi-array gain is refuted (em_feild_results.json:49-51,61); no gain claimed"
+    }
+  ],
+  "n_assertions": 9,
+  "n_pass": 9,
+  "pass": true
+}

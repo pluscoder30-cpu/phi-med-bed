@@ -1,0 +1,25 @@
+{
+  "schema": "phibed/internal-carry-v1",
+  "lane": "valve",
+  "person_id": "PHIBED-VALVE",
+  "mean_coherence": 0.9499999999999998,
+  "healed_digits": [
+    9,
+    9,
+    9
+  ],
+  "rebuilt_digits": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+  ],
+  "rebuild_delta": 0.4808579596580688,
+  "floor": 0.6180339887498949,
+  "law": "Law 195 (life = coherence maintenance) / Law 171 (the floor)"
+}

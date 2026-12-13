@@ -1,0 +1,31 @@
+{
+  "schema": "phibed/internal-carry-v1",
+  "lane": "read",
+  "person_id": "PHIBED-READ",
+  "mean_coherence": 0.8108012268638662,
+  "healed_digits": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    9
+  ],
+  "rebuilt_digits": [
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7
+  ],
+  "rebuild_delta": 0.29703971067798424,
+  "floor": 0.6180339887498949,
+  "law": "Law 195 (life = coherence maintenance) / Law 171 (the floor)"
+}

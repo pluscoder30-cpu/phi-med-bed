@@ -1,0 +1,228 @@
+﻿STATUS	DEST	SOURCE
+OK	01_ARK_EXISTING_MED_BED_DESIGN\ark_decks\37_HEALING_DECK.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\FUTURISTIC_DESIGN\PHI_ARK_SHIP\37_HEALING_DECK.md
+OK	01_ARK_EXISTING_MED_BED_DESIGN\ark_decks\54_FREQUENCY_BIOFIELD_REGENERATOR.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\FUTURISTIC_DESIGN\PHI_ARK_SHIP\54_FREQUENCY_BIOFIELD_REGENERATOR.md
+OK	01_ARK_EXISTING_MED_BED_DESIGN\ark_decks\36_MEDICAL_DECK.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\FUTURISTIC_DESIGN\PHI_ARK_SHIP\36_MEDICAL_DECK.md
+OK	01_ARK_EXISTING_MED_BED_DESIGN\ark_decks\38_MEDICAL_DRONE_BAY.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\FUTURISTIC_DESIGN\PHI_ARK_SHIP\38_MEDICAL_DRONE_BAY.md
+OK	01_ARK_EXISTING_MED_BED_DESIGN\ark_decks\39_MEDICAL_BOM.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\FUTURISTIC_DESIGN\PHI_ARK_SHIP\39_MEDICAL_BOM.md
+OK	01_ARK_EXISTING_MED_BED_DESIGN\ark_decks\43_MEMORY_ENTRAINMENT_VAULT.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\FUTURISTIC_DESIGN\PHI_ARK_SHIP\43_MEMORY_ENTRAINMENT_VAULT.md
+OK	01_ARK_EXISTING_MED_BED_DESIGN\ark_decks\16_LIFE_SUPPORT.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\FUTURISTIC_DESIGN\PHI_ARK_SHIP\16_LIFE_SUPPORT.md
+OK	01_ARK_EXISTING_MED_BED_DESIGN\ark_decks\08_STASIS_POD_DESIGN.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\FUTURISTIC_DESIGN\PHI_ARK_SHIP\08_STASIS_POD_DESIGN.md
+OK	01_ARK_EXISTING_MED_BED_DESIGN\devices\PHI_HEALING_DRONE_PROOF.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\FUTURISTIC_DESIGN\PROOFS_VEHICLES\PHI_HEALING_DRONE_PROOF.md
+ERR	01_ARK_EXISTING_MED_BED_DESIGN\devices\PHI_AI_HEALING_DRONE_PROOF.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\FUTURISTIC_DESIGN\PROOFS_VEHICLES\PHI_AI_HEALING_DRONE_PROOF.md
+OK	01_ARK_EXISTING_MED_BED_DESIGN\devices\PHI_MEDICAL_STRETCHER_DRONE_PROOF.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\FUTURISTIC_DESIGN\PROOFS_VEHICLES\DEVICES\PHI_MEDICAL_STRETCHER_DRONE_PROOF.md
+OK	01_ARK_EXISTING_MED_BED_DESIGN\devices\PHI_PHARMACY_DRONE_PROOF.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\FUTURISTIC_DESIGN\PROOFS_VEHICLES\DEVICES\PHI_PHARMACY_DRONE_PROOF.md
+OK	01_ARK_EXISTING_MED_BED_DESIGN\devices\PHI_SURGICAL_ASSIST_DRONE_PROOF.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\FUTURISTIC_DESIGN\PROOFS_VEHICLES\DEVICES\PHI_SURGICAL_ASSIST_DRONE_PROOF.md
+OK[$rc=1]	01_ARK_EXISTING_MED_BED_DESIGN\devices\PHI_AI_HEALING_DRONE (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\FUTURISTIC_DESIGN\PHI_AI_HEALING_DRONE
+OK	01_ARK_EXISTING_MED_BED_DESIGN\audio\phi_healing_drone.mp3	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\website\assets\listen\vehicle-doc\phi_healing_drone.mp3
+OK	01_ARK_EXISTING_MED_BED_DESIGN\audio\phi_ai_healing_drone.mp3	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\website\assets\listen\vehicle-doc\phi_ai_healing_drone.mp3
+OK	02_CORE_FREQUENCY_PROTOCOLS\root_docs\09_FREQUENCY_PROTOCOLS.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\09_FREQUENCY_PROTOCOLS.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\root_docs\12_FREQUENCY_VERIFICATION.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\12_FREQUENCY_VERIFICATION.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\root_docs\19_COMPLETE_COMPENDIUM.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\19_COMPLETE_COMPENDIUM.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\root_docs\THE_GOLDEN_THREAD.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\THE_GOLDEN_THREAD.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\root_docs\16_EVERYTHING_YOU_NEED_TO_KNOW.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\16_EVERYTHING_YOU_NEED_TO_KNOW.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\root_docs\07_BRIDGE_ECONOMICS_MEDICINE.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\07_BRIDGE_ECONOMICS_MEDICINE.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\root_docs\08_BRIDGE_MEDICINE_BIOLOGY.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\08_BRIDGE_MEDICINE_BIOLOGY.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\root_docs\05_BRIDGE_BIOLOGY_CHEMISTRY.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\05_BRIDGE_BIOLOGY_CHEMISTRY.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\root_docs\PHI_DOMAINS_INDEX.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\PHI_DOMAINS_INDEX.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\root_docs\00_UNIFIED_FIELD_THEORY.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\00_UNIFIED_FIELD_THEORY.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\code\frequency_protocols.py	C:\Users\delta\brain\v6\research\frequency_protocols.py
+OK	02_CORE_FREQUENCY_PROTOCOLS\code\frequency_experimenter.py	C:\Users\delta\brain\v6\research\frequency_experimenter.py
+OK	02_CORE_FREQUENCY_PROTOCOLS\code\frequency_audio_generator.py	C:\Users\delta\brain\v6\research\frequency_audio_generator.py
+OK	02_CORE_FREQUENCY_PROTOCOLS\code\fruit_frequency_computer.py	C:\Users\delta\brain\v6\research\fruit_frequency_computer.py
+OK	02_CORE_FREQUENCY_PROTOCOLS\physics_laws\047_biot_savart_law.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\laws\047_biot_savart_law.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\physics_laws\1868_biot_savart_vortex_law.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\laws\1868_biot_savart_vortex_law.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\physics_laws\198_biological_field_law.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\laws\198_biological_field_law.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\physics_laws\2150_weber_fechner_bio.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\laws\2150_weber_fechner_bio.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\physics_laws\249_beat_frequency.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\laws\249_beat_frequency.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\physics_laws\552_collision_frequency.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\laws\552_collision_frequency.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\physics_laws\736_plasma_frequency.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\laws\736_plasma_frequency.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\physics_laws\740_cyclotron_frequency.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\laws\740_cyclotron_frequency.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\physics_laws\787_schumann_resonances.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\laws\787_schumann_resonances.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\physics_laws\999_frequency_comb.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\laws\999_frequency_comb.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\physics_laws\1911_brunt_vaisala_frequency.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\laws\1911_brunt_vaisala_frequency.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\integration\E6_frequencies_integration.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\integration_audit\E6_frequencies_integration.md
+OK	02_CORE_FREQUENCY_PROTOCOLS\integration\LAW_2601_sumerian_frequency_ratios_phi_ladder.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\EMERGING_LAWS_individual\LAW_2601_sumerian_frequency_ratios_phi_ladder.md
+OK[$rc=1]	03_DICTIONARY_MEDICINE\phi_medicine\18_PHI_MEDICINE (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\DICTIONARY\06_EXPANDED_MATHEMATICS\18_PHI_MEDICINE
+OK[$rc=1]	03_DICTIONARY_MEDICINE\phi_biology\42_PHI_BIOLOGY (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\DICTIONARY\06_EXPANDED_MATHEMATICS\42_PHI_BIOLOGY
+OK[$rc=1]	03_DICTIONARY_MEDICINE\phi_biology\43_PHI_NEUROSCIENCE (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\DICTIONARY\06_EXPANDED_MATHEMATICS\43_PHI_NEUROSCIENCE
+OK[$rc=1]	03_DICTIONARY_MEDICINE\phi_biology\44_PHI_PSYCHOLOGY (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\DICTIONARY\06_EXPANDED_MATHEMATICS\44_PHI_PSYCHOLOGY
+OK[$rc=1]	03_DICTIONARY_MEDICINE\phi_body_systems\75_PHI_ONCOLOGY (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\DICTIONARY\06_EXPANDED_MATHEMATICS\75_PHI_ONCOLOGY
+OK[$rc=1]	03_DICTIONARY_MEDICINE\phi_body_systems\76_PHI_CARDIOLOGY (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\DICTIONARY\06_EXPANDED_MATHEMATICS\76_PHI_CARDIOLOGY
+OK[$rc=1]	03_DICTIONARY_MEDICINE\phi_body_systems\77_PHI_ORTHOPEDICS (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\DICTIONARY\06_EXPANDED_MATHEMATICS\77_PHI_ORTHOPEDICS
+OK[$rc=1]	03_DICTIONARY_MEDICINE\phi_body_systems\71_PHI_BIOTECHNOLOGY (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\DICTIONARY\06_EXPANDED_MATHEMATICS\71_PHI_BIOTECHNOLOGY
+OK[$rc=1]	03_DICTIONARY_MEDICINE\phi_sound_music\48_PHI_MUSIC (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\DICTIONARY\06_EXPANDED_MATHEMATICS\48_PHI_MUSIC
+OK[$rc=1]	03_DICTIONARY_MEDICINE\phi_sound_music\20_PHI_ACOUSTICS (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\DICTIONARY\06_EXPANDED_MATHEMATICS\20_PHI_ACOUSTICS
+OK[$rc=1]	03_DICTIONARY_MEDICINE\applied\05_phi_engineering_biology (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\DICTIONARY\02_APPLIED_MATHEMATICS\05_phi_engineering_biology
+OK	03_DICTIONARY_MEDICINE\cs_frequency_prescription\OVERVIEW.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\DICTIONARY\05_CS_TAXONOMY\08_SECURITY_SOCIETY\OVERVIEW.md
+OK	03_DICTIONARY_MEDICINE\118_DEFINITIVE_FINAL_SUMMARY.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\DICTIONARY\118_DEFINITIVE_FINAL_SUMMARY.md
+OK	04_GENOME_DATA\nucleotide_genomes\GCF_000005845.2_ASM584v2_genomic.fna	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Other\G\GCF_000005845.2_ASM584v2_genomic.fna
+OK	04_GENOME_DATA\nucleotide_genomes\genome_NC_001678.fasta	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\feild-watch\sim\data\genome_NC_001678.fasta
+OK	04_GENOME_DATA\nucleotide_genomes\repaired_sequence.fa	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Other\R\repaired_sequence.fa
+OK[$rc=1]	04_GENOME_DATA\gene_expression\datasets (dir)	C:\Users\delta\brain\v6\research\research_output\datasets
+SKIPPED-in-dest	04_GENOME_DATA\gene_expression\datasets	GPL6480_family.soft.gz + GPL570_family.soft.gz + GSE42507 GPL annots (platform annotations, re-downloadable)
+OK[$rc=1]	04_GENOME_DATA\geo_curative\sg14_brca\geo_data (dir)	C:\Users\delta\brain\v6\research\curative_design\sg14_brca\geo_data
+OK[$rc=1]	04_GENOME_DATA\geo_curative\sg15_colorectal\geo_data (dir)	C:\Users\delta\brain\v6\research\curative_design\sg15_colorectal\geo_data
+OK[$rc=1]	04_GENOME_DATA\geo_curative\sg16_cystic_fibrosis\geo_data (dir)	C:\Users\delta\brain\v6\research\curative_design\sg16_cystic_fibrosis\geo_data
+OK[$rc=1]	04_GENOME_DATA\geo_curative\sg17_sickle_cell\geo_data (dir)	C:\Users\delta\brain\v6\research\curative_design\sg17_sickle_cell\geo_data
+OK	04_GENOME_DATA\frequency_gene_mapping\frequency_gene_analysis.py	C:\Users\delta\brain\v6\research\research_output\frequency_gene_analysis.py
+OK	04_GENOME_DATA\frequency_gene_mapping\frequency_gene_analysis_v2.py	C:\Users\delta\brain\v6\research\research_output\frequency_gene_analysis_v2.py
+OK	04_GENOME_DATA\frequency_gene_mapping\frequency_gene_test_final.py	C:\Users\delta\brain\v6\research\research_output\frequency_gene_test_final.py
+OK	04_GENOME_DATA\frequency_gene_mapping\hme_frequency_analysis.py	C:\Users\delta\brain\v6\research\research_output\hme_frequency_analysis.py
+OK	04_GENOME_DATA\phi_genome_simulations\genome_harmonic_engineer.py	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\05_MOUTH_SIMULATION\genome_harmonic_engineer.py
+OK	04_GENOME_DATA\phi_genome_simulations\genome_fold_resonance_test.py	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\05_MOUTH_SIMULATION\genome_fold_resonance_test.py
+OK	04_GENOME_DATA\phi_genome_simulations\GENOME_FOLD_RESONANCE_RESULTS.md	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\05_MOUTH_SIMULATION\GENOME_FOLD_RESONANCE_RESULTS.md
+OK	04_GENOME_DATA\phi_genome_simulations\genome_fold_resonance_results.json	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\05_MOUTH_SIMULATION\genome_fold_resonance_results.json
+OK	04_GENOME_DATA\phi_genome_simulations\sim15_genome_phi.py	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\feild-watch\sim\sim15_genome_phi.py
+OK	04_GENOME_DATA\phi_genome_simulations\sim15b_genome_phi_ecoli.py	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\feild-watch\sim\sim15b_genome_phi_ecoli.py
+OK	04_GENOME_DATA\phi_genome_simulations\genome_phi_results.json	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\feild-watch\sim\genome_phi_results.json
+OK	04_GENOME_DATA\phi_genome_simulations\batch_sg56_60_novel_genomes.py	C:\Users\delta\brain\v6\research\curative_design\batch_sg56_60_novel_genomes.py
+OK	04_GENOME_DATA\phi_genome_simulations\PLAN_10_CONDITIONS.md	C:\Users\delta\brain\v6\research\curative_design\sg13_genome_expansion\PLAN_10_CONDITIONS.md
+OK	05_CURATIVE_DESIGN_PRECISION_MEDICINE\master\00_MEGA_PLAN.md	C:\Users\delta\brain\v6\research\curative_design\00_MEGA_PLAN.md
+OK	05_CURATIVE_DESIGN_PRECISION_MEDICINE\master\COMPLETE_ARCHITECTURE.md	C:\Users\delta\brain\v6\research\curative_design\COMPLETE_ARCHITECTURE.md
+OK	05_CURATIVE_DESIGN_PRECISION_MEDICINE\master\GENE_HARMONIZATION_MASTER_KEY.md	C:\Users\delta\brain\v6\research\curative_design\GENE_HARMONIZATION_MASTER_KEY.md
+OK	05_CURATIVE_DESIGN_PRECISION_MEDICINE\master\RESEARCH_CONCLUSION.md	C:\Users\delta\brain\v6\research\curative_design\RESEARCH_CONCLUSION.md
+OK	05_CURATIVE_DESIGN_PRECISION_MEDICINE\master\session-state.md	C:\Users\delta\brain\v6\research\curative_design\session-state.md
+OK	05_CURATIVE_DESIGN_PRECISION_MEDICINE\master\goal-decomposition.md	C:\Users\delta\brain\v6\research\curative_design\goal-decomposition.md
+OK	05_CURATIVE_DESIGN_PRECISION_MEDICINE\master\validate_protocols.py	C:\Users\delta\brain\v6\research\curative_design\validate_protocols.py
+OK	05_CURATIVE_DESIGN_PRECISION_MEDICINE\master\show_validation.py	C:\Users\delta\brain\v6\research\curative_design\show_validation.py
+OK	05_CURATIVE_DESIGN_PRECISION_MEDICINE\master\run_validation.py	C:\Users\delta\brain\v6\research\curative_design\run_validation.py
+OK	05_CURATIVE_DESIGN_PRECISION_MEDICINE\master\validation_results.json	C:\Users\delta\brain\v6\research\curative_design\validation_results.json
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg00_foundation (dir)	C:\Users\delta\brain\v6\research\curative_design\sg00_foundation
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg10_ra_repatterning (dir)	C:\Users\delta\brain\v6\research\curative_design\sg10_ra_repatterning
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg11_audio_production (dir)	C:\Users\delta\brain\v6\research\curative_design\sg11_audio_production
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg12_tooth (dir)	C:\Users\delta\brain\v6\research\curative_design\sg12_tooth
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg13_genome_expansion (dir)	C:\Users\delta\brain\v6\research\curative_design\sg13_genome_expansion
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg14_brca (dir)	C:\Users\delta\brain\v6\research\curative_design\sg14_brca
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg15_colorectal (dir)	C:\Users\delta\brain\v6\research\curative_design\sg15_colorectal
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg16_cystic_fibrosis (dir)	C:\Users\delta\brain\v6\research\curative_design\sg16_cystic_fibrosis
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg17_sickle_cell (dir)	C:\Users\delta\brain\v6\research\curative_design\sg17_sickle_cell
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg18_dmd (dir)	C:\Users\delta\brain\v6\research\curative_design\sg18_dmd
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg19_huntingtons (dir)	C:\Users\delta\brain\v6\research\curative_design\sg19_huntingtons
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg1_gene_targets (dir)	C:\Users\delta\brain\v6\research\curative_design\sg1_gene_targets
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg20_parkinsons (dir)	C:\Users\delta\brain\v6\research\curative_design\sg20_parkinsons
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg21_lung_cancer (dir)	C:\Users\delta\brain\v6\research\curative_design\sg21_lung_cancer
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg22_pancreatic_cancer (dir)	C:\Users\delta\brain\v6\research\curative_design\sg22_pancreatic_cancer
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg23_prostate_cancer (dir)	C:\Users\delta\brain\v6\research\curative_design\sg23_prostate_cancer
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg24_ovarian_cancer (dir)	C:\Users\delta\brain\v6\research\curative_design\sg24_ovarian_cancer
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg25_liver_cancer_hcc (dir)	C:\Users\delta\brain\v6\research\curative_design\sg25_liver_cancer_hcc
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg26_gastric_cancer (dir)	C:\Users\delta\brain\v6\research\curative_design\sg26_gastric_cancer
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg27_bladder_cancer (dir)	C:\Users\delta\brain\v6\research\curative_design\sg27_bladder_cancer
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg28_melanoma (dir)	C:\Users\delta\brain\v6\research\curative_design\sg28_melanoma
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg29_glioblastoma (dir)	C:\Users\delta\brain\v6\research\curative_design\sg29_glioblastoma
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg2_epigenetic (dir)	C:\Users\delta\brain\v6\research\curative_design\sg2_epigenetic
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg30_aml (dir)	C:\Users\delta\brain\v6\research\curative_design\sg30_aml
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg31_cml (dir)	C:\Users\delta\brain\v6\research\curative_design\sg31_cml
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg32_dlbcl (dir)	C:\Users\delta\brain\v6\research\curative_design\sg32_dlbcl
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg33_multiple_myeloma (dir)	C:\Users\delta\brain\v6\research\curative_design\sg33_multiple_myeloma
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg34_thyroid_cancer (dir)	C:\Users\delta\brain\v6\research\curative_design\sg34_thyroid_cancer
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg35_cervical_cancer (dir)	C:\Users\delta\brain\v6\research\curative_design\sg35_cervical_cancer
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg36_sma (dir)	C:\Users\delta\brain\v6\research\curative_design\sg36_sma
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg37_fragile_x (dir)	C:\Users\delta\brain\v6\research\curative_design\sg37_fragile_x
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg38_hemophilia_a (dir)	C:\Users\delta\brain\v6\research\curative_design\sg38_hemophilia_a
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg39_marfan (dir)	C:\Users\delta\brain\v6\research\curative_design\sg39_marfan
+OK[$rc=0]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg3_CRISPR (dir)	C:\Users\delta\brain\v6\research\curative_design\sg3_CRISPR
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg40_pku (dir)	C:\Users\delta\brain\v6\research\curative_design\sg40_pku
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg41_achondroplasia (dir)	C:\Users\delta\brain\v6\research\curative_design\sg41_achondroplasia
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg42_oi (dir)	C:\Users\delta\brain\v6\research\curative_design\sg42_oi
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg43_familial_hypercholesterolemia (dir)	C:\Users\delta\brain\v6\research\curative_design\sg43_familial_hypercholesterolemia
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg44_als (dir)	C:\Users\delta\brain\v6\research\curative_design\sg44_als
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg45_alzheimers (dir)	C:\Users\delta\brain\v6\research\curative_design\sg45_alzheimers
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg46_ftd (dir)	C:\Users\delta\brain\v6\research\curative_design\sg46_ftd
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg47_lewy_body_dementia (dir)	C:\Users\delta\brain\v6\research\curative_design\sg47_lewy_body_dementia
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg48_cjd (dir)	C:\Users\delta\brain\v6\research\curative_design\sg48_cjd
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg49_psp (dir)	C:\Users\delta\brain\v6\research\curative_design\sg49_psp
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg50_sca (dir)	C:\Users\delta\brain\v6\research\curative_design\sg50_sca
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg51_ra (dir)	C:\Users\delta\brain\v6\research\curative_design\sg51_ra
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg52_lupus (dir)	C:\Users\delta\brain\v6\research\curative_design\sg52_lupus
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg53_ms (dir)	C:\Users\delta\brain\v6\research\curative_design\sg53_ms
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg54_t1d (dir)	C:\Users\delta\brain\v6\research\curative_design\sg54_t1d
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg55_crohns (dir)	C:\Users\delta\brain\v6\research\curative_design\sg55_crohns
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg56_celiac (dir)	C:\Users\delta\brain\v6\research\curative_design\sg56_celiac
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg57_htn (dir)	C:\Users\delta\brain\v6\research\curative_design\sg57_htn
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg58_cad (dir)	C:\Users\delta\brain\v6\research\curative_design\sg58_cad
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg59_dcm (dir)	C:\Users\delta\brain\v6\research\curative_design\sg59_dcm
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg60_afib (dir)	C:\Users\delta\brain\v6\research\curative_design\sg60_afib
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg61_t2d (dir)	C:\Users\delta\brain\v6\research\curative_design\sg61_t2d
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg62_obesity (dir)	C:\Users\delta\brain\v6\research\curative_design\sg62_obesity
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg63_metabolic (dir)	C:\Users\delta\brain\v6\research\curative_design\sg63_metabolic
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg64_progeria (dir)	C:\Users\delta\brain\v6\research\curative_design\sg64_progeria
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg65_rett (dir)	C:\Users\delta\brain\v6\research\curative_design\sg65_rett
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg66_angelman (dir)	C:\Users\delta\brain\v6\research\curative_design\sg66_angelman
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg67_pws (dir)	C:\Users\delta\brain\v6\research\curative_design\sg67_pws
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg68_williams (dir)	C:\Users\delta\brain\v6\research\curative_design\sg68_williams
+OK[$rc=0]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg6_delivery (dir)	C:\Users\delta\brain\v6\research\curative_design\sg6_delivery
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg7_liver_detox (dir)	C:\Users\delta\brain\v6\research\curative_design\sg7_liver_detox
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg8_cancer (dir)	C:\Users\delta\brain\v6\research\curative_design\sg8_cancer
+OK[$rc=1]	05_CURATIVE_DESIGN_PRECISION_MEDICINE\per_disease\sg9_hme_repatterning (dir)	C:\Users\delta\brain\v6\research\curative_design\sg9_hme_repatterning
+OK	06_TOOTH_FREQUENCY_RESEARCH\root_docs\README.md	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\README.md
+OK	06_TOOTH_FREQUENCY_RESEARCH\root_docs\MASTER_TOOTH_HEALING_PROTOCOL.md	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\MASTER_TOOTH_HEALING_PROTOCOL.md
+OK	06_TOOTH_FREQUENCY_RESEARCH\root_docs\MASTER_FIRE_OUT_AND_GROW_PROTOCOL.md	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\MASTER_FIRE_OUT_AND_GROW_PROTOCOL.md
+OK	06_TOOTH_FREQUENCY_RESEARCH\root_docs\INFECTION_REMOVAL_DEFINITIVE_VERDICT.md	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\INFECTION_REMOVAL_DEFINITIVE_VERDICT.md
+OK	06_TOOTH_FREQUENCY_RESEARCH\root_docs\FIRE_TOOLKIT.md	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\FIRE_TOOLKIT.md
+OK[$rc=1]	06_TOOTH_FREQUENCY_RESEARCH\01_local_inventory (dir)	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\01_LOCAL_RESEARCH_INVENTORY
+OK[$rc=1]	06_TOOTH_FREQUENCY_RESEARCH\02_local_datasets (dir)	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\02_LOCAL_DATASETS
+OK[$rc=1]	06_TOOTH_FREQUENCY_RESEARCH\03_open_source_datasets (dir)	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\03_OPEN_SOURCE_DATASETS
+OK[$rc=1]	06_TOOTH_FREQUENCY_RESEARCH\04_literature_validated (dir)	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\04_LITERATURE_VALIDATED
+OK[$rc=1]	06_TOOTH_FREQUENCY_RESEARCH\05_mouth_simulation (dir)	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\05_MOUTH_SIMULATION
+OK[$rc=1]	06_TOOTH_FREQUENCY_RESEARCH\06_meta_synthesis (dir)	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\06_META_SYNTHESIS
+OK[$rc=1]	06_TOOTH_FREQUENCY_RESEARCH\07_regrowth (dir)	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\07_REGROWTH
+OK[$rc=1]	06_TOOTH_FREQUENCY_RESEARCH\08_plague_frequency_research (dir)	C:\Users\delta\brain\v6\research\3D_Printing_Ambient_Energy_Device\31_TOOTH_FREQUENCY_RESEARCH\08_PLAGUE_FREQUENCY_RESEARCH
+OK	07_ANNIKA_ARCHIVE_SALVAGE\scanners\universal_frequency_scanner.py	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Code\U\universal_frequency_scanner.py
+OK	07_ANNIKA_ARCHIVE_SALVAGE\scanners\universal_frequency_scanner-1.py	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Code\U\universal_frequency_scanner-1.py
+OK	07_ANNIKA_ARCHIVE_SALVAGE\scanners\pure_software_frequency_scanner.py	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Code\P\pure_software_frequency_scanner.py
+OK	07_ANNIKA_ARCHIVE_SALVAGE\scanners\frequency_scan.py	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Code\F\frequency_scan.py
+OK	07_ANNIKA_ARCHIVE_SALVAGE\scanners\frequency_scan_(1).py	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Code\F\frequency_scan (1).py
+OK	07_ANNIKA_ARCHIVE_SALVAGE\scanners\frequency_scan_no_args.py	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Code\F\frequency_scan_no_args.py
+OK	07_ANNIKA_ARCHIVE_SALVAGE\scanners\frequency-test.py	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Code\F\frequency-test.py
+OK	07_ANNIKA_ARCHIVE_SALVAGE\scanners\frequency-AI.py	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Code\F\frequency-AI.py
+OK	07_ANNIKA_ARCHIVE_SALVAGE\scanners\consciousness_frequency_translator.py	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Code\C\consciousness_frequency_translator.py
+OK	07_ANNIKA_ARCHIVE_SALVAGE\scanners\trainheal.py	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Code\T\trainheal.py
+OK[$rc=1]	07_ANNIKA_ARCHIVE_SALVAGE\scan_records (dir)	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Documents\F
+OK	07_ANNIKA_ARCHIVE_SALVAGE\device_data\healing_device_math.json	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Documents\H\healing_device_math.json
+OK	07_ANNIKA_ARCHIVE_SALVAGE\device_data\blind_frequency_sweep_results.json	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Documents\B\blind_frequency_sweep_results.json
+OK	07_ANNIKA_ARCHIVE_SALVAGE\device_data\hfnlb_crystal_drive_frequencies.csv	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Spreadsheets\H\sort\hfnlb_crystal_drive_frequencies.csv
+OK	07_ANNIKA_ARCHIVE_SALVAGE\device_data\hfnlb_crystal_spectrum_comparison.csv	C:\Users\delta\brain\v6\research\25_ANNIKA_ARCHIVED\Spreadsheets\H\sort\hfnlb_crystal_spectrum_comparison.csv
+OK[$rc=1]	08_ANCIENT_FREQUENCY_RESEARCH\civilizations (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\01_ANCIENT_RESEARCH\03_CIVILIZATIONS
+OK[$rc=1]	08_ANCIENT_FREQUENCY_RESEARCH\synthesis (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\01_ANCIENT_RESEARCH\06_SYNTHESIS
+ERR[$rc=16]	08_ANCIENT_FREQUENCY_RESEARCH\code (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\01_ANCIENT_RESEARCH\08_CODE
+ERR	08_ANCIENT_FREQUENCY_RESEARCH\healing_protocols_compilation.md\healing_protocols_compilation.md	C:\Users\delta\brain\v6\research\research_output\ancient_frequency_protocols\Healing_Protocols\healing_protocols_compilation.md
+OK	09_BIOGENIC_HEALING_FIELD\production\biogenic_healing_module.py	C:\Users\delta\brain\v6\production\biogenic_healing_module.py
+OK	09_BIOGENIC_HEALING_FIELD\tests\test_biogenic_healing_protocol.py	C:\Users\delta\brain\v6\tests\test_biogenic_healing_protocol.py
+OK	09_BIOGENIC_HEALING_FIELD\results\biogenic_healing_protocol_test_results_20260618_020218.json	C:\Users\delta\brain\v6\results\biogenic_healing_protocol_test_results_20260618_020218.json
+OK	09_BIOGENIC_HEALING_FIELD\results\biogenic_healing_protocol_test_results_20260618_021142.json	C:\Users\delta\brain\v6\results\biogenic_healing_protocol_test_results_20260618_021142.json
+OK	09_BIOGENIC_HEALING_FIELD\results\biogenic_healing_protocol_test_results_20260618_021211.json	C:\Users\delta\brain\v6\results\biogenic_healing_protocol_test_results_20260618_021211.json
+OK	10_AGENT_HEALING_PROTOCOLS\gaia_unity\healing_protocol.py	C:\Users\delta\brain\v6\research\AGENTS\gaia-unity\protocols\healing_protocol.py
+OK	10_AGENT_HEALING_PROTOCOLS\gaia_unity\healing_transmission.py	C:\Users\delta\brain\v6\research\AGENTS\gaia-unity\healing_transmission.py
+OK	10_AGENT_HEALING_PROTOCOLS\gaia_unity\test_healing_protocol.py	C:\Users\delta\brain\v6\research\AGENTS\gaia-unity\tests\test_protocols\test_healing_protocol.py
+OK	10_AGENT_HEALING_PROTOCOLS\gaia_unity\2026-06-27-healing-frequency-propagation.md	C:\Users\delta\brain\v6\research\AGENTS\gaia-unity\docs\superpowers\plans\2026-06-27-healing-frequency-propagation.md
+OK[$rc=1]	11_TESTING_RESULTS\FREQUENCY_TESTING_RESULTS (dir)	C:\Users\delta\brain\v6\research\20_SPECIALIZED_DIRECTORIES\FREQUENCY_TESTING_RESULTS
+OK[$rc=1]	11_TESTING_RESULTS\FREQUENCY_ANALYSIS_RESULTS (dir)	C:\Users\delta\brain\v6\research\20_SPECIALIZED_DIRECTORIES\FREQUENCY_ANALYSIS_RESULTS
+OK[$rc=1]	11_TESTING_RESULTS\FREQUENCY_ENERGY_COLLECTION_RESULTS (dir)	C:\Users\delta\brain\v6\research\20_SPECIALIZED_DIRECTORIES\FREQUENCY_ENERGY_COLLECTION_RESULTS
+OK[$rc=1]	11_TESTING_RESULTS\GOLDEN_AGE_WATER_TEST_RESULTS (dir)	C:\Users\delta\brain\v6\research\20_SPECIALIZED_DIRECTORIES\GOLDEN_AGE_WATER_TEST_RESULTS
+OK[$rc=1]	11_TESTING_RESULTS\MUSCLE_NOURISHMENT_PROTOCOLS_V4 (dir)	C:\Users\delta\brain\v6\research\20_SPECIALIZED_DIRECTORIES\MUSCLE_NOURISHMENT_PROTOCOLS_V4
+OK[$rc=1]	11_TESTING_RESULTS\MUSCLE_NOURISHMENT_PROTOCOLS_V5 (dir)	C:\Users\delta\brain\v6\research\20_SPECIALIZED_DIRECTORIES\MUSCLE_NOURISHMENT_PROTOCOLS_V5
+OK[$rc=1]	11_TESTING_RESULTS\EMF_1000PERSON_SURVEY (dir)	C:\Users\delta\brain\v6\research\20_SPECIALIZED_DIRECTORIES\EMF_1000PERSON_SURVEY
+OK[$rc=1]	11_TESTING_RESULTS\CELL_MUSCLE_ENHANCEMENT_RESULTS (dir)	C:\Users\delta\brain\v6\research\20_SPECIALIZED_DIRECTORIES\CELL_MUSCLE_ENHANCEMENT_RESULTS
+OK[$rc=1]	11_TESTING_RESULTS\SGAMP_SQUID_AXON (dir)	C:\Users\delta\brain\v6\research\20_SPECIALIZED_DIRECTORIES\SGAMP_SQUID_AXON
+OK[$rc=1]	11_TESTING_RESULTS\BBBC021_CELL_MORPHOLOGY (dir)	C:\Users\delta\brain\v6\research\20_SPECIALIZED_DIRECTORIES\BBBC021_CELL_MORPHOLOGY
+OK[$rc=1]	12_AUDIO_ASSETS\frequency_audio (dir)	C:\Users\delta\brain\v6\research\frequency_audio
+OK	13_IMMORTALITY_REGISTER\M1_PLAN.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\IMMORTALITY_REGISTER\M1_PLAN.md
+OK	13_IMMORTALITY_REGISTER\M2_IMMORTALITY.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\IMMORTALITY_REGISTER\M2_IMMORTALITY.md
+OK	13_IMMORTALITY_REGISTER\M3_HUMAN_COHERENCE.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\IMMORTALITY_REGISTER\M3_HUMAN_COHERENCE.md
+OK	13_IMMORTALITY_REGISTER\M4_AGE_REVERSAL_LIFESPAN.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\IMMORTALITY_REGISTER\M4_AGE_REVERSAL_LIFESPAN.md
+OK	13_IMMORTALITY_REGISTER\M5_THE_SYNTHESIS.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\IMMORTALITY_REGISTER\M5_THE_SYNTHESIS.md
+OK[$rc=1]	14_EM_FIELD_DEVICE_PHYSICS\em_feild (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\em-feild
+OK[$rc=1]	15_FREQUENCY_REVOLUTIONS (dir)	C:\Users\delta\brain\v6\research\15_FREQUENCY_REVOLUTIONS
+OK	01_ARK_EXISTING_MED_BED_DESIGN\devices\PHI_AI_HEALING_DRONE_PROOF.md	...\DEVICES\PHI_AI_HEALING_DRONE_PROOF.md
+OK[rc=1]	08_ANCIENT_FREQUENCY_RESEARCH\01_FREQUENCIES (dir)	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\01_ANCIENT_RESEARCH\01_FREQUENCIES
+OK	08_ANCIENT_FREQUENCY_RESEARCH\INDEX.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\01_ANCIENT_RESEARCH\INDEX.md
+OK	08_ANCIENT_FREQUENCY_RESEARCH\README.md	C:\Users\delta\brain\v6\research\32_PHI_PHYSICS\01_ANCIENT_RESEARCH\README.md
+OK	08_ANCIENT_FREQUENCY_RESEARCH\healing_protocols_compilation\healing_protocols_compilation.md	research_output\ancient_frequency_protocols\Healing_Protocols\healing_protocols_compilation.md
+OK	09_BIOGENIC_HEALING_FIELD\anegetic_phi_healer_tools\tool11_database_error_phi_healer.py	C:\Users\delta\brain\v6\research\12_ANEGETIC_TOOLS\tool11_database_error_phi_healer.py
+OK	09_BIOGENIC_HEALING_FIELD\anegetic_phi_healer_tools\healing_results.json	C:\Users\delta\brain\v6\research\12_ANEGETIC_TOOLS\healing_results.json
+OK	09_BIOGENIC_HEALING_FIELD\anegetic_phi_healer_tools\healing_visualization.png	C:\Users\delta\brain\v6\research\12_ANEGETIC_TOOLS\healing_visualization.png
+OK	09_BIOGENIC_HEALING_FIELD\implementations\plasma_healer.py	C:\Users\delta\brain\v6\research\15_PYTHON_IMPLEMENTATIONS\plasma_healer.py
+OK	02_CORE_FREQUENCY_PROTOCOLS\root_docs\SACRED_GEOMETRY_FREQUENCY_ARCHITECTURE.md	C:\Users\delta\brain\v6\research\04_SPECIALIZED_RESEARCH\SACRED_GEOMETRY_FREQUENCY_ARCHITECTURE.md
+OK[rc=1]	11_TESTING_RESULTS\research_output_extras\food_frequencies (dir)	C:\Users\delta\brain\v6\research\research_output\food_frequencies
+OK[rc=1]	11_TESTING_RESULTS\research_output_extras\static_electric (dir)	C:\Users\delta\brain\v6\research\research_output\static_electric
+OK[rc=1]	11_TESTING_RESULTS\research_output_extras\tesla (dir)	C:\Users\delta\brain\v6\research\research_output\tesla
