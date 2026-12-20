@@ -289,7 +289,8 @@ def _atlas_reference(book) -> dict:
         by_tissue[row.tissue_class] = by_tissue.get(row.tissue_class, 0) + 1
         by_variant[row.variant] = by_variant.get(row.variant, 0) + 1
         by_op[row.op] = by_op.get(row.op, 0) + 1
-    inv = float(F_BASE * PHI ** 9)
+    from phibed.carrier import Carrier as _Carrier  # noqa: PLC0415
+    inv = float(_Carrier().rung_hz(9))
     max_dev = max((abs(a["invariant_hz"] - inv) for a in addresses), default=0.0)
     return {
         "schema": "phibed/calibration-plugin-atlas-v1",
@@ -313,7 +314,8 @@ def _rung_lane_reference() -> dict:
             "depth": float(lane["depth"]), "coherence": float(lane["coherence"]),
             "floor": float(lane["floor"]), "role": lane["role"],
         })
-    inv = float(F_BASE * PHI ** 9)
+    from phibed.carrier import Carrier as _Carrier  # noqa: PLC0415
+    inv = float(_Carrier().rung_hz(9))
     max_dev = max(abs(r["rung_hz"] * r["depth"] - inv) for r in body_lane)
     return {
         "schema": "phibed/calibration-plugin-rung-lane-v1",
@@ -339,7 +341,8 @@ def _dbw_seed_reference() -> dict:
            for r in person["dbw"]]
     codec_ok = all(int(r["digit"]) == int(digit_from_coherence(r["coherence"]))
                    for r in dbw)
-    inv = float(F_BASE * PHI ** 9)
+    from phibed.carrier import Carrier as _Carrier  # noqa: PLC0415
+    inv = float(_Carrier().rung_hz(9))
     return {
         "schema": "phibed/calibration-plugin-dbw-seed-v1",
         "signature": dict(_SIGNATURE),

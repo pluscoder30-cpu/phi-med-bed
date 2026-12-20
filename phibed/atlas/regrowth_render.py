@@ -165,6 +165,24 @@ def default_growth_rows() -> list:
     return list(doc["paint"])
 
 
+def growth_rows_sha256(rows: list) -> str:
+    """The sha256 of the growth rows' OWN carried values (the source seal).
+
+    The digest binds a built payload to the exact family-H paint rows it was
+    built from — each row's ``concept_id`` + ``closure`` + ``heal_delta`` +
+    ``coherence``, in row order, canonical JSON (the ``payload_sha256``
+    idiom).  A payload whose rows no longer match the display's OWN current
+    paint rows does not carry this seal, however fresh its file stamp looks.
+    """
+    body = [{"concept_id": r.get("concept_id"),
+             "closure": r.get("closure"),
+             "heal_delta": r.get("heal_delta"),
+             "coherence": r.get("coherence")}
+            for r in rows if isinstance(r, dict)]
+    return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False,
+                                     default=str).encode("utf-8")).hexdigest()
+
+
 def default_growth_source(rows: list | None = None) -> dict:
     """The growth source's OWN metadata (the provenance, spoken).
 
@@ -412,6 +430,7 @@ def build_regrowth(render_payload: dict | None = None, *, paint_rows=None,
         "constants": {"C_CRIT": float(C_CRIT), "C_TARGET": float(C_TARGET),
                       "PHI": float(PHI), "PHI_INV": float(PHI_INV),
                       "VOID_GUARD": float(VOID_GUARD), "F_BASE": float(F_BASE)},
+        "growth_rows_sha256": growth_rows_sha256(rows),
         "ok": True,
         "refused": False,
         "mechanism_redacted": True,
@@ -461,11 +480,21 @@ def write_payload(payload: dict, path: Path | None = None) -> dict:
 
 
 def artefact_current(artifact: Path | None = None) -> bool:
-    """True when the artefact exists, its sha re-derives, and it is not older
+    """True when the artefact exists, its sha re-derives, it is not older
     than the anatomy render it rides (the render is the regrowth's live
     source; a cache older than it would be a STALE growth view, so the route
-    rebuilds).  The PAYLOAD carries no clock — the mtime is cache invalidation
-    only."""
+    rebuilds), AND its growth rows still carry the source seal of the
+    display's OWN current paint rows (``growth_rows_sha256`` of
+    ``default_growth_rows()``).
+
+    The seal check is the binding one: the sha + mtime checks alone certify
+    only that the file is internally consistent and newer than the render —
+    a payload built from an older paint state passes both while serving
+    closures its own source rows no longer carry (the served-0.0 defect:
+    the rung-7 rows stood coherent in the cached artefact while the
+    display's own rows carried closure 0.6338378692013844).  A cached
+    payload is current only when the rows it serves ARE the source's rows.
+    The PAYLOAD carries no clock — the mtime is cache invalidation only."""
     p = Path(artifact) if artifact is not None else DEFAULT_ARTIFACT
     if not p.exists():
         return False
@@ -480,7 +509,11 @@ def artefact_current(artifact: Path | None = None) -> bool:
     render_art = ar.DEFAULT_ARTIFACT
     if render_art.exists() and render_art.stat().st_mtime > art_mtime:
         return False
-    return True
+    try:
+        source_seal = growth_rows_sha256(default_growth_rows())
+    except Exception:
+        return False
+    return cached.get("growth_rows_sha256") == source_seal
 
 
 def load_or_build(artifact: Path | None = None) -> dict:
@@ -488,8 +521,10 @@ def load_or_build(artifact: Path | None = None) -> dict:
 
     The route's one call: a stale/absent/corrupt artefact is rebuilt (the
     growth rides the anatomy render — never a stale growth view served as
-    current); a refusal (a bad render) is returned as the sealed refusal,
-    never written.
+    current); an artefact whose growth rows no longer carry the source
+    seal of the display's own current paint rows is stale by the same rule
+    and is rebuilt from those rows; a refusal (a bad render) is returned
+    as the sealed refusal, never written.
     """
     p = Path(artifact) if artifact is not None else DEFAULT_ARTIFACT
     if artefact_current(p):

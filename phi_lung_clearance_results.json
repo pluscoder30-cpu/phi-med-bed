@@ -1,0 +1,76 @@
+{
+  "panel": {
+    "MRC1": {
+      "freq": 42.36,
+      "gain": 1.6,
+      "dir": "UP"
+    },
+    "MARCO": {
+      "freq": 58.07,
+      "gain": 1.6,
+      "dir": "UP"
+    },
+    "MMP12": {
+      "freq": 46.6,
+      "gain": 1.7,
+      "dir": "UP"
+    },
+    "CYP1A1": {
+      "freq": 39.27,
+      "gain": 1.5,
+      "dir": "UP"
+    },
+    "AHR": {
+      "freq": 47.98,
+      "gain": 1.5,
+      "dir": "UP"
+    },
+    "NRF2": {
+      "freq": 58.07,
+      "gain": 1.7,
+      "dir": "UP"
+    },
+    "NQO1": {
+      "freq": 41.89,
+      "gain": 1.7,
+      "dir": "UP"
+    },
+    "GSTP1": {
+      "freq": 46.6,
+      "gain": 1.6,
+      "dir": "UP"
+    },
+    "SCGB1A1": {
+      "freq": 55.45,
+      "gain": 1.6,
+      "dir": "UP"
+    },
+    "FOXJ1": {
+      "freq": 44.51,
+      "gain": 1.6,
+      "dir": "UP"
+    },
+    "SFTPC": {
+      "freq": 54.83,
+      "gain": 1.5,
+      "dir": "UP"
+    },
+    "TGFB1": {
+      "freq": 49.74,
+      "gain": 0.7,
+      "dir": "DOWN"
+    },
+    "MUC5AC": {
+      "freq": 46.6,
+      "gain": 0.8,
+      "dir": "DOWN"
+    }
+  },
+  "S_eff_arms": {
+    "no protocol": 0.0,
+    "P0 baseline (measured)": 1.488,
+    "P5 PHI-MAX (n=7)": 17.214373876248843,
+    "P7 PHI-LATTICE (n=3)": 22.99863077699873
+  },
+  "phi4_catalytic": 6.854101966249686
+}

@@ -16,10 +16,15 @@ CAN do, and how to drive them. Sealed into NANOBOT_CHAIN.
 
 from __future__ import annotations
 
-import math
 import os
 import sys
 
+# HOOKUP (Hookup Piece 4, map row H6): this program's numpy is the finished
+# converted NumPy (Dec-14 board F1 — RUN, Python layer only, at its label),
+# bound by the overlay road in the piece record: the converted tree's Python
+# layer overlaid on the upstream wheel build of the same release (2.5.5),
+# which is the converted build's own call path. The deciding quantities
+# below run through it and are read back at those sites (see the record).
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -57,18 +62,18 @@ def main() -> int:
     print("\n1. THE MOVEMENT (the bridge law, the range tracking)")
     move = []
     for i, b in enumerate(fleet):
-        tx, ty = 2.0 + 0.75 * math.cos(i * 2 * math.pi * (1 - 1 / PHI)), \
-                 1.5 + 0.75 * math.sin(i * 2 * math.pi * (1 - 1 / PHI))
-        d = math.hypot(tx - 2.0, ty - 1.5)
-        bridge = math.exp(-d / (PHI * 0.30))
+        tx, ty = 2.0 + 0.75 * float(np.cos(i * 2 * np.pi * (1 - 1 / PHI))), \
+                 1.5 + 0.75 * float(np.sin(i * 2 * np.pi * (1 - 1 / PHI)))
+        d = float(np.hypot(tx - 2.0, ty - 1.5))
+        bridge = float(np.exp(-d / (PHI * 0.30)))
         v = b["kappa"] * bridge * 0.10
         # the cycles to close to 0.02 m
         x, y, cycles = tx, ty, 0
         for t in range(1, 301):
-            dd = math.hypot(x - 2.0, y - 1.5)
+            dd = float(np.hypot(x - 2.0, y - 1.5))
             if dd < 0.02:
                 break
-            vv = b["kappa"] * math.exp(-dd / (PHI * 0.30)) * 0.10
+            vv = b["kappa"] * float(np.exp(-dd / (PHI * 0.30))) * 0.10
             x += vv * (2.0 - x) / dd
             y += vv * (1.5 - y) / dd
             cycles = t

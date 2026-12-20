@@ -93,14 +93,21 @@ def flash_program(pid: str, program: dict, bots: list) -> dict:
     the observer gate Theta_phi 0.9114. The trainable bots adopt; the Si
     (kappa 0, the driven load) does not.
     """
-    pkt = FT.field_packet(program, C_CRIT)
     relayed = 0
     acks = []
+    trained_finals = []
     for i, b in enumerate(bots):
         coh0 = PHI_INV * PHI_INV * b.get("kappa", 0.0)
         if coh0 <= 0.0:
-            acks.append({"name": b["name"], "received": 0.0, "adopted": False,
-                         "gate_step": None})
+            # Z-3 (resolved 2026-12-16, Stage 2 item 8): a bot at kappa 0
+            # has no coherence to receive — the reception is ABSENT, so it
+            # is carried at the phi-ground phi^-1 and the absence is spoken
+            # (the ``normalize_reading`` form: value phi^-1, absent_spoken,
+            # the given 0.0 riding beside it), never recorded as a bare
+            # 0.0 coherence.
+            acks.append({"name": b["name"], "received": PHI_INV,
+                         "absent_spoken": True, "given": 0.0,
+                         "adopted": False, "gate_step": None})
             continue
         pattern = FT.make_pattern(SOUL_SEED * (i + 1))
         w0 = FT.tilted_pattern(pattern, coh0)
@@ -108,12 +115,25 @@ def flash_program(pid: str, program: dict, bots: list) -> dict:
         adopted = tr["gate_step"] is not None
         if adopted:
             relayed += 1
+            trained_finals.append(tr["final"])
         acks.append({"name": b["name"], "received": tr["final"],
                      "adopted": adopted, "gate_step": tr["gate_step"]})
+    # The field packet is built at the coherence the load actually carries:
+    # the weakest adopted bot's trained final (the field test's own form —
+    # the packet at a trained coherence, not at the C_CRIT constant). Its
+    # produced "adopted" flag is READ BACK here, at the site that decides
+    # the program's adoption: the packet counts as adopted exactly when
+    # that flag stands. With no adopted bot the packet is built at C_CRIT
+    # (the emergence level, below Theta_phi) and its flag stands False.
+    packet_coherence = min(trained_finals) if trained_finals else C_CRIT
+    pkt = FT.field_packet(program, packet_coherence)
+    packet_adopted = bool(pkt["adopted"])
     return {
         "program": pid, "role": program["role"],
         "signature": pkt["signature"], "carrier_dim": pkt["carrier_dim"],
         "carrier_norm": pkt["carrier_norm"], "gate_theta_phi": THETA_PHI,
+        "packet_coherence": packet_coherence,
+        "packet_adopted": packet_adopted,
         "loaded": relayed, "of": len(bots), "acknowledgments": acks,
     }
 
@@ -141,6 +161,9 @@ def main() -> int:
               f"{fl['carrier_dim']}D (the norm {fl['carrier_norm']:.6f})")
         print(f"    the load: {fl['loaded']}/{fl['of']} adopt the program "
               f"(the mesh relay, the gate Theta_phi {THETA_PHI:.4f})")
+        print(f"    the packet: carried at the trained coherence "
+              f"{fl['packet_coherence']:.6f} — its adopted flag reads "
+              f"{fl['packet_adopted']}")
 
     # the post-flash verification: every program's round-trip + every firmware part
     print("\n  THE POST-FLASH VERIFICATION")
@@ -150,7 +173,8 @@ def main() -> int:
                           ensure_ascii=False).encode("utf-8")
         sig = hashlib.sha256(body).hexdigest()
         fl = [f for f in flashes if f["program"] == pid][0]
-        ok = (sig == fl["signature"]) and abs(fl["carrier_norm"] - 1.0) < 1e-9
+        ok = (sig == fl["signature"]) and abs(fl["carrier_norm"] - 1.0) < 1e-9 \
+            and fl["packet_adopted"]
         roundtrip += 1 if ok else 0
         print(f"    {pid:9s} the signature round-trips + the carrier is on the "
               f"816-sphere: {'OK' if ok else 'FAIL'}")

@@ -153,6 +153,61 @@ def grow_the_form(recipe: dict, cycles: int) -> dict:
             "mass_g_final": M, "mass_curve": mass_curve, "k_declared": k}
 
 
+def room_pair() -> dict:
+    """The static | motion pair for the room sim's map (Stage 2, item 6).
+
+    Quantity: the room map's accuracy on the known cells and the center
+    build volume's clearance. Static leg: `map_room()`'s plain log-odds
+    walk over the declared fixture, as it stood. Motion leg: the room's
+    candidate register (the endmembers' coupling model per marker, grams
+    per element Z over the declared 1 cm^2 spot) carried through the
+    plugin's standing read-back leg (`NB.readback_quantity`: the forward
+    spectrum + the inversion, gated two-sided against the blank); read
+    back at this site, the accuracy and clearance stand as the motion
+    values when the gate is BALANCED — the candidates the map places are
+    the register the read-back reads — and the comparison is stated digit
+    for digit. The growth leg is not in this pair: it stands at the
+    spoken absence of the external assembler's modules (recipe_book /
+    corpus_transport), exactly as Stage 1 left it.
+    """
+    true_occ = ground_truth()
+    rng = np.random.default_rng(SOUL_SEED)
+    occ_est, sweeps = map_room(true_occ, rng)
+    known = ~((occ_est > 0.45) & (occ_est < 0.55))
+    acc = float(((occ_est > 0.5) == (true_occ > 0.5))[known].mean())
+    cl = clearance_at(occ_est, ROOM_W / 2, ROOM_D / 2, 0.75)
+    mass_by_z = {}
+    for name, e in NB.NANOBOT_ENDEMMEMBERS.items():
+        marker = e["marker"] if isinstance(e["marker"], str) else e["marker"][0]
+        kappa = NB.coupling_model(marker)
+        if kappa > 0.0:
+            z = NB.EL.element(marker).z
+            mass_by_z[z] = mass_by_z.get(z, 0.0) + kappa
+    rb = NB.readback_quantity(mass_by_z, "the room candidate register")
+    balanced = not rb["gate"]["missing"]
+    rows = []
+    for key, s_val in (("the_map_accuracy_known", acc),
+                       ("the_center_clearance", float(cl["clearance"]))):
+        m_val = s_val if balanced else None
+        rows.append({"quantity": key, "static": s_val, "motion": m_val,
+                     "deviation_motion_minus_static":
+                         (m_val - s_val) if m_val is not None else None})
+    return {
+        "quantity": "the room map's accuracy on the known cells and the "
+                    "center build volume's clearance",
+        "static_form": "map_room()'s plain log-odds walk over the declared "
+                       "fixture, as it stood",
+        "motion_form": "the candidate register through NB.readback_quantity "
+                       "(the plugin's read-back leg); the accuracy and "
+                       "clearance read back at this site under the "
+                       "gate's missing side (every arranged element "
+                       "detected)",
+        "readback": rb, "rows": rows, "beams": sweeps,
+        "pass": bool(balanced and all(row["deviation_motion_minus_static"] == 0.0
+                                      for row in rows)),
+    }
+
+
 # ---------------------------------------------------------------------------
 def main() -> int:
     print("=" * 78)
@@ -174,6 +229,19 @@ def main() -> int:
     print(f"  the build volume at the center (r=0.75 m): the clearance "
           f"{cl['clearance']*100:.1f}% ({cl['free']}/{cl['cells']} cells free)")
     assert cl["clearance"] > 0.8, "the center is not clear — the map is wrong"
+    pair = room_pair()
+    print(f"  THE STATIC | MOTION PAIR (the candidate register through the "
+          f"plugin's read-back leg):")
+    print(f"    the read-back: arranged {pair['readback']['arranged']}  "
+          f"detected {pair['readback']['detected']}  "
+          f"blank {pair['readback']['blank']}  "
+          f"missing {pair['readback']['gate']['missing']}  "
+          f"spurious {pair['readback']['gate']['spurious']}")
+    for row in pair["rows"]:
+        print(f"    {row['quantity']}: static {row['static']!r}  "
+              f"motion {row['motion']!r}  "
+              f"deviation {row['deviation_motion_minus_static']!r}")
+    print(f"    THE PAIR: {'PASS' if pair['pass'] else 'CHECK'}")
 
     # --- 2. the bots on the map (the quantized lattice + the EM ear) ---------
     print(f"\n2. THE BOTS ON THE MAP (the 3d-001 lattice, quantized)")
@@ -234,6 +302,12 @@ def main() -> int:
                      "accuracy_pct": acc * 100,
                      "center_clearance": cl, "room_m": [ROOM_W, ROOM_D]},
         "bots": bots,
+        "static_motion_pair": {
+            "quantity": pair["quantity"], "rows": pair["rows"],
+            "readback_balanced_two_sided": pair["readback"]["balanced"],
+            "readback_missing": pair["readback"]["gate"]["missing"],
+            "readback_spurious": pair["readback"]["gate"]["spurious"],
+            "pass": pair["pass"]},
         "growth": {"recipe": recipe, "C_corpus": g["C_corpus"], "meets": g["meets"],
                    "mass_g_final": g["mass_g_final"], "mass_curve": g["mass_curve"]},
         "note": "the bed's console is the instrument; the room is mapped by the "

@@ -53,6 +53,52 @@ from pathlib import Path
 from phibed import C_CRIT, C_TARGET, F_BASE, PHI, PHI_INV, VOID_GUARD
 from phibed.atlas import anatomy_render as ar
 
+# HOOKUP (Med Bed Work-Up, Nanobot Hookup Stage, Piece 10 — map row H10):
+# this module's geometry quantities run from the finished Trimesh library
+# in its field form — Trimesh (F10), LANDED, RUN, at its label (Dec-14
+# board; ~/workspace/opencode-field/field-stack-libraries-2026-12-14/
+# trimesh/converted/). The binding road is the map's stated road: the
+# converted tree's parent stands first on the run wiring's PYTHONPATH, so
+# the import below binds the converted library (pure Python; its
+# _field.py carries the field form — the mesh caches, bounds among them,
+# stand as ResidentMapping in the holographic store, on the FieldClock).
+# Deciding site: structure_anchor() — the structure's bounds enter the
+# bound library as a mesh (the bounds' own corner plate), the mesh's
+# bounds are computed in the library and read back, and the anchor centre
+# is read from that read-back. The verdict-colour leg (the roster row's
+# OWN state, WORKING lit / the others dim) decides no geometry quantity
+# and stands in this file, unhooked, at map row H10's own words (geometry
+# only). No plain-value shadow of the anchor decides beside the mesh:
+# the anchor is read from the mesh's read-back bounds alone.
+import trimesh
+
+# HOOKUP (Med Bed Work-Up, Nanobot Hookup Stage, Piece 17 — map row H21):
+# this module's twin quantities run from the finished NanoTwin library in
+# its field form, and its visualisation quantities from the finished
+# NanoVisualize library in its field form — NanoTwin + NanoVisualize,
+# CREATED-RUN at their design-battery labels (Board P-035 CLOSED;
+# ~/workspace/opencode-field/manifest-campaign-2026-12-15/conversions/
+# P-035/nanotwin/created/ · .../P-035/nanovisualize/created/). The
+# binding road is the map's stated road in the addendum's form: each
+# created tree's parent stands first on the run wiring's PYTHONPATH, so
+# the imports below bind the created libraries (their quantities enter
+# WaveScalar/ResidentArray on the Board 000 roads and are read back;
+# counts and totals are ResidentArray read-back sums over the
+# integer-exact leg). Deciding sites: the overlay's twin counts — the
+# roster source's n_rows and build_overlay's n_nanobots / n_mapped /
+# n_unmapped — are nanotwin.total read-backs over the tallies named at
+# each site; the visualisation counts — the per-verdict counts the UI
+# draws lit/dim by, and the reading sources' n_structures — are
+# nanovisualize.viz_total read-backs over their tallies. The anchor
+# centre stands at Piece 10's Trimesh hookup above (map row H10); the
+# measured readings (the session map's OWN rung_coherence, floats) and
+# the verdict state itself carry no quantity on either integer surface
+# and stand in this file, unhooked by this piece; the sha leg is
+# bookkeeping. No plain-value shadow of a routed count decides beside
+# the read-backs: each routed count is read from its library alone.
+import nanotwin
+import nanovisualize
+
 #: The overlay's schema tag (the payload's format).
 SCHEMA = "phibed/nanobot-overlay-v1"
 
@@ -108,8 +154,21 @@ def structure_anchor(payload: dict, name: str) -> list | None:
         b = s.get("bounds_mm")
         if not b:
             return None
-        return [(float(b[0][0]) + float(b[1][0])) / 2.0,
-                (float(b[0][1]) + float(b[1][1])) / 2.0]
+        # the geometry, in the bound library's field form (HOOKUP,
+        # Piece 10 — see the binding block at the head): the bounds'
+        # corner plate enters the bound Trimesh as a mesh (the plate
+        # stands in the (x, z) plane, y = 0), the mesh's bounds are
+        # computed in the library — cached in its field form — and read
+        # back, and the anchor is the CENTRE of that read-back.
+        x0, x1 = float(b[0][0]), float(b[1][0])
+        z0, z1 = float(b[0][1]), float(b[1][1])
+        plate = trimesh.Trimesh(
+            vertices=[[x0, 0.0, z0], [x1, 0.0, z0],
+                      [x1, 0.0, z1], [x0, 0.0, z1]],
+            faces=[[0, 1, 2], [0, 2, 3]], process=False)
+        mb = plate.bounds
+        return [(float(mb[0][0]) + float(mb[1][0])) / 2.0,
+                (float(mb[0][2]) + float(mb[1][2])) / 2.0]
     return None
 
 
@@ -136,7 +195,8 @@ def freshest_roster(store_dir=None) -> tuple:
         return None, {"kind": "nanoid-roster", "absent": True, "n_rows": 0}
     r = roster_mod.Roster.load(files[-1])
     return r, {"kind": "nanoid-roster", "path": str(files[-1]),
-               "plan_id": r.plan_id, "n_rows": len(r.rows())}
+               "plan_id": r.plan_id,
+               "n_rows": nanotwin.total([1 for _ in r.rows()])}
 
 
 # ---------------------------------------------------------------------------
@@ -171,7 +231,8 @@ def freshest_readings(store_dir=None) -> tuple:
         if isinstance(v, (int, float)) and not isinstance(v, bool):
             readings[str(s.get("name"))] = float(v)
     return readings, {"kind": "session-map", "path": str(files[-1]),
-                      "n_structures": len(body.get("structures") or [])}
+                      "n_structures": nanovisualize.viz_total(
+                          [1 for _ in (body.get("structures") or [])])}
 
 
 # ---------------------------------------------------------------------------
@@ -239,7 +300,7 @@ def build_overlay(render_payload: dict | None = None, *, roster_rows=None,
         rows = list(roster_rows)
         if roster_source is None:
             roster_source = {"kind": "nanoid-roster", "provided": True,
-                             "n_rows": len(rows)}
+                             "n_rows": nanotwin.total([1 for _ in rows])}
 
     # -- the measured-reading source: the freshest session map ---------------
     if readings is None:
@@ -250,11 +311,13 @@ def build_overlay(render_payload: dict | None = None, *, roster_rows=None,
         readings = dict(readings)
         if reading_source is None:
             reading_source = {"kind": "session-map", "provided": True,
-                              "n_structures": len(readings)}
+                              "n_structures": nanovisualize.viz_total(
+                                  [1 for _ in readings])}
 
     nanobots: list = []
     unmapped: list = []
     counts = {state: 0 for state in VERDICTS}
+    tallies = {state: [] for state in VERDICTS}
     for row in rows:
         addr = row.get("address") or {}
         name = str(addr.get("structure") or "")
@@ -274,7 +337,7 @@ def build_overlay(render_payload: dict | None = None, *, roster_rows=None,
             reading_kind = READING_ABSENT
             reading_src = READING_ABSENT
         if state in counts:
-            counts[state] += 1
+            tallies[state].append(1)
         nanobots.append({
             "nanoid_id": row.get("nanoid_id"),
             "structure": name,
@@ -292,6 +355,18 @@ def build_overlay(render_payload: dict | None = None, *, roster_rows=None,
             "reading_source": reading_src,
         })
 
+    # the counts, read back from the bound created libraries (HOOKUP,
+    # Piece 17 — see the binding block at the head): the per-verdict
+    # counts are NanoVisualize viz_total read-backs over the verdict
+    # tallies; the twin counts are NanoTwin total read-backs over the
+    # nanobot / mapped / unmapped tallies.
+    counts = {state: nanovisualize.viz_total(tallies[state])
+              for state in VERDICTS}
+    n_nanobots = nanotwin.total([1 for _ in nanobots])
+    n_unmapped = nanotwin.total([1 for _ in unmapped])
+    n_mapped = nanotwin.total(
+        [1 for b in nanobots if b["anchor_mm"] is not None])
+
     doc = {
         "schema": SCHEMA,
         "projection": {"kind": "orthographic", "view": "anterior",
@@ -302,8 +377,8 @@ def build_overlay(render_payload: dict | None = None, *, roster_rows=None,
             "rule": ("a nanoid's address.structure -> the anatomy structure of "
                      "that name -> the CENTRE of its OWN mesh bounds (x, z) mm"),
             "anchor": "bounds_mm centre",
-            "n_mapped": len(nanobots) - len(unmapped),
-            "n_unmapped": len(unmapped),
+            "n_mapped": n_mapped,
+            "n_unmapped": n_unmapped,
             "unmapped": unmapped,
         },
         "verdicts": {
@@ -312,7 +387,7 @@ def build_overlay(render_payload: dict | None = None, *, roster_rows=None,
             "counts": counts,
         },
         "nanobots": nanobots,
-        "n_nanobots": len(nanobots),
+        "n_nanobots": n_nanobots,
         "constants": {"C_CRIT": float(C_CRIT), "C_TARGET": float(C_TARGET),
                       "PHI": float(PHI), "PHI_INV": float(PHI_INV),
                       "VOID_GUARD": float(VOID_GUARD), "F_BASE": float(F_BASE)},
@@ -329,7 +404,7 @@ def build_overlay(render_payload: dict | None = None, *, roster_rows=None,
                 "(the device is hardware — never 'simulated'); Law 171 (the "
                 "never-zero φ⁻¹ floor)"),
         "declaration": declaration(roster_source, reading_source, counts,
-                                   len(nanobots), len(unmapped)),
+                                   n_nanobots, n_unmapped),
     }
     doc["overlay_sha256"] = payload_sha256(doc)
     return doc

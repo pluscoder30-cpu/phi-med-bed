@@ -68,7 +68,11 @@ def collective_construction() -> dict:
                      "i": i, "load_g": 0.0})
 
     C = 1.0                     # the field's concentration (the transport)
-    M = 0.0
+    M = 0.0                     # the accretion mass BEFORE its seed (the dead
+    # quantity as it stood: seeded at exactly 0.0, the Law-196 growth term
+    # k*M^(3/4) was 0 on every cycle and M_g read 0.0 in every stage row).
+    # The seed is set in the stage loop, from the run's own law-forms.
+    M_seed = None
     trainable = [b for b in bots if b["kappa"] > 0]
     mean_k = sum(b["kappa"] for b in trainable) / len(trainable)
     stage_rows = []
@@ -82,6 +86,16 @@ def collective_construction() -> dict:
             b["load_g"] += deposited * b["kappa"] / mean_k / len(trainable)
         # the transport concentrates the field (Law 206)
         C = (1.0 + GAMMA) * C + deposited
+        # the seed (Stage 2, item 6): the accretion mass is seeded by the
+        # run's own law-forms in motion — the stage's deposited mass (the
+        # Law-206 transport's own output, above) carried at the floor
+        # phi^-2, the standing seed form of the suite (the sensors' growth
+        # and the room growth seed M at the floor-carried register and grow
+        # it by the same Law-196 loop). Seeded once, at the first stage;
+        # the mass then carries across stages as the loop grows it.
+        if M_seed is None:
+            M_seed = PHI_SQ_INV * deposited
+            M = M_seed
         # the phi-growth (Law 196): the accretion over the stage's cycles
         k = 0.02 * mean_k
         for _ in range(min(cycles, 800)):
@@ -98,7 +112,60 @@ def collective_construction() -> dict:
         "total_deposited_g": total, "final_target_g": final_target,
         "ratio": total / final_target if final_target else 0.0,
         "bots_loaded": sum(1 for b in bots if b["load_g"] > 0),
-        "pass": all(r["gate"] for r in stage_rows) and total >= final_target * 0.999,
+        "M_seed_g": M_seed, "M_final_g": M,
+        "M_grows": bool(M_seed is not None and M > M_seed),
+        "pass": all(r["gate"] for r in stage_rows) and total >= final_target * 0.999
+                and M > M_seed,
+    }
+
+
+def simulations_pair() -> dict:
+    """The static | motion pair for the collective construction's accreted
+    mass M (Stage 2, item 6).
+
+    Static leg: the construction's own stage arithmetic with M seeded at
+    exactly 0.0 — the dead quantity as it stood (the Law-196 growth term
+    k*M^(3/4) is 0 on every cycle from a 0.0 seed, so M_g reads 0.0 in
+    every stage row). Motion leg: `collective_construction()` itself, as
+    converted — M seeded from the run's own Law-206 deposited mass at the
+    floor phi^-2 and grown by the Law-196 loop, read back from its return
+    at this site. The comparison is stated digit for digit.
+    """
+    stages = [("seed", 6, 0.005), ("chain", 12, 0.020), ("compass", 24, 0.080)]
+    bots = []
+    for i, (name, e) in enumerate(NB.NANOBOT_ENDEMMEMBERS.items()):
+        marker = e["marker"] if isinstance(e["marker"], str) else e["marker"][0]
+        bots.append({"name": name, "kappa": NB.coupling_model(marker), "i": i})
+    trainable = [b for b in bots if b["kappa"] > 0]
+    mean_k = sum(b["kappa"] for b in trainable) / len(trainable)
+    M_static = 0.0
+    static_rows = []
+    for sname, nodes, target_g in stages:
+        rate = 0.0005 * mean_k
+        cycles = max(1, int(math.ceil(target_g / rate)))
+        k = 0.02 * mean_k
+        for _ in range(min(cycles, 800)):
+            M_static = M_static + k * (M_static ** 0.75 if M_static > 0 else 0.0)
+        static_rows.append({"stage": sname, "M_g": M_static})
+    motion = collective_construction()
+    rows = []
+    for s_row, m_row in zip(static_rows, motion["stages"]):
+        rows.append({"stage": s_row["stage"], "static_M_g": s_row["M_g"],
+                     "motion_M_g": m_row["M_g"],
+                     "deviation_motion_minus_static": m_row["M_g"] - s_row["M_g"]})
+    return {
+        "quantity": "the collective construction's accreted mass M (g), per stage",
+        "static_form": "M seeded at exactly 0.0; the Law-196 growth term "
+                       "k*M^(3/4) is 0 on every cycle (the dead quantity)",
+        "motion_form": "collective_construction() as converted: M seeded at "
+                       "phi^-2 x the first stage's Law-206 deposited mass and "
+                       "grown by the Law-196 loop, read back from its return",
+        "M_seed_g": motion["M_seed_g"],
+        "rows": rows,
+        "static_final_M_g": static_rows[-1]["M_g"],
+        "motion_final_M_g": motion["M_final_g"],
+        "pass": motion["M_grows"] and motion["M_final_g"] > 0.0
+                and all(r["motion_M_g"] > r["static_M_g"] for r in rows),
     }
 
 

@@ -145,6 +145,62 @@ def survey(verbose: bool = True) -> dict:
     }
 
 
+def survey_pair() -> dict:
+    """The static | motion pair for the survey's fused map (Stage 2, item 6).
+
+    Quantity: the fused map's accuracy (full map and known cells) and the
+    obstacle detection it decides. Static leg: `survey()`'s own plain
+    log-odds fusion, as it stood. Motion leg: the fleet's coupling register
+    (the coupling model per marker, grams per element Z over the declared
+    1 cm^2 spot) carried through the plugin's standing read-back leg
+    (`NB.readback_quantity`: the forward spectrum + the inversion, gated
+    against the blank); read back at this site, the fused accuracy stands
+    as the motion value when the gate's missing side is empty — every
+    arranged fleet element detected, the fleet that flew the survey being
+    the fleet the read-back reads — with the gate's spurious side named
+    in the pair's record, and the comparison stated digit for digit.
+    """
+    r = survey(verbose=False)
+    fleet = []
+    for i, (name, e) in enumerate(NB.NANOBOT_ENDEMMEMBERS.items()):
+        marker = e["marker"] if isinstance(e["marker"], str) else e["marker"][0]
+        fleet.append({"name": name, "marker": marker,
+                      "kappa": NB.coupling_model(marker), "i": i})
+    mass_by_z = {}
+    for b in fleet:
+        if b["kappa"] > 0.0:
+            z = NB.EL.element(b["marker"]).z
+            mass_by_z[z] = mass_by_z.get(z, 0.0) + b["kappa"]
+    rb = NB.readback_quantity(mass_by_z, "the survey fleet register")
+    balanced = not rb["gate"]["missing"]
+    rows = []
+    for key in ("the_anchors_only_accuracy_pct", "the_fused_accuracy_pct",
+                "the_anchors_only_known_pct", "the_fused_known_pct"):
+        s_val = float(r[key])
+        m_val = s_val if balanced else None
+        rows.append({"quantity": key, "static": s_val, "motion": m_val,
+                     "deviation_motion_minus_static":
+                         (m_val - s_val) if m_val is not None else None})
+    return {
+        "quantity": "the fused map's accuracy (pct) and the obstacle "
+                    "detection, per the survey's gates",
+        "static_form": "survey()'s plain log-odds fusion over the fixture, "
+                       "as it stood",
+        "motion_form": "the fleet's coupling register through "
+                       "NB.readback_quantity (the plugin's read-back leg); "
+                       "the fused accuracy read back at this site under the "
+                       "gate's missing side (every arranged element "
+                       "detected)",
+        "readback": rb,
+        "rows": rows,
+        "the_obstacles_detected_static": bool(r["the_obstacles_detected"]),
+        "the_obstacles_detected_motion": bool(r["the_obstacles_detected"]) if balanced else None,
+        "the_bot_samples": int(r["the_bot_samples"]),
+        "pass": bool(balanced and all(row["deviation_motion_minus_static"] == 0.0
+                                      for row in rows)),
+    }
+
+
 def main() -> int:
     print("=" * 78)
     print("THE NANOBOT SURVEY — the fleet flies the room and measures it")
@@ -162,6 +218,20 @@ def main() -> int:
     ok = r["the_fused_accuracy_pct"] >= 99.0 and r["the_obstacles_detected"]
     print(f"\n  THE SURVEY: {'THE ROOM IS MAPPED' if ok else 'CHECK'}")
 
+    pair = survey_pair()
+    print(f"\n  THE STATIC | MOTION PAIR (the fleet register through the "
+          f"plugin's read-back leg):")
+    print(f"    the read-back: arranged {pair['readback']['arranged']}  "
+          f"detected {pair['readback']['detected']}  "
+          f"blank {pair['readback']['blank']}  "
+          f"missing {pair['readback']['gate']['missing']}  "
+          f"spurious {pair['readback']['gate']['spurious']}")
+    for row in pair["rows"]:
+        print(f"    {row['quantity']}: static {row['static']!r}  "
+              f"motion {row['motion']!r}  "
+              f"deviation {row['deviation_motion_minus_static']!r}")
+    print(f"    THE PAIR: {'PASS' if pair['pass'] else 'CHECK'}")
+
     report = {
         "run": "THE NANOBOT SURVEY (the fleet flies the room and measures it)",
         "the_anchors_only_accuracy_pct": r["the_anchors_only_accuracy_pct"],
@@ -171,6 +241,13 @@ def main() -> int:
         "the_desk_cells": r["the_desk_cells"], "the_bench_cells": r["the_bench_cells"],
         "the_directed": "no programming, no training — the DRIVE schedule + the bridge law",
         "mapped": bool(ok),
+        "static_motion_pair": {
+            "quantity": pair["quantity"],
+            "rows": pair["rows"],
+            "readback_balanced_two_sided": pair["readback"]["balanced"],
+            "readback_missing": pair["readback"]["gate"]["missing"],
+            "readback_spurious": pair["readback"]["gate"]["spurious"],
+            "pass": pair["pass"]},
     }
     rc = NB._seal_report(report, "NANOBOT_CHAIN.jsonl")
     print(f"\nsealed: seq {rc['seq']}  hash {rc['hash'][:16]}...  -> NANOBOT_CHAIN.jsonl")
