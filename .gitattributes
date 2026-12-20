@@ -1,3 +1,5 @@
-datasets/zenodo/CACHET-CADB-Mini/signal/P1/a2b3c4@cachet.dk2/1-last/ecg.bin filter=lfs diff=lfs merge=lfs -text
+# The three files over GitHub's 100 MB hard limit ride via Git LFS.
+# Everything else is plain git. (The fetched corpora never enter the repo.)
+datasets/zenodo/CACHET-CADB-Mini/signal/**/ecg.bin filter=lfs diff=lfs merge=lfs -text
 datasets/bodyparts3d/isa_BP3D_4.0_obj_99.zip filter=lfs diff=lfs merge=lfs -text
 _sources/04_GENOME_DATA/gene_expression/datasets/GSE16134_family.soft.gz filter=lfs diff=lfs merge=lfs -text
