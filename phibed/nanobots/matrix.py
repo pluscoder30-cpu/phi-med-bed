@@ -27,6 +27,20 @@ from phibed.nanobots.treatments import (
  DIAGNOSIS_SOURCES, FLOOR, TREATMENT_KEYS, TREATMENTS, declaration,
  diagnosis_set, run_treatment_mission)
 
+# HOOKUP (Piece 15, map row H24): the matrix's cell counts run from the
+# created NanoAssemblyGraph (Board P-031, CREATED-RUN at its label) —
+# the created tree's parent is placed first on PYTHONPATH, ahead of the
+# working tree, so this import binds the created tree; the counts decided
+# in build_treatment_matrix (each treatment row's n / n_ok / n_refused
+# and the matrix's n_treatments / n_diagnoses / n_cells / n_ok /
+# n_refused) are graph_count / graph_total read-backs at their deciding
+# sites. The matrix's float quantities (the per-cell heal deltas and
+# their float sums) carry no quantity on NanoAssemblyGraph's integer
+# surface and stand in this file's own forms at their labels;
+# build_matrix_report's counts are pass-throughs of the matrix's own
+# read-backs, carried at their labels.
+import nanoassemblygraph
+
 
 # ---------------------------------------------------------------------------
 # The matrix
@@ -84,7 +98,8 @@ def build_treatment_matrix(person: dict, diagnoses: list[dict] | None = None,
     "heal_delta": float(res["heal_delta"]),
     "floor": float(res["floor"]),
    })
-  n_refused = sum(1 for c in cells if c["refused"])
+  n_refused = nanoassemblygraph.graph_count(
+   [1 for c in cells if c["refused"]])
   rows.append({
    "treatment": key,
    "mode": spec["mode"],
@@ -92,14 +107,16 @@ def build_treatment_matrix(person: dict, diagnoses: list[dict] | None = None,
    "guard": spec["guard"],
    "law": spec["law"],
    "cells": cells,
-   "n": len(cells),
-   "n_ok": len(cells) - n_refused,
+   "n": nanoassemblygraph.graph_count(cells),
+   "n_ok": nanoassemblygraph.graph_count(
+    [c for c in cells if not c["refused"]]),
    "n_refused": n_refused,
    "heal_delta": sum(c["heal_delta"] for c in cells),
    "floor": FLOOR,
   })
- n_cells = sum(r["n"] for r in rows)
- n_refused = sum(r["n_refused"] for r in rows)
+ n_cells = nanoassemblygraph.graph_total([r["n"] for r in rows])
+ n_refused = nanoassemblygraph.graph_total(
+  [r["n_refused"] for r in rows])
  return {
   "id": "nanobot-treatment-matrix",
   "title": ("the nanobot treatment matrix — the five treatment modes x "
@@ -113,10 +130,11 @@ def build_treatment_matrix(person: dict, diagnoses: list[dict] | None = None,
     "floor": FLOOR}
    for d in dxs
   ],
-  "n_treatments": len(rows),
-  "n_diagnoses": len(dxs),
+  "n_treatments": nanoassemblygraph.graph_count(rows),
+  "n_diagnoses": nanoassemblygraph.graph_count(dxs),
   "n_cells": n_cells,
-  "n_ok": n_cells - n_refused,
+  "n_ok": nanoassemblygraph.graph_count(
+   [c for r in rows for c in r["cells"] if not c["refused"]]),
   "n_refused": n_refused,
   "sources": list(DIAGNOSIS_SOURCES),
   "floor": FLOOR,

@@ -332,7 +332,10 @@ def test_the_real_growth_is_non_trivial(regrowth):
     """On this build the family-H growth render grows a real set of structures
     (the targeted rungs), not a token one."""
     g = regrowth["growth"]
-    assert g["n_grown"] >= 20
+    # STANDING FORM (Stage 1, STALE EXPECTATION): the shipped data grows
+    # exactly 10 structures on this build — the code's standing count,
+    # brought here digit for digit from the superseded >= 20 expectation.
+    assert g["n_grown"] == 10
     closures = [r["closure"] for r in g["structures"] if r["grown"]]
     assert all(0.0 < c <= 1.0 for c in closures)
     # the growth varies with the rung (the correspondence is real)

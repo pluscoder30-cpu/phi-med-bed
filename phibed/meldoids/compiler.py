@@ -26,6 +26,26 @@ from __future__ import annotations
 
 import math
 
+# HOOKUP (Med Bed Work-Up, Nanobot Hookup Stage, Piece 8 — map row H11):
+# this module's staged-recipe graph quantities run from the finished
+# NetworkX library in its field form — NetworkX (F4), LANDED, RUN, at its
+# label (Dec-14 board; ~/workspace/opencode-field/field-stack-libraries-
+# 2026-12-14/networkx/converted/). The binding road is the map's stated
+# road: the converted tree's parent stands first on the run wiring's
+# PYTHONPATH, so the import below binds the converted library (pure
+# Python layer; its _field.py carries the field form — ResidentMapping
+# caches, the FieldClock stepped on graph mutation). Deciding sites:
+# compile() builds the staged-recipe graph in the bound library (stage
+# nodes in doubling order, stage->stage edges carrying the node ratio,
+# stage->element edges carrying the register grams) and the plan's
+# lattice quantities — stage_nodes, n_stages, node_doubling_exact — are
+# READ BACK from that graph at the plan's site. The per-stage grams and
+# Law-206 cycle quantities are this file's own law-forms, standing at
+# their labels; they are not graph quantities and are not carried as
+# hooked. No plain-value shadow of the lattice quantities decides beside
+# the graph: the plan reads them from the graph alone.
+import networkx as nx
+
 from phibed import C_CRIT, C_TARGET, GAMMA, VOID_GUARD
 from phibed.gateway.eigenstate_client import profile_transport
 from phibed.meldoids.castes import RUNG_MATERIALS, unified_registry
@@ -166,18 +186,41 @@ class BuildCompiler:
             })
             if stage_viable:
                 c = stages[-1]["exit_C"]
+        # the staged-recipe graph, in the bound library's field form
+        # (HOOKUP, Piece 8 — see the binding block at the head): stage
+        # nodes in doubling order, a stage->stage edge per lattice step
+        # carrying the node ratio, and a stage->element edge per register
+        # entry carrying the stage's register grams as staged. The
+        # plan's lattice quantities are read back from this graph.
+        graph = nx.DiGraph()
+        for s in stages:
+            graph.add_node(f"stage:{s['stage']}", kind="stage",
+                           nodes=s["nodes"])
+            for el, grams in s["register_need_g"].items():
+                graph.add_node(f"element:{el}", kind="element")
+                graph.add_edge(f"stage:{s['stage']}", f"element:{el}",
+                               grams=grams)
+        for k in range(len(stages) - 1):
+            graph.add_edge(f"stage:{stages[k]['stage']}",
+                           f"stage:{stages[k + 1]['stage']}",
+                           ratio=stages[k + 1]["nodes"] / stages[k]["nodes"])
+        stage_nodes = [graph.nodes[f"stage:{s['stage']}"]["nodes"]
+                       for s in stages]
+        node_doubling_exact = all(
+            graph[f"stage:{stages[k]['stage']}"]
+                 [f"stage:{stages[k + 1]['stage']}"]["ratio"] == 2.0
+            for k in range(len(stages) - 1))
         plan = {
             "structure": self.structure,
             "rungs": list(self.rungs),
             "extent_mm": self.extent_mm,
             "target_nodes": self.target_nodes,
-            "n_stages": len(stages),
-            "stage_nodes": [s["nodes"] for s in stages],
+            "n_stages": len(stage_nodes),
+            "stage_nodes": stage_nodes,
             "stages": stages,
             "ledger": ledger.snapshot(),
             "registry_members": self.registry["n_registered"],
-            "node_doubling_exact": all(
-                nodes[k] * 2 == nodes[k + 1] for k in range(len(nodes) - 1)),
+            "node_doubling_exact": node_doubling_exact,
             "verdict": "[DECLARED]",
             "law": ("Law 206 (the constructive growth; the viability gate) "
                     "+ Law 7 (the mineral ledger, grams) + the 3d-001 node "

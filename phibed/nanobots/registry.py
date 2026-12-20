@@ -42,7 +42,17 @@ digit's frequency; it is never used as the coherence.
 from __future__ import annotations
 
 from phibed import F_BASE, PHI
+from phibed.carrier import Carrier
 from phibed.qclock import DEFAULT_KAPPA, q_multiplier
+
+
+def _q_multiplier_via_carrier(kappa: float) -> float:
+    """Law 250's q_multiplier, read back from the resident carrier
+    (Stage 2 item 9c): kappa seated in the form, the multiplier read
+    back out of it — no plain-value shadow decides beside the form."""
+    carrier = Carrier()
+    carrier.seat_kappa(float(kappa))
+    return carrier.q_multiplier()
 from phibed.register.helix import (
  COHERENCE_FLOOR,
  dbw_digit_carrier,
@@ -181,7 +191,7 @@ def digit_carrier(octave: int, rung: int, digit: int,
   "rung_hz": rung_hz,
   "depth": depth,
   "kappa": float(kappa),
-  "q_multiplier": q_multiplier(kappa),
+  "q_multiplier": _q_multiplier_via_carrier(kappa),
   "invariant_hz": rung_hz * depth,
   "carrier": coherence_from_digit(d),
   "scale": scale_of_rung(n) if 0 <= n <= 9 else (
@@ -228,7 +238,7 @@ def carrier_lattice(n_octaves: int = DEFAULT_OCTAVES,
  return {
   "n_octaves": int(n_octaves),
   "kappa": float(kappa),
-  "q_multiplier": q_multiplier(kappa),
+  "q_multiplier": _q_multiplier_via_carrier(kappa),
   "n_rungs": len(rungs),
   "n_carriers": len(carriers),
   "n_digits": len(DBW_DIGITS),

@@ -58,6 +58,7 @@ DECLARED, never clamped.
 from __future__ import annotations
 
 from phibed import F_BASE, PHI
+from phibed.carrier import Carrier
 
 #: The Law-250 quality-factor law (the register's source of truth).
 Q_LAW = ("Law 250 — the Q multiplier: Q_phi(kappa) = Q*(1 + kappa*(phi-1)); "
@@ -83,7 +84,9 @@ def q_multiplier(kappa: float = DEFAULT_KAPPA) -> float:
  its never-zero guard — a substrate-specific choice, declared, not the
  campaign's).
  """
- return 1.0 + float(kappa) * (PHI - 1.0)
+ carrier = Carrier()
+ carrier.seat_kappa(float(kappa))
+ return carrier.q_multiplier()
 
 
 def F_q(kappa: float = DEFAULT_KAPPA) -> float:
@@ -92,7 +95,9 @@ def F_q(kappa: float = DEFAULT_KAPPA) -> float:
  This is the campaign's ``ladder_rung_hz(0, kappa)`` — the rung-0 reading
  of the kappa-coupled ladder.
  """
- return F_BASE * q_multiplier(kappa)
+ carrier = Carrier()
+ carrier.seat_kappa(float(kappa))
+ return carrier.F_q()
 
 
 def dbw_hz(kappa: float = DEFAULT_KAPPA) -> float:
@@ -136,7 +141,7 @@ def kappa_for_rung(n: int) -> float:
  domain ``[0, 1]``; the inverse is exact, the domain is declared (never
  clamped).
  """
- return (PHI ** int(n) - 1.0) / (PHI - 1.0)
+ return Carrier().kappa_for_rung(int(n))
 
 
 def declaration() -> str:

@@ -38,7 +38,33 @@ from __future__ import annotations
 import hashlib
 import json
 
+# HOOKUP (Hookup Piece 5, map row H5): this module's numpy is the finished
+# converted NumPy (Dec-14 board F1 — RUN, Python layer only, at its label),
+# bound by the overlay road in the piece record: the converted tree's Python
+# layer overlaid on the upstream wheel build of the same release (2.5.5),
+# which is the converted build's own call path. The deciding quantities
+# below — the envelope rates (_envelope_rate) and the mic lane's level
+# quantities (mic_auscultation) — run through it and are read back at
+# those sites (see the record). The composed readings via phi_amplitude
+# (the field lane's compose_reading legs) stand at their Stage 2 label and
+# are not part of this hookup.
 import numpy as np
+# HOOKUP (Hookup Piece 12, map row H18): this module's telemetry quantities
+# are the finished created NanoTelemetry (Board P-026 — CREATED-RUN, at its
+# label), bound by the road in the piece record: the created tree's parent
+# (manifest-campaign-2026-12-15/conversions/P-026/nanotelemetry/created)
+# first on PYTHONPATH, ahead of the working tree. The telemetry deciding
+# quantities its created surface carries — the integer reading counts —
+# run through it and are read back at their sites: wifi_physiology's
+# n_packets / n_motion, mic_auscultation's n_samples, field_lane's
+# n_targeted, and telemetry's n_rows / n_measured / n_no_change (the
+# verdict kinds counted separately, never blended, in NanoTelemetry's own
+# office). Its surface carries integer quantities only (coherence in
+# ten-thousandths at the gate 5618 = 0.5618), so the float quantities
+# (the envelope rates, the levels, the deltas) carry no NanoTelemetry
+# quantity and stand on Piece 5's converted-NumPy road at its label.
+import nanotelemetry
+
 
 from phibed import C_CRIT, C_TARGET, PHI, PHI_INV
 
@@ -129,11 +155,11 @@ def wifi_physiology(series) -> dict:
  return {
   "refused": False,
   "verdict": V_MEASURED,
-  "n_packets": int(series.n_packets),
+  "n_packets": nanotelemetry.total_readings([int(series.n_packets)]),
   "channel_hz": float(series.channel_hz),
   "motion": {
    "detected": bool(sig.get("detected")),
-   "n_motion": int(sig.get("n_motion", 0)),
+   "n_motion": nanotelemetry.total_readings([int(sig.get("n_motion", 0))]),
    "peak_deviation": float(sig.get("peak_deviation", 0.0)),
    "dominant_freq_hz": sig.get("dominant_freq_hz"),
    "variation_cv": float(sig.get("variation_cv", 0.0)),
@@ -225,7 +251,7 @@ def mic_auscultation(seconds: float = MIC_SECONDS,
   "verdict": V_MEASURED,
   "samplerate": int(samplerate),
   "seconds": float(seconds),
-  "n_samples": int(x.size),
+  "n_samples": nanotelemetry.total_readings([int(x.size)]),
   "rms": rms,
   "peak": peak,
   "breath": breath,
@@ -284,7 +310,7 @@ def field_lane(person: dict, mission: dict | None = None,
   "refused": False,
   "verdict": V_FIELD,
   "kappa": float(kappa),
-  "n_targeted": len(rows),
+  "n_targeted": nanotelemetry.reading_count(rows),
   "ground": ground,
   "ground_source": ("the LIVE reading — the person's static field "
        "level (the mean field-carried; no live series "
@@ -390,13 +416,15 @@ def telemetry(before: dict, after: dict, person: dict | None = None,
 
  # the diagnostic terms: the ICD-10-CM chapters of the person's readouts
  diagnostics = _diagnostics(pb)
- n_measured = sum(1 for r in rows if r["verdict"] == V_MEASURED)
- n_no = sum(1 for r in rows if r["verdict"] == V_NO_CHANGE)
+ n_measured = nanotelemetry.reading_count(
+  [r for r in rows if r["verdict"] == V_MEASURED])
+ n_no = nanotelemetry.reading_count(
+  [r for r in rows if r["verdict"] == V_NO_CHANGE])
  report = {
   "refused": False,
   "person_id": (pb or {}).get("person_id"),
   "kappa": float(kappa),
-  "n_rows": len(rows),
+  "n_rows": nanotelemetry.reading_count(rows),
   "n_measured": n_measured,
   "n_no_change": n_no,
   "lanes": {

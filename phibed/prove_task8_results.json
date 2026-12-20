@@ -41,24 +41,32 @@
   "gate_block_rows": [
     {
       "gate": "LOCK",
+      "coupled": true,
+      "echo_c_final": 0.8487072001866294,
       "emitted": false,
       "n_drive_rows": 0,
       "refusal_code": "R2_GATE_REFUSED"
     },
     {
       "gate": "BOX",
+      "coupled": true,
+      "echo_c_final": 0.8487072001866294,
       "emitted": false,
       "n_drive_rows": 0,
       "refusal_code": "R2_GATE_REFUSED"
     },
     {
       "gate": "REGISTER",
+      "coupled": true,
+      "echo_c_final": 0.8487072001866294,
       "emitted": false,
       "n_drive_rows": 0,
       "refusal_code": "R2_GATE_REFUSED"
     },
     {
       "gate": "BIOCOUPLE",
+      "coupled": true,
+      "echo_c_final": 0.8487072001866294,
       "emitted": false,
       "n_drive_rows": 0,
       "refusal_code": "R2_GATE_REFUSED"
@@ -221,24 +229,32 @@
       "detail": [
         {
           "gate": "LOCK",
+          "coupled": true,
+          "echo_c_final": 0.8487072001866294,
           "emitted": false,
           "n_drive_rows": 0,
           "refusal_code": "R2_GATE_REFUSED"
         },
         {
           "gate": "BOX",
+          "coupled": true,
+          "echo_c_final": 0.8487072001866294,
           "emitted": false,
           "n_drive_rows": 0,
           "refusal_code": "R2_GATE_REFUSED"
         },
         {
           "gate": "REGISTER",
+          "coupled": true,
+          "echo_c_final": 0.8487072001866294,
           "emitted": false,
           "n_drive_rows": 0,
           "refusal_code": "R2_GATE_REFUSED"
         },
         {
           "gate": "BIOCOUPLE",
+          "coupled": true,
+          "echo_c_final": 0.8487072001866294,
           "emitted": false,
           "n_drive_rows": 0,
           "refusal_code": "R2_GATE_REFUSED"
@@ -310,8 +326,8 @@
         "C_reset": false
       },
       "actual": {
-        "C_before": 0.6313966582883085,
-        "C_after": 0.6313966582883085,
+        "C_before": 0.6296474621367086,
+        "C_after": 0.6296474621367086,
         "C_reset": false
       },
       "pass": true,
@@ -322,7 +338,7 @@
       "expected": true,
       "actual": true,
       "pass": true,
-      "detail": "n=5 errors=[]"
+      "detail": "n=6 errors=[]"
     },
     {
       "name": "built_session_happy_path_reaches_EMIT",

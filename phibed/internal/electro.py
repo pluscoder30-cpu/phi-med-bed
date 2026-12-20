@@ -112,7 +112,19 @@ from phibed.nanobots.registry import (
  coherence_from_digit,
  digit_from_coherence,
 )
+from phibed.carrier import Carrier
 from phibed.qclock import q_multiplier
+
+
+def _q_multiplier_via_carrier(kappa: float) -> float:
+    """Law 250's q_multiplier, read back from the resident carrier
+    (Stage 2 item 9c): kappa seated in the form, the multiplier read
+    back out of it — no plain-value shadow decides beside the form."""
+    carrier = Carrier()
+    carrier.seat_kappa(float(kappa))
+    return carrier.q_multiplier()
+
+
 from phibed.register.helix import (
  dbw_digit_carrier,
  dbw_digit_frequency,
@@ -198,7 +210,7 @@ def charge_carrier(digit: int, field_carried: float, kappa: float = 0.0) -> dict
  fld = max(float(field_carried), PHI_INV)
  k = float(kappa)
  c_charge = max(fld * q, COHERENCE_FLOOR)
- v = max(fld * q * q_multiplier(k), COHERENCE_FLOOR)
+ v = max(fld * q * _q_multiplier_via_carrier(k), COHERENCE_FLOOR)
  return {
  "refused": False,
  "digit": d,
@@ -209,7 +221,7 @@ def charge_carrier(digit: int, field_carried: float, kappa: float = 0.0) -> dict
  "potential_v": v,
  "potential_ladder": q * (ladder_rung_hz(0, k) / F_BASE),
  "kappa": k,
- "q_multiplier": q_multiplier(k),
+ "q_multiplier": _q_multiplier_via_carrier(k),
  "above_c_crit": bool(c_charge > C_CRIT),
  "floor": PHI_INV,
  "law": ("the DBW codec (digits 1-9, no zero, Law 171) / Law 250 (the "

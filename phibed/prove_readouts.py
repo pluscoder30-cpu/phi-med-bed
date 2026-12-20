@@ -14,6 +14,7 @@ import tempfile
 from pathlib import Path
 
 from phibed import C_CRIT, F_BASE, PHI
+from phibed.carrier import Carrier
 from phibed.readouts import READOUTS, _rung_lane
 from phibed.cli import PhibedCLI, COMMANDS
 
@@ -31,6 +32,7 @@ NEW_DEVICES = (
 def main() -> int:
     assert set(READOUTS) <= set(COMMANDS), "every readout must be a CLI command"
     results = {}
+    _carrier = Carrier()
     with tempfile.TemporaryDirectory() as td:
         cli = PhibedCLI(chain_path=Path(td) / "chain.jsonl",
                         chain_dir=Path(td) / "sessions")
@@ -49,8 +51,8 @@ def main() -> int:
                 lanes = r["readout"]["rung_lane"]
                 assert [lane["rung"] for lane in lanes] == list(r["rungs"]), cmd
                 for lane in lanes:
-                    assert lane["rung_hz"] == F_BASE * PHI ** lane["rung"], cmd
-                    assert lane["depth"] == PHI ** (9 - lane["rung"]), cmd
+                    assert lane["rung_hz"] == _carrier.rung_hz(lane["rung"]), cmd
+                    assert lane["depth"] == _carrier.depth(lane["rung"]), cmd
                     assert lane["coherence"] > C_CRIT, cmd
                     assert lane["floor"] > 0.0, cmd
             dispatched = cli.command([cmd])

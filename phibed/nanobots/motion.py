@@ -30,8 +30,16 @@ not duplicate.
 """
 from __future__ import annotations
 
-import math
-
+# HOOKUP (Hookup Piece 3, map row H4): this module's numpy is the finished
+# converted NumPy (Dec-14 board F1 — RUN, Python layer only, at its label),
+# bound by the overlay road in the piece record: the converted tree's Python
+# layer overlaid on the upstream wheel build of the same release (2.5.5),
+# which is the converted build's own call path. The deciding quantities
+# below run through it — the variation coefficient (np.sqrt in
+# motion_signature) and the dominant frequency's series (np.asarray in
+# _dominant_frequency, feeding the sniffer's woven spectral estimator) —
+# and are read back at those sites (detect_motion / live_motion /
+# series_motion decide on the read-back values).
 import numpy as np
 
 from phibed import C_CRIT, PHI, PHI_INV
@@ -202,7 +210,7 @@ def motion_signature(live, baseline=None, kappa: float = 0.0,
  mean_abs = sum(abs_dev) / len(abs_dev)
  mu = sum(comp_live) / len(comp_live)
  var = sum((c - mu) ** 2 for c in comp_live) / len(comp_live)
- cv = math.sqrt(var) / mu if mu > 0.0 else 0.0
+ cv = float(np.sqrt(var)) / mu if mu > 0.0 else 0.0
 
  dominant = _dominant_frequency(times_s, deviations)
  return {

@@ -15,6 +15,14 @@ from __future__ import annotations
 
 from typing import Optional
 
+# HOOKUP (Hookup Piece 6, map row H8): this module's numpy is the finished
+# converted NumPy (Dec-14 board F1 — RUN, Python layer only, at its label),
+# bound by the overlay road in the piece record: the converted tree's Python
+# layer overlaid on the upstream wheel build of the same release (2.5.5),
+# which is the converted build's own call path.
+# The deciding quantities below — the power delay profile
+# (|ifft(mean CFR)|**2 via np.exp / np.fft.ifft / np.abs) and the tap peak
+# (np.max) — run through it and are read back at those sites (see the record).
 import numpy as np
 
 from .csi_io import CsiSeries

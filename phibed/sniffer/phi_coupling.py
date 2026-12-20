@@ -30,6 +30,20 @@ package's module graph stays acyclic.
 from __future__ import annotations
 
 from phibed import PHI, PHI_INV, C_CRIT, F_BASE
+from phibed.carrier import Carrier
+
+# HOOKUP (Hookup Piece 16, map row H20): this module's imaging tap
+# counts run from the finished NanoImagingFusion library in its field
+# form (CREATED-RUN at its design-battery label, Board P-034 CLOSED) —
+# the created tree's parent placed first on PYTHONPATH binds the import
+# below to the created tree, and the tap counts are fusion_total
+# read-backs over the module's own tally lists at their deciding sites
+# (room_ground_map's and phi_coupled_map's n_taps). The surface carries
+# integer quantities only; this module's float quantities (the composed
+# readings and coherences, their float totals, the q_factor and the
+# Law-0030 composition legs, standing per H13) carry no quantity on it
+# and stand in the module's own forms at their labels.
+import nanoimagingfusion
 
 #: The room's ground carrier (the vacuum information's base; the 528 closure).
 GROUND_CARRIER_HZ = F_BASE
@@ -46,8 +60,13 @@ C0 = 0.5
 
 
 def q_factor(kappa: float) -> float:
- """The Law-250 multiplier: ``Q_phi(kappa) = 1 + kappa*(phi-1)``."""
- return 1.0 + float(kappa) * (PHI - 1.0)
+ """The Law-250 multiplier: ``Q_phi(kappa) = 1 + kappa*(phi-1)``.
+
+ Read back from the resident carrier (Stage 2 item 9c): kappa seated
+ in the form, the multiplier read back out of it."""
+ carrier = Carrier()
+ carrier.seat_kappa(float(kappa))
+ return carrier.q_multiplier()
 
 
 def phi_frequency(f_base: float, kappa: float) -> float:
@@ -112,7 +131,7 @@ def room_ground_map(series) -> dict:
    for r in em["taps"]]
  return {
   "carrier_hz": GROUND_CARRIER_HZ,
-  "n_taps": len(taps),
+  "n_taps": nanoimagingfusion.fusion_total([1 for _ in taps]),
   "total_coherence": float(sum(t["coherence"] for t in taps)),
   "taps": taps,
   "law": ("Law 200 (the vacuum information: the field supplies the room's "
@@ -160,7 +179,7 @@ def phi_coupled_map(series, kappa: float = DEFAULT_KAPPA) -> dict:
  return {
   "kappa": float(kappa),
   "q_factor": q_factor(kappa),
-  "n_taps": len(rows),
+  "n_taps": nanoimagingfusion.fusion_total([1 for _ in rows]),
   "total_coherence": float(sum(r["coherence"] for r in rows)),
   "total_reading_phi": float(sum(r["reading_phi"] for r in rows)),
   "ground_total_coherence": float(sum(r["ground_coherence"] for r in rows)),

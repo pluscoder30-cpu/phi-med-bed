@@ -28,6 +28,7 @@ import os
 from pathlib import Path
 
 from phibed import (C_CRIT, C_TARGET, D_CAP, GAMMA, PHI_INV, Q_CRIT)
+from phibed.carrier import Carrier
 from phibed.gates import GATE_NAMES, check_all, check_lock, check_register
 from phibed.box.receipt import (
  DEFAULT_WAV, issue_box_receipt, standing_wav_sha256)
@@ -199,6 +200,13 @@ class Session:
   # replays the cycles from here, so a carried session reconstructs to the
   # same C instead of falling back to the ground (the carry, Law 195).
   self.C_start = float(self.C)
+  # THE RESIDENT CARRIER (Stage 2 item 9b): the session's C and dose
+  # legs run through the bed's resident field form (phibed/carrier.py).
+  # The carrier is seated at the session's coherence here; advance()
+  # reseats the current C each cycle, runs Law 206 in the form, and
+  # reads C and the cycle's dose back out of the form.
+  self._carrier = Carrier()
+  self._carrier.seat_C(float(self.C))
   # Ω_C is the COHERENCE DOSE (01_TECH_TO_PHI_CONVERSION §: the
   # Arrhenius dose -> the coherence dose, Ω_C = ∫(C(t) − C_crit)⁺ dt):
   # zero at session start by definition — the accumulator's initial
@@ -275,9 +283,13 @@ class Session:
    raise ValueError("a session cannot un-run cycles")
   if n:
    self.meter.grant(n)
+  carrier = getattr(self, "_carrier", None)
+  if carrier is None:
+   carrier = self._carrier = Carrier()
   for _ in range(n):
-   self.C = self.C + GAMMA * (C_TARGET - self.C)
-   self.omega_C += max(self.C - C_CRIT, 0.0)
+   carrier.seat_C(self.C)
+   self.C = carrier.advance(1)
+   self.omega_C += carrier.dose()
    self.n_cycles += 1
    self.seq += 1
    self.meter.draw(1)
@@ -319,9 +331,10 @@ class Session:
   n = int(self.n_cycles)
   if n <= 0:
    return 0.0
-  return (n * (C_TARGET - C_CRIT)
-    - (C_TARGET - self.C_start) * (1.0 - GAMMA)
-    * (1.0 - (1.0 - GAMMA) ** n) / GAMMA)
+  carrier = Carrier()
+  carrier.seat_C(float(self.C_start))
+  carrier.advance(n)
+  return carrier.dose_expected()
 
  def reset_dose(self):
   """A NEW PERSON's clean dose: the accumulator is per-session by
@@ -335,6 +348,9 @@ class Session:
   self.meter = DoseMeter()
   self.meter_cross_check = self.meter.cross_check_float(
    self.omega_C, self.coherence_dose_expected())
+  carrier = getattr(self, "_carrier", None)
+  if carrier is not None:
+   carrier.seat_C(float(self.C))
   return self
 
  def attach_governor(self, governor) -> object:
@@ -566,9 +582,11 @@ class Session:
   s.C_start = float(anchor.get("C_start", PHI_INV))
   s.C = s.C_start
   s.omega_C = 0.0
+  s._carrier = Carrier()
   for _ in range(s.n_cycles):
-   s.C = s.C + GAMMA * (C_TARGET - s.C)
-   s.omega_C += max(s.C - C_CRIT, 0.0)
+   s._carrier.seat_C(s.C)
+   s.C = s._carrier.advance(1)
+   s.omega_C += s._carrier.dose()
   s.seq = int(anchor["seq"])
   s.state = anchor["state"]
   s.rung = int(anchor["rung"])

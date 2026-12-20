@@ -97,7 +97,19 @@ from phibed.nanobots.registry import (
     LADDER_INVARIANT_HZ,
     coherence_from_digit,
 )
+from phibed.carrier import Carrier
 from phibed.qclock import q_multiplier
+
+
+def _q_multiplier_via_carrier(kappa: float) -> float:
+    """Law 250's q_multiplier, read back from the resident carrier
+    (Stage 2 item 9c): kappa seated in the form, the multiplier read
+    back out of it — no plain-value shadow decides beside the form."""
+    carrier = Carrier()
+    carrier.seat_kappa(float(kappa))
+    return carrier.q_multiplier()
+
+
 from phibed.register.helix import ladder_depth, ladder_rung_hz, nearest_rung
 from phibed.sniffer.law189 import PER_LAMBDA_RETAINED, transport_decay
 
@@ -1334,7 +1346,7 @@ def pain_dial(signal_coherence: float, digit: int, kappa: float = 0.0) -> dict:
     k = float(kappa)
     base = max(float(signal_coherence), PHI_INV)
     q = coherence_from_digit(d)
-    q_mult = q_multiplier(k)
+    q_mult = _q_multiplier_via_carrier(k)
     damp = k * q * (1.0 - PHI_INV)
     damped = max(base * (1.0 - damp), PHI_INV)
     withdrawal = max(base * (1.0 - 0.0 * q * (1.0 - PHI_INV)), PHI_INV)

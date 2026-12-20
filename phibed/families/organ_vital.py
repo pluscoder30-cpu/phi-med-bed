@@ -83,6 +83,19 @@ from phibed.nanobots.template import coherence_projection
 from phibed.register.helix import ladder_depth, ladder_rung_hz
 
 #: The family's schema tag (the record's format).
+# HOOKUP (Hookup Piece 16, map row H20): this module's patient counts
+# run from the finished NanoPatientModel library in its field form
+# (CREATED-RUN at its design-battery label, Board P-034 CLOSED) — the
+# created tree's parent placed first on PYTHONPATH binds the import
+# below to the created tree, and the patient counts are patient_total
+# read-backs over the module's own tally lists at their deciding sites
+# (each module binding's n_rungs / n_targeted totals, and run_pair's
+# n_modules / n_refused). The surface carries integer quantities only;
+# this module's float quantities (the field-carried values, the
+# projections, the ledgers' float totals) carry no quantity on it and
+# stand in the module's own forms at their labels.
+import nanopatientmodel
+
 SCHEMA = "phibed/organ-vital-v1"
 
 #: The refusal codes (the sealed refusal receipts).
@@ -993,9 +1006,9 @@ def binding_for(key: str) -> dict:
   "features": dict(_FEATURES[mod.key]),
   "field_sources": {str(n): decls[int(n)]["source"] for n in mod.spec.rungs},
   "totals": {
-   "n_rungs": len(mod.spec.rungs),
-   "n_targeted": sum(1 for n in mod.spec.rungs
-    if field_carried[int(n)] * digits[int(n)] / 9.0 <= C_CRIT),
+   "n_rungs": nanopatientmodel.patient_total([1 for _ in mod.spec.rungs]),
+   "n_targeted": nanopatientmodel.patient_total([1 for n in mod.spec.rungs
+    if field_carried[int(n)] * digits[int(n)] / 9.0 <= C_CRIT]),
    "new_dataset_bytes": 0,
   },
   "floor": PHI_INV,
@@ -1383,8 +1396,8 @@ def run_pair(kappa: float = 0.0, n_cycles: int = SESSION_CYCLES,
   "schema": SCHEMA,
   "pair": "the LIVER + KIDNEY family",
   "modules": docs,
-  "n_modules": len(docs),
-  "n_refused": sum(1 for d in docs.values() if d.get("refused")),
+  "n_modules": nanopatientmodel.patient_total([1 for _ in docs]),
+  "n_refused": nanopatientmodel.patient_total([1 for d in docs.values() if d.get("refused")]),
   "all_modules_ok": all(d.get("all_checks_ok", False) for d in docs.values()),
   "liver_keys": list(LIVER_KEYS),
   "kidney_keys": list(KIDNEY_KEYS),

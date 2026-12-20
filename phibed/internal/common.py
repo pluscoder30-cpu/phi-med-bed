@@ -75,7 +75,19 @@ from phibed.register.helix import (
  ladder_rung_hz,
  splice,
 )
+from phibed.carrier import Carrier
 from phibed.qclock import q_multiplier
+
+
+def _q_multiplier_via_carrier(kappa: float) -> float:
+    """Law 250's q_multiplier, read back from the resident carrier
+    (Stage 2 item 9c): kappa seated in the form, the multiplier read
+    back out of it — no plain-value shadow decides beside the form."""
+    carrier = Carrier()
+    carrier.seat_kappa(float(kappa))
+    return carrier.q_multiplier()
+
+
 from phibed.sniffer.phi_coupling import phi_amplitude, phi_floor, q_factor
 
 #: The results dir (the harness's JSON artifacts + the carries).
@@ -162,12 +174,14 @@ def digit_bins(kappa: float = 0.0) -> list[dict]:
  the resolution limit, never zero (Law 171). The digit 9 is the surface
  (depth φ); the digit 1 is the deep (depth φ⁹).
  """
- q = q_multiplier(kappa)
+ q = _q_multiplier_via_carrier(kappa)
  rows: list[dict] = []
+ _carrier = Carrier()
+ _carrier.seat_kappa(float(kappa))
  for d in DBW_DIGITS:
   f = dbw_digit_frequency(d, kappa)
-  depth = PHI ** (10 - int(d)) / q
-  nxt = PHI ** (8 - int(d)) / q
+  depth = _carrier.depth(int(d) - 1)
+  nxt = _carrier.depth(int(d) + 1)
   rows.append({
   "digit": int(d),
   "digit_frequency_hz": float(f),
@@ -195,7 +209,7 @@ def digit_bin_table(kappa: float = 0.0) -> dict:
  return {
  "refused": False,
  "kappa": float(kappa),
- "q_multiplier": q_multiplier(kappa),
+ "q_multiplier": _q_multiplier_via_carrier(kappa),
  "n_bins": len(rows),
  "digits": [int(r["digit"]) for r in rows],
  "zero_free": all(r["zero_free"] for r in rows),
@@ -234,7 +248,7 @@ def bin_of_range(range_m: float) -> int:
   return 9
  best_d, best_dev = 1, None
  for d in DBW_DIGITS:
-  depth = float(PHI ** (10 - int(d)))
+  depth = float(Carrier().depth(int(d) - 1))
   dev = abs(math_log(r) - math_log(depth))
   if best_dev is None or dev < best_dev:
    best_d, best_dev = int(d), dev
@@ -294,7 +308,7 @@ def lane_dbw(spec: LaneSpec, field_carried: dict[int, float] | None = None,
   "coherence": float(coherence),
   "above_c_crit": bool(coherence > C_CRIT),
   "kappa": float(kappa),
-  "q_multiplier": q_multiplier(kappa),
+  "q_multiplier": _q_multiplier_via_carrier(kappa),
   "invariant_hz": float(rung_hz) * float(depth),
   "invariant_conserved": abs(float(rung_hz) * float(depth)
      - LADDER_INVARIANT_HZ)

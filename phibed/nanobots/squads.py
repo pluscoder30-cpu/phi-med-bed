@@ -36,6 +36,21 @@ sniffer.phi_coupling) — it weaves, it does not duplicate.
 from __future__ import annotations
 
 from phibed import C_CRIT, PHI, PHI_INV
+
+# HOOKUP (Hookup Piece 14, map row H22): this module's swarm counts and
+# its dispatch's mesh counts RUN from the created NanoSwarm + NanoMesh
+# libraries (Board P-032, CREATED-RUN at their design-battery labels) —
+# the created trees' parents stand first on PYTHONPATH, ahead of the
+# working tree, and bind the imports below to the created trees.
+# Deciding sites: build_squads' n_squads / n_targeted / n_structures
+# (nanoswarm.swarm_count read-backs) and dispatch's n_carriers / n_air
+# (nanomesh.mesh_count read-backs). The Law-0030 composed readings, the
+# carrier/lock-on float forms, and carrier_min_hz / carrier_max_hz
+# carry no integer quantity on either surface and stand in this file's
+# own forms at their labels, unhooked by this piece.
+import nanomesh
+import nanoswarm
+
 from phibed.nanobots import waver
 from phibed.nanobots.person import dbw_digit_carrier
 from phibed.nanobots.template import build_template
@@ -176,9 +191,9 @@ def build_squads(person: dict, mission: dict | None = None,
   "refused": False,
   "refusal_code": None,
   "person_id": person.get("person_id"),
-  "n_squads": len(rows),
-  "n_targeted": len(targeted_rungs),
-  "n_structures": len(structures),
+  "n_squads": nanoswarm.swarm_count(rows),
+  "n_targeted": nanoswarm.swarm_count(list(targeted_rungs)),
+  "n_structures": nanoswarm.swarm_count(structures),
   "squads": rows,
   "scout": scout,
   "types_present": sorted({r["type"] for r in rows}),
@@ -343,11 +358,12 @@ def dispatch(person: dict, mission: dict | None = None,
        variant=s["type"], offline=resolved_offline)
   for s in squads["squads"]
  ]
+ n_air = nanomesh.mesh_count(air_rows)
  air_grade = ("the declared-rehearsal loopback — every air row grades "
      "[MEASURED]" if resolved_offline else
      "the built bytewire transport — every air row grades [DECLARED]")
  air_speech = (
-  f"the air commanded all {len(air_rows)} addressed member(s) as HASHED "
+  f"the air commanded all {n_air} addressed member(s) as HASHED "
   f"packets ({air_grade}); the SCOUT holds no address — it reads, it "
   f"does not heal, so it takes no air dispatch (absent is spoken, Law "
   f"171); a dropped transport refuses the dispatch, never a silent "
@@ -358,7 +374,7 @@ def dispatch(person: dict, mission: dict | None = None,
   "refusal_code": None,
   "person_id": squads["person_id"],
   "n_squads": squads["n_squads"],
-  "n_carriers": len(carriers),
+  "n_carriers": nanomesh.mesh_count(carriers),
   "carriers_hz": carriers,
   "carrier_min_hz": (min(carriers) if carriers else None),
   "carrier_max_hz": (max(carriers) if carriers else None),
@@ -369,7 +385,7 @@ def dispatch(person: dict, mission: dict | None = None,
   "squads": squads["squads"],
   "scout": squads["scout"],
   "air": air_rows,
-  "n_air": len(air_rows),
+  "n_air": n_air,
   "air_mode": ("rehearsal" if resolved_offline else "live"),
   "air_speech": air_speech,
   "law": ("the DISPATCH: the squads ride the wave file's carriers (the "

@@ -71,6 +71,21 @@ from phibed.readouts import _rung_lane
 from phibed.register.helix import dbw_digit_carrier, splice
 from phibed.register.seed import N_RUNGS
 
+# HOOKUP (Piece 15, map row H24): the mission's structure counts run from
+# the created NanoAssemblyGraph (Board P-031, CREATED-RUN at its label) —
+# the created tree's parent is placed first on PYTHONPATH, ahead of the
+# working tree, so this import binds the created tree; n_structures /
+# n_targeted / n_refused in run_mission are graph_count read-backs over
+# the mission's structure rows / target rows / refused rows, read back at
+# their deciding sites. The mission's float quantities (the per-structure
+# coherences, the Law-190 projection, the heal deltas, the restore legs)
+# carry no quantity on NanoAssemblyGraph's integer surface and stand in
+# this file's own forms at their labels (the restore(...) and coupling
+# legs standing per map row H13); the carried int(...) values (the
+# recognition's n, the template's counts) are pass-throughs of values
+# decided in their own modules and stand at their labels.
+import nanoassemblygraph
+
 #: The body's structures (the 10 rungs of the COMPENDIUM_LADDER; the scale
 #: cascade molecular -> structural -> organ).
 STRUCTURE_RUNGS: tuple[int, ...] = tuple(range(N_RUNGS))
@@ -305,9 +320,10 @@ def run_mission(person: dict, n_cycles: int = SESSION_CYCLES,
 
  return {
   "person_id": person["person_id"],
-  "n_structures": len(rows),
-  "n_targeted": len(targets),
-  "n_refused": sum(1 for r in rows if r["refused"]),
+  "n_structures": nanoassemblygraph.graph_count(rows),
+  "n_targeted": nanoassemblygraph.graph_count(targets),
+  "n_refused": nanoassemblygraph.graph_count(
+   [1 for r in rows if r["refused"]]),
   "structures": rows,
   "healed_digits": [int(r["healed_digit"]) for r in rows],
   "heal_deltas": [float(r["heal_delta"]) for r in rows],

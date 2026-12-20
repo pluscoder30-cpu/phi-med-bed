@@ -5208,6 +5208,8 @@ class PhibedCLI:
   from phibed.reports.plan import build_plan_document  # noqa: PLC0415
   from phibed.reports.scan import build_scan_document  # noqa: PLC0415
   from phibed import F_BASE, PHI  # noqa: PLC0415
+  from phibed.carrier import Carrier as _Carrier  # noqa: PLC0415
+  _carrier = _Carrier()
   _seq = self._next_seq()
   doc["documents"] = self._emit_docs([
    build_scan_document({
@@ -5215,8 +5217,8 @@ class PhibedCLI:
                "structures (the field's LIVE reading)"),
     "live": False, "n_packets": None,
     "rungs": [{"rung": r.get("rung"),
-               "rung_hz": F_BASE * PHI ** int(r.get("rung") or 0),
-               "depth": PHI ** (9 - int(r.get("rung") or 0)),
+               "rung_hz": _carrier.rung_hz(int(r.get("rung") or 0)),
+               "depth": _carrier.depth(int(r.get("rung") or 0)),
                "digit": None, "coherence": r.get("coherence"),
                "floor": PHI_INV} for r in readouts],
    }, person_id=self.person_id, seq=_seq, path_key="scan"),

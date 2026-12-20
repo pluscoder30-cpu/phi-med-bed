@@ -83,6 +83,7 @@ from __future__ import annotations
 import math
 
 from phibed import C_CRIT, F_BASE, PHI, PHI_INV
+from phibed.carrier import Carrier
 from phibed.qclock import DEFAULT_KAPPA, Q_LAW, q_multiplier
 
 from .dna_register import LiveEarModel
@@ -131,7 +132,9 @@ def ladder_rung_hz(n: int, kappa: float = DEFAULT_KAPPA) -> float:
  classical limit). The Q-clock's register ``F_q(kappa)`` is this
  function's rung-0 reading (the exact relationship).
  """
- return F_BASE * PHI ** int(n) * q_multiplier(kappa)
+ carrier = Carrier()
+ carrier.seat_kappa(float(kappa))
+ return carrier.rung_hz(int(n))
 
 
 def ladder_depth(n: int, kappa: float = DEFAULT_KAPPA) -> float:
@@ -140,7 +143,9 @@ def ladder_depth(n: int, kappa: float = DEFAULT_KAPPA) -> float:
 
  The default ``kappa=0`` reproduces the built depth ``phi^(9-n)`` EXACTLY.
  """
- return PHI ** (9 - int(n)) / q_multiplier(kappa)
+ carrier = Carrier()
+ carrier.seat_kappa(float(kappa))
+ return carrier.depth(int(n))
 
 
 def nearest_rung(freq_hz: float) -> int:
@@ -160,7 +165,9 @@ def dbw_digit_frequency(digit: int, kappa: float = DEFAULT_KAPPA) -> float:
  The default ``kappa=0`` reproduces the built carrier ``528*phi^(d-1)``
  EXACTLY; the kappa-coupling is the Q-clock's register (Law 250).
  """
- return F_BASE * PHI ** (int(digit) - 1) * q_multiplier(kappa)
+ carrier = Carrier()
+ carrier.seat_kappa(float(kappa))
+ return carrier.rung_hz(int(digit) - 1)
 
 
 def dbw_digit_carrier(digit: int) -> float:

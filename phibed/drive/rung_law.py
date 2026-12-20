@@ -32,6 +32,7 @@ carriers, the beat |f1 − f2| = Δ either way.
 from __future__ import annotations
 
 from phibed import BEAT_S, PHI, F_BASE
+from phibed.carrier import Carrier
 
 SCHUMANN_BASE_HZ = 7.83
 COMB_BASE_HZ = F_BASE   # 528.0
@@ -55,8 +56,12 @@ def schumann_ladder(n: int = 11) -> list[float]:
 
 
 def comb_ladder(n: int = 10) -> list[float]:
- """The 528·φᵏ comb rungs (Law 2394/2395)."""
- return [COMB_BASE_HZ * PHI ** k for k in range(n)]
+ """The 528·φᵏ comb rungs (Law 2394/2395), read back through the
+ resident carrier (Stage 2 item 9b): kappa seated at the classical
+ register 0.0, each rung computed in the form and read back."""
+ carrier = Carrier()
+ carrier.seat_kappa(0.0)
+ return [carrier.rung_hz(k) for k in range(n)]
 
 
 def fano_bw_tolerance(gene_target_hz: float,

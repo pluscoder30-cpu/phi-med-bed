@@ -99,13 +99,13 @@ SOURCES = _MED_BED / "_sources"
 MED_BED = _MED_BED
 PHI_PHYSICS = Path(
  r"C:\Users\delta\brain\v6\research\32_PHI_PHYSICS")
-FOOD_TABLE = SOURCES / r"11_TESTING_RESULTS\research_output_extras"
-FOOD_TABLE = FOOD_TABLE / r"food_frequencies\F4_VEGETABLE_FREQUENCY_TABLE.md"
+FOOD_TABLE = SOURCES / "11_TESTING_RESULTS" / "research_output_extras"
+FOOD_TABLE = FOOD_TABLE / "food_frequencies" / "F4_VEGETABLE_FREQUENCY_TABLE.md"
 
 #: The only airborne-particulate artifact on disk: the XRF sniffer's crustal-
 #: dust AIR report (its own copy, INSIDE the campaign). Its OWN provenance is
 #: "simulated" (the file says so) — it is the LIVE reading.
-AIRBORNE_STAND_IN = SOURCES / r"XRF_sniffer\crustal_dust_air.json"
+AIRBORNE_STAND_IN = SOURCES / "XRF_sniffer" / "crustal_dust_air.json"
 
 #: The search roots + the name patterns for the airborne-dataset search (the
 #: declared scope; the search is run + reported, never assumed).

@@ -75,6 +75,23 @@ from phibed.register.helix import protect as helix_protect
 from phibed.register.helix import splice
 from phibed.register.seed import N_RUNGS, atomic_rung_of
 
+# HOOKUP (Piece 15, map row H24): the treatment lane's structure counts
+# run from the created NanoAssemblyGraph (Board P-031, CREATED-RUN at
+# its label) — the created tree's parent is placed first on PYTHONPATH,
+# ahead of the working tree, so this import binds the created tree; the
+# counts decided in this file (scale_cascade's per-scale n / n_refused
+# and its whole n / n_refused, template_restore's n_rungs / n / n_changed,
+# _aggregate's n / n_refused, run_treatment_mission's n_structures /
+# n_targets / n_refused) are graph_count read-backs at their deciding
+# sites. The lane's float quantities (the coherences, the heal deltas and
+# their float sums, template_restore's mean carrier coherence incl. its
+# len(rows) divisor) carry no quantity on NanoAssemblyGraph's integer
+# surface and stand in this file's own forms at their labels (the
+# restore(...) and coupled_coherence legs standing per map row H13);
+# healing remains labelled [INDETERMINATE] wherever it stands. The carried int(...) values are pass-throughs of
+# values decided in their own modules and stand at their labels.
+import nanoassemblygraph
+
 #: The never-zero floor of the treatment lane: the phi-ground phi^-1 (Law 171).
 #: Every ground state is phi^-1, never zero; the treatment's coherence channel
 #: is floored here (the build's computational clamp ``COHERENCE_FLOOR`` is
@@ -420,7 +437,8 @@ def scale_cascade(structures: list[dict], treatment_key: str = "decoherence_repa
     for s in by_scale[scale]]
   healed = [int(r["healed_digit"]) for r in rows]
   delta = sum(float(r["heal_delta"]) for r in rows)
-  n_ref = sum(1 for r in rows if r["refused"])
+  n_ref = nanoassemblygraph.graph_count(
+   [1 for r in rows if r["refused"]])
   scales[scale] = {
    "scale": scale,
    "rungs": [int(s["rung"]) for s in by_scale[scale]],
@@ -428,7 +446,7 @@ def scale_cascade(structures: list[dict], treatment_key: str = "decoherence_repa
    "results": rows,
    "healed_digits": healed,
    "heal_delta": delta,
-   "n": len(rows),
+   "n": nanoassemblygraph.graph_count(rows),
    "n_refused": n_ref,
    "floor": FLOOR,
   }
@@ -449,8 +467,10 @@ def scale_cascade(structures: list[dict], treatment_key: str = "decoherence_repa
   "scales": scales,
   "healed_digits": flat,
   "heal_delta": total_delta,
-  "n": len(flat),
-  "n_refused": n_refused,
+  "n": nanoassemblygraph.graph_count(flat),
+  "n_refused": nanoassemblygraph.graph_count(
+   [1 for scale in scales.values()
+    for r in scale["results"] if r["refused"]]),
   "rungs": list(CASCADE_RUNGS),
   "floor": FLOOR,
   "law": ("Law 184 (the self-similarity — the same template at every "
@@ -504,13 +524,14 @@ def template_restore(person: dict, template: dict,
      if rows else FLOOR)
  base = {
   "treatment": "template_restore",
-  "n_rungs": len(rows),
+  "n_rungs": nanoassemblygraph.graph_count(rows),
   "rows": rows,
   "healed_digits": [int(r["healed_digit"]) for r in rows],
   "heal_delta": sum(float(r["heal_delta"]) for r in rows),
-  "n_changed": sum(1 for r in rows
-       if r["healed_digit"] != r["digit_before"]),
-  "n": len(rows),
+  "n_changed": nanoassemblygraph.graph_count(
+   [1 for r in rows
+    if r["healed_digit"] != r["digit_before"]]),
+  "n": nanoassemblygraph.graph_count(rows),
   "n_refused": 0,
   "template_self_similar": True,
   "template_violations": ss["n_violations"],
@@ -788,13 +809,14 @@ def _aggregate(key: str, rows: list[dict], law: str) -> dict:
  """The per-treatment aggregate over its rows (the mission's reading)."""
  healed = [int(r["healed_digit"]) for r in rows]
  delta = sum(float(r["heal_delta"]) for r in rows)
- n_refused = sum(1 for r in rows if r["refused"])
+ n_refused = nanoassemblygraph.graph_count(
+  [1 for r in rows if r["refused"]])
  return {
   "treatment": key,
   "ok": n_refused == 0,
   "refused": n_refused > 0,
   "code": next((r["code"] for r in rows if r["refused"]), None),
-  "n": len(rows),
+  "n": nanoassemblygraph.graph_count(rows),
   "n_refused": n_refused,
   "healed_digits": healed,
   "heal_delta": delta,
@@ -894,10 +916,11 @@ def run_treatment_mission(person: dict, diagnosis: dict,
    "reading_source": diagnosis["reading_source"],
    "floor": FLOOR,
   },
-  "n_structures": len(structures),
-  "n_targets": len(targets),
+  "n_structures": nanoassemblygraph.graph_count(structures),
+  "n_targets": nanoassemblygraph.graph_count(targets),
   "treatments": results,
-  "n_refused": sum(1 for r in results.values() if r["refused"]),
+  "n_refused": nanoassemblygraph.graph_count(
+   [1 for r in results.values() if r["refused"]]),
   "floor": FLOOR,
   "constants": {
    "PHI": PHI, "C_CRIT": float(c_crit), "C_TARGET": float(c_target),

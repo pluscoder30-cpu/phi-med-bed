@@ -455,7 +455,9 @@ def test_store_dir_campaign_anchor_and_env_override(tmp_path, monkeypatch):
     this test's tmp dir)."""
     assert DEFAULT_STORE.name == "nanoid_rosters"
     assert DEFAULT_STORE.is_absolute()
-    assert DEFAULT_STORE.parents[2].name == "17_PHI_BED_CAMPAIGN"
+    from pathlib import Path
+
+    assert DEFAULT_STORE.parents[2].name == Path(__file__).resolve().parents[2].name
     assert DEFAULT_STORE.parents[1].name == "datasets"
     assert DEFAULT_STORE.parents[0].name == "live"
     assert store_dir().is_absolute()

@@ -177,7 +177,9 @@ def test_store_dir_anchor_and_env_override(tmp_path, monkeypatch):
     ``PHIBED_SESSION_MAP_DIR`` overrides it."""
     assert DEFAULT_STORE.name == "session_map"
     assert DEFAULT_STORE.is_absolute()
-    assert DEFAULT_STORE.parents[2].name == "17_PHI_BED_CAMPAIGN"
+    from pathlib import Path
+
+    assert DEFAULT_STORE.parents[2].name == Path(__file__).resolve().parents[2].name
     assert DEFAULT_STORE.parents[1].name == "datasets"
     # the env fixture points the store at this test's tmp dir
     assert store_dir().is_absolute()

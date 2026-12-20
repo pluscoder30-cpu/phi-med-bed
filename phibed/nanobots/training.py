@@ -32,6 +32,19 @@ duplicate.
 from __future__ import annotations
 
 from phibed import C_CRIT, C_TARGET, PHI, PHI_INV
+
+# HOOKUP (Hookup Piece 14, map row H22): this module's one swarm count
+# RUNS from the created NanoSwarm library (Board P-032, CREATED-RUN at
+# its design-battery label) — the created tree's parent stands first on
+# PYTHONPATH, ahead of the working tree, and binds the import below to
+# the created tree. Deciding site: train_squads' after-lesson
+# n_healed_to_target (a nanoswarm.swarm_count read-back). The Law-0030
+# composed reading and the carried int(...) values (n_rungs, the helix /
+# template counts, n_targets, the session cycles) carry no count
+# quantity computed in this file and stand at their labels, unhooked
+# by this piece.
+import nanoswarm
+
 from phibed.nanobots import treatments, waver
 from phibed.nanobots.squads import build_squads, dispatch
 
@@ -119,9 +132,9 @@ def train_squads(person: dict, mission: dict | None = None,
  after = {
   "hold_ok": _hold(m),
   "n_targeted": int(m.get("n_targeted", 0)),
-  "n_healed_to_target": sum(
-   1 for r in m.get("structures", [])
-   if r.get("targeted") and float(r.get("c_restored") or 0.0) >= c_target),
+  "n_healed_to_target": nanoswarm.swarm_count(
+   [1 for r in m.get("structures", [])
+    if r.get("targeted") and float(r.get("c_restored") or 0.0) >= c_target]),
   "session_cycles": int(SESSION_CYCLES),
   "re_read": ("the after-drive verification: every targeted structure "
      "re-read above C_crit (the hold) — the declared re-read "

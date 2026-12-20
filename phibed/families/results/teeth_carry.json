@@ -1,8 +1,8 @@
 {
   "schema": "phibed/rebuild-carry-v1",
   "person_id": "PHIBED-TOOTH",
-  "mean_coherence": 0.9500000000000001,
-  "remineralized_coherence": 0.9500000000000001,
+  "mean_coherence": 0.9499999999999998,
+  "remineralized_coherence": 0.9499999999999998,
   "rebuilt_digits": [
     9,
     9,
@@ -14,7 +14,7 @@
     9,
     9
   ],
-  "rebuild_delta": 0.3393628856966755,
+  "rebuild_delta": 0.3393628856966753,
   "floor": 0.6180339887498949,
   "law": "Law 195 (life = coherence maintenance) / Law 171 (the floor)"
 }

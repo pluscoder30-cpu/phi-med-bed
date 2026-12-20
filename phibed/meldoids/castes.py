@@ -20,6 +20,17 @@ from __future__ import annotations
 from phibed import C_CRIT, F_BASE, GAMMA, PHI, PHI_INV, \
     VOID_GUARD
 
+# HOOKUP (Hookup Piece 14, map row H22): this registry's mesh counts
+# RUN from the created NanoMesh library (Board P-032, CREATED-RUN at
+# its design-battery label) — the created tree's parent stands first on
+# PYTHONPATH, ahead of the working tree, and binds the import below to
+# the created tree. Deciding sites: unified_registry's field caste
+# n_members, material caste n_members, and n_registered (nanomesh
+# .mesh_count read-backs). The registry's carried constants and rung
+# maps decide no count quantity and stand at their labels, unhooked
+# by this piece.
+import nanomesh
+
 assert abs(PHI - 1.618033988749895) < 1e-15
 assert abs(PHI_INV - 0.6180339887498949) < 1e-15
 assert abs(C_CRIT - 0.563263) < 1e-12
@@ -122,11 +133,11 @@ def unified_registry() -> dict:
         "castes": ("field", "material"),
         "bus": ("the drive's 528*phi**n table; the bridge law "
                 "v = kappa*e^(-d/(phi*lambda)) rides the same field"),
-        "field_caste": {"members": FIELD_CASTE, "n_members": len(FIELD_CASTE),
+        "field_caste": {"members": FIELD_CASTE, "n_members": nanomesh.mesh_count(FIELD_CASTE),
                         "says": "WHERE and WHAT PATTERN"},
         "material_caste": {
             "members": [dict(e) for e in ENDMEMBERS],
-            "n_members": len(ENDMEMBERS),
+            "n_members": nanomesh.mesh_count(ENDMEMBERS),
             "divisions": DIVISION_ROLES,
             "says": "delivers the MASS at that pattern"},
         "rung_materials": {str(k): list(v) for k, v in RUNG_MATERIALS.items()},
@@ -134,7 +145,7 @@ def unified_registry() -> dict:
                       "C_TARGET": 0.95, "GAMMA": GAMMA, "F_BASE": F_BASE,
                       "LADDER_INVARIANT_HZ": LADDER_INVARIANT_HZ,
                       "VOID_GUARD": VOID_GUARD},
-        "n_registered": len(FIELD_CASTE) + len(ENDMEMBERS),
+        "n_registered": nanomesh.mesh_count(list(FIELD_CASTE) + list(ENDMEMBERS)),
         "verdict": "[DECLARED]",
         "law": ("Law 203 (the synchronization lock) + Law 189 (the "
                 "coherence transport) + Law 206 (the constructive growth) "

@@ -101,7 +101,19 @@ from phibed.nanobots.registry import (
     coherence_from_digit,
     digit_from_coherence,
 )
+from phibed.carrier import Carrier
 from phibed.qclock import q_multiplier
+
+
+def _q_multiplier_via_carrier(kappa: float) -> float:
+    """Law 250's q_multiplier, read back from the resident carrier
+    (Stage 2 item 9c): kappa seated in the form, the multiplier read
+    back out of it — no plain-value shadow decides beside the form."""
+    carrier = Carrier()
+    carrier.seat_kappa(float(kappa))
+    return carrier.q_multiplier()
+
+
 from phibed.readouts import _rung_lane
 from phibed.register.gene_tables import COMPENDIUM_LADDER
 from phibed.register.helix import dbw_digit_frequency, ladder_depth, ladder_rung_hz
@@ -1134,7 +1146,7 @@ def carrier_block(spec: CleanseSpec, kappa: float = 0.0) -> dict:
             - LADDER_INVARIANT_HZ) <= 1e-9 * LADDER_INVARIANT_HZ,
         "zero_free": all(d["zero_free"] for d in digits),
         "kappa": float(kappa),
-        "q_multiplier": q_multiplier(kappa),
+        "q_multiplier": _q_multiplier_via_carrier(kappa),
         "law": ("Law 2394/2395 (the geometric 528*phi^n ladder + the depth "
           "phi^(9-n); the invariant 528*phi^9 = 40,134.946166 Hz conserved on "
           "every rung); the DBW codec (digits 1-9, no zero, Law 171)"),

@@ -48,6 +48,19 @@ from .csi_io import CsiSeries
 from .estimators import COUNT_TOLERANCE, _spectral_peaks, estimate_count
 from .law189 import (DECAY_LENGTH_FACTOR, PER_LAMBDA_RETAINED, transport_decay)
 
+# HOOKUP (Hookup Piece 16, map row H20): this module's imaging counts
+# run from the finished NanoImagingFusion library in its field form
+# (CREATED-RUN at its design-battery label, Board P-034 CLOSED) — the
+# created tree's parent placed first on PYTHONPATH binds the import
+# below to the created tree, and the imaging counts are fusion_total
+# read-backs over the module's own tally lists at their deciding sites
+# (n_taps, n_components, n_deviations, n_clusters, and the detected
+# sources' count / n_static / n_motion). The surface carries integer
+# quantities only; this module's float quantities (the coherences, the
+# powers, the float totals) carry no quantity on it and stand in the
+# module's own forms at their labels.
+import nanoimagingfusion
+
 #: The echo-strength deviation floor (the absolute; a deviation below this is
 #: the noise floor — declared).
 DEVIATION_ABS = 1e-3
@@ -107,7 +120,7 @@ def echo_map(series: CsiSeries) -> dict:
   "decay_length_m": float(DECAY_LENGTH_FACTOR * lam),
   "per_lambda_retained": float(PER_LAMBDA_RETAINED),
   "taps": rows,
-  "n_taps": len(rows),
+  "n_taps": nanoimagingfusion.fusion_total([1 for _ in rows]),
   "total_coherence": float(sum(r["coherence"] for r in rows)),
   "method": ("the CIR taps = the echoes: the tap index x c/2B (the range "
      "resolution) is the echo's range; the tap's power is the "
@@ -154,7 +167,7 @@ def doppler(series: CsiSeries) -> dict:
   "law": ("the Doppler (the tap's drift): the time-varying echo structure; "
     "the motion's components are the built estimator's dominant "
     "temporal-frequency peaks"),
-  "n_components": len(peaks),
+  "n_components": nanoimagingfusion.fusion_total([1 for _ in peaks]),
   "peaks": [{"freq_hz": f, "magnitude": m} for f, m in peaks],
   "method": count.method,
   "tolerance": COUNT_TOLERANCE,
@@ -287,9 +300,9 @@ def echo_deviation(live: CsiSeries, baseline: CsiSeries,
   "deviation_peak_fraction": DEVIATION_PEAK_FRACTION,
   "threshold": float(threshold),
   "max_abs_delta_power": float(max_abs),
-  "n_deviations": len(sig),
+  "n_deviations": nanoimagingfusion.fusion_total([1 for _ in sig]),
   "deviations": sig,
-  "n_clusters": len(clusters),
+  "n_clusters": nanoimagingfusion.fusion_total([1 for _ in clusters]),
   "clusters": clusters,
   "method": ("a live echo unmatched to the baseline = a NEW echo; a "
      "matched echo's delta power = a CHANGED echo; a baseline "
@@ -534,13 +547,13 @@ def _detect_from_pieces(live: CsiSeries, em: dict, dev: Optional[dict],
         s["carrier_freq_hz"] or 0.0))
  for i, s in enumerate(sources):
   s["id"] = i + 1
- n_static = sum(1 for s in sources if s["kind"] == "static-deviation")
+ n_static = nanoimagingfusion.fusion_total([1 for s in sources if s["kind"] == "static-deviation"])
  return {
   "law": ("Law 189 (the echo's per-tap coherence) / Law 190 (recognition "
     "= coherence matching); the detected sources = the persons"),
-  "count": len(sources),
+  "count": nanoimagingfusion.fusion_total([1 for _ in sources]),
   "n_static": n_static,
-  "n_motion": len(sources) - n_static,
+  "n_motion": nanoimagingfusion.fusion_total([1 for s in sources if s["kind"] != "static-deviation"]),
   "tolerance": COUNT_TOLERANCE,
   "sources": sources,
   "method": ("the deviation's clusters (a static deviation = a stationary "

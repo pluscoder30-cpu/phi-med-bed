@@ -50,6 +50,18 @@ import zlib
 from pathlib import Path
 from typing import Optional
 
+# HOOKUP (Hookup Piece 6, map row H8): this module's numpy is the finished
+# converted NumPy (Dec-14 board F1 — RUN, Python layer only, at its label),
+# bound by the overlay road in the piece record: the converted tree's Python
+# layer overlaid on the upstream wheel build of the same release (2.5.5),
+# which is the converted build's own call path.
+# The deciding quantity below — the declared per-tone
+# representation jitter drawn from the replayable seeded generator
+# (np.random.default_rng at the poll site, the packet's CSI matrix) —
+# runs through it and is read back at that site (see the record). (The
+# file's `import math` is never called in the file — no plain-value
+# shadow stands beside the binding; it stands as it was.) The adapter
+# read itself (netsh) is the machine's own live road, outside this hookup.
 import numpy as np
 
 from phibed.ears.contract import check_contract

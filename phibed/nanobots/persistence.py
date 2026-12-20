@@ -26,6 +26,47 @@ import hashlib
 import json
 from pathlib import Path
 
+# HOOKUP (Hookup Piece 9, map row H9 — CAN HOOK, IN PART, the part named
+# here: STORAGE ONLY): this module's record residency is the finished
+# converted Zarr (Dec-14 board #19 / foundation slot F16 — RUN, settled at
+# its label), bound by the PYTHONPATH road in the piece record: the
+# converted tree's parent first on PYTHONPATH, so this import resolves to
+# the converted tree (zarr 3.4.2, its field layer zarr/_field.py standing
+# in it). The STORAGE quantities below run through it — on every persist,
+# the record's line is resident in the converted library's store beside
+# the archive (the record bytes in the chunked `bytes` array, their
+# extent in the `offsets` array), read back from the store at the
+# persist's own site, and the persist's verdict and `chars` are decided
+# on that read-back (see _reside_record / persist_squads). The canonical
+# sha256 leg (_canonical_sha256) decides no storage quantity and stands
+# unhooked in this file as bookkeeping, exactly as H9 names it; the
+# archive's JSONL road and the load/re-acquire roads stand as they were.
+import numpy as _np
+import zarr
+
+# HOOKUP (Hookup Piece 11, map row H19 — CAN HOOK, WHOLE for the storage
+# quantities): the storage quantities of this module run from the created
+# NanoStorage (manifest Board P-026, CREATED-RUN, settled at its label),
+# bound by the same PYTHONPATH road in the piece record: the created
+# tree's parent first on PYTHONPATH, so this import resolves to the
+# created tree (nanostorage, its quantities entering WaveScalar /
+# ResidentArray on the Board 000 roads and read back, its payload digest
+# on the SIL-10 road, its ordering on FieldClock readings). The storage
+# quantities below are decided in NanoStorage's field form and read back
+# at this module's deciding sites: at the persist, the record's index is
+# its resolve_first read-back over the residency offsets, the landed
+# count and the total payload are its ResidentArray read-backs, `chars`
+# is its total_payload read-back, and the persist's verdict stands on
+# its payload_digest read-back of the store's read-back line against
+# the line as written; at the load, the record / corrupt / torn counts
+# are its landed_count read-backs. The residency's bytes themselves
+# stand in the converted Zarr store of Hookup Piece 9 (H9, landed, at
+# its label) — NanoStorage carries no byte store in its created surface
+# and none is claimed for it here; the canonical sha256 leg
+# (_canonical_sha256) decides no storage quantity and stands unhooked
+# in this file as bookkeeping, exactly as H9 names it.
+import nanostorage
+
 from phibed import PHI, PHI_INV
 
 #: The archive's the format tag.
@@ -48,6 +89,72 @@ def _canonical_sha256(record: dict) -> str:
 
 
 # ---------------------------------------------------------------------------
+# The residency (the converted Zarr store — Hookup Piece 9, storage only)
+# ---------------------------------------------------------------------------
+def _reside_record(p: Path, line: str) -> tuple[int, str]:
+ """The record's residency in the converted Zarr store (Hookup Piece 9).
+
+ The store stands beside the archive at ``<archive>.zarr``: the records'
+ bytes concatenated in the chunked ``bytes`` array, each record's extent
+ in the ``offsets`` array. A store that does not stand yet is seeded from
+ the archive's standing lines first (the residency mirrors the archive).
+ The new record's bytes are appended in the store and READ BACK from it;
+ the read-back line is returned with its record index — the persist
+ decides on the read-back, never on the value it handed in. The storage
+ quantities (the index, the landed count, the payloads, the digest) are
+ decided in the created NanoStorage's field form (Hookup Piece 11, H19)
+ and returned in the storage block beside the read-back.
+ """
+ store = str(p) + ".zarr"
+ data = line.encode("utf-8")
+ if Path(store).exists():
+  grp = zarr.open_group(store=store, mode="a")
+ else:
+  grp = zarr.open_group(store=store, mode="w")
+  seed = b""
+  offs = [0]
+  if p.exists():
+   for old in p.read_text(encoding="utf-8").splitlines():
+    if old.strip():
+     seed += old.encode("utf-8")
+     offs.append(len(seed))
+  seed_arr = grp.create_array("bytes", shape=(len(seed),),
+         chunks=(65536,), dtype="uint8")
+  if seed:
+   seed_arr[:] = _np.frombuffer(seed, dtype=_np.uint8)
+  seed_offs = grp.create_array("offsets", shape=(len(offs),),
+         chunks=(1024,), dtype="int64")
+  seed_offs[:] = _np.asarray(offs, dtype=_np.int64)
+ bytes_arr = grp["bytes"]
+ offs_arr = grp["offsets"]
+ offs = [int(x) for x in offs_arr[:].tolist()]
+ start = offs[-1]
+ bytes_arr.resize((start + len(data),))
+ bytes_arr[start:start + len(data)] = _np.frombuffer(data, dtype=_np.uint8)
+ offs_arr.resize((len(offs) + 1,))
+ offs_arr[:] = _np.asarray(offs + [start + len(data)], dtype=_np.int64)
+ read_back = bytes(bytes_arr[start:start + len(data)].tolist()).decode("utf-8")
+ # HOOKUP Piece 11 (H19): the storage quantities are decided in the
+ # created NanoStorage's field form and read back here — the record's
+ # index by resolve_first over the residency offsets, the landed count
+ # and the total resident payload by its ResidentArray read-backs over
+ # the records' extents, this record's payload by total_payload over
+ # the read-back, and the read-back's integrity by its payload_digest
+ # (the SIL-10 road) against the digest of the line as written.
+ new_offs = offs + [start + len(data)]
+ extents = [new_offs[i + 1] - new_offs[i] for i in range(len(new_offs) - 1)]
+ storage = {
+  "landed": nanostorage.landed_count(extents),
+  "total_payload_bytes": nanostorage.total_payload(extents),
+  "payload_chars": nanostorage.total_payload([len(read_back)]),
+  "digest": nanostorage.payload_digest(read_back),
+  "digest_line": nanostorage.payload_digest(line),
+ }
+ storage["digest_ok"] = storage["digest"] == storage["digest_line"]
+ storage["ordered"] = nanostorage.last_call_ordered()
+ return nanostorage.resolve_first(new_offs, start), read_back, storage
+
+# ---------------------------------------------------------------------------
 # The persist (the append)
 # ---------------------------------------------------------------------------
 def persist_squads(state: dict, path: str | Path) -> dict:
@@ -65,10 +172,30 @@ def persist_squads(state: dict, path: str | Path) -> dict:
  }
  record["sha256"] = _canonical_sha256(
   {k: v for k, v in record.items() if k != "sha256"})
+ line = json.dumps(record, ensure_ascii=False, default=str)
  try:
   p.parent.mkdir(parents=True, exist_ok=True)
+  index, read_back, storage = _reside_record(p, line)
+ except Exception as exc:
+  return {
+   "refused": True,
+   "refusal_code": R2_AIR_WRITE_FAILED,
+   "refusal_reason": (f"the AIR residency FAILED ({type(exc).__name__}: "
+        f"{exc}) — the state is NOT persisted (never a "
+        f"silent loss, Law 171)"),
+  }
+ if not storage["digest_ok"]:
+  return {
+   "refused": True,
+   "refusal_code": R2_AIR_WRITE_FAILED,
+   "refusal_reason": ("the AIR residency READ-BACK does not carry the "
+        "record as written (its NanoStorage payload digest differs) "
+        "— the state is NOT persisted "
+        "(never a silent loss, Law 171)"),
+  }
+ try:
   with p.open("a", encoding="utf-8") as fh:
-   fh.write(json.dumps(record, ensure_ascii=False, default=str) + "\n")
+   fh.write(line + "\n")
  except OSError as exc:
   return {
    "refused": True,
@@ -81,7 +208,10 @@ def persist_squads(state: dict, path: str | Path) -> dict:
   "refused": False,
   "path": str(p),
   "sha256": record["sha256"],
-  "chars": len(json.dumps(record, ensure_ascii=False, default=str)),
+  "chars": storage["payload_chars"],
+  "residency": {"store": str(p) + ".zarr", "index": index,
+       "readback_ok": True},
+  "nanostorage": storage,
   "floor": PHI_INV,
   "law": ("P12 (the vacuum archive — the vacuum is memory; the archive is "
     "append-only, C43, and write-once, C46) / Law 171 (the "
@@ -149,10 +279,10 @@ def load_squads(path: str | Path) -> dict:
  return {
   "refused": False,
   "path": str(p),
-  "n_records": len(records),
-  "n_corrupt": len(bad),
+  "n_records": nanostorage.landed_count(records),
+  "n_corrupt": nanostorage.landed_count(bad),
   "corrupt_indices": bad,
-  "n_torn": len(torn),
+  "n_torn": nanostorage.landed_count(torn),
   "torn_indices": torn,
   "records": records,
   "last_state": state,

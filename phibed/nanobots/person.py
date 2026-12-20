@@ -37,7 +37,17 @@ import hashlib
 import math
 
 from phibed import C_CRIT, F_BASE, PHI
+from phibed.carrier import Carrier
 from phibed.qclock import DEFAULT_KAPPA, q_multiplier
+
+
+def _q_multiplier_via_carrier(kappa: float) -> float:
+    """Law 250's q_multiplier, read back from the resident carrier
+    (Stage 2 item 9c): kappa seated in the form, the multiplier read
+    back out of it — no plain-value shadow decides beside the form."""
+    carrier = Carrier()
+    carrier.seat_kappa(float(kappa))
+    return carrier.q_multiplier()
 from phibed.register.helix import (
  COHERENCE_FLOOR,
  dbw_digit_carrier,
@@ -101,8 +111,8 @@ def room_person(model_person: dict, carrier_hz: float,
   "atomic_digits": atomic,
   "dbw": dbw,
   "kappa": float(model_person.get("kappa", DEFAULT_KAPPA)),
-  "q_multiplier": q_multiplier(float(model_person.get("kappa",
-               DEFAULT_KAPPA))),
+  "q_multiplier": _q_multiplier_via_carrier(float(model_person.get(
+               "kappa", DEFAULT_KAPPA))),
   "law": ("the DBW codec (f = 528·phi^(d-1); digits 1-9, no zero, Law "
     "171); Law 190 (the carrier's lock-on); the declared mapping "
     "(the room's carrier -> the carrier rung's digit; the deeper "

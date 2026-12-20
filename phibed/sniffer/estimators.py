@@ -26,10 +26,21 @@ reported (20 MHz -> ~7.5 m) so the physical bound is spoken, not hidden.
 """
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass, field
 from typing import Optional
 
+# HOOKUP (Hookup Piece 6, map row H8): this module's numpy is the finished
+# converted NumPy (Dec-14 board F1 — RUN, Python layer only, at its label),
+# bound by the overlay road in the piece record: the converted tree's Python
+# layer overlaid on the upstream wheel build of the same release (2.5.5),
+# which is the converted build's own call path.
+# The deciding quantities below — the presence variance
+# (np.mean(np.var)), the spectral peaks (np.fft.rfft over the Hann window),
+# the AoA slope (np.polyfit / np.unwrap / np.angle) and its angle, the RSSI
+# range, and the position x/y — run through it and are read back at those
+# sites (see the record). The former math.* sites on that chain (the
+# position x/y, the AoA angle, the range's pi) are routed through the bound
+# library in this hookup, in the code's own form.
 import numpy as np
 
 from .csi_io import CsiSeries
@@ -263,8 +274,8 @@ def estimate_position(series: CsiSeries,
  rng = _estimate_range(series, tx_dbm, gain_dbi)
  x = y = None
  if aoa is not None and rng is not None:
-  x = float(rng * math.cos(math.radians(aoa)))
-  y = float(rng * math.sin(math.radians(aoa)))
+  x = float(rng * float(np.cos(np.radians(aoa))))
+  y = float(rng * float(np.sin(np.radians(aoa))))
  confidence = _position_confidence(series, aoa, rng)
  return PositionResult(
   aoa_deg=aoa, range_m=rng, x_m=x, y_m=y, method=method,
@@ -291,9 +302,9 @@ def _estimate_aoa(series: CsiSeries,
    else POSITION_D_ANTENNA_FRACTION * lam)
  if d <= 0:
   return None
- sin_theta = slope * lam / (2.0 * math.pi * d)
+ sin_theta = slope * lam / (2.0 * float(np.pi) * d)
  sin_theta = max(-1.0, min(1.0, sin_theta))
- return float(math.degrees(math.asin(sin_theta)))
+ return float(np.degrees(np.arcsin(sin_theta)))
 
 
 def _estimate_range(series: CsiSeries, tx_dbm: float,
@@ -309,7 +320,7 @@ def _estimate_range(series: CsiSeries, tx_dbm: float,
  rssi = float(np.median(series.rssi_dbm))
  lam = series.lambda_m
  # Friis: P_rx = P_tx + G - 20log10(4*pi*d/lambda)
- return float(lam / (4.0 * math.pi)
+ return float(lam / (4.0 * float(np.pi))
      * 10.0 ** ((tx_dbm + gain_dbi - rssi) / 20.0))
 
 

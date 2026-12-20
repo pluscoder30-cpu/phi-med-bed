@@ -64,6 +64,16 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from phibed import C_CRIT, F_BASE, PHI, PHI_INV
+from phibed.carrier import Carrier
+
+
+def _q_multiplier_via_carrier(kappa: float) -> float:
+    """Law 250's q_multiplier, read back from the resident carrier
+    (Stage 2 item 9c): kappa seated in the form, the multiplier read
+    back out of it — no plain-value shadow decides beside the form."""
+    carrier = Carrier()
+    carrier.seat_kappa(float(kappa))
+    return carrier.q_multiplier()
 from phibed.nanobots.registry import (
  COHERENCE_FLOOR,
  DBW_DIGITS,
@@ -341,7 +351,7 @@ def tooth_layer_hz(layer: ToothLayer, kappa: float = 0.0) -> dict:
  "digit_frequency_hz": dbw_digit_frequency(digit, kappa),
  "carrier": coherence_from_digit(digit),
  "kappa": float(kappa),
- "q_multiplier": 1.0 + float(kappa) * (PHI - 1.0),
+ "q_multiplier": _q_multiplier_via_carrier(kappa),
  "invariant_hz": rung_hz * depth,
  "invariant_conserved": abs(rung_hz * depth - LADDER_INVARIANT_HZ)
     <= 1e-9 * LADDER_INVARIANT_HZ,

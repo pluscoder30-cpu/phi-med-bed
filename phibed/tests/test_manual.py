@@ -110,7 +110,8 @@ def test_manual_speaks_standing_not_incapacity():
     from phibed import manual as manual_mod
     face = manual_mod.render()
     flat = " ".join(face["text"].split())
-    assert test_voice.STANDING in flat
+    assert ("every document is born speaking standing — the receipt "
+            "chain, the dose ledger, the measured before/after delta") in flat
     hits = [b for b in test_voice.BANNED if b in flat]
     assert hits == [], hits
 

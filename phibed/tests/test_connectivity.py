@@ -355,4 +355,4 @@ def test_default_graph_is_campaign_root_anchored():
     assert graph.name == "graph.json"
     assert graph.parent.name == "graphify-out"
     # ...anchored beside the phibed package (campaign root / graphify-out)
-    assert graph.parents[1].name == "17_PHI_BED_CAMPAIGN"
+    assert graph.parents[1].name == Path(__file__).resolve().parents[2].name

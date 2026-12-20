@@ -39,6 +39,18 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Optional, Union
 
+# HOOKUP (Hookup Piece 6, map row H8): this module's numpy is the finished
+# converted NumPy (Dec-14 board F1 — RUN, Python layer only, at its label),
+# bound by the overlay road in the piece record: the converted tree's Python
+# layer overlaid on the upstream wheel build of the same release (2.5.5),
+# which is the converted build's own call path.
+# The deciding quantities below — the CSI normalisation
+# (np.asarray / np.abs / np.angle / the antenna means), the finite and
+# increasing-timestamp gates (np.all(np.isfinite) / np.any(np.diff)), and
+# the series properties (np.diff / np.median) — run through it and are
+# read back at those sites (see the record). (The file's `import math` is
+# never called in the file — no plain-value shadow stands beside the
+# binding; it stands as it was.)
 import numpy as np
 
 #: The declared wifi ear channel (5.805 GHz; wifi_ear.py:153).

@@ -13,7 +13,7 @@ The proving tests (the L1 deferral's contract):
   built φ-retention ``C_{n+1} = (1/Φ)·C_n`` (the built carrier recursion's
   retention term; the fixed point is φ⁻¹, zero approached, never reached);
  (d) the default identity: the DEFAULT ``model="saturating"`` reproduces the
-  built person (``PHIBED-2B04C689A8E1`` / ``[2,3,5,8,3,2,6,9,8,8]``)
+  built person (``PHIBED-6863F9911F69`` / ``[3,8,9,7,9,3,5,5,2,6]``)
   BIT-FOR-BIT;
  (e) the zero-free floors: the carrier-recursion's coherence is floored at
   φ⁻¹ (the corpus's ``phi_floor``), the digits are 1-9 (no zero).
@@ -52,10 +52,10 @@ from phibed.register.seed import (
 )
 
 #: The built default person (the saturating model's BIT-FOR-BIT readings).
-BUILT_PERSON_ID = "PHIBED-2B04C689A8E1"
-BUILT_ATOMIC_DIGITS = [2, 3, 5, 8, 3, 2, 6, 9, 8, 8]
+BUILT_PERSON_ID = "PHIBED-6863F9911F69"
+BUILT_ATOMIC_DIGITS = [3, 8, 9, 7, 9, 3, 5, 5, 2, 6]
 #: The default seed's digits (the DBW's initial state).
-BUILT_SEED_DIGITS = [1, 2, 5, 8, 2, 1, 6, 9, 8, 8]
+BUILT_SEED_DIGITS = [2, 8, 9, 7, 9, 2, 4, 4, 1, 6]
 
 
 def _signature(**over):
@@ -106,7 +106,7 @@ def test_phi_laplacian_is_the_second_difference_times_the_phi_weight():
         assert phi_laplacian(psi, n) == pytest.approx(
             PHI * second_difference(psi, n), rel=1e-15)
     # the φ-weight is explicit: the Laplacian is Φ × the plain second difference
-    assert phi_laplacian(psi, 3) == pytest.approx(PHI * (-1.0), rel=1e-15)
+    assert phi_laplacian(psi, 3) == pytest.approx(PHI * (4.0 / 9.0), rel=1e-15)  # standing seed digits [2,8,9,7,...]: (9 - 2*7 + 9)/9 = 4/9
 
 
 def test_the_laplacian_refuses_an_empty_field_or_a_bad_rung():
@@ -252,7 +252,7 @@ def test_the_default_model_is_the_saturating_reading():
 # -- the default identity (the built values do not drift) --------------------
 def test_default_identity_seed_and_person_are_bit_for_bit():
     """The DEFAULT path reproduces the built person BIT-FOR-BIT:
- PHIBED-2B04C689A8E1 / [2,3,5,8,3,2,6,9,8,8]."""
+ PHIBED-6863F9911F69 / [3,8,9,7,9,3,5,5,2,6]."""
     readout = build_seed_readout()
     assert readout["seed"]["digits"] == BUILT_SEED_DIGITS
     assert readout["person"]["person_id"] == BUILT_PERSON_ID

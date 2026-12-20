@@ -26,6 +26,7 @@ from __future__ import annotations
 import numpy as np
 
 from phibed import BEAT_S, C_CRIT, C_TARGET, GAMMA
+from phibed.carrier import Carrier
 
 #: The accepted F3 model name.
 MODEL_SATURATING = "saturating"
@@ -38,7 +39,19 @@ MODEL_ADDITIVE = "additive"
 
 def saturating_echo(c_sent: float, gamma: float = GAMMA,
      c_target: float = C_TARGET) -> float:
- """The pinned F3 model: ``C_echo = C_sent + γ·(C_target − C_sent)``."""
+ """The pinned F3 model: ``C_echo = C_sent + γ·(C_target − C_sent)``.
+
+ At the bed's own constants (gamma = GAMMA, c_target = C_TARGET) the
+ step runs through the resident carrier (Stage 2 item 9b): C is seated
+ in the form, Law 206 advances it one cycle in the form, and the value
+ returned is the readback. A caller-supplied gamma/c_target is not a
+ carrier operation — that leg stands on the plain formula below, at
+ its label.
+ """
+ if float(gamma) == GAMMA and float(c_target) == C_TARGET:
+  carrier = Carrier()
+  carrier.seat_C(float(c_sent))
+  return carrier.advance(1)
  return float(c_sent) + float(gamma) * (float(c_target) - float(c_sent))
 
 

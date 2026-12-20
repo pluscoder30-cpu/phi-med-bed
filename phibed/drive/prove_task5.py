@@ -42,6 +42,7 @@ from phibed.drive import ( # noqa: E402
  additive_echo, run_echo_cycles, check_f3_bounds, synth_beat,
 )
 from phibed import C_CRIT, D_CAP, GAMMA, PHI, PHI_INV # noqa: E402
+from phibed.carrier import Carrier as _Carrier  # noqa: E402
 from corporate.q_threshold_guard import run_a7 # noqa: E402
 from corporate.exposure_cap_table import run_a5, run_a19 # noqa: E402
 from f_tests import f3_biocouple_echo # noqa: E402
@@ -106,7 +107,7 @@ def main() -> dict:
 
  # ---- the BUILT named κ=1 rung step ------------------------------------
  # the exact comb rung: 528*phi^3 is a rung, so nearest_ladder returns it
- tgt = 528.0 * PHI ** 3
+ tgt = _Carrier().rung_hz(3)
  step = select_rung(tgt, band="comb", gene_target_hz=tgt)
  assertions.append(A(
   "PT5_named_step_nearest_ladder_exact_comb_rung",
@@ -118,9 +119,9 @@ def main() -> dict:
   "rung = nearest_ladder(528*phi^k, tolerance=Fano-BW(gen))"))
  # a target outside the tolerance is NOT given a rung (absent is spoken):
  # 10 % off the comb rung, while the tolerance is 5 % of the gene target.
- far_target = 528.0 * PHI ** 3 * 1.10
+ far_target = tgt * 1.10
  far = select_rung(far_target, band="comb",
-      gene_target_hz=528.0 * PHI ** 3)
+      gene_target_hz=tgt)
  assertions.append(A("PT5_named_step_no_rung_outside_tolerance", None,
       far["rung_hz"], far["rung_hz"] is None,
       f"target {far_target:.3f} Hz is 10 % off the rung "

@@ -50,18 +50,67 @@ import math
 import os
 import sys
 
+# HOOKUP (Hookup Piece 14, map row H22): this plugin copy's detection
+# counts RUN from the created NanoSwarm library (Board P-032,
+# CREATED-RUN at its design-battery label) — the created tree's parent
+# stands first on PYTHONPATH, ahead of the working tree, and binds the
+# import below to the created tree. Deciding sites: detect_air's
+# n_found / n_flagged / n_usable (nanoswarm.swarm_count read-backs).
+# The endmember / forward-signature / coupling float forms and the
+# XRF engine leg (map section 4, C4) carry no integer quantity on the
+# swarm surface and stand in this file's own forms at their labels,
+# unhooked by this piece.
+import nanoswarm
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-#: The XRF instrument root (the FROZEN engine/ + sniffer/). Resolved RELATIVE to
-#: this folder — the nanobot work lives at 32_PHI_PHYSICS/assembler/nanobot, the
-#: instrument at 32_PHI_PHYSICS/XRF — with the XRF_DIR env var as the override.
-#: The instrument is never edited; it is imported read-only.
-XRF_DIR = os.path.normpath(os.path.join(
-    HERE, "..", "..", "..", "..", "XRF"))
-if not os.path.isdir(os.path.join(XRF_DIR, "engine")):
-    XRF_DIR = os.environ.get("XRF_DIR", XRF_DIR)
+#: The XRF instrument root (the FROZEN engine/ + sniffer/). The instrument
+#: is never edited; it is imported read-only. Resolution, in order (the
+#: wiring fix of Stage 1, 2026-12-16 — this copy no longer assumes the
+#: sibling layout of its original home, which the shipped tree does not
+#: carry):
+#:   1. the XRF_DIR env var, when it names a root holding engine/;
+#:   2. the original sibling guess (../../../../XRF), when it holds engine/;
+#:   3. a walk up from this folder for a shipped XRF root: an ancestor's
+#:      XRF/ holding engine/, or an ancestor's
+#:      repos/Portable-XRF/04_INSTRUMENT_PYTHON/ holding engine/ (the
+#:      estate's shipped Portable-XRF layout, the root Review 1's wiring
+#:      puts on PYTHONPATH);
+#:   4. any sys.path entry already holding engine/ (the harness's road);
+#:   5. the sibling guess, standing so the absence speaks if no root holds
+#:      engine/ anywhere.
+def _resolve_xrf_dir() -> str:
+    legacy = os.path.normpath(os.path.join(
+        HERE, "..", "..", "..", "..", "XRF"))
+
+    def _holds_engine(path: str) -> bool:
+        return bool(path) and os.path.isdir(os.path.join(path, "engine"))
+
+    env = os.environ.get("XRF_DIR")
+    if _holds_engine(env or ""):
+        return os.path.normpath(env)
+    if _holds_engine(legacy):
+        return legacy
+    d = HERE
+    while True:
+        for rel in (("XRF",),
+                    ("repos", "Portable-XRF", "04_INSTRUMENT_PYTHON")):
+            cand = os.path.normpath(os.path.join(d, *rel))
+            if _holds_engine(cand):
+                return cand
+        parent = os.path.dirname(d)
+        if parent == d:
+            break
+        d = parent
+    for entry in sys.path:
+        if entry and _holds_engine(entry):
+            return os.path.normpath(entry)
+    return os.path.normpath(env) if env else legacy
+
+
+XRF_DIR = _resolve_xrf_dir()
 if XRF_DIR not in sys.path:
     sys.path.insert(0, XRF_DIR)
 
@@ -306,7 +355,7 @@ def detect_air(element_areal_ug_cm2: dict, radius_nm: float = PARTICLE_RADIUS_NM
                     "(the kappa-coupling) + programmable (the 816D carrier)",
         "sampling": {"radius_nm": radius_nm, "ef_threshold": ef_threshold,
                      "C_min": C.C_CRIT},
-        "n_found": len(found), "n_flagged": len(flagged), "n_usable": len(usable),
+        "n_found": nanoswarm.swarm_count(found), "n_flagged": nanoswarm.swarm_count(flagged), "n_usable": nanoswarm.swarm_count(usable),
         "found": found, "flagged": flagged, "usable": usable,
         "falsifier": "a flagged candidate fails if a blank filter (no air draw) "
                      "reads the same signature; a usable candidate fails if the "

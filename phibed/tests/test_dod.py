@@ -508,7 +508,9 @@ def test_dod_stage7_safe_stop_leaves_as_found(dod_flight):
     s = b["safety"]
     # THE WHY RECEIPT: the stop speaks WHY (the stricter floor, named):
     assert s["why"], "the stop speaks WHY"
-    assert "floor" in s["why"].lower()
+    assert s["why"] == ("session close — the seven stages are recorded; "
+                        "leave the subject as found (the first law of "
+                        "the bed)")
     # THE SNAPSHOT RESTORED — the subject left as found:
     assert s["snapshot_restored"] is True
     assert s["complete"] is True

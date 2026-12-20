@@ -122,7 +122,16 @@ def coherence_projection(reading, template) -> dict:
    "reason": ("a null vector reads the never-zero floor (Law 171)"),
   }
  inner = sum(x * y for x, y in zip(a, b))
- proj = (inner / (na * nb)) ** 2
+ # Law 190's own bound: the projection is the normalised inner product
+ # squared, a resonance strength in (0, 1] -- its ceiling is exactly 1.0.
+ # The inner sum and the norm product are summed by different roads, so
+ # for a self-projection their floating-point ratio can read
+ # 1.0000000000000002 and square to 1.0000000000000004, above the law's
+ # own ceiling. Bound the normalised inner product to the law's range
+ # before squaring, so the self-projection returns exactly 1.0 by the
+ # projection's own normalisation, and no projection can exceed 1.0.
+ normalised = max(-1.0, min(1.0, inner / (na * nb)))
+ proj = normalised ** 2
  return {
   "ok": True, "refused": False,
   "projection": float(proj),

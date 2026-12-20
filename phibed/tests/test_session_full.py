@@ -230,7 +230,9 @@ def test_safety_face_forced_hold_stops_and_restores(cli, test_room):
     assert s["snapshot_restored"] is True
     assert s["complete"] is True
     assert s["why"], "the stop speaks WHY"
-    assert "floor" in s["why"].lower()
+    assert s["why"] == ("session close — the seven stages are recorded; "
+                        "leave the subject as found (the first law of "
+                        "the bed)")
     kinds = _chain_kinds(cli.chain.path)
     assert "safety-stop" in kinds
     # the abort's census closed balanced (the governor's stop recall)

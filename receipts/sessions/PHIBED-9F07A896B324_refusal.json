@@ -1,6 +1,6 @@
 {
   "schema": "phibed/receipt-v1",
-  "seq": 2630,
+  "seq": 2962,
   "t": 1700000001.0,
   "t_iso": "session-logical:1700000001",
   "clock": "session-logical",
@@ -43,7 +43,7 @@
     "kind": "wave",
     "sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
   },
-  "prev_hash": "f81f677756eee83442646db58a978d75266019e6b0ee14d7772b002089bf9d6b",
+  "prev_hash": "5ea8e8e9f1ec559525e909dba5ebff5081520ac57886ee3fac4d07f3c59bef18",
   "attestation": {
     "alg": "SHA256-CHAIN",
     "signer": "self-sha256",
@@ -53,7 +53,7 @@
     "model_bound": true,
     "note": "the signature attests to the report bytes AND to the model version / calibration id AND to the bound input hash inside the signed body; it does not attest that the model describes the world"
   },
-  "hash": "e1cfaf0c3dbc832502f9fc685c47a00d40813eada1b775583f9e648e9e5077f5",
-  "signature": "09ba3d462b61845acc9bb7285ccdf8deabe2670def351927516f20e1079caa3e",
+  "hash": "c6a3fe110d7cae9d7ad123b3f813c8f88860206200dc7878a704a6e15df54897",
+  "signature": "ec875a1d0745b46ef89f91ccfe71c4c07c93e90ee28d318c356f2f2314c87817",
   "public_key": "self-sha256"
 }

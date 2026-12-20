@@ -47,7 +47,17 @@ import sys
 from pathlib import Path
 
 from phibed import C_CRIT, C_TARGET, D_CAP, GAMMA, PHI_INV
+from phibed.carrier import Carrier
 from phibed.qclock import DEFAULT_KAPPA, q_multiplier
+
+
+def _q_multiplier_via_carrier(kappa: float) -> float:
+    """Law 250's q_multiplier, read back from the resident carrier
+    (Stage 2 item 9c): kappa seated in the form, the multiplier read
+    back out of it — no plain-value shadow decides beside the form."""
+    carrier = Carrier()
+    carrier.seat_kappa(float(kappa))
+    return carrier.q_multiplier()
 from phibed.box.grid import (
     VoxelGrid, DX, D_CAP_CATEGORY_MAPPING, C_LIGHT,
 )
@@ -296,7 +306,7 @@ def _rung_lane(rung: int, kappa: float = DEFAULT_KAPPA) -> dict:
         "rung_hz": ladder_rung_hz(n, kappa),
         "depth": ladder_depth(n, kappa),
         "kappa": float(kappa),
-        "q_multiplier": q_multiplier(kappa),
+        "q_multiplier": _q_multiplier_via_carrier(kappa),
         "role": str(COMPENDIUM_LADDER[n]["role"]),
         "coherence": reading,
         "floor": COHERENCE_FLOOR,

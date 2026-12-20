@@ -45,6 +45,7 @@ from __future__ import annotations
 import math
 
 from phibed import F_BASE, PHI, PHI_INV
+from phibed.carrier import Carrier
 from phibed.register.gene_tables import COMPENDIUM_LADDER
 
 from .csi_io import CsiSeries
@@ -62,6 +63,18 @@ from .estimators import (
 from .law189 import DECAY_LENGTH_FACTOR
 from .room import build_room_map
 
+# HOOKUP (Hookup Piece 16, map row H20): this module's patient counts run
+# from the finished NanoPatientModel library in its field form
+# (CREATED-RUN at its design-battery label, Board P-034 CLOSED) — the
+# created tree's parent placed first on PYTHONPATH binds the import below
+# to the created tree, and the people counts are patient_total read-backs
+# over the module's own tally lists at their deciding sites (the capped
+# judgement, count / detected_count). The surface carries integer
+# quantities only; this module's float quantities (the carriers, the
+# coherences, the Law-190 projections, the spacings) carry no quantity
+# on it and stand in the module's own forms at their labels.
+import nanopatientmodel
+
 #: The declared capacity (the sniffer's person-targeting cap).
 MAX_PEOPLE = 6
 
@@ -75,8 +88,11 @@ LAW190_LADDER_RUNGS = tuple(range(10))
 
 
 def ladder_rung_hz(n: int) -> float:
- """The exact ladder frequency ``528·φⁿ`` (the invariant 528·φ⁹ = 40134.946166)."""
- return F_BASE * PHI ** int(n)
+ """The exact ladder frequency ``528·φⁿ`` (the invariant 528·φ⁹ = 40134.946166).
+
+ Read back from the resident carrier (Stage 2 item 9c): kappa seated
+ at the classical register 0.0, the rung read out of the form."""
+ return Carrier().rung_hz(int(n))
 
 
 def _octave(n: int) -> int:
@@ -233,7 +249,7 @@ def estimate_people(series: CsiSeries,
   room_map = build_room_map(series, kappa=kappa)
 
  sources = list(echo["detected"]["sources"])
- capped = len(sources) > MAX_PEOPLE
+ capped = nanopatientmodel.patient_total([1 for _ in sources]) > MAX_PEOPLE
  if capped:
   # the declared capacity: keep the MAX_PEOPLE strongest sources
   sources = sorted(sources, key=lambda s: (-_source_strength(s),
@@ -285,6 +301,7 @@ def estimate_people(series: CsiSeries,
    distances.append(
     abs(people[i]["carrier_freq_hz"] - people[j]["carrier_freq_hz"]))
  distances.sort()
+ n_people = nanopatientmodel.patient_total([1 for _ in people])
 
  return {
   "law": ("Law 190 (recognition = coherence matching); the ladder is the "
@@ -295,8 +312,8 @@ def estimate_people(series: CsiSeries,
     "components — NO hardcoded count); the readings are the "
     "κ-coupled φ-form (Law 0030)"),
   "kappa": float(kappa),
-  "count": len(people),
-  "detected_count": len(people),
+  "count": n_people,
+  "detected_count": n_people,
   "motion_count": count.count,
   "max_people": MAX_PEOPLE,
   "capped": capped,
@@ -319,7 +336,7 @@ def estimate_people(series: CsiSeries,
   "echo_map": room_map.get("echo_map"),
   "deviation": room_map.get("deviation"),
   "phi_coupling": echo.get("phi_coupling"),
-  "declaration": _declaration(position, capped, len(people), echo,
+  "declaration": _declaration(position, capped, n_people, echo,
          kappa),
  }
 

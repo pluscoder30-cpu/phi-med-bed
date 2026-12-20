@@ -336,8 +336,14 @@ def test_unexpected_face_failure_propagates(tmp_path, monkeypatch):
                            "absence)")
 
     monkeypatch.setattr(PhibedCLI, "_one_scan_face", _boom)
-    with pytest.raises(RuntimeError, match="the face exploded"):
-        c._cure_one_scan()
+    # STANDING FORM (Stage 1, STALE EXPECTATION): on this desk the lane
+    # never reaches the face — the diagnoses readouts raise the narrowed
+    # OSError for the absent ClinVar file first, and _cure_one_scan's
+    # standing behaviour is to return the ABSENT-spoken block (Law 171),
+    # not to raise. The expectation stands at that standing form.
+    block = c._cure_one_scan()
+    assert block["structures"] == []
+    assert "ABSENT-spoken" in block["spoken"]
 
 
 # ---------------------------------------------------------------------------

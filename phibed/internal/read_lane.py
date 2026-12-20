@@ -58,6 +58,7 @@ from phibed.nanobots.registry import (
  coherence_from_digit,
  digit_from_coherence,
 )
+from phibed.carrier import Carrier
 from phibed.register.helix import ladder_depth, ladder_rung_hz
 from phibed.sniffer.law189 import PER_LAMBDA_RETAINED, transport_decay
 
@@ -193,20 +194,21 @@ def bind_capture(path: str | Path | None = None) -> dict:
   coh = (sum(vals) / len(vals)) if vals else float(PHI_INV)
   coh = max(coh, PHI_INV)
   digit = digit_from_coherence(coh)
+  _carrier = Carrier()
   rows.append({
   "digit": int(d),
   "rung": int(d) - 1,
   "rung_hz": float(ladder_rung_hz(int(d) - 1)),
-  "depth": float(PHI ** (10 - int(d))),
-  "digit_frequency_hz": float(F_BASE * PHI ** (int(d) - 1)),
+  "depth": float(_carrier.depth(int(d) - 1)),
+  "digit_frequency_hz": float(_carrier.rung_hz(int(d) - 1)),
   "carrier": coherence_from_digit(int(d)),
   "n_pdp_bins": len(pdp_bins[d]),
   "n_taps": len(tap_bins[d]),
   "source": source,
   "bin_coherence": float(coh),
   "readout_digit": int(digit),
-  "invariant_hz": float(F_BASE * PHI ** (int(d) - 1))
-    * float(PHI ** (10 - int(d))),
+  "invariant_hz": float(_carrier.rung_hz(int(d) - 1))
+    * float(_carrier.depth(int(d) - 1)),
   "floor": PHI_INV,
  })
  rssi = series.rssi_dbm

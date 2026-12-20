@@ -211,31 +211,34 @@ def main() -> dict:
         s.start_session(earn_box=False)
         s.issue_box_receipt(D=0.30)
         s.source_register()
-        s.couple()
+        coupled = s.couple()
         s.gates = {g: True for g in GATE_NAMES}
         s.gates[gate] = False
         r = s.try_emit()
-        block_rows.append({"gate": gate, "emitted": r["emitted"],
+        block_rows.append({"gate": gate, "coupled": coupled["coupled"],
+                            "echo_c_final": coupled["echo"]["c_final"],
+                            "emitted": r["emitted"],
                             "n_drive_rows": len(s.drive_table),
                             "refusal_code": (r.get("refusal") or {})
                         .get("report", {}).get("refusal", {}).get("code")})
     assertions.append(A("each_gate_blocks_emit_when_unmet", 0,
                         sum(1 for r in block_rows if r["emitted"]),
                         all(not r["emitted"] and r["n_drive_rows"] == 0
-                            for r in block_rows),
+                            and r["coupled"] for r in block_rows),
                         block_rows))
     # a real gate refusal, verified
     s = Session(chain=None)
     s.start_session(earn_box=False)
     s.issue_box_receipt(D=0.30)
     s.source_register()
-    s.couple()
+    coupled = s.couple()
     s.try_emit()
     s.gates["BIOCOUPLE"] = False
     r = s.try_emit()
     assertions.append(A("gate_refusal_receipt_is_sealed_and_wav_bound", True,
                         _verify_sealed(r["refusal"], wav_sha),
-                        _verify_sealed(r["refusal"], wav_sha),
+                        _verify_sealed(r["refusal"], wav_sha)
+                        and coupled["coupled"],
                         r["refusal"]["report"]["refusal"]["code"]))
 
     # ---- stop = rung-0 -----------------------------------------------------
@@ -243,11 +246,13 @@ def main() -> dict:
     s.start_session(earn_box=False)
     s.issue_box_receipt(D=0.30)
     s.source_register()
-    s.couple()
+    coupled = s.couple()
     emit = s.try_emit()
     assertions.append(A("emit_reached_before_stop", True,
-                        emit["emitted"] and s.state == State.EMIT,
-                        emit["emitted"] and s.state == State.EMIT))
+                        emit["emitted"] and s.state == State.EMIT
+                        and coupled["coupled"],
+                        emit["emitted"] and s.state == State.EMIT
+                        and coupled["coupled"]))
     stop = s.stop()
     assertions.append(A("stop_from_EMIT_goes_to_STANDBY_rung0",
                         (State.STANDBY, 0), (s.state, s.rung),
@@ -295,11 +300,13 @@ def main() -> dict:
     happy.start_session(earn_box=False)
     happy.issue_box_receipt(D=0.30)
     happy.source_register()
-    happy.couple()
+    happy_coupled = happy.couple()
     happy.try_emit()
     assertions.append(A("built_session_happy_path_reaches_EMIT", True,
-                        happy.state == State.EMIT and len(happy.drive_table) > 0,
-                        happy.state == State.EMIT and len(happy.drive_table) > 0,
+                        happy.state == State.EMIT and len(happy.drive_table) > 0
+                        and happy_coupled["coupled"],
+                        happy.state == State.EMIT and len(happy.drive_table) > 0
+                        and happy_coupled["coupled"],
                         f"state={happy.state} drive_rows="
                         f"{len(happy.drive_table)}"))
 

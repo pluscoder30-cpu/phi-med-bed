@@ -91,6 +91,7 @@ import hashlib
 
 from phibed import C_TARGET, GAMMA, PHI, SOUL_CODE
 from phibed.drive.waveform_synth import MODEL_SATURATING, saturating_echo
+from phibed.carrier import Carrier
 from phibed.qclock import DEFAULT_KAPPA, q_multiplier
 
 from .carrier import (
@@ -111,6 +112,15 @@ from .helix import (
  ladder_depth,
  ladder_rung_hz,
 )
+
+def _q_multiplier_via_carrier(kappa: float) -> float:
+ """Law 250's multiplier read back through the resident carrier
+ (Stage 2 item 9b): kappa is seated in the form and the multiplier is
+ the form's reading of the seated kappa."""
+ carrier = Carrier()
+ carrier.seat_kappa(float(kappa))
+ return carrier.q_multiplier()
+
 
 # ---------------------------------------------------------------------------
 # The constants (exact)
@@ -326,7 +336,11 @@ def generate(seed: dict, n_cycles: int = GENERATION_CYCLES,
  atomic_digits = []
  atomic_coherences = []
  for n in range(N_RUNGS):
-  c0 = dbw_digit_carrier(seed_digits[n])
+  # the rung's start reads the produced field itself: psi_field[n] IS
+  # the digit's carrier (dbw_digit_carrier of the seed digit), on the
+  # saturating path as on the carrier path — the field is read back
+  # here, at the site that decides the rung, never built and dropped.
+  c0 = psi_field[n]
   if model == MODEL_CARRIER_RECURSION:
    c = carrier_recursion(c0, psi_field, n, n_cycles)
   else:
@@ -346,7 +360,7 @@ def generate(seed: dict, n_cycles: int = GENERATION_CYCLES,
    "rung_hz": ladder_rung_hz(n, kappa),
    "depth": ladder_depth(n, kappa),
    "kappa": float(kappa),
-   "q_multiplier": q_multiplier(kappa),
+   "q_multiplier": _q_multiplier_via_carrier(kappa),
   })
 
  rungs = []
@@ -361,7 +375,7 @@ def generate(seed: dict, n_cycles: int = GENERATION_CYCLES,
    "rung_hz": ladder_rung_hz(n, kappa),
    "depth": ladder_depth(n, kappa),
    "kappa": float(kappa),
-   "q_multiplier": q_multiplier(kappa),
+   "q_multiplier": _q_multiplier_via_carrier(kappa),
   })
 
  generation = {
@@ -391,7 +405,7 @@ def generate(seed: dict, n_cycles: int = GENERATION_CYCLES,
   "soul_seed": seed["soul_seed"],
   "soul_code": seed.get("soul_code", SOUL_CODE),
   "kappa": float(kappa),
-  "q_multiplier": q_multiplier(kappa),
+  "q_multiplier": _q_multiplier_via_carrier(kappa),
   "n_octaves": n_octaves,
   "n_rungs": len(rungs),
   "atomic_digits": atomic_digits,
@@ -512,13 +526,13 @@ def retrieve(fragment: dict, n_octaves: int = DEFAULT_OCTAVES,
    "rung_hz": ladder_rung_hz(n, kappa),
    "depth": ladder_depth(n, kappa),
    "kappa": float(kappa),
-   "q_multiplier": q_multiplier(kappa),
+   "q_multiplier": _q_multiplier_via_carrier(kappa),
   })
 
  return {
   "person_id": fragment.get("person_id"),
   "kappa": float(kappa),
-  "q_multiplier": q_multiplier(kappa),
+  "q_multiplier": _q_multiplier_via_carrier(kappa),
   "n_octaves": n_octaves,
   "n_rungs": len(rungs),
   "atomic_digits": atomic_digits,
@@ -613,7 +627,7 @@ def build_seed_readout(wave_ear=None, live_ear: LiveEarModel | None = None,
          kappa=kappa)
  return {
   "kappa": float(kappa),
-  "q_multiplier": q_multiplier(kappa),
+  "q_multiplier": _q_multiplier_via_carrier(kappa),
   "scan": {
    "t_master_s": t,
    "readback": readback,
