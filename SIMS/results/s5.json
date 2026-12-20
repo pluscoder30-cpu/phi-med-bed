@@ -25,7 +25,7 @@
       "per_cycle_ratio_max": 1.0063381610138862,
       "per_cycle_abs_dev_max": 0.00391719893275122,
       "per_cycle_rel_dev_max": 0.006338161013886179,
-      "log_slope_per_cycle": 0.003010767905397645,
+      "log_slope_per_cycle": 0.003010767905397646,
       "log_slope_predicted": 0.011730922875698699,
       "gamma": 0.0118,
       "rows": [
@@ -740,7 +740,7 @@
       "per_cycle_ratio_max": 1.0118,
       "per_cycle_abs_dev_max": 0.023295240541624906,
       "per_cycle_rel_dev_max": 0.011800000000000033,
-      "log_slope_per_cycle": 0.011730922875698688,
+      "log_slope_per_cycle": 0.011730922875698692,
       "log_slope_predicted": 0.011730922875698699,
       "gamma": 0.0118,
       "rows": [
@@ -1455,7 +1455,7 @@
       "per_cycle_ratio_max": 1.0190928010672489,
       "per_cycle_abs_dev_max": 0.011800000000000033,
       "per_cycle_rel_dev_max": 0.019092801067248866,
-      "log_slope_per_cycle": 0.010233240291759246,
+      "log_slope_per_cycle": 0.010233240291759245,
       "log_slope_predicted": 0.011730922875698699,
       "gamma": 0.0118,
       "rows": [
@@ -2165,24 +2165,24 @@
       {
         "step": "map_packet",
         "seq": 1,
-        "hash": "e6fc693ca604bd771e1de3a47909c3f7cb9134713ce5d53a0d9a2dda929f00c3",
+        "hash": "9df01f6086f9190aca387ab193fa3f8aec926a033b7776b1c9795fd3e8be5f6d",
         "verify_ok": true
       },
       {
         "step": "donor_packet",
         "seq": 1,
-        "hash": "ae3607080f8504f2042f2b9196589bf0f35b950a4536e1fcebe19547e670a2d8",
+        "hash": "675f7d171c2e8d6cd5757cc1b150844c289ea00501def7ed0a78e5f9559b9416",
         "verify_ok": true
       },
       {
         "step": "floor_read",
         "seq": 1,
-        "hash": "170c91dd8193b96d1e7ecc4c4bc8de072bb60faaaf1e8e58018aceaca17e3b73",
+        "hash": "67d210550ca44f712fa43b0eaab45f00136f83c45bc2c7a0d105442c3a42c0d5",
         "verify_ok": true
       }
     ],
     "slope": {
-      "log_slope_per_cycle": 0.003010767905397645,
+      "log_slope_per_cycle": 0.003010767905397646,
       "log_slope_predicted_ln(1+gamma)": 0.011730922875698699,
       "cycles": 100,
       "c_final_over_c0": 1.3732370963987273

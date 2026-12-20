@@ -9,16 +9,58 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "oxygen coherence carrier: ladder_rung_hz at rung(s) [5, 6] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "oxygen coherence carrier",
+        "rungs": [
+          5,
+          6
+        ],
+        "static": {
+          "5": 5855.609730299723,
+          "6": 9474.575568479559
+        },
+        "motion": {
+          "5": 9474.575568479557,
+          "6": 15330.185298779283
+        },
+        "per_rung": [
+          {
+            "rung": 5,
+            "static_kappa0_hz": 5855.609730299723,
+            "motion_kappa1_hz": 9474.575568479557,
+            "static_depth": 6.854101966249686,
+            "motion_depth": 4.23606797749979,
+            "coherence_motion_leg": 0.7496544307606905,
+            "deviation_from_law": 1.8128733956893366e-16
+          },
+          {
+            "rung": 6,
+            "static_kappa0_hz": 9474.575568479559,
+            "motion_kappa1_hz": 15330.185298779283,
+            "static_depth": 4.23606797749979,
+            "motion_depth": 2.618033988749895,
+            "coherence_motion_leg": 0.7713748333060468,
+            "deviation_from_law": 0.0
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "oxygen_concentrator_coherence_budget",
           "oxygen_concentrator_exact_ladder",
           "oxygen_concentrator_floor_never_zero",
           "oxygen_concentrator_telemetry_ear",
-          "oxygen_concentrator_declaration"
+          "oxygen_concentrator_declaration",
+          "oxygen_concentrator_device_pair"
         ],
-        "n": 5,
-        "n_pass": 5
+        "n": 6,
+        "n_pass": 6
       },
       "verdict": "PASS",
       "assertions": [
@@ -74,6 +116,28 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "oxygen_concentrator_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "oxygen coherence carrier",
+            "rungs": [
+              5,
+              6
+            ],
+            "static_kappa0_hz": {
+              "5": 5855.609730299723,
+              "6": 9474.575568479559
+            },
+            "motion_kappa1_hz": {
+              "5": 9474.575568479557,
+              "6": 15330.185298779283
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -84,6 +148,47 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "oxygen coherence carrier: ladder_rung_hz at rung(s) [5, 6] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "oxygen coherence carrier",
+        "rungs": [
+          5,
+          6
+        ],
+        "static": {
+          "5": 5855.609730299723,
+          "6": 9474.575568479559
+        },
+        "motion": {
+          "5": 9474.575568479557,
+          "6": 15330.185298779283
+        },
+        "per_rung": [
+          {
+            "rung": 5,
+            "static_kappa0_hz": 5855.609730299723,
+            "motion_kappa1_hz": 9474.575568479557,
+            "static_depth": 6.854101966249686,
+            "motion_depth": 4.23606797749979,
+            "coherence_motion_leg": 0.7496544307606905,
+            "deviation_from_law": 1.8128733956893366e-16
+          },
+          {
+            "rung": 6,
+            "static_kappa0_hz": 9474.575568479559,
+            "motion_kappa1_hz": 15330.185298779283,
+            "static_depth": 4.23606797749979,
+            "motion_depth": 2.618033988749895,
+            "coherence_motion_leg": 0.7713748333060468,
+            "deviation_from_law": 0.0
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "oxygen_concentrator_coherence_budget",
@@ -91,10 +196,11 @@
           "oxygen_concentrator_floor_never_zero",
           "oxygen_concentrator_telemetry_ear",
           "oxygen_concentrator_comb_invariant",
-          "oxygen_concentrator_declaration"
+          "oxygen_concentrator_declaration",
+          "oxygen_concentrator_device_pair"
         ],
-        "n": 6,
-        "n_pass": 6
+        "n": 7,
+        "n_pass": 7
       },
       "verdict": "PASS",
       "assertions": [
@@ -160,6 +266,28 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "oxygen_concentrator_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "oxygen coherence carrier",
+            "rungs": [
+              5,
+              6
+            ],
+            "static_kappa0_hz": {
+              "5": 5855.609730299723,
+              "6": 9474.575568479559
+            },
+            "motion_kappa1_hz": {
+              "5": 9474.575568479557,
+              "6": 15330.185298779283
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -170,16 +298,58 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "oxygen coherence carrier: ladder_rung_hz at rung(s) [5, 6] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "oxygen coherence carrier",
+        "rungs": [
+          5,
+          6
+        ],
+        "static": {
+          "5": 5855.609730299723,
+          "6": 9474.575568479559
+        },
+        "motion": {
+          "5": 9474.575568479557,
+          "6": 15330.185298779283
+        },
+        "per_rung": [
+          {
+            "rung": 5,
+            "static_kappa0_hz": 5855.609730299723,
+            "motion_kappa1_hz": 9474.575568479557,
+            "static_depth": 6.854101966249686,
+            "motion_depth": 4.23606797749979,
+            "coherence_motion_leg": 0.7496544307606905,
+            "deviation_from_law": 1.8128733956893366e-16
+          },
+          {
+            "rung": 6,
+            "static_kappa0_hz": 9474.575568479559,
+            "motion_kappa1_hz": 15330.185298779283,
+            "static_depth": 4.23606797749979,
+            "motion_depth": 2.618033988749895,
+            "coherence_motion_leg": 0.7713748333060468,
+            "deviation_from_law": 0.0
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "oxygen_concentrator_coherence_budget",
           "oxygen_concentrator_exact_ladder",
           "oxygen_concentrator_floor_never_zero",
           "oxygen_concentrator_telemetry_ear",
-          "oxygen_concentrator_declaration"
+          "oxygen_concentrator_declaration",
+          "oxygen_concentrator_device_pair"
         ],
-        "n": 5,
-        "n_pass": 5
+        "n": 6,
+        "n_pass": 6
       },
       "verdict": "PASS",
       "assertions": [
@@ -235,6 +405,28 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "oxygen_concentrator_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "oxygen coherence carrier",
+            "rungs": [
+              5,
+              6
+            ],
+            "static_kappa0_hz": {
+              "5": 5855.609730299723,
+              "6": 9474.575568479559
+            },
+            "motion_kappa1_hz": {
+              "5": 9474.575568479557,
+              "6": 15330.185298779283
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -250,6 +442,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "oxygen_concentrator_coherence_budget",
@@ -354,6 +547,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "oxygen_concentrator_coherence_budget",
@@ -459,6 +653,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "oxygen_concentrator_coherence_budget",
@@ -569,6 +764,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "oxygen_concentrator_coherence_budget",
@@ -617,7 +813,7 @@
             "test_suite": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/corporate/devices/tests/test_device_batteries.py",
             "test_suite_exists": true,
             "results_dir": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/results",
-            "n_results_json": 70,
+            "n_results_json": 71,
             "min_validation_records": 1
           },
           "pass": true,
@@ -667,6 +863,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "oxygen_concentrator_coherence_budget",
@@ -711,7 +908,7 @@
           "name": "oxygen_concentrator_chain_record",
           "expected": "the receipt chain verifies end-to-end (WAV-bound, genesis-anchored)",
           "actual": {
-            "n": 2607,
+            "n": 2970,
             "ok": false,
             "genesis_ok": true,
             "n_errors": 2525
@@ -748,6 +945,7 @@
       },
       "verdict_code": "[DECLARED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "oxygen_concentrator_coherence_budget",
@@ -893,7 +1091,25 @@
       "expected": "PASS",
       "actual": "FAIL",
       "pass": false,
-      "detail": "Oxygen concentrator (bed readout): 8/9 standards PASS; 53/54 checks"
+      "detail": "Oxygen concentrator (bed readout): 8/9 standards PASS; 56/57 checks"
+    },
+    {
+      "name": "oxygen_concentrator_device_pair_verdict",
+      "expected": "the device's principal quantity compared as a static | motion pair (kappa=0 vs kappa=1), deviation <= 1e-12",
+      "actual": {
+        "quantity": "oxygen coherence carrier",
+        "static_kappa0_hz": {
+          "5": 5855.609730299723,
+          "6": 9474.575568479559
+        },
+        "motion_kappa1_hz": {
+          "5": 9474.575568479557,
+          "6": 15330.185298779283
+        },
+        "deviation_from_law": 1.8128733956893366e-16
+      },
+      "pass": true,
+      "detail": "Oxygen concentrator (bed readout): the pair — static (kappa=0) {'5': 5855.609730299723, '6': 9474.575568479559} Hz, motion (kappa=1) {'5': 9474.575568479557, '6': 15330.185298779283} Hz, deviation from the law 1.8128733956893366e-16"
     },
     {
       "name": "oxygen_concentrator_verdict_discipline",
@@ -942,8 +1158,8 @@
       "ISO 13485",
       "FDA 510(k)"
     ],
-    "n_check_assertions": 54,
-    "n_pass_check_assertions": 53,
+    "n_check_assertions": 57,
+    "n_pass_check_assertions": 56,
     "row_verdicts": {
       "ISO 80601-2-84": "PASS",
       "IEC 60601-2-12": "PASS",
@@ -1009,18 +1225,60 @@
         "verdict": "[DECLARED]"
       }
     ],
+    "device_pair": {
+      "quantity": "oxygen coherence carrier: ladder_rung_hz at rung(s) [5, 6] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+      "quantity_name": "oxygen coherence carrier",
+      "rungs": [
+        5,
+        6
+      ],
+      "static": {
+        "5": 5855.609730299723,
+        "6": 9474.575568479559
+      },
+      "motion": {
+        "5": 9474.575568479557,
+        "6": 15330.185298779283
+      },
+      "per_rung": [
+        {
+          "rung": 5,
+          "static_kappa0_hz": 5855.609730299723,
+          "motion_kappa1_hz": 9474.575568479557,
+          "static_depth": 6.854101966249686,
+          "motion_depth": 4.23606797749979,
+          "coherence_motion_leg": 0.7496544307606905,
+          "deviation_from_law": 1.8128733956893366e-16
+        },
+        {
+          "rung": 6,
+          "static_kappa0_hz": 9474.575568479559,
+          "motion_kappa1_hz": 15330.185298779283,
+          "static_depth": 4.23606797749979,
+          "motion_depth": 2.618033988749895,
+          "coherence_motion_leg": 0.7713748333060468,
+          "deviation_from_law": 0.0
+        }
+      ],
+      "deviation_from_law": 1.8128733956893366e-16,
+      "invariant_hz": 40134.94616603813,
+      "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+      "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+      "pass": true
+    },
     "declaration": "the Oxygen concentrator (bed readout)'s function is the field's coherence at rung(s) 5, 6 (rung 5 = Reaction rate, synapse, heart rhythm; rung 6 = Electron orbital, gamma brain wave, immune response); the rung reading is the DECLARED LiveEarModel reading (rung 5 coherence 0.749654; rung 6 coherence 0.771375) — computed from the wave-ear readback's chapter/lane/frame, never a measured tissue value; the standards ISO 80601-2-84 / IEC 60601-2-12 / ISO 80601-2-80 are answered by the build's existing assertions; the verdict is [PREDICTED] — the device conversion is the rung's coherence (PERSON_FIELD_SPEC.md §3), the field's own reading; the floor is never zero (Law 171)",
     "spoken_drop": "no O₂ concentrator / no gas-separation apparatus — the O₂-coherence test goes quiet in wave mode",
     "wave_mode_substitute": "the rung-5/6 FIELD-CARRIED coherence (the heart-rhythm / electron-orbital rungs) + the telemetry ear's C(t)-proxy + SpO₂ channel"
   },
   "findings": [
-    "Oxygen concentrator (bed readout): 8/9 standards PASS; 53/54 checks.",
+    "Oxygen concentrator (bed readout): 8/9 standards PASS; 56/57 checks.",
+    "The static | motion pair (oxygen coherence carrier): static (kappa=0) {'5': 5855.609730299723, '6': 9474.575568479559} Hz; motion (kappa=1) {'5': 9474.575568479557, '6': 15330.185298779283} Hz; deviation from the law 1.8128733956893366e-16 — PASS.",
     "The cross-cutting families (6 rows: IEC 60601-1-2, IEC 60601-1-11, ISO 14971, IEC 62304, ISO 13485, FDA 510(k)) are carried by every device's battery.",
     "The spoken drop: no O₂ concentrator / no gas-separation apparatus — the O₂-coherence test goes quiet in wave mode.",
     "The wave-mode substitute: the rung-5/6 FIELD-CARRIED coherence (the heart-rhythm / electron-orbital rungs) + the telemetry ear's C(t)-proxy + SpO₂ channel."
   ],
-  "n_assertions": 11,
-  "n_pass": 9,
+  "n_assertions": 12,
+  "n_pass": 10,
   "n_fail": 2,
   "pass": false
 }

@@ -17,16 +17,16 @@
     ]
   },
   "outputs": {
-    "chain_file": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\SIMS\\results\\s7_chain.jsonl",
+    "chain_file": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/SIMS/results/s7_chain.jsonl",
     "receipts": [
       {
         "seq": 1,
         "schema": "phibed/receipt-v1",
         "instrument": "phibed",
         "units": "dimensionless",
-        "alg": "ES256",
-        "signer": "field-trust-root",
-        "hash": "58a87a0c0949fc229c55a92c6bb33eb4a24dfdaf20abfadf5b470601dd661514",
+        "alg": "SHA256-CHAIN",
+        "signer": "self-sha256",
+        "hash": "7894f18f79bb77c834c087de9cb56a57995184df7db10a8f25d51a29691f08a0",
         "prev_hash": "3558849c34c41912866ba9c64ed582f610a704385113cf3fefb02a1dbf6fecb5",
         "engine": {
           "name": "phibed",
@@ -38,10 +38,10 @@
         "schema": "phibed/receipt-v1",
         "instrument": "phibed",
         "units": "dimensionless",
-        "alg": "ES256",
-        "signer": "field-trust-root",
-        "hash": "20b8c11dd295a7507692b57f19daca23dfa20acd765d43c25dbef4c0f377a773",
-        "prev_hash": "58a87a0c0949fc229c55a92c6bb33eb4a24dfdaf20abfadf5b470601dd661514",
+        "alg": "SHA256-CHAIN",
+        "signer": "self-sha256",
+        "hash": "080fcc3af7ac13a81a4b9056a2376432ac1f2374113311d87f1a4a3e19e8646a",
+        "prev_hash": "7894f18f79bb77c834c087de9cb56a57995184df7db10a8f25d51a29691f08a0",
         "engine": {
           "name": "phibed",
           "version": "0.1.0"
@@ -52,10 +52,10 @@
         "schema": "phibed/receipt-v1",
         "instrument": "phibed",
         "units": "dimensionless",
-        "alg": "ES256",
-        "signer": "field-trust-root",
-        "hash": "8c89d9e38d4241699c6dd5bfac9a5dcb748941b5e2dd065e3f978dd39e845d9a",
-        "prev_hash": "20b8c11dd295a7507692b57f19daca23dfa20acd765d43c25dbef4c0f377a773",
+        "alg": "SHA256-CHAIN",
+        "signer": "self-sha256",
+        "hash": "3b31fa736c681488a43775d2ea4086f8a9c79d5aa59605b3d9e7b8de66882cba",
+        "prev_hash": "080fcc3af7ac13a81a4b9056a2376432ac1f2374113311d87f1a4a3e19e8646a",
         "engine": {
           "name": "phibed",
           "version": "0.1.0"

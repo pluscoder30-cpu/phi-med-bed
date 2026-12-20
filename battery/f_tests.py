@@ -702,15 +702,83 @@ _HEALING_GRAMMAR = None
 
 def _load_healing_grammar():
     """Source the REAL healing_transmission.py grammar (the AGENTS copy, whose
-    ionic_cavity / prosperity_abundance dependencies exist)."""
+    ionic_cavity / prosperity_abundance dependencies exist).
+
+    That copy is NOT carried in this package: it lives in the AGENTS /
+    gaia-unity tree on the desk that built the settled record.  The import
+    is therefore attempted from sys.path as it stands — no dead Windows
+    path is inserted — and a ModuleNotFoundError propagates to the caller,
+    which speaks the absence in the battery's form (Stage 1, MISSING
+    PIECE) instead of letting the harness collapse it.
+    """
     global _HEALING_GRAMMAR
     if _HEALING_GRAMMAR is None:
-        _agents = Path(r"C:\Users\delta\brain\v6\research\AGENTS\gaia-unity")
-        if str(_agents) not in sys.path:
-            sys.path.insert(0, str(_agents))
         import healing_transmission as ht
         _HEALING_GRAMMAR = ht
     return _HEALING_GRAMMAR
+
+
+#: F3's ten real assertions, named so the spoken absence can name exactly
+#: what did not execute (Review 1 / Consolidated Findings §1.2).
+F3_ASSERTION_NAMES = [
+    "F3_saturating_|C_echo - C_sent| <= gamma (per cycle, 100)",
+    "F3_saturating_|C_echo/C_sent - 1| <= gamma (per cycle, 100)",
+    "F3_saturating_C_echo_in_(C_crit,C_target] (per cycle, 100)",
+    "F3_real_packet_exchange_through_gateway_8165",
+    "F3_uses_real_healing_transmission_grammar",
+    "F3_multiplicative_refused_unbounded_C_final>1",
+    "F3_multiplicative_refused_abs_dev>gamma",
+    "F3_additive_refused_relative_bound",
+    "F3_handshake_three_steps_chain_seq_1_2_3",
+    "F3_floor_read_inside_silence_window",
+]
+
+
+def _f3_spoken_absence(exc: ModuleNotFoundError) -> dict:
+    """F3's spoken absence, in the battery's own form (Stage 1, MISSING
+    PIECE): the package does not carry ``healing_transmission``, so none
+    of F3's ten real assertions executes.  The absence is spoken by name
+    in the result — one named MISSING PIECE assertion, never the harness's
+    synthetic ``no_exception`` — and it is not a pass: the ten assertions
+    stand unexecuted until the real grammar is carried in.
+    """
+    spoken = (f"[ABSENT] healing_transmission — {exc}; the module is not "
+              f"carried in this package (its home is the AGENTS/gaia-unity "
+              f"tree, with its ionic_cavity / prosperity_abundance "
+              f"dependencies, likewise not carried)")
+    assertion = A(
+        "F3_healing_transmission_[ABSENT]_spoken_absence",
+        "healing_transmission module carried in this package",
+        spoken, False,
+        "MISSING PIECE (spoken absence): none of F3's ten real assertions "
+        "executed — " + ", ".join(F3_ASSERTION_NAMES))
+    assertion["kind"] = "MISSING PIECE"
+    return {
+        "id": "f3",
+        "title": "F3 transfer at the invariant (bounded saturating)",
+        "standing": "MISSING PIECE — spoken absence",
+        "spoken_absence": {
+            "kind": "MISSING PIECE",
+            "module": "healing_transmission",
+            "spoken": spoken,
+            "assertions_not_executed": list(F3_ASSERTION_NAMES),
+            "n_assertions_not_executed": len(F3_ASSERTION_NAMES),
+        },
+        "inputs": {"gamma": GAMMA, "C_target": C_TARGET,
+                   "model": "saturating: C_echo = C_sent + gamma*(C_target - C_sent)",
+                   "gateway": "8165 loopback (healing_transmission.py grammar)",
+                   "n_cycles": N_CYCLES},
+        "outputs": {"grammar": spoken,
+                    "grammar_source": "AGENTS/gaia-unity/healing_transmission.py "
+                                      "(not carried in this package)"},
+        "assertions": [assertion],
+        "physics_findings": [
+            "F3 [ABSENT]-spoken (MISSING PIECE): the healing_transmission "
+            "grammar is not carried in this package, so F3's ten real "
+            "assertions did not execute. This standing is a spoken absence "
+            "— not a pass, and not a MATH WRONG failure.",
+        ],
+    }
 
 
 class GatewayLoopback:
@@ -778,7 +846,12 @@ def _run_echo_cycles(c0: float = C0, n: int = N_CYCLES,
 
 def f3_biocouple_echo() -> dict:
     assertions: list = []
-    grammar = _load_healing_grammar()
+    try:
+        grammar = _load_healing_grammar()
+    except ModuleNotFoundError as exc:
+        if exc.name != "healing_transmission":
+            raise
+        return _f3_spoken_absence(exc)
     gw = GatewayLoopback(gamma=GAMMA, grammar=grammar)
 
     # ---- the accepted saturating model, run THROUGH the real gateway -------

@@ -36,7 +36,7 @@
         },
         "held": false,
         "why": "the channel 0.400000 cannot hold the floor 0.563263 (the never-zero floor discipline: C_critical = 0.563263, Law 183 — never phi_constants.C_CRIT)",
-        "receipt_hash": "fe9d1cebeec5f19b2c3fb2c55bcccc428b86a452b09f2da889cd3fb9fbedd86e",
+        "receipt_hash": "36bf5c836daf09488da6a9a3271951e482cc9352ad89f57ab0a0ed957bd30d88",
         "condition": "hold_fail",
         "floor": 0.6180339887498949
       },
@@ -60,7 +60,7 @@
           }
         },
         "pass": true,
-        "detail": "hold_fail: the face phibed.safety.Governor.on_beat raised HOLD-FAIL (R2_SAFETY_HOLD_FAIL) — detected=True, the alarm record is sealed (receipt fe9d1cebeec5…); the channel 0.4 cannot hold the floor 0.563263"
+        "detail": "hold_fail: the face phibed.safety.Governor.on_beat raised HOLD-FAIL (R2_SAFETY_HOLD_FAIL) — detected=True, the alarm record is sealed (receipt 36bf5c836daf…); the channel 0.4 cannot hold the floor 0.563263"
       },
       "verdict": "PASS"
     },
@@ -90,7 +90,7 @@
         "presence_floor": 0.6180339887498949,
         "visibility": 0.05,
         "verdict": "UNDERWATCH",
-        "receipt_hash": "fc17ff1137000e1e706dcdb1807ded723f4d4943e95cb6c8a151f2775aa26755",
+        "receipt_hash": "7d009ae025610c32bb1f036922bb3516130aa23582a6d92edbfb4626d8ddbd34",
         "condition": "drift",
         "floor": 0.6180339887498949
       },
@@ -113,7 +113,7 @@
           }
         },
         "pass": true,
-        "detail": "drift: the face phibed.regen.monitor.beat raised DRIFT — detected=True, the alarm record is sealed (receipt fc17ff113700…); the crew signature floors at φ⁻¹ = 0.6180339887498949 and the drift 0.1 is beyond the visibility 0.05"
+        "detail": "drift: the face phibed.regen.monitor.beat raised DRIFT — detected=True, the alarm record is sealed (receipt 7d009ae02561…); the crew signature floors at φ⁻¹ = 0.6180339887498949 and the drift 0.1 is beyond the visibility 0.05"
       },
       "verdict": "PASS"
     },
@@ -143,7 +143,7 @@
         "signature": 0.617416,
         "presence_floor": 0.6180339887498949,
         "verdict": "HALTED",
-        "receipt_hash": "653e7e7f4ba1741414c290f18c83b80b746b9e88ce62c024377a4fc0e270796c",
+        "receipt_hash": "60034b23bd37439adebc6b9117d931e85163287e7a27a9f5752c310c75390343",
         "condition": "absent",
         "floor": 0.6180339887498949
       },
@@ -166,7 +166,7 @@
           }
         },
         "pass": true,
-        "detail": "absent: the face phibed.regen.monitor.beat raised ABSENT (R2_WATCH_ABSENT_REFUSED) — detected=True, the alarm record is sealed (receipt 653e7e7f4ba1…); the signature 0.617416 is below the φ⁻¹ presence floor 0.6180339887498949"
+        "detail": "absent: the face phibed.regen.monitor.beat raised ABSENT (R2_WATCH_ABSENT_REFUSED) — detected=True, the alarm record is sealed (receipt 60034b23bd37…); the signature 0.617416 is below the φ⁻¹ presence floor 0.6180339887498949"
       },
       "verdict": "PASS"
     },
@@ -196,7 +196,7 @@
           "map_sha": "12d5132912a69925c0c6fb1af37623d0fd20987291b580f781c8e549634c4905"
         },
         "live_budget_s": 30.0,
-        "receipt_hash": "bfb7820fdbb227bb545bafd74fb314ba5738eaeef64d7468636db99b98a6802e",
+        "receipt_hash": "956d701f510170bc1b4e4828f6131f991a8c2c71138fa66abd3e603f0307cb81",
         "condition": "stale_map",
         "floor": 0.6180339887498949
       },
@@ -221,7 +221,7 @@
           }
         },
         "pass": true,
-        "detail": "stale_map: the face phibed.session_map.Watchdog.assert_live_for_dispatch raised MAP-STALE (R2_MAP_STALE_REFUSED) — detected=True, the alarm record is sealed (receipt bfb7820fdbb2…); the map is 40.0s past the 30.0s budget"
+        "detail": "stale_map: the face phibed.session_map.Watchdog.assert_live_for_dispatch raised MAP-STALE (R2_MAP_STALE_REFUSED) — detected=True, the alarm record is sealed (receipt 956d701f5101…); the map is 40.0s past the 30.0s budget"
       },
       "verdict": "PASS"
     },
@@ -250,7 +250,7 @@
             "R2_SAFETY_ZERO_FLOOR_REFUSED: a floor of 0.0 is not a floor — the never-zero discipline refuses the beat as data (never a silent clamp)"
           ]
         },
-        "receipt_hash": "1c62615b7471bc9e4d9b4fcd98aa34dac836b6b55fc32d5ed23704d267b0253f",
+        "receipt_hash": "36f3566abd679cf13999a4a7dbd0df865fddc5f5da924f6523e1c3d1a5788b90",
         "condition": "zero_floor",
         "floor": 0.6180339887498949
       },
@@ -275,7 +275,7 @@
           }
         },
         "pass": true,
-        "detail": "zero_floor: the face phibed.safety.Governor.on_beat raised ZERO-FLOOR (R2_SAFETY_ZERO_FLOOR_REFUSED) — detected=True, the alarm record is sealed (receipt 1c62615b7471…); a floor of zero is REFUSED as data (never a clamp)"
+        "detail": "zero_floor: the face phibed.safety.Governor.on_beat raised ZERO-FLOOR (R2_SAFETY_ZERO_FLOOR_REFUSED) — detected=True, the alarm record is sealed (receipt 36f3566abd67…); a floor of zero is REFUSED as data (never a clamp)"
       },
       "verdict": "PASS"
     },
@@ -306,7 +306,7 @@
           },
           "reason": "R2_NANOID_CENSUS_UNBALANCED_REFUSED: the swarm does not balance — out=1 in=0 (served + owed == granted, Law 7; owed=1 soul(s) still outside) — the working set cannot close while the dose has not crossed both ways"
         },
-        "receipt_hash": "fe016909c09e93d0ab4b394745815ed9cb58e49415727be311c2efb858967895",
+        "receipt_hash": "b2f501347f1455a6ebfa9512f94f7938fe72fc2b301a078ae0e131cbf07f4d37",
         "condition": "census_imbalance",
         "floor": 0.6180339887498949
       },
@@ -333,7 +333,7 @@
           }
         },
         "pass": true,
-        "detail": "census_imbalance: the face phibed.nanoid.roster.Roster.close raised CENSUS-UNBALANCED (R2_NANOID_CENSUS_UNBALANCED_REFUSED) — detected=True, the alarm record is sealed (receipt fe016909c09e…); out=1 in=0 — the swarm does not balance (Law 7)"
+        "detail": "census_imbalance: the face phibed.nanoid.roster.Roster.close raised CENSUS-UNBALANCED (R2_NANOID_CENSUS_UNBALANCED_REFUSED) — detected=True, the alarm record is sealed (receipt b2f501347f14…); out=1 in=0 — the swarm does not balance (Law 7)"
       },
       "verdict": "PASS"
     },
@@ -364,7 +364,7 @@
           ],
           "refusal_reason": "the capture REFUSED to seal the packet — a contract-violating CSI is never sealed as certified (Law 171: absent is spoken, never invented)"
         },
-        "receipt_hash": "8b08f6c9bbeabacb433ff86bfeaacca5e2137e1dc560a3d8e64da6e69c6d4ad2",
+        "receipt_hash": "2166963056afbbbb85db7e1db1b86245e00867c5aaa71f30550699053c921690",
         "condition": "contract_refusal",
         "floor": 0.6180339887498949
       },
@@ -391,7 +391,7 @@
           }
         },
         "pass": true,
-        "detail": "contract_refusal: the face phibed.sniffer.live_capture.ear_contract_refusal raised CONTRACT-REFUSED (R2_CAPTURE_CONTRACT_REFUSED) — detected=True, the alarm record is sealed (receipt 8b08f6c9bbea…); the contract violations: ['wifi6e-ap: no spoken reason', 'wifi6e-ap: a LIVE ear carries no reading']"
+        "detail": "contract_refusal: the face phibed.sniffer.live_capture.ear_contract_refusal raised CONTRACT-REFUSED (R2_CAPTURE_CONTRACT_REFUSED) — detected=True, the alarm record is sealed (receipt 2166963056af…); the contract violations: ['wifi6e-ap: no spoken reason', 'wifi6e-ap: a LIVE ear carries no reading']"
       },
       "verdict": "PASS"
     },
@@ -419,7 +419,7 @@
           "reason": "a safety stop already ran (the snapshot is restored; the receipt stands in the chain) — the second stop is REFUSED: 'family B second stop' cannot re-stop a stopped governor"
         },
         "first_complete": true,
-        "receipt_hash": "c5ce71b6866d7e181158db8381c875b687014094558c2fda75915d2b842101d1",
+        "receipt_hash": "9894c924f3a019e14f4ef58090309198fde0db3d14fbecf8ed2a3edd48fbf371",
         "condition": "double_stop",
         "floor": 0.6180339887498949
       },
@@ -442,7 +442,7 @@
           }
         },
         "pass": true,
-        "detail": "double_stop: the face phibed.safety.Governor.stop_self raised ALREADY-STOPPED (R2_SAFETY_ALREADY_STOPPED_REFUSED) — detected=True, the alarm record is sealed (receipt c5ce71b6866d…); the first stop completed, the second is REFUSED as data"
+        "detail": "double_stop: the face phibed.safety.Governor.stop_self raised ALREADY-STOPPED (R2_SAFETY_ALREADY_STOPPED_REFUSED) — detected=True, the alarm record is sealed (receipt 9894c924f3a0…); the first stop completed, the second is REFUSED as data"
       },
       "verdict": "PASS"
     },
@@ -469,7 +469,7 @@
           "actual_seq": 14,
           "refusal_code": "R2_DOCUMENT_SEQ_STALE_REFUSED"
         },
-        "receipt_hash": "117111310a14abff55f373d01a108e8c9e0161de8e1eea7e0468f4449fb0fc9e",
+        "receipt_hash": "b286031d0b680a0140f414ef74fd56c44f425598da14e68cdfbcbde9ba6718ad",
         "condition": "chain_stale",
         "floor": 0.6180339887498949
       },
@@ -492,7 +492,7 @@
           }
         },
         "pass": true,
-        "detail": "chain_stale: the face phibed.cli.PhibedCLI._check_seq raised SEQ-STALE (R2_DOCUMENT_SEQ_STALE_REFUSED) — detected=True, the alarm record is sealed (receipt 117111310a14…); the documents were bound to seq 13 but the chain carries 14"
+        "detail": "chain_stale: the face phibed.cli.PhibedCLI._check_seq raised SEQ-STALE (R2_DOCUMENT_SEQ_STALE_REFUSED) — detected=True, the alarm record is sealed (receipt b286031d0b68…); the documents were bound to seq 13 but the chain carries 14"
       },
       "verdict": "PASS"
     },
@@ -525,7 +525,7 @@
           "map_reading": 0.6180339887498949,
           "absent_spoken": true
         },
-        "receipt_hash": "79e4fb4980ef07b29efa7aa6ae064b0bae5973a4de50e2641c8cfa18951f06fd",
+        "receipt_hash": "dfb69b2f2b0211faa9c295b4c6553ba6503fca71b46fe8fbe50ca9c1f70d8670",
         "condition": "watchdog",
         "floor": 0.6180339887498949
       },
@@ -554,7 +554,7 @@
           }
         },
         "pass": true,
-        "detail": "watchdog: the face phibed.session_map.Watchdog.refresh raised TICK-ERROR — detected=True, the alarm record is sealed (receipt 79e4fb4980ef…); the tick did not advance and the map's reading floors at φ⁻¹ = 0.6180339887498949 (never zero)"
+        "detail": "watchdog: the face phibed.session_map.Watchdog.refresh raised TICK-ERROR — detected=True, the alarm record is sealed (receipt dfb69b2f2b02…); the tick did not advance and the map's reading floors at φ⁻¹ = 0.6180339887498949 (never zero)"
       },
       "verdict": "PASS"
     },
@@ -581,7 +581,7 @@
           "sealed WHY (safety-stop)"
         ],
         "snapshot_restored": true,
-        "receipt_hash": "124776a190df658aeef5e70eb1192d3403bfd28a49588924dd6e95ff0eaf078d",
+        "receipt_hash": "032605d79d0fa90e4cecaf532d6421e35e8f23b3d4bbb5e1241171c15e6894c3",
         "floor": 0.6180339887498949
       },
       "conversion_kind": "floor",
@@ -622,7 +622,7 @@
       "reading": {
         "rung": "high",
         "face": "chain",
-        "receipt_hash": "124776a190df658aeef5e70eb1192d3403bfd28a49588924dd6e95ff0eaf078d",
+        "receipt_hash": "032605d79d0fa90e4cecaf532d6421e35e8f23b3d4bbb5e1241171c15e6894c3",
         "in_chain": true,
         "floor": 0.6180339887498949
       },
@@ -635,7 +635,7 @@
         "name": "B_PRI_02_high_priority_chain",
         "expected": "the safety-stop receipt rides the session chain",
         "actual": {
-          "receipt_hash": "124776a190df658aeef5e70eb1192d3403bfd28a49588924dd6e95ff0eaf078d",
+          "receipt_hash": "032605d79d0fa90e4cecaf532d6421e35e8f23b3d4bbb5e1241171c15e6894c3",
           "in_chain": true
         },
         "pass": true,
@@ -661,7 +661,7 @@
         "action": "refusal",
         "code": "R2_SAFETY_HOLD_FAIL",
         "receipt_schema": "phibed/refusal-v1",
-        "receipt_hash": "638503ce9cd3da203811ae05d3ff5d905a20da65ba5782ae21c6c7bf8c9f5390",
+        "receipt_hash": "8f20630bb9a1526b3d3003341d0e41bdef2335fec6fdc04934d4f669d3bc2f17",
         "floor": 0.6180339887498949
       },
       "conversion_kind": "refusal",
@@ -697,7 +697,7 @@
       "reading": {
         "rung": "medium",
         "face": "chain",
-        "receipt_hash": "638503ce9cd3da203811ae05d3ff5d905a20da65ba5782ae21c6c7bf8c9f5390",
+        "receipt_hash": "8f20630bb9a1526b3d3003341d0e41bdef2335fec6fdc04934d4f669d3bc2f17",
         "receipt_schema": "phibed/refusal-v1",
         "in_chain": true,
         "floor": 0.6180339887498949
@@ -711,7 +711,7 @@
         "name": "B_PRI_04_medium_priority_chain",
         "expected": "the refusal receipt rides the session chain",
         "actual": {
-          "receipt_hash": "638503ce9cd3da203811ae05d3ff5d905a20da65ba5782ae21c6c7bf8c9f5390",
+          "receipt_hash": "8f20630bb9a1526b3d3003341d0e41bdef2335fec6fdc04934d4f669d3bc2f17",
           "in_chain": true
         },
         "pass": true,
@@ -742,7 +742,7 @@
         },
         "stopped": false,
         "presence_floor": 0.6180339887498949,
-        "receipt_hash": "a8f2de4c32069c057f297f13d7de303d9a6c1d87fd80f93d6d91b64fb3da0dca",
+        "receipt_hash": "e50d7c109486b91a5ad4a6b5683bb142f4a11334dd8f33334fd9b552ee1a8a40",
         "floor": 0.6180339887498949
       },
       "conversion_kind": "floor",
@@ -792,7 +792,7 @@
             "C": 0.6180339887498949
           }
         ],
-        "receipt_hash": "a8f2de4c32069c057f297f13d7de303d9a6c1d87fd80f93d6d91b64fb3da0dca",
+        "receipt_hash": "e50d7c109486b91a5ad4a6b5683bb142f4a11334dd8f33334fd9b552ee1a8a40",
         "in_chain": true,
         "floor": 0.6180339887498949
       },
@@ -903,8 +903,8 @@
         "n_beats": 4,
         "working_frac": 1.0,
         "presence_floor": 0.6180339887498949,
-        "receipt_hash": "3575f9de31c8f293b2b8a8f91abdefeed9db98d9a0bc0c5cfe1996aee2e466c3",
-        "input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+        "receipt_hash": "5d925fae2f7ef810f1a251f4b7321dc101307b9dd57503775fbd63e21be98cbb",
+        "input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
         "floor": 0.6180339887498949
       },
       "conversion_kind": "floor",
@@ -917,13 +917,13 @@
         "expected": "the UI face carries the alarm counts + the receipt, and the presence floor is φ⁻¹",
         "actual": {
           "alarms": {},
-          "receipt_hash": "3575f9de31c8f293b2b8a8f91abdefeed9db98d9a0bc0c5cfe1996aee2e466c3",
-          "input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+          "receipt_hash": "5d925fae2f7ef810f1a251f4b7321dc101307b9dd57503775fbd63e21be98cbb",
+          "input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
           "presence_floor": 0.6180339887498949,
           "floor": 0.6180339887498949
         },
         "pass": true,
-        "detail": "the UI face (regen --watch 4) carries the alarms {} and the receipt 3575f9de31c8… bound to the carrier 164791a3b8ec… — the alarm is distributed to the face the operator reads"
+        "detail": "the UI face (regen --watch 4) carries the alarms {} and the receipt 5d925fae2f7e… bound to the carrier 8bbb891807a5… — the alarm is distributed to the face the operator reads"
       },
       "verdict": "PASS"
     },
@@ -1016,7 +1016,7 @@
       "artifact": "phibed.receipts.chain (the session's own seal) + the probe's alarm-record report",
       "reading": {
         "face": "receipt",
-        "receipt_hash": "fe9d1cebeec5f19b2c3fb2c55bcccc428b86a452b09f2da889cd3fb9fbedd86e",
+        "receipt_hash": "36bf5c836daf09488da6a9a3271951e482cc9352ad89f57ab0a0ed957bd30d88",
         "record": {
           "alarm": "HOLD-FAIL",
           "code": "R2_SAFETY_HOLD_FAIL",
@@ -1034,7 +1034,7 @@
         "name": "B_SIG_03_receipt_carries_the_words",
         "expected": "the receipt's report body carries the code + the observed + the floor",
         "actual": {
-          "receipt_hash": "fe9d1cebeec5f19b2c3fb2c55bcccc428b86a452b09f2da889cd3fb9fbedd86e",
+          "receipt_hash": "36bf5c836daf09488da6a9a3271951e482cc9352ad89f57ab0a0ed957bd30d88",
           "record": {
             "alarm": "HOLD-FAIL",
             "code": "R2_SAFETY_HOLD_FAIL",
@@ -1062,9 +1062,9 @@
       "artifact": "battery/phibed_receipts_v2.seal + verify_receipt (the WAV-bound receipt)",
       "reading": {
         "face": "receipt",
-        "bound_to": "wave\\PHI_ONE_MASTER.wav",
+        "bound_to": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/SIMS/results/s1_sample.wav",
         "verified": true,
-        "receipt_hash": "55d21ad78881ffabca0230687da4b2193e2b97fde95429df7f89732eaf6f21bd",
+        "receipt_hash": "71f70eb6dc9ff1682ed9b1a36e57be37f9c1b98327ccd3eda953845782538d55",
         "floor": 0.6180339887498949
       },
       "conversion_kind": "floor",
@@ -1076,12 +1076,12 @@
         "name": "B_SIG_04_wav_bound_receipt",
         "expected": "the WAV-bound alarm receipt verifies against the run's carrier",
         "actual": {
-          "bound_to": "wave\\PHI_ONE_MASTER.wav",
+          "bound_to": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/SIMS/results/s1_sample.wav",
           "verified": true,
-          "hash": "55d21ad78881ffabca0230687da4b2193e2b97fde95429df7f89732eaf6f21bd"
+          "hash": "71f70eb6dc9ff1682ed9b1a36e57be37f9c1b98327ccd3eda953845782538d55"
         },
         "pass": true,
-        "detail": "the alarm receipt is bound to PHI_ONE_MASTER.wav and verifies — the receipt names the carrier it was computed against"
+        "detail": "the alarm receipt is bound to s1_sample.wav and verifies — the receipt names the carrier it was computed against"
       },
       "verdict": "PASS"
     },
@@ -1171,7 +1171,7 @@
       "artifact": "phibed.receipts.chain (the append-only receipt chain)",
       "reading": {
         "face": "chain",
-        "alarm_receipt_hash": "cc1232862623fdc74b06b2826026ca695701d418bb34a014c9d28655d9f509d3",
+        "alarm_receipt_hash": "a3945e40fe0d9e55365197a0f3f9a16453abb80bd186549546f20e451f2c23e1",
         "alarm_in_chain": true,
         "clear_verdict": "WORKING",
         "clear_alarms": [],
@@ -1186,12 +1186,12 @@
         "name": "B_SIG_07_signal_persists",
         "expected": "the alarm receipt is still sealed after the clearing beat",
         "actual": {
-          "alarm_receipt_hash": "cc1232862623fdc74b06b2826026ca695701d418bb34a014c9d28655d9f509d3",
+          "alarm_receipt_hash": "a3945e40fe0d9e55365197a0f3f9a16453abb80bd186549546f20e451f2c23e1",
           "alarm_in_chain": true,
           "clear_verdict": "WORKING"
         },
         "pass": true,
-        "detail": "the alarm receipt cc1232862623… is still in the chain after the clearing beat — the signal persists in the record until the condition clears"
+        "detail": "the alarm receipt a3945e40fe0d… is still in the chain after the clearing beat — the signal persists in the record until the condition clears"
       },
       "verdict": "PASS"
     },
@@ -1762,7 +1762,7 @@
       "artifact": "phibed.receipts.chain (the session's own seal)",
       "reading": {
         "drill": "transient",
-        "receipt_hash": "34762815061db85ff4d512264123391f6228e2394c34ecfa836e39e4420d9fdb",
+        "receipt_hash": "a6974813d90fda133cd6460d1e3698504bb404cb197355279f61b01ed091a591",
         "in_chain": true,
         "held": true,
         "floor_phi": 0.6180339887498949
@@ -1776,7 +1776,7 @@
         "name": "B_FAL_05_false_alarm_recorded",
         "expected": "the transient beat's receipt rides the chain",
         "actual": {
-          "receipt_hash": "34762815061db85ff4d512264123391f6228e2394c34ecfa836e39e4420d9fdb",
+          "receipt_hash": "a6974813d90fda133cd6460d1e3698504bb404cb197355279f61b01ed091a591",
           "in_chain": true
         },
         "pass": true,
@@ -1839,7 +1839,7 @@
       "artifact": "phibed.receipts.chain (the two sealed records, side by side)",
       "reading": {
         "drill": "contrast",
-        "transient_receipt_hash": "34762815061db85ff4d512264123391f6228e2394c34ecfa836e39e4420d9fdb",
+        "transient_receipt_hash": "a6974813d90fda133cd6460d1e3698504bb404cb197355279f61b01ed091a591",
         "fail_sequence": [
           "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
           "recalled",
@@ -1865,10 +1865,10 @@
             "sealed WHY (safety-stop)"
           ],
           "fail_snapshot_restored": true,
-          "transient_receipt_hash": "34762815061db85ff4d512264123391f6228e2394c34ecfa836e39e4420d9fdb"
+          "transient_receipt_hash": "a6974813d90fda133cd6460d1e3698504bb404cb197355279f61b01ed091a591"
         },
         "pass": true,
-        "detail": "the contrast is sealed: the real hold-fail's sequence ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', 'recalled', 'restored', 'sealed WHY (safety-stop)'] restores the subject; the transient's record 34762815061d… is a beat receipt, not a stop"
+        "detail": "the contrast is sealed: the real hold-fail's sequence ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', 'recalled', 'restored', 'sealed WHY (safety-stop)'] restores the subject; the transient's record a6974813d90f… is a beat receipt, not a stop"
       },
       "verdict": "PASS"
     }
@@ -2441,10 +2441,10 @@
       "low"
     ],
     "wav_bound_receipt": {
-      "hash": "55d21ad78881ffabca0230687da4b2193e2b97fde95429df7f89732eaf6f21bd",
+      "hash": "71f70eb6dc9ff1682ed9b1a36e57be37f9c1b98327ccd3eda953845782538d55",
       "seq": 1,
       "verified": true,
-      "input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+      "input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
     },
     "two_register": {
       "bare_lane": "the bare lane verdicts are the φ readings (the floors, the γ bands) — computed from the build's own artifacts",
@@ -2454,7 +2454,7 @@
   "findings": [
     "family B: 40/40 converted tests PASS (detection=10, priority=8, signal=8, limits=7, false_alarm=7).",
     "Every external clause's standing is [DECLARED] (the sealed record); the φ conversion is the replacing artifact; the proving test computes the verdict from the actual result.",
-    "The replacing artifacts are the bed's OWN alarm faces — the overseer's DORMANT/DRIFT/ABSENT, the governor's HOLD-FAIL, the session map's MAP-STALE, the roster's CENSUS-UNBALANCED, the capture boundary's CONTRACT-REFUSED, the document suite's SEQ-STALE, the watchdog's TICK-ERROR — never a re-spelled simulation.",
+    "The replacing artifacts are the bed's OWN alarm faces — the overseer's DORMANT/DRIFT/ABSENT, the governor's HOLD-FAIL, the session map's MAP-STALE, the roster's CENSUS-UNBALANCED, the capture boundary's CONTRACT-REFUSED, the document suite's SEQ-STALE, the watchdog's TICK-ERROR — never a re-spelled stand-in.",
     "Zero is never a reading: the floors are φ⁻¹ (the deep floor φ⁻³); the at-target band is within-γ of C_TARGET; every failure is a refusal (R2_*) as data, and the governor's stop is the safety backstop.",
     "The two registers: the bare lane verdicts are the φ readings; the provenance seals are the receipt chain + the governor's WHY receipt."
   ],

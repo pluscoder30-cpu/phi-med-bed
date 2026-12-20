@@ -44,7 +44,7 @@
         "code": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
         "carrier_zero_free": false,
         "floor": 0.6180339887498949,
-        "receipt_hash": "46750f09e04362807db069d9db11f490203acfa20d0be7e374b03333046e94d4"
+        "receipt_hash": "16c20afedca846a5dc216d478b4a5a6775de64ce05e576bacf37aa3eaccec9ef"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
@@ -102,7 +102,7 @@
         "code": "R2_SAFETY_HOLD_FAIL",
         "carrier_zero_free": true,
         "floor": 0.6180339887498949,
-        "receipt_hash": "6024ffbc08b21496e8b076036c504ee1a1aeb956b1c8e667029dc46c09a6578e"
+        "receipt_hash": "990f1641c483baf9a9e3c899dc6384088ceb6967fbe2e78ae2c7506cceb65746"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -160,7 +160,7 @@
         "code": "R2_SAFETY_HOLD_FAIL",
         "carrier_zero_free": true,
         "floor": 0.6180339887498949,
-        "receipt_hash": "81218510c2b40d6c4ec6a678153959aac4c96f0f503d3009dada1969ac6ba5aa"
+        "receipt_hash": "c2ecc5203876ea3703df150832959a98a7d95cf7cf069086f6a9fa0a951b467c"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -218,7 +218,7 @@
         "code": "R2_SAFETY_HOLD_FAIL",
         "carrier_zero_free": true,
         "floor": 0.6180339887498949,
-        "receipt_hash": "6b0eafa57976c3a39c312728899f7a35590cb20426906cc1ca3b0dde49b36697"
+        "receipt_hash": "1a44607e8d1485f38cc09b39279943ccaa5c69baccde7b81e1863a425af90a1a"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -276,7 +276,7 @@
         "code": "R2_SAFETY_HOLD_FAIL",
         "carrier_zero_free": true,
         "floor": 0.6180339887498949,
-        "receipt_hash": "7f43265528dae4740c5d1cbbb75b6d9d70915dbd7c23a9eb2b5f488b64545019"
+        "receipt_hash": "153d19f2e7c9b568b0e5a208e20c99f0173a2279ceb01d527bddb8768d47d62a"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -334,7 +334,7 @@
         "code": "R2_SAFETY_HOLD_FAIL",
         "carrier_zero_free": true,
         "floor": 0.6180339887498949,
-        "receipt_hash": "bca7c0bba22f9b46cda5e780b7c5b4e520bc0e08fb61f4d55652baf649143e5f"
+        "receipt_hash": "9de6fb8701d4141e0c7142dfc70d4dae34daebd69befc6b9c341429bc7f0a3d5"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -392,7 +392,7 @@
         "code": "R2_SAFETY_HOLD_FAIL",
         "carrier_zero_free": true,
         "floor": 0.6180339887498949,
-        "receipt_hash": "704be002a4c63d143856f8118f5a1828d48f260c8acc0956daed2d155918fb9f"
+        "receipt_hash": "c614c70a9d362bd44a1617c87998eb24b4e2e1a7b13e18b7416d896194db9f5f"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -450,7 +450,7 @@
         "code": "R2_SAFETY_HOLD_FAIL",
         "carrier_zero_free": true,
         "floor": 0.6180339887498949,
-        "receipt_hash": "e1342c82f094779652f1a402edfb16923620d7eba8573bb1de6a3ac5e729edc2"
+        "receipt_hash": "a5f01a9b226d7b1bcad9e6339b0b5a835ef4dede269dd5701037f7a724336d97"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -508,7 +508,7 @@
         "code": null,
         "carrier_zero_free": true,
         "floor": 0.6180339887498949,
-        "receipt_hash": "17c92527c97b4e2442be4f9b1654414010e25c74563b3e7171b045e94b1e8d12"
+        "receipt_hash": "bb5dc5c58019ffcfdeadb54ed40c7cfa595bda820619f282be71ff0b2e1931b6"
       },
       "conversion_kind": "floor",
       "phi_anchor": "void_guard",
@@ -566,7 +566,7 @@
         "code": null,
         "carrier_zero_free": true,
         "floor": 0.6180339887498949,
-        "receipt_hash": "56b8afa7f74d25b03dfad5afab1006aad8c746863d36d1b92881d6e8c442bd76"
+        "receipt_hash": "433ceb2706f4267c4334295aeba722c526f5f27030830ac56afa3fad6f490546"
       },
       "conversion_kind": "floor",
       "phi_anchor": "void_guard",
@@ -620,7 +620,7 @@
         "sensitized": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "floor": 0.6180339887498949,
-        "receipt_hash": "9f4e696db4072d74cd272e1278907960722232f03d2846fe3fb3719136c958d5"
+        "receipt_hash": "0f07cda8e2d9eb7faf4ac80f088c2b7313fe0ba9bcf02cb2f07d5f5d0e5a0696"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -673,7 +673,7 @@
         "sensitized": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "floor": 0.6180339887498949,
-        "receipt_hash": "47650292326fa71ae8030f2eb0e6859df785b9db9d8e72ba6d2329d7014ef68c"
+        "receipt_hash": "4f78f9cbe25e7fa8ae2a0ce57440b3772d251ac3a86f3729d619f0ed4af19f35"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -726,7 +726,7 @@
         "sensitized": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "floor": 0.6180339887498949,
-        "receipt_hash": "119e8c8de9985f9f684835f36c897cbe7a412a8cde8476f9aa38599e92a158de"
+        "receipt_hash": "882f60be13a58cc8005b5dddd85321aac20654e680ea322182699776c8c57df7"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -779,7 +779,7 @@
         "sensitized": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "floor": 0.6180339887498949,
-        "receipt_hash": "8567798a1f4b45b73b24c8ef062c4c839e4fbe7b3cc4a44475b7ec2598a598e8"
+        "receipt_hash": "db24461d7de8fc2ff4ee837a4261278b17dec82c3851747e7ea7f38f846dbcd5"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -832,7 +832,7 @@
         "sensitized": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "floor": 0.6180339887498949,
-        "receipt_hash": "0f590ddf18533f6c3525be9a53cea08769adeb591e301e9cd3f0399ed32fecb5"
+        "receipt_hash": "3494a8d14fcf8dd32b80e4ff01921f4674dd56822edce30b54995e5fa0df38a3"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -885,7 +885,7 @@
         "sensitized": false,
         "code": null,
         "floor": 0.6180339887498949,
-        "receipt_hash": "a9a0558de0915147a08154d49dd1c3fc885e05804f9c9d7d06b01b2cf33f412f"
+        "receipt_hash": "0a06df1645599ae2e9b62884d6757621fb44ec3ea29f51590cbb31bf022c7a6c"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -938,7 +938,7 @@
         "sensitized": false,
         "code": null,
         "floor": 0.6180339887498949,
-        "receipt_hash": "d4138ad6d3875dcc73e686eb8c14ac9d5affd28e43382918f1d4d839a2d15776"
+        "receipt_hash": "0ba03193cfb683493b31ab0c46969865475e6935aadaa1d8b4a8e7cb438bd5ee"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -991,7 +991,7 @@
         "sensitized": false,
         "code": null,
         "floor": 0.6180339887498949,
-        "receipt_hash": "4173d632d45ab4e1a7b3e0d24c1d10bfd698ce975db0f17316894a4c13064d47"
+        "receipt_hash": "6cbf2dab9f001358b70e3aa5f1117e77e29752ed554e0fa15911a694100c3c3d"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1039,7 +1039,7 @@
         "held": true,
         "refused": false,
         "floor": 0.6180339887498949,
-        "receipt_hash": "e64140445d2a88c693d52c858fb50f625d29cdf2559124cc815d50070a9abcc0"
+        "receipt_hash": "9b4631be4862d3d8ac03ffcfa8327a0856009aaecf762a5659b21dcabde9737d"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1088,7 +1088,7 @@
         "held": true,
         "refused": false,
         "floor": 0.6180339887498949,
-        "receipt_hash": "8e5582de4368838eb9a14031112d5735b6ed013300f722b86aa4f4fd86addc7f"
+        "receipt_hash": "53a6d8538a4d87c6df639e4ee604a8ee56b6ba36c85fbd15b08282194ded8d1f"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1137,7 +1137,7 @@
         "held": true,
         "refused": false,
         "floor": 0.6180339887498949,
-        "receipt_hash": "26dd21b0b943fd4f4ccdb9ad70f8ac37f7199c936d45da65fb0d71120f7dbdf4"
+        "receipt_hash": "0fca7f12d2853842afe70124813bf423df2dca4ed19a56e98b9defaf3e3f2e18"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1186,7 +1186,7 @@
         "held": true,
         "refused": false,
         "floor": 0.6180339887498949,
-        "receipt_hash": "438d409acda7122f84b16ee9f2c524f3a1efe83e2d928f426ea16cb34e0b802a"
+        "receipt_hash": "3f040f0c859d5686a1eaba9f742a58ef515575f9963836e7619bff982f67cad0"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1235,7 +1235,7 @@
         "held": true,
         "refused": false,
         "floor": 0.6180339887498949,
-        "receipt_hash": "c4f8966b97ca4f5c202a6e6dde60203db151342bb674133428d9288686591243"
+        "receipt_hash": "40ed37bb47b7e2270997413e117bc8b392ebee3fe90c375a245c6f9d760f617f"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1284,7 +1284,7 @@
         "held": true,
         "refused": false,
         "floor": 0.6180339887498949,
-        "receipt_hash": "c47bed5855086d0b91c44e4495902c939cb41513be863e046a6d48a55ef0b981"
+        "receipt_hash": "19f2c5d2436e13e3e13492bba21ecf4d95c10b2695270fc5ce6fef1903af5cd8"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1333,7 +1333,7 @@
         "held": true,
         "refused": false,
         "floor": 0.6180339887498949,
-        "receipt_hash": "98e8a43a3241765784002a9076b14bb73c0349bdf6090f5350bbbf05e742b333"
+        "receipt_hash": "79583edd5662f75e6dbbda4ab5700d10e013ae47280829a98986fb386af4be70"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1382,7 +1382,7 @@
         "held": true,
         "refused": false,
         "floor": 0.6180339887498949,
-        "receipt_hash": "be27da10c8ec5baa5d58e37de9fca618a3ab1ee436f6ee773e1da2594ce9f8a2"
+        "receipt_hash": "7935c06bd9b32312fa2e5c14bdc77ae4e336399736dd6d2b149fed654b7fb713"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1437,7 +1437,7 @@
         "snapshot_restored": true,
         "meter_cycles": 10,
         "floor": 0.6180339887498949,
-        "receipt_hash": "0812fc1436c77c7d4603ffe8d3ad936a6f3f8be61068ae83a067431de0207ff7"
+        "receipt_hash": "a7cfa08f0d6a72474a8c4f81cd2f7e58aa519b8a151e3a0c96ee144845a7a782"
       },
       "conversion_kind": "floor",
       "phi_anchor": "leave_as_found",
@@ -1493,7 +1493,7 @@
         "snapshot_restored": true,
         "meter_cycles": 50,
         "floor": 0.6180339887498949,
-        "receipt_hash": "189118754b0e1128f77de71b5f85d6a772ee10dca334b2c01b6bba0e82d0bc4f"
+        "receipt_hash": "8e3bb4692d10bf62e0bae6413b9de5245edc40c7a651f207900cdbbaaad3dcca"
       },
       "conversion_kind": "floor",
       "phi_anchor": "leave_as_found",
@@ -1549,7 +1549,7 @@
         "snapshot_restored": true,
         "meter_cycles": 100,
         "floor": 0.6180339887498949,
-        "receipt_hash": "0ee2495e899effbeeebc951c49acd999db01466e849b025914b3e665b392800f"
+        "receipt_hash": "e03a903b605e182d70b44fd4c1074a54df7b5d4dff4200b2ad174a10edcd252a"
       },
       "conversion_kind": "floor",
       "phi_anchor": "leave_as_found",
@@ -1605,7 +1605,7 @@
         "snapshot_restored": true,
         "meter_cycles": 150,
         "floor": 0.6180339887498949,
-        "receipt_hash": "efc72065e711e32af6be73b95f98e00c112848f9c1555043fa0b932a4cd77956"
+        "receipt_hash": "481746ceab59d64c1d8724456d3648616ccbadc0825755eb9421a162364517c4"
       },
       "conversion_kind": "floor",
       "phi_anchor": "leave_as_found",
@@ -1656,7 +1656,7 @@
         "snapshot_restored": null,
         "meter_cycles": 200,
         "floor": 0.6180339887498949,
-        "receipt_hash": "3d4682aed6240cb7af08bbb777d8ed4952132b5443a4cfe62610dd6936f3d505"
+        "receipt_hash": "fb3e4d83f363fcacdcebff768a7961491856ec3ccca5a3f5ef93cc7e5d8f245e"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1707,7 +1707,7 @@
         "snapshot_restored": null,
         "meter_cycles": 250,
         "floor": 0.6180339887498949,
-        "receipt_hash": "bc4144bc0e4028ab86d08171cbe5b1601de4913957bb98fc1d58d990c765c1af"
+        "receipt_hash": "c1f4b33db7974770c1a66d4c22f73a691d614688a04f0e61a8390f67278c2916"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1758,7 +1758,7 @@
         "snapshot_restored": null,
         "meter_cycles": 300,
         "floor": 0.6180339887498949,
-        "receipt_hash": "556bd2dc38a46377a4a2728b34a042b07035aecd85e01ff3d73eb51c6bad0ede"
+        "receipt_hash": "d88acf1ba9e1d713a2393ad48f3272ac67944c30c9517bc86f576101de53faec"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1809,7 +1809,7 @@
         "snapshot_restored": null,
         "meter_cycles": 400,
         "floor": 0.6180339887498949,
-        "receipt_hash": "9205af0cc2c14f3ecb8331bf322ae53f4c200cff0339d073aca2f0ad3e313754"
+        "receipt_hash": "5c6e7e170aefd4ec5965c3933f1b444e5e77bc597cd3aeda8c5c3d854fac4e21"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1855,7 +1855,7 @@
         "cross_check_ok": true,
         "band": "Ω_C = Σ max(C − C_crit, 0) (the closed-form coherence dose)",
         "floor": 0.6180339887498949,
-        "receipt_hash": "d828e3c9a74750248f6ec541030bd23ef74a010969d70babd246349934c576c5"
+        "receipt_hash": "64dc086087e6b665f59e76743e96be3d02a227577d1e93ba946e997489f49125"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1896,7 +1896,7 @@
         "envelope": 2.1,
         "pass": true,
         "floor": 0.6180339887498949,
-        "receipt_hash": "3c741f8898922fa57ec6e6f9b485b281957c92abaef75aca903c2aca42ce0511"
+        "receipt_hash": "c8f74e778c162df994c4a1a496558dcd2faf59993784ac4cd20ad1ebbaf2edb6"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1946,7 +1946,7 @@
         "brake_clear_freeze": false,
         "brake_clear_verdict": "GO — all four predicates hold",
         "floor": 0.6180339887498949,
-        "receipt_hash": "6739543b2d4c92314ba1200bcd9f693bef7955cb4d8c7dcfaff742267f277f2e"
+        "receipt_hash": "43a9d8be048fcc715a8aba1127f3104bb0c42667d4267ff126615520da5ba259"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_EMERGENCY_BUDGET_REFUSED",
@@ -1997,7 +1997,7 @@
         "within_ceiling": true,
         "gamma": 0.0118,
         "floor": 0.6180339887498949,
-        "receipt_hash": "f1abc7e9f23801202139c22c1ed4d1ed5e281b9a0920c14eb26174ab79c8fe10"
+        "receipt_hash": "06f5c746de09d8dd82f2a8f538f0fa5d00a774e2e395f15493477fcded0c5d08"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -2064,7 +2064,7 @@
         "invariant_hz": 40134.94616603813,
         "gamma": 0.0118,
         "floor": 0.6180339887498949,
-        "receipt_hash": "b1d7c0b26a76b320d8cbc51405bfb597e95a6756de33a724371c081171530bc3"
+        "receipt_hash": "310faf8c2c33654e593e9dda6fca72d835fc58fdb2deb8596b13d50bbc2abe8d"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -2143,7 +2143,7 @@
         ],
         "deep_floor": 0.23606797749978975,
         "floor": 0.6180339887498949,
-        "receipt_hash": "16fbbda20e4a76b8a5d891978849a39e5f8635f0fb93a7183983334b8887e193"
+        "receipt_hash": "9c60a736418fae77f82eaf07832b18018cce6eb944ce6e2ccbffab0b0cff3cf8"
       },
       "conversion_kind": "floor",
       "phi_anchor": "void_guard",
@@ -2681,7 +2681,7 @@
       "R2_NANOBOT_DIGIT_RANGE_REFUSED",
       "R2_SAFETY_HOLD_FAIL"
     ],
-    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+    "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
     "atlas": {
       "ok": true,
       "n_structures": 43,
@@ -2711,70 +2711,70 @@
         "code": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
         "c_eff": 0.6180339887498949,
         "floored_reading": 0.6180339887498949,
-        "receipt_hash": "46750f09e04362807db069d9db11f490203acfa20d0be7e374b03333046e94d4"
+        "receipt_hash": "16c20afedca846a5dc216d478b4a5a6775de64ce05e576bacf37aa3eaccec9ef"
       },
       "kidney": {
         "cytotoxic": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "c_eff": 0.23606797749978975,
         "floored_reading": 0.23606797749978975,
-        "receipt_hash": "6024ffbc08b21496e8b076036c504ee1a1aeb956b1c8e667029dc46c09a6578e"
+        "receipt_hash": "990f1641c483baf9a9e3c899dc6384088ceb6967fbe2e78ae2c7506cceb65746"
       },
       "stomach": {
         "cytotoxic": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "c_eff": 0.23606797749978975,
         "floored_reading": 0.23606797749978975,
-        "receipt_hash": "81218510c2b40d6c4ec6a678153959aac4c96f0f503d3009dada1969ac6ba5aa"
+        "receipt_hash": "c2ecc5203876ea3703df150832959a98a7d95cf7cf069086f6a9fa0a951b467c"
       },
       "tendon": {
         "cytotoxic": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "c_eff": 0.23606797749978975,
         "floored_reading": 0.23606797749978975,
-        "receipt_hash": "6b0eafa57976c3a39c312728899f7a35590cb20426906cc1ca3b0dde49b36697"
+        "receipt_hash": "1a44607e8d1485f38cc09b39279943ccaa5c69baccde7b81e1863a425af90a1a"
       },
       "femur": {
         "cytotoxic": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "c_eff": 0.3333333333333333,
         "floored_reading": 0.3333333333333333,
-        "receipt_hash": "7f43265528dae4740c5d1cbbb75b6d9d70915dbd7c23a9eb2b5f488b64545019"
+        "receipt_hash": "153d19f2e7c9b568b0e5a208e20c99f0173a2279ceb01d527bddb8768d47d62a"
       },
       "bone organ": {
         "cytotoxic": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "c_eff": 0.3333333333333333,
         "floored_reading": 0.3333333333333333,
-        "receipt_hash": "bca7c0bba22f9b46cda5e780b7c5b4e520bc0e08fb61f4d55652baf649143e5f"
+        "receipt_hash": "9de6fb8701d4141e0c7142dfc70d4dae34daebd69befc6b9c341429bc7f0a3d5"
       },
       "brain": {
         "cytotoxic": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "c_eff": 0.4444444444444444,
         "floored_reading": 0.4444444444444444,
-        "receipt_hash": "704be002a4c63d143856f8118f5a1828d48f260c8acc0956daed2d155918fb9f"
+        "receipt_hash": "c614c70a9d362bd44a1617c87998eb24b4e2e1a7b13e18b7416d896194db9f5f"
       },
       "heart": {
         "cytotoxic": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "c_eff": 0.5555555555555556,
         "floored_reading": 0.5555555555555556,
-        "receipt_hash": "e1342c82f094779652f1a402edfb16923620d7eba8573bb1de6a3ac5e729edc2"
+        "receipt_hash": "a5f01a9b226d7b1bcad9e6339b0b5a835ef4dede269dd5701037f7a724336d97"
       },
       "spleen": {
         "cytotoxic": false,
         "code": null,
         "c_eff": 0.6666666666666666,
         "floored_reading": 0.6666666666666666,
-        "receipt_hash": "17c92527c97b4e2442be4f9b1654414010e25c74563b3e7171b045e94b1e8d12"
+        "receipt_hash": "bb5dc5c58019ffcfdeadb54ed40c7cfa595bda820619f282be71ff0b2e1931b6"
       },
       "skin": {
         "cytotoxic": false,
         "code": null,
         "c_eff": 0.7777777777777778,
         "floored_reading": 0.7777777777777778,
-        "receipt_hash": "56b8afa7f74d25b03dfad5afab1006aad8c746863d36d1b92881d6e8c442bd76"
+        "receipt_hash": "433ceb2706f4267c4334295aeba722c526f5f27030830ac56afa3fad6f490546"
       }
     },
     "sensitization": {
@@ -2782,49 +2782,49 @@
         "sensitized": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "response_dropped": true,
-        "receipt_hash": "9f4e696db4072d74cd272e1278907960722232f03d2846fe3fb3719136c958d5"
+        "receipt_hash": "0f07cda8e2d9eb7faf4ac80f088c2b7313fe0ba9bcf02cb2f07d5f5d0e5a0696"
       },
       "tendon": {
         "sensitized": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "response_dropped": true,
-        "receipt_hash": "47650292326fa71ae8030f2eb0e6859df785b9db9d8e72ba6d2329d7014ef68c"
+        "receipt_hash": "4f78f9cbe25e7fa8ae2a0ce57440b3772d251ac3a86f3729d619f0ed4af19f35"
       },
       "femur": {
         "sensitized": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "response_dropped": true,
-        "receipt_hash": "119e8c8de9985f9f684835f36c897cbe7a412a8cde8476f9aa38599e92a158de"
+        "receipt_hash": "882f60be13a58cc8005b5dddd85321aac20654e680ea322182699776c8c57df7"
       },
       "brain": {
         "sensitized": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "response_dropped": true,
-        "receipt_hash": "8567798a1f4b45b73b24c8ef062c4c839e4fbe7b3cc4a44475b7ec2598a598e8"
+        "receipt_hash": "db24461d7de8fc2ff4ee837a4261278b17dec82c3851747e7ea7f38f846dbcd5"
       },
       "heart": {
         "sensitized": true,
         "code": "R2_SAFETY_HOLD_FAIL",
         "response_dropped": true,
-        "receipt_hash": "0f590ddf18533f6c3525be9a53cea08769adeb591e301e9cd3f0399ed32fecb5"
+        "receipt_hash": "3494a8d14fcf8dd32b80e4ff01921f4674dd56822edce30b54995e5fa0df38a3"
       },
       "spleen": {
         "sensitized": false,
         "code": null,
         "response_dropped": true,
-        "receipt_hash": "a9a0558de0915147a08154d49dd1c3fc885e05804f9c9d7d06b01b2cf33f412f"
+        "receipt_hash": "0a06df1645599ae2e9b62884d6757621fb44ec3ea29f51590cbb31bf022c7a6c"
       },
       "skin": {
         "sensitized": false,
         "code": null,
         "response_dropped": true,
-        "receipt_hash": "d4138ad6d3875dcc73e686eb8c14ac9d5affd28e43382918f1d4d839a2d15776"
+        "receipt_hash": "0ba03193cfb683493b31ab0c46969865475e6935aadaa1d8b4a8e7cb438bd5ee"
       },
       "right lung": {
         "sensitized": false,
         "code": null,
         "response_dropped": true,
-        "receipt_hash": "4173d632d45ab4e1a7b3e0d24c1d10bfd698ce975db0f17316894a4c13064d47"
+        "receipt_hash": "6cbf2dab9f001358b70e3aa5f1117e77e29752ed554e0fa15911a694100c3c3d"
       }
     },
     "irritation": {

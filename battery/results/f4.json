@@ -19,7 +19,7 @@
       "amplitude_L_fs": 0.035682208977309,
       "amplitude_R_fs": 0.0687144212328345,
       "drive_reference_L_fs": 0.05773502691896258,
-      "drive_reference_R_fs": 0.11118226907200367,
+      "drive_reference_R_fs": 0.11118226907200365,
       "ramp_s": 0.02
     },
     "silence_windows": [

@@ -89,6 +89,59 @@ def main() -> dict:
         "closure (the 76-item catalog + the 21 devices = 97 items) is the "
         "parity's PARITY_full_catalog_tally_is_97"))
 
+    # -- THE MASTER WAV'S SPOKEN ABSENCE (Law 171) --
+    # The ISO 13485 ``chain_record`` check is WAV-bound: it verifies
+    # the receipt chain end-to-end against the sealed master
+    # ``wave/PHI_ONE_MASTER.wav``. That master is absent from this
+    # package — the package carries its generator road
+    # (gen/gen_phi_one.py) and its seal (gen/PHI_ONE_MANIFEST.json),
+    # and a render by that road on this desk (2026-12-16) did not
+    # match the seal, so no render stands in its place. While the
+    # master stands absent, every device whose ONLY failing check is
+    # ``chain_record`` is not failed 21 times on one absent file: the
+    # absence is spoken ONCE here, in this runner's own result form,
+    # by name and kind. No check is changed and no device is passed
+    # on the absence — each device's ``pass`` stands false, and every
+    # other check ran and stands counted above.
+    master_wav = _CAMPAIGN / "wave" / "PHI_ONE_MASTER.wav"
+    wav_bound_keys = []
+    if not master_wav.exists():
+        for key, d in results.items():
+            failing_checks = [
+                a["name"] for row in d.get("rows", [])
+                for a in row.get("assertions", []) if not a["pass"]]
+            if (failing_checks and all(
+                    name.endswith("_chain_record")
+                    for name in failing_checks)):
+                wav_bound_keys.append(key)
+    spoken_absence = None
+    if wav_bound_keys:
+        spoken_absence = {
+            "kind": "MISSING PIECE",
+            "piece": "wave/PHI_ONE_MASTER.wav",
+            "standing": "MISSING PIECE — wave/PHI_ONE_MASTER.wav "
+                        "[ABSENT] — spoken once for this lane",
+            "check": "chain_record (ISO 13485: the receipt chain "
+                     "verifies end-to-end, WAV-bound, genesis-anchored)",
+            "devices_affected": wav_bound_keys,
+            "n_devices_affected": len(wav_bound_keys),
+            "note": "every affected device's only failing check is "
+                    "chain_record; every other check ran and stands "
+                    "counted. The absence is not a pass: the devices' "
+                    "pass stands false while the master is absent.",
+        }
+        summary_assertions.append(A(
+            "DEVICE_BATTERIES_master_wav_spoken_absence",
+            "the sealed master wave/PHI_ONE_MASTER.wav carried in "
+            "(digests matching gen/PHI_ONE_MANIFEST.json)",
+            "MISSING PIECE — wave/PHI_ONE_MASTER.wav [ABSENT]",
+            False,
+            f"the ISO 13485 chain_record check is WAV-bound and the "
+            f"sealed master is absent; the absence is spoken once "
+            f"here for all {len(wav_bound_keys)} devices whose only "
+            f"failing check it is, instead of failing each device on "
+            f"it (Law 171: the absence is spoken, never silent)"))
+
     summary = {
         "id": "device_batteries_summary",
         "title": "the per-device corporate batteries (Phase 6)",
@@ -137,6 +190,16 @@ def main() -> dict:
             "PARITY_full_catalog_tally_is_97.",
         ],
     }
+    if spoken_absence is not None:
+        summary["spoken_absence"] = spoken_absence
+        summary["outputs"]["n_devices_spoken_missing_piece"] = (
+            spoken_absence["n_devices_affected"])
+        summary["findings"].append(
+            "MISSING PIECE — wave/PHI_ONE_MASTER.wav [ABSENT]: the "
+            "ISO 13485 chain_record check speaks this absence once "
+            f"for the {spoken_absence['n_devices_affected']} devices "
+            "whose only failing check it is; no device is passed on "
+            "the absence.")
     finalize(summary)
     write_result("device_batteries_summary", summary)
 
@@ -150,6 +213,11 @@ def main() -> dict:
           f"full-catalog closure (76 + 21 = 97) is the parity's "
           f"PARITY_full_catalog_tally_is_97")
     print(f"OVERALL: {'PASS' if summary['pass'] else 'FAIL'}")
+    if spoken_absence is not None:
+        print(f"MISSING PIECE — wave/PHI_ONE_MASTER.wav [ABSENT]: "
+              f"the ISO 13485 chain_record check speaks this absence "
+              f"once for the {spoken_absence['n_devices_affected']} "
+              f"devices whose only failing check it is (Law 171)")
     print("=" * 78)
     return summary
 

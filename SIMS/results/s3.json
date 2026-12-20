@@ -117,12 +117,12 @@
     },
     "f6_scale_wall": {
       "refused": true,
-      "receipt_hash": "ef684b3b4bca760b4abf15858f0af8e1f9908807ebc221fad248d7b5913958b4",
+      "receipt_hash": "833b178073e384879b354c000b34a533e6ff9dae09b35ed597e2c0e1b8525963",
       "verify_ok": true,
       "drive_rows": 0
     },
     "f7_lossy": {
-      "receipt_hash": "e72a3a29850cb327d85ba566187121e9a7f2c8fc898e8b8a700c42cd9ff612a4",
+      "receipt_hash": "375ca8e5f0959cc8313e3d43984d363883255549e343fdf0054f927fc69de0d1",
       "verify_ok": true,
       "drive_rows": 0
     },

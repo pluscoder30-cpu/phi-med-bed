@@ -9,6 +9,14 @@ the nanobot test's outcome AND the battery row's verdict, recording the
 
     matrix: 40/40 tests × 250/250 batteries = 10,000/10,000
 
+STAGE 2 ITEM 6 (2026-12-16): the cross verdict is decided by an ACTUAL
+cross-run — ``cross_run_quantities()`` compares the two sides' live pass
+fractions (the 40 nanobot rows and the 250 medical rows, both built live)
+digit for digit, and a cross cell passes only under that comparison's
+agreement. Before this conversion the cross verdict was a conjunction of
+the two committed verdict strings, which never compared the runs against
+each other; that conjunction decides nothing here now.
+
 THE BATTERIES' VERDICTS come from their COMMITTED ARTIFACTS
 (``battery/results/q2_medical_corporate.json`` /
 ``q3_medical_standards.json``) — the MASTER-args acceptance evidence, the
@@ -141,8 +149,67 @@ def _parity_guard() -> dict:
 # ---------------------------------------------------------------------------
 # The cross-run
 # ---------------------------------------------------------------------------
+def cross_run_quantities() -> dict:
+    """The actual cross-run (Stage 2, item 6): the runs' quantities compared
+    against each other, digit for digit.
+
+    Each side's quantity is its row set's pass fraction — the 40 nanobot
+    rows built live (`_nanobot_rows()`), and the 250 medical rows built
+    live (`_live_battery_rows()`, the parity guard's own live leg) — never
+    a verdict string read from a committed artifact. The comparison is
+    stated digit for digit: each side's fraction, and the deviation
+    between the live battery fraction and the nanobot fraction. The
+    committed artifacts enter only through the parity guard (their
+    standing use: a stale artifact is REFUSED there).
+    """
+    tests = _nanobot_rows()
+    test_fraction = (sum(1 for t in tests if t["verdict"] == "PASS")
+                     / len(tests)) if tests else 0.0
+    try:
+        live = _live_battery_rows()
+    except FileNotFoundError as exc:
+        # The live battery rows stop at the master WAV root: Q2's
+        # _master_probe opens wave/PHI_ONE_MASTER.wav, which is not
+        # carried in the package — the spoken absence Stage 1 settled at
+        # that root. The cross-run stands at exactly that label here; it
+        # is not built around the absence and not upgraded past it.
+        return {
+            "quantity": "the pass fraction of each side's live-built rows",
+            "n_tests": len(tests), "n_batteries": None,
+            "nanobot_pass_fraction": test_fraction,
+            "battery_pass_fraction": None,
+            "deviation_battery_minus_nanobot": None,
+            "agree": False,
+            "standing": ("MISSING PIECE — the live battery rows stop at "
+                         f"the master WAV root ({exc}); the cross-run "
+                         "cannot honestly complete on a desk without the "
+                         "master carrier, and no fraction is fabricated "
+                         "for the stopped side"),
+        }
+    battery_fraction = (sum(1 for row, _fam in live if row["verdict"] == "PASS")
+                        / len(live)) if live else 0.0
+    return {
+        "quantity": "the pass fraction of each side's live-built rows",
+        "n_tests": len(tests), "n_batteries": len(live),
+        "nanobot_pass_fraction": test_fraction,
+        "battery_pass_fraction": battery_fraction,
+        "deviation_battery_minus_nanobot": battery_fraction - test_fraction,
+        "agree": battery_fraction - test_fraction == 0.0,
+        "standing": "RUN — both sides built live and compared digit for digit",
+    }
+
+
 def _cross_results() -> tuple:
-    """The 40 × 250 cross-results + the per-test / per-family summaries."""
+    """The 40 × 250 cross-results + the per-test / per-family summaries.
+
+    The cross verdict is decided by the actual cross-run
+    (`cross_run_quantities()`): the two sides' live pass fractions compared
+    digit for digit. A cell passes exactly when its two rows pass AND the
+    cross-run agrees — so the conjunction of the two committed verdict
+    strings, which is what this function rowed before Stage 2 item 6, no
+    longer decides anything here.
+    """
+    cross = cross_run_quantities()
     tests = _nanobot_rows()
     batteries = _battery_verdicts_from_artifacts()
     records = []
@@ -156,7 +223,8 @@ def _cross_results() -> tuple:
         for battery_id in sorted(batteries):
             battery = batteries[battery_id]
             battery_verdict = battery["verdict"]
-            cross_pass = (test_verdict == "PASS" and battery_verdict == "PASS")
+            cross_pass = (test_verdict == "PASS" and battery_verdict == "PASS"
+                          and cross["agree"])
             records.append({
                 "test": test_id,
                 "battery": battery_id,
@@ -178,13 +246,14 @@ def run() -> dict:
     started = time.time()
     tests = _nanobot_rows()
     parity = _parity_guard()
+    cross = cross_run_quantities()
     records, per_test, per_family = _cross_results()
     wall = time.time() - started
 
     n_tests_pass = sum(1 for t in tests if t["verdict"] == "PASS")
     n_cross_pass = sum(1 for r in records if r["cross_pass"])
     matrix_pass = (n_tests_pass == N_TESTS and parity["ok"]
-                   and n_cross_pass == N_CROSS)
+                   and n_cross_pass == N_CROSS and cross["agree"])
 
     test_assertions = [
         A(f"{test['id']}_cross_outcome",
@@ -218,6 +287,21 @@ def run() -> dict:
         f"{parity['n_batteries']}/{N_BATTERIES} batteries = "
         f"{n_cross_pass}/{N_CROSS}"))
     test_assertions.append(A(
+        "nanobot_matrix_cross_run_quantities",
+        "the actual cross-run: the two sides' live pass fractions agree "
+        "digit for digit (deviation 0.0)",
+        {"nanobot_pass_fraction": cross["nanobot_pass_fraction"],
+         "battery_pass_fraction": cross["battery_pass_fraction"],
+         "deviation_battery_minus_nanobot":
+             cross["deviation_battery_minus_nanobot"],
+         "n_tests": cross["n_tests"], "n_batteries": cross["n_batteries"],
+         "standing": cross["standing"]},
+        cross["agree"],
+        "Stage 2 item 6: the cross verdict is decided by this comparison — "
+        "each side's pass fraction over its live-built rows (the 40 nanobot "
+        "rows; the 250 medical rows of the parity guard's live leg) — not "
+        "by a conjunction of committed verdict strings"))
+    test_assertions.append(A(
         "nanobot_matrix_master_binding",
         "the nanobot probes bind DEFAULT_WAV (the MASTER carrier)",
         _master_binding(), _master_binding()["binds_master"],
@@ -233,6 +317,12 @@ def run() -> dict:
         "The batteries' verdicts come from their committed artifacts; the "
         "parity guard re-derives the current verdicts live and asserts they "
         "equal the artifacts.",
+        "THE CROSS-RUN (Stage 2 item 6): the cross verdict is decided by "
+        "the actual cross-run — the two sides' live pass fractions compared "
+        f"digit for digit (nanobot {cross['nanobot_pass_fraction']!r}, "
+        f"battery {cross['battery_pass_fraction']!r}, deviation "
+        f"{cross['deviation_battery_minus_nanobot']!r}) — not by a "
+        "conjunction of the two committed verdict strings.",
         "THE CENSUS TOUCH: this harness writes the ONE committed JSON "
         "battery/results/nanobot_matrix.json; the 40-row module writes no "
         "committed artifact of its own, so the estate's "
@@ -258,6 +348,7 @@ def run() -> dict:
             "per_test": per_test,
             "per_family": per_family,
             "parity": parity,
+            "cross_run": cross,
             "master": _master_binding(),
             "wall_time_s": round(wall, 3),
             "wall_time_report": (
@@ -286,8 +377,9 @@ def run() -> dict:
         },
         "findings": findings,
         "voice": ("the matrix crosses every nanobot test over every medical "
-                  "battery — 40 × 250 = 10,000 cross-runs, every one a "
-                  "record"),
+                  "battery — 40 × 250 = 10,000 cross-results, every one a "
+                  "record, the cross verdict decided by the one actual "
+                  "cross-run over the two sides' live quantities"),
     }
     finalize(data)
     return data

@@ -9,16 +9,58 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "acoustic coherence carrier: ladder_rung_hz at rung(s) [1, 2] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "acoustic coherence carrier",
+        "rungs": [
+          1,
+          2
+        ],
+        "static": {
+          "1": 854.3219460599445,
+          "2": 1382.3219460599446
+        },
+        "motion": {
+          "1": 1382.3219460599446,
+          "2": 2236.643892119889
+        },
+        "per_rung": [
+          {
+            "rung": 1,
+            "static_kappa0_hz": 854.3219460599445,
+            "motion_kappa1_hz": 1382.3219460599446,
+            "static_depth": 46.978713763747805,
+            "motion_depth": 29.03444185374864,
+            "coherence_motion_leg": 0.9051603633028047,
+            "deviation_from_law": 0.0
+          },
+          {
+            "rung": 2,
+            "static_kappa0_hz": 1382.3219460599446,
+            "motion_kappa1_hz": 2236.643892119889,
+            "static_depth": 29.03444185374864,
+            "motion_depth": 17.944271909999163,
+            "coherence_motion_leg": 0.8484593252095213,
+            "deviation_from_law": 0.0
+          }
+        ],
+        "deviation_from_law": 0.0,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "stethoscope_coherence_budget",
           "stethoscope_exact_ladder",
           "stethoscope_floor_never_zero",
           "stethoscope_acoustic_field",
-          "stethoscope_declaration"
+          "stethoscope_declaration",
+          "stethoscope_device_pair"
         ],
-        "n": 5,
-        "n_pass": 5
+        "n": 6,
+        "n_pass": 6
       },
       "verdict": "PASS",
       "assertions": [
@@ -79,6 +121,28 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "stethoscope_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "acoustic coherence carrier",
+            "rungs": [
+              1,
+              2
+            ],
+            "static_kappa0_hz": {
+              "1": 854.3219460599445,
+              "2": 1382.3219460599446
+            },
+            "motion_kappa1_hz": {
+              "1": 1382.3219460599446,
+              "2": 2236.643892119889
+            },
+            "max_deviation_from_law": 0.0
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -89,6 +153,47 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "acoustic coherence carrier: ladder_rung_hz at rung(s) [1, 2] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "acoustic coherence carrier",
+        "rungs": [
+          1,
+          2
+        ],
+        "static": {
+          "1": 854.3219460599445,
+          "2": 1382.3219460599446
+        },
+        "motion": {
+          "1": 1382.3219460599446,
+          "2": 2236.643892119889
+        },
+        "per_rung": [
+          {
+            "rung": 1,
+            "static_kappa0_hz": 854.3219460599445,
+            "motion_kappa1_hz": 1382.3219460599446,
+            "static_depth": 46.978713763747805,
+            "motion_depth": 29.03444185374864,
+            "coherence_motion_leg": 0.9051603633028047,
+            "deviation_from_law": 0.0
+          },
+          {
+            "rung": 2,
+            "static_kappa0_hz": 1382.3219460599446,
+            "motion_kappa1_hz": 2236.643892119889,
+            "static_depth": 29.03444185374864,
+            "motion_depth": 17.944271909999163,
+            "coherence_motion_leg": 0.8484593252095213,
+            "deviation_from_law": 0.0
+          }
+        ],
+        "deviation_from_law": 0.0,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "stethoscope_coherence_budget",
@@ -97,10 +202,11 @@
           "stethoscope_gain_envelope",
           "stethoscope_duty_gate",
           "stethoscope_comb_invariant",
-          "stethoscope_declaration"
+          "stethoscope_declaration",
+          "stethoscope_device_pair"
         ],
-        "n": 7,
-        "n_pass": 7
+        "n": 8,
+        "n_pass": 8
       },
       "verdict": "PASS",
       "assertions": [
@@ -177,6 +283,28 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "stethoscope_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "acoustic coherence carrier",
+            "rungs": [
+              1,
+              2
+            ],
+            "static_kappa0_hz": {
+              "1": 854.3219460599445,
+              "2": 1382.3219460599446
+            },
+            "motion_kappa1_hz": {
+              "1": 1382.3219460599446,
+              "2": 2236.643892119889
+            },
+            "max_deviation_from_law": 0.0
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -192,6 +320,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "stethoscope_coherence_budget",
@@ -296,6 +425,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "stethoscope_coherence_budget",
@@ -401,6 +531,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "stethoscope_coherence_budget",
@@ -511,6 +642,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "stethoscope_coherence_budget",
@@ -559,7 +691,7 @@
             "test_suite": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/corporate/devices/tests/test_device_batteries.py",
             "test_suite_exists": true,
             "results_dir": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/results",
-            "n_results_json": 70,
+            "n_results_json": 71,
             "min_validation_records": 1
           },
           "pass": true,
@@ -609,6 +741,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "stethoscope_coherence_budget",
@@ -653,7 +786,7 @@
           "name": "stethoscope_chain_record",
           "expected": "the receipt chain verifies end-to-end (WAV-bound, genesis-anchored)",
           "actual": {
-            "n": 2608,
+            "n": 2970,
             "ok": false,
             "genesis_ok": true,
             "n_errors": 2525
@@ -690,6 +823,7 @@
       },
       "verdict_code": "[DECLARED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "stethoscope_coherence_budget",
@@ -828,7 +962,25 @@
       "expected": "PASS",
       "actual": "FAIL",
       "pass": false,
-      "detail": "Stethoscope (bed readout): 7/8 standards PASS; 49/50 checks"
+      "detail": "Stethoscope (bed readout): 7/8 standards PASS; 51/52 checks"
+    },
+    {
+      "name": "stethoscope_device_pair_verdict",
+      "expected": "the device's principal quantity compared as a static | motion pair (kappa=0 vs kappa=1), deviation <= 1e-12",
+      "actual": {
+        "quantity": "acoustic coherence carrier",
+        "static_kappa0_hz": {
+          "1": 854.3219460599445,
+          "2": 1382.3219460599446
+        },
+        "motion_kappa1_hz": {
+          "1": 1382.3219460599446,
+          "2": 2236.643892119889
+        },
+        "deviation_from_law": 0.0
+      },
+      "pass": true,
+      "detail": "Stethoscope (bed readout): the pair — static (kappa=0) {'1': 854.3219460599445, '2': 1382.3219460599446} Hz, motion (kappa=1) {'1': 1382.3219460599446, '2': 2236.643892119889} Hz, deviation from the law 0.0"
     },
     {
       "name": "stethoscope_verdict_discipline",
@@ -875,8 +1027,8 @@
       "ISO 13485",
       "FDA 510(k)"
     ],
-    "n_check_assertions": 50,
-    "n_pass_check_assertions": 49,
+    "n_check_assertions": 52,
+    "n_pass_check_assertions": 51,
     "row_verdicts": {
       "ISO 80601-1": "PASS",
       "IEC 60601-1": "PASS",
@@ -940,18 +1092,60 @@
         "verdict": "[DECLARED]"
       }
     ],
+    "device_pair": {
+      "quantity": "acoustic coherence carrier: ladder_rung_hz at rung(s) [1, 2] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+      "quantity_name": "acoustic coherence carrier",
+      "rungs": [
+        1,
+        2
+      ],
+      "static": {
+        "1": 854.3219460599445,
+        "2": 1382.3219460599446
+      },
+      "motion": {
+        "1": 1382.3219460599446,
+        "2": 2236.643892119889
+      },
+      "per_rung": [
+        {
+          "rung": 1,
+          "static_kappa0_hz": 854.3219460599445,
+          "motion_kappa1_hz": 1382.3219460599446,
+          "static_depth": 46.978713763747805,
+          "motion_depth": 29.03444185374864,
+          "coherence_motion_leg": 0.9051603633028047,
+          "deviation_from_law": 0.0
+        },
+        {
+          "rung": 2,
+          "static_kappa0_hz": 1382.3219460599446,
+          "motion_kappa1_hz": 2236.643892119889,
+          "static_depth": 29.03444185374864,
+          "motion_depth": 17.944271909999163,
+          "coherence_motion_leg": 0.8484593252095213,
+          "deviation_from_law": 0.0
+        }
+      ],
+      "deviation_from_law": 0.0,
+      "invariant_hz": 40134.94616603813,
+      "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+      "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+      "pass": true
+    },
     "declaration": "the Stethoscope (bed readout)'s function is the field's coherence at rung(s) 1, 2 (rung 1 = Molecular vibration, cell membrane, tissue repair; rung 2 = Bond stretching, protein folding, drug binding); the rung reading is the DECLARED LiveEarModel reading (rung 1 coherence 0.905160; rung 2 coherence 0.848459) — computed from the wave-ear readback's chapter/lane/frame, never a measured tissue value; the standards ISO 80601-1 / IEC 60601-1 are answered by the build's existing assertions; the verdict is [PREDICTED] — the device conversion is the rung's coherence (PERSON_FIELD_SPEC.md §3), the field's own reading; the floor is never zero (Law 171)",
     "spoken_drop": "no stethoscope / no acoustic auscultation apparatus — the acoustic coherence test goes quiet in wave mode",
     "wave_mode_substitute": "the rung-1/2 FIELD-CARRIED coherence (the molecular / bond-stretching rungs) + the wave file's acoustic field + the playback-gain envelope"
   },
   "findings": [
-    "Stethoscope (bed readout): 7/8 standards PASS; 49/50 checks.",
+    "Stethoscope (bed readout): 7/8 standards PASS; 51/52 checks.",
+    "The static | motion pair (acoustic coherence carrier): static (kappa=0) {'1': 854.3219460599445, '2': 1382.3219460599446} Hz; motion (kappa=1) {'1': 1382.3219460599446, '2': 2236.643892119889} Hz; deviation from the law 0.0 — PASS.",
     "The cross-cutting families (6 rows: IEC 60601-1-2, IEC 60601-1-11, ISO 14971, IEC 62304, ISO 13485, FDA 510(k)) are carried by every device's battery.",
     "The spoken drop: no stethoscope / no acoustic auscultation apparatus — the acoustic coherence test goes quiet in wave mode.",
     "The wave-mode substitute: the rung-1/2 FIELD-CARRIED coherence (the molecular / bond-stretching rungs) + the wave file's acoustic field + the playback-gain envelope."
   ],
-  "n_assertions": 10,
-  "n_pass": 8,
+  "n_assertions": 11,
+  "n_pass": 9,
   "n_fail": 2,
   "pass": false
 }

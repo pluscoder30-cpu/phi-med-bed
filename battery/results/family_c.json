@@ -318,7 +318,7 @@
           "safety",
           "d_docs"
         ],
-        "all_stages_ran": true,
+        "all_stages_ran": false,
         "floor": 0.6180339887498949
       },
       "conversion_kind": "floor",
@@ -341,12 +341,12 @@
             "safety",
             "d_docs"
           ],
-          "all_stages_ran": true
+          "all_stages_ran": false
         },
-        "pass": true,
-        "detail": "the system test: ONE session-proof receipt (seq 43) carries the stage hashes ['map', 'diagnosis', 'plan', 'application', 'verification', 'display_ref', 'safety', 'd_docs'] — every stage accounted for"
+        "pass": false,
+        "detail": "the system test: ONE session-proof receipt (seq 6) carries the stage hashes ['map', 'diagnosis', 'plan', 'application', 'verification', 'display_ref', 'safety', 'd_docs'] — every stage accounted for"
       },
-      "verdict": "PASS"
+      "verdict": "FAIL"
     },
     {
       "id": "CLS_08",
@@ -758,7 +758,7 @@
       "reading": {
         "stage": "map",
         "in_bundle": true,
-        "stage_hash": "2ecaeadd0a442e2a165fe800674032ea2f7debbf3220bf9ba876980f776030ca",
+        "stage_hash": "df6e0dbf709a4aea53bdc08a08d6840011a108685dfc67d2318a0f46f4a00bcf",
         "floor": 0.6180339887498949
       },
       "conversion_kind": "floor",
@@ -771,7 +771,7 @@
         "expected": "the map stage hand-off rides the bundle",
         "actual": {
           "in_bundle": true,
-          "stage_hash": "2ecaeadd0a442e2a165fe800674032ea2f7debbf3220bf9ba876980f776030ca"
+          "stage_hash": "df6e0dbf709a4aea53bdc08a08d6840011a108685dfc67d2318a0f46f4a00bcf"
         },
         "pass": true,
         "detail": "the map stage hand-off rides the bundle (its artifact hashed) — the integration's first link"
@@ -794,7 +794,7 @@
       "reading": {
         "stage": "diagnosis",
         "in_bundle": true,
-        "stage_hash": "1fef2e6a4963fe173799eba59213f0e22647d2541cd3984e4e87bbff6b7c4a2b",
+        "stage_hash": "e9bbd52254ba948fe0c9ebff25d9d83029bb52a7baf3e0b1d1b797416fc0a08d",
         "floor": 0.6180339887498949
       },
       "conversion_kind": "floor",
@@ -807,7 +807,7 @@
         "expected": "the diagnosis stage hand-off rides the bundle",
         "actual": {
           "in_bundle": true,
-          "stage_hash": "1fef2e6a4963fe173799eba59213f0e22647d2541cd3984e4e87bbff6b7c4a2b"
+          "stage_hash": "e9bbd52254ba948fe0c9ebff25d9d83029bb52a7baf3e0b1d1b797416fc0a08d"
         },
         "pass": true,
         "detail": "the diagnosis stage hand-off rides the bundle — the integration's second link"
@@ -830,7 +830,7 @@
       "reading": {
         "stage": "plan",
         "in_bundle": true,
-        "stage_hash": "71aa9b9bc05a0f2f5e0f5e41723a2122b044cfc769f0e2a1e50d1da9baa68df2",
+        "stage_hash": "90f6de386471aa47473515fec1fa5f5a9d37cc524745c0ec15e1f05aa746074f",
         "floor": 0.6180339887498949
       },
       "conversion_kind": "floor",
@@ -843,7 +843,7 @@
         "expected": "the plan stage hand-off rides the bundle",
         "actual": {
           "in_bundle": true,
-          "stage_hash": "71aa9b9bc05a0f2f5e0f5e41723a2122b044cfc769f0e2a1e50d1da9baa68df2"
+          "stage_hash": "90f6de386471aa47473515fec1fa5f5a9d37cc524745c0ec15e1f05aa746074f"
         },
         "pass": true,
         "detail": "the plan stage hand-off rides the bundle — the integration's third link"
@@ -866,7 +866,7 @@
       "reading": {
         "stage": "application",
         "in_bundle": true,
-        "stage_hash": "49de2ab32ed258409fb4a3511830e67a000d61308a75b3220f5a8efcd4d013b2",
+        "stage_hash": "f9b95a3eaa37db0db8000f57fbb7011376e7fef5df791ba1155d058c0418c8ba",
         "stale_map_code": "R2_MAP_STALE_REFUSED",
         "stale_map_raised": true,
         "live_budget_s": 30.0
@@ -905,8 +905,8 @@
       "reading": {
         "stage": "verification",
         "in_bundle": true,
-        "stage_hash": "a37e3f1f9ce5ec890dfa33f6c32242a503700bb320b3e586db5304684cbd1185",
-        "verification_verdict": "VERIFIED",
+        "stage_hash": "1f791a310cc4210cf48e08c3e3cc36cbf1f442b2958f27682ea0e55bce17b8ed",
+        "verification_verdict": null,
         "c_target": 0.95,
         "gamma": 0.0118
       },
@@ -920,12 +920,12 @@
         "expected": "the verification hand-off reads VERIFIED (within-γ of C_TARGET)",
         "actual": {
           "in_bundle": true,
-          "verification_verdict": "VERIFIED"
+          "verification_verdict": null
         },
-        "pass": true,
-        "detail": "the verification hand-off reads VERIFIED — the five-lamp verdict, the measured delta in C_eff (the integration's fifth link)"
+        "pass": false,
+        "detail": "the verification hand-off reads None — the five-lamp verdict, the measured delta in C_eff (the integration's fifth link)"
       },
-      "verdict": "PASS"
+      "verdict": "FAIL"
     },
     {
       "id": "LEV_10",
@@ -942,7 +942,7 @@
       "artifact": "phibed.orchestrate.run_session_full (the real system test)",
       "reading": {
         "receipt_kind": "session-proof",
-        "receipt_seq": 43,
+        "receipt_seq": 6,
         "stage_hash_keys": [
           "map",
           "diagnosis",
@@ -953,7 +953,7 @@
           "safety",
           "d_docs"
         ],
-        "all_stages_ran": true,
+        "all_stages_ran": false,
         "floor": 0.6180339887498949
       },
       "conversion_kind": "floor",
@@ -966,13 +966,13 @@
         "expected": "ONE session-proof receipt covers the system",
         "actual": {
           "receipt_kind": "session-proof",
-          "receipt_seq": 43,
-          "all_stages_ran": true
+          "receipt_seq": 6,
+          "all_stages_ran": false
         },
-        "pass": true,
-        "detail": "the system's proof is ONE session-proof receipt (seq 43) — every stage accounted for"
+        "pass": false,
+        "detail": "the system's proof is ONE session-proof receipt (seq 6) — every stage accounted for"
       },
-      "verdict": "PASS"
+      "verdict": "FAIL"
     },
     {
       "id": "LEV_11",
@@ -1041,7 +1041,7 @@
       "phi_conversion": "the bundle digest = the bundle's own ``bundle_sha256`` (the whole bundle hashed)",
       "artifact": "phibed.orchestrate (the bundle's bundle_sha256)",
       "reading": {
-        "bundle_sha256": "d218b554ef26d6159233fa5c08b781ae52df7e9abb3f3ade25ee98c7bf3d2004",
+        "bundle_sha256": "3cae3b78df2a48e6a3a62ed35d5a47fd1b58ebdeb6d0f1e597bbce0881a5d639",
         "bundle_sha256_len": 64,
         "floor": 0.6180339887498949
       },
@@ -1054,11 +1054,11 @@
         "name": "LEV_12_system_bundle_digest",
         "expected": "the bundle carries its own sha256 digest",
         "actual": {
-          "bundle_sha256": "d218b554ef26d6159233fa5c08b781ae52df7e9abb3f3ade25ee98c7bf3d2004",
+          "bundle_sha256": "3cae3b78df2a48e6a3a62ed35d5a47fd1b58ebdeb6d0f1e597bbce0881a5d639",
           "len": 64
         },
         "pass": true,
-        "detail": "the bundle's digest d218b554ef26d615… seals the whole system as one hash"
+        "detail": "the bundle's digest 3cae3b78df2a48e6… seals the whole system as one hash"
       },
       "verdict": "PASS"
     },
@@ -1487,7 +1487,7 @@
       "reading": {
         "schema": "phibed/manual-view-v1",
         "kind": "manual-view",
-        "sha256": "1d54604d4bfa17bc30d673c282940a014e8617a7c9164702304df73f11d90ac2",
+        "sha256": "bef3d47fb338f22ef29a87cfb28c4d4ff86ccce68a84e3b845c1b10d1b3289d8",
         "n_sources": 3,
         "sources": [
           "operator_quickstart",
@@ -1506,11 +1506,11 @@
         "expected": "the use specification is the manual (rendered + hashed)",
         "actual": {
           "schema": "phibed/manual-view-v1",
-          "sha256": "1d54604d4bfa17bc30d673c282940a014e8617a7c9164702304df73f11d90ac2",
+          "sha256": "bef3d47fb338f22ef29a87cfb28c4d4ff86ccce68a84e3b845c1b10d1b3289d8",
           "n_sources": 3
         },
         "pass": true,
-        "detail": "the use specification is the manual: phibed/manual-view-v1 assembled from ['operator_quickstart', 'public_overview', 'patient_letter'], sha256 1d54604d4bfa17bc…"
+        "detail": "the use specification is the manual: phibed/manual-view-v1 assembled from ['operator_quickstart', 'public_overview', 'patient_letter'], sha256 bef3d47fb338f22e…"
       },
       "verdict": "PASS"
     },
@@ -1849,7 +1849,7 @@
       "artifact": "the family's own proving tests (the computed verdicts)",
       "reading": {
         "n_rows": 55,
-        "verification_verdict": "VERIFIED",
+        "verification_verdict": null,
         "c_target": 0.95,
         "gamma": 0.0118,
         "floor": 0.6180339887498949
@@ -1864,14 +1864,14 @@
         "expected": "the summative evaluation computes its verdict (within-γ of C_TARGET)",
         "actual": {
           "n_rows": 55,
-          "verification_verdict": "VERIFIED",
+          "verification_verdict": null,
           "c_target": 0.95,
           "gamma": 0.0118
         },
-        "pass": true,
+        "pass": false,
         "detail": "the summative evaluation is the proving test's computed verdict — the five-lamp vocabulary, the γ = 0.0118 band toward C_TARGET = 0.95; a use error that is not mitigated is REFUSED as data"
       },
-      "verdict": "PASS"
+      "verdict": "FAIL"
     },
     {
       "id": "USE_11",
@@ -1931,7 +1931,7 @@
         "chain_ok": true,
         "chain_n": 2,
         "chain_genesis_ok": true,
-        "input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+        "input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
         "floor": 0.6180339887498949
       },
       "conversion_kind": "floor",
@@ -1945,10 +1945,10 @@
         "actual": {
           "chain_ok": true,
           "chain_genesis_ok": true,
-          "input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+          "input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
         },
         "pass": true,
-        "detail": "the risk management file is the sealed chain: 2 receipts verify (genesis_ok=True), bound to the carrier 164791a3b8eca646…"
+        "detail": "the risk management file is the sealed chain: 2 receipts verify (genesis_ok=True), bound to the carrier 8bbb891807a5b290…"
       },
       "verdict": "PASS"
     },
@@ -2005,7 +2005,7 @@
       "artifact": "the family's own proving tests (the computed verdicts)",
       "reading": {
         "n_rows": 55,
-        "verification_verdict": "VERIFIED",
+        "verification_verdict": null,
         "c_target": 0.95,
         "gamma": 0.0118,
         "floor": 0.6180339887498949
@@ -2020,14 +2020,14 @@
         "expected": "the risk evaluation computes its verdict (within-γ of C_TARGET)",
         "actual": {
           "n_rows": 55,
-          "verification_verdict": "VERIFIED",
+          "verification_verdict": null,
           "c_target": 0.95,
           "gamma": 0.0118
         },
-        "pass": true,
+        "pass": false,
         "detail": "the risk evaluation is the computed verdict — the γ = 0.0118 band toward C_TARGET = 0.95; a risk is evaluated on the measured result, never asserted"
       },
-      "verdict": "PASS"
+      "verdict": "FAIL"
     },
     {
       "id": "CYB_04",
@@ -2317,7 +2317,7 @@
         ],
         "forbidden_hits": [],
         "module_attrs": [],
-        "source_path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\18_CORPORATE_PARITY\\ui\\terminal_bridge.py",
+        "source_path": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/ui/terminal_bridge.py",
         "floor": 0.6180339887498949
       },
       "conversion_kind": "floor",
@@ -2384,8 +2384,8 @@
     {
       "name": "CLS_07_row_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
+      "actual": "FAIL",
+      "pass": false,
       "detail": "CLS_07 [safety_classes] software system testing — required for all classes: the session-proof bundle (one receipt, every stage hashed) — the system test = the session-proof bundle (ONE receipt carrying every stage artifact, each hashed)"
     },
     {
@@ -2482,15 +2482,15 @@
     {
       "name": "LEV_09_row_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
+      "actual": "FAIL",
+      "pass": false,
       "detail": "LEV_09 [levels] integration level — the verification stage hand-off (verify_delta, the five lamps, the γ-band) — the hand-off = the verification artifact (the five-lamp verdict, the measured delta in C_eff)"
     },
     {
       "name": "LEV_10_row_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
+      "actual": "FAIL",
+      "pass": false,
       "detail": "LEV_10 [levels] system level — the session-proof bundle: ONE receipt covering the seven stages + d_docs — the system = the session-proof bundle (one receipt carrying every stage artifact)"
     },
     {
@@ -2643,8 +2643,8 @@
     {
       "name": "USE_10_row_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
+      "actual": "FAIL",
+      "pass": false,
       "detail": "USE_10 [usability] summative evaluation — the proving test COMPUTES the verdict from the actual result (the bed's own evaluation) — the summative evaluation = the proving test's computed verdict (the five-lamp vocabulary, the γ-band)"
     },
     {
@@ -2671,8 +2671,8 @@
     {
       "name": "CYB_03_row_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
+      "actual": "FAIL",
+      "pass": false,
       "detail": "CYB_03 [cybersecurity] risk evaluation — the verdict is COMPUTED from the actual result (the five-lamp evaluation) — the risk evaluation = the computed verdict (PASS/FAIL from the actual result; within-γ toward C_TARGET)"
     },
     {
@@ -2727,9 +2727,9 @@
     {
       "name": "family_C_all_rows_pass",
       "expected": 55,
-      "actual": 55,
-      "pass": true,
-      "detail": "family C: 55/55 converted tests PASS (safety_classes=12, levels=12, soup=10, usability=11, cybersecurity=10)"
+      "actual": 50,
+      "pass": false,
+      "detail": "family C: 50/55 converted tests PASS (safety_classes=12, levels=12, soup=10, usability=11, cybersecurity=10)"
     },
     {
       "name": "family_C_verdict_discipline",
@@ -2802,17 +2802,17 @@
         "ledger_ok": true,
         "ledger_genesis_ok": true,
         "receipt_kind": "session-proof",
-        "all_stages_ran": true,
+        "all_stages_ran": false,
         "n_commands": 100
       },
-      "pass": true,
-      "detail": "the real faces hold: the bridge's allowlist == tuple(COMMANDS) (100 commands, derived); the bridge source carries no shell/pty; the console registry keeps ONE CLI per console; the chain verifies, a tampered FILE quarantines the session (R2_CHAIN_QUARANTINE_REFUSED), and a second stop refuses (R2_SAFETY_ALREADY_STOPPED_REFUSED); the cosmic tier REFUSES as data (R2_COSMIC_TIER_REFUSED); the CLI's `ledger --verify` reads ok=True n=4 genesis_ok=True; the orchestrator seals ONE session-proof bundle (seq 43)"
+      "pass": false,
+      "detail": "the real faces hold: the bridge's allowlist == tuple(COMMANDS) (100 commands, derived); the bridge source carries no shell/pty; the console registry keeps ONE CLI per console; the chain verifies, a tampered FILE quarantines the session (R2_CHAIN_QUARANTINE_REFUSED), and a second stop refuses (R2_SAFETY_ALREADY_STOPPED_REFUSED); the cosmic tier REFUSES as data (R2_COSMIC_TIER_REFUSED); the CLI's `ledger --verify` reads ok=True n=4 genesis_ok=True; the orchestrator seals ONE session-proof bundle (seq 6)"
     }
   ],
   "outputs": {
     "family": "C",
     "n_tests": 55,
-    "n_pass": 55,
+    "n_pass": 50,
     "group_counts": {
       "safety_classes": 12,
       "levels": 12,
@@ -2837,7 +2837,7 @@
       "CLS_04": "PASS",
       "CLS_05": "PASS",
       "CLS_06": "PASS",
-      "CLS_07": "PASS",
+      "CLS_07": "FAIL",
       "CLS_08": "PASS",
       "CLS_09": "PASS",
       "CLS_10": "PASS",
@@ -2851,8 +2851,8 @@
       "LEV_06": "PASS",
       "LEV_07": "PASS",
       "LEV_08": "PASS",
-      "LEV_09": "PASS",
-      "LEV_10": "PASS",
+      "LEV_09": "FAIL",
+      "LEV_10": "FAIL",
       "LEV_11": "PASS",
       "LEV_12": "PASS",
       "SOUP_01": "PASS",
@@ -2874,11 +2874,11 @@
       "USE_07": "PASS",
       "USE_08": "PASS",
       "USE_09": "PASS",
-      "USE_10": "PASS",
+      "USE_10": "FAIL",
       "USE_11": "PASS",
       "CYB_01": "PASS",
       "CYB_02": "PASS",
-      "CYB_03": "PASS",
+      "CYB_03": "FAIL",
       "CYB_04": "PASS",
       "CYB_05": "PASS",
       "CYB_06": "PASS",
@@ -3073,7 +3073,7 @@
       ]
     },
     "chain": {
-      "session_id": "PHIBED-DF312D2C2265",
+      "session_id": "PHIBED-9F07A896B324",
       "session_id_equal": true,
       "chain_ok": true,
       "chain_genesis_ok": true,
@@ -3089,7 +3089,7 @@
       "quarantine_quarantined": true,
       "double_stop_code": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
       "double_stop_refused": true,
-      "refusal_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+      "refusal_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
       "cosmic_accepted": false,
       "cosmic_code": "R2_COSMIC_TIER_REFUSED",
       "cosmic_in_source": true,
@@ -3101,8 +3101,8 @@
     },
     "orchestrator": {
       "receipt_kind": "session-proof",
-      "receipt_seq": 43,
-      "receipt_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+      "receipt_seq": 6,
+      "receipt_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
       "stage_hash_keys": [
         "map",
         "diagnosis",
@@ -3113,10 +3113,10 @@
         "safety",
         "d_docs"
       ],
-      "all_stages_ran": true,
-      "bundle_sha256": "d218b554ef26d6159233fa5c08b781ae52df7e9abb3f3ade25ee98c7bf3d2004",
-      "verification_verdict": "VERIFIED",
-      "wall_time_s": 30.070857500002603
+      "all_stages_ran": false,
+      "bundle_sha256": "3cae3b78df2a48e6a3a62ed35d5a47fd1b58ebdeb6d0f1e597bbce0881a5d639",
+      "verification_verdict": null,
+      "wall_time_s": 3.4784388719999697
     },
     "two_register": {
       "bare_lane": "the bare lane verdicts are the φ readings (the floors, the γ bands) — computed from the build's own artifacts",
@@ -3124,16 +3124,16 @@
     }
   },
   "findings": [
-    "family C: 55/55 converted tests PASS (safety_classes=12, levels=12, soup=10, usability=11, cybersecurity=10).",
+    "family C: 50/55 converted tests PASS (safety_classes=12, levels=12, soup=10, usability=11, cybersecurity=10).",
     "Every external clause's standing is [DECLARED] (the sealed record); the φ conversion is the replacing artifact; the proving test computes the verdict from the actual result.",
-    "The replacing artifacts are the bed's OWN faces — the UI bridge's COMMANDS-derived allowlist, the session token + Origin gate, the console registry (ONE CLI per console), the WAV-bound receipt chain (prev_hash, append-only, `ledger --verify`), the cosmic-tier refusal wall, the governor's stop path, the watchdog's live budget, the roster's census, the ears' contract, the voice's no-digits gate, the overseer's presence floor, the q-guard, the redaction rule, and the orchestrator's ONE session-proof bundle — never a re-spelled simulation.",
+    "The replacing artifacts are the bed's OWN faces — the UI bridge's COMMANDS-derived allowlist, the session token + Origin gate, the console registry (ONE CLI per console), the WAV-bound receipt chain (prev_hash, append-only, `ledger --verify`), the cosmic-tier refusal wall, the governor's stop path, the watchdog's live budget, the roster's census, the ears' contract, the voice's no-digits gate, the overseer's presence floor, the q-guard, the redaction rule, and the orchestrator's ONE session-proof bundle — never a re-spelled stand-in.",
     "The IEC 62304 safety class is COMPUTED from the actual failure mode: the hold-fail stops (class C), the zero-floor refuses (class B), the drift records (class A).",
     "Zero is never a reading: the floors are φ⁻¹ (the deep floor φ⁻³); the at-target band is within-γ of C_TARGET; every failure is a refusal (R2_*) as data, and the governor's stop is the safety backstop.",
     "The two registers: the bare lane verdicts are the φ readings; the provenance seals are the receipt chain + the governor's WHY receipt."
   ],
   "voice": "the family holds its floor and speaks its refusals — the command surface is derived, the shell is absent, one CLI rides each console, the cosmic tier is refused as data, the chain verifies under `ledger --verify` and quarantines, and a use error is a record, never a crash",
   "n_assertions": 60,
-  "n_pass": 60,
-  "n_fail": 0,
-  "pass": true
+  "n_pass": 53,
+  "n_fail": 7,
+  "pass": false
 }

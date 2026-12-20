@@ -172,7 +172,7 @@
     "super_field_check": {
       "B_target": 0.00025,
       "B_check": 0.00025,
-      "ladder_sum": 2.5623058987490532,
+      "ladder_sum": 2.562305898749054,
       "segment_currents": [
         1.0,
         0.6180339887498948,
@@ -185,7 +185,7 @@
       ]
     },
     "amplitude_ladder": {
-      "ladder_sum": 2.5623058987490532
+      "ladder_sum": 2.562305898749054
     }
   },
   "assertions": [
@@ -241,7 +241,7 @@
     {
       "name": "amplitude_ladder_sum_matches_em_feild",
       "expected": 2.5623058987490532,
-      "actual": 2.5623058987490532,
+      "actual": 2.562305898749054,
       "pass": true,
       "detail": ""
     }

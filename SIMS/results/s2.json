@@ -144,8 +144,8 @@
       "schema": "phibed/receipt-v1",
       "instrument": "phibed",
       "units": "dimensionless",
-      "alg": "ES256",
-      "hash": "f4feea883162d27a8b2654bb8a07de67efa1c2173dd50b89efc3aef25e389105",
+      "alg": "SHA256-CHAIN",
+      "hash": "88e84330cba31c54bbbc37dd0226e2c66ccd2fd67830e10ced4e274b300e2304",
       "verify_ok": true,
       "verify_errors": []
     }
@@ -191,7 +191,7 @@
       "expected": true,
       "actual": true,
       "pass": true,
-      "detail": "seq=1 alg=ES256 schema=phibed/receipt-v1"
+      "detail": "seq=1 alg=SHA256-CHAIN schema=phibed/receipt-v1"
     },
     {
       "name": "refusal_receipt_schema_is_phibed",
@@ -210,7 +210,7 @@
   ],
   "physics_findings": [
     "The F7 wall is a pure content classifier: it sniffs the magic bytes first and falls back to the extension, so a lossy file renamed .wav is still refused and a lossless file renamed .mp3 is still accepted.",
-    "Every refusal carries a sealed phibed receipt (schema phibed/receipt-v1, alg ES256); the refusal is an artifact, not a console message."
+    "Every refusal carries a sealed phibed receipt (schema phibed/receipt-v1, alg SHA256-CHAIN); the refusal is an artifact, not a console message."
   ],
   "stdout": "",
   "stderr": "",

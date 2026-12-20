@@ -40,7 +40,7 @@
           "snapshot_restored": true
         },
         "face_code": "R2_SAFETY_HOLD_FAIL",
-        "receipt_hash": "f26ae0defb26e76856baa739e50bb82b6fc8750d4ced3e206f53a23ffcb20481",
+        "receipt_hash": "a4ed296c8d6f3b7a6c42792fad40e8d0fa4e079203748c43da2a802b65e68d5d",
         "condition": "hold_fail",
         "alarm_name": "HOLD-FAIL",
         "face": "phibed.safety.Governor.on_beat",
@@ -62,7 +62,7 @@
           "action": "stop"
         },
         "pass": true,
-        "detail": "hold_fail: the face phibed.safety.Governor.on_beat raised HOLD-FAIL (R2_SAFETY_HOLD_FAIL) — detected=True, the hazard record is sealed (receipt f26ae0defb26…)"
+        "detail": "hold_fail: the face phibed.safety.Governor.on_beat raised HOLD-FAIL (R2_SAFETY_HOLD_FAIL) — detected=True, the hazard record is sealed (receipt a4ed296c8d6f…)"
       },
       "verdict": "PASS"
     },
@@ -90,7 +90,7 @@
           ]
         },
         "face_code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
-        "receipt_hash": "4b6aa7e7fff6da0e2719e12e4f7925937c187c6e27398a0d48260b23a3e34664",
+        "receipt_hash": "00ed876cbe8b85c91b9366e8252c7412dfff38bbf60fb2bb16a45b8feed3ee57",
         "condition": "zero_floor",
         "alarm_name": "ZERO-FLOOR",
         "face": "phibed.safety.Governor.on_beat",
@@ -112,7 +112,7 @@
           "action": "refusal"
         },
         "pass": true,
-        "detail": "zero_floor: the face phibed.safety.Governor.on_beat raised ZERO-FLOOR (R2_SAFETY_ZERO_FLOOR_REFUSED) — detected=True, the hazard record is sealed (receipt 4b6aa7e7fff6…)"
+        "detail": "zero_floor: the face phibed.safety.Governor.on_beat raised ZERO-FLOOR (R2_SAFETY_ZERO_FLOOR_REFUSED) — detected=True, the hazard record is sealed (receipt 00ed876cbe8b…)"
       },
       "verdict": "PASS"
     },
@@ -143,7 +143,7 @@
           "reason": "R2_NANOID_CENSUS_UNBALANCED_REFUSED: the swarm does not balance — out=1 in=0 (served + owed == granted, Law 7; owed=1 soul(s) still outside) — the working set cannot close while the dose has not crossed both ways"
         },
         "face_code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
-        "receipt_hash": "8d89c5512955953a795e158cdfe7ed945eb303b92623cfb05e471ec350403546",
+        "receipt_hash": "7893a3966ce6072a18eaa299c9750b477e030e6147c88a6022ef41d5ee723483",
         "condition": "census_imbalance",
         "alarm_name": "CENSUS-UNBALANCED",
         "face": "phibed.nanoid.roster.Roster.close",
@@ -165,7 +165,7 @@
           "action": "refusal"
         },
         "pass": true,
-        "detail": "census_imbalance: the face phibed.nanoid.roster.Roster.close raised CENSUS-UNBALANCED (R2_NANOID_CENSUS_UNBALANCED_REFUSED) — detected=True, the hazard record is sealed (receipt 8d89c5512955…)"
+        "detail": "census_imbalance: the face phibed.nanoid.roster.Roster.close raised CENSUS-UNBALANCED (R2_NANOID_CENSUS_UNBALANCED_REFUSED) — detected=True, the hazard record is sealed (receipt 7893a3966ce6…)"
       },
       "verdict": "PASS"
     },
@@ -196,7 +196,7 @@
           "code": "R2_CAPTURE_CONTRACT_REFUSED"
         },
         "face_code": "R2_CAPTURE_CONTRACT_REFUSED",
-        "receipt_hash": "6eb440c76138fcebcc9f2ee5f75f90b7d121146f7ef51e3983eeb6e1e50be9e0",
+        "receipt_hash": "e738d92c6b8538a310b5654e3c01804ea42135700c5c6f6f1dc10a51fd3e9364",
         "condition": "contract_violation",
         "alarm_name": "CONTRACT-REFUSED",
         "face": "phibed.sniffer.live_capture.ear_contract_refusal",
@@ -218,7 +218,7 @@
           "action": "refusal"
         },
         "pass": true,
-        "detail": "contract_violation: the face phibed.sniffer.live_capture.ear_contract_refusal raised CONTRACT-REFUSED (R2_CAPTURE_CONTRACT_REFUSED) — detected=True, the hazard record is sealed (receipt 6eb440c76138…)"
+        "detail": "contract_violation: the face phibed.sniffer.live_capture.ear_contract_refusal raised CONTRACT-REFUSED (R2_CAPTURE_CONTRACT_REFUSED) — detected=True, the hazard record is sealed (receipt e738d92c6b85…)"
       },
       "verdict": "PASS"
     },
@@ -247,7 +247,7 @@
           "live_budget_s": 30.0
         },
         "face_code": "R2_MAP_STALE_REFUSED",
-        "receipt_hash": "986eb3316044846d70a897da18bc3cabbafb766b19de88b0d7434b133dbfd17d",
+        "receipt_hash": "b7201f3349368953682abaf5a038abeeb4b245567309357d9573bbac016932ae",
         "condition": "stale_map",
         "alarm_name": "MAP-STALE",
         "face": "phibed.session_map.Watchdog.assert_live_for_dispatch",
@@ -269,7 +269,7 @@
           "action": "refusal"
         },
         "pass": true,
-        "detail": "stale_map: the face phibed.session_map.Watchdog.assert_live_for_dispatch raised MAP-STALE (R2_MAP_STALE_REFUSED) — detected=True, the hazard record is sealed (receipt 986eb3316044…)"
+        "detail": "stale_map: the face phibed.session_map.Watchdog.assert_live_for_dispatch raised MAP-STALE (R2_MAP_STALE_REFUSED) — detected=True, the hazard record is sealed (receipt b7201f334936…)"
       },
       "verdict": "PASS"
     },
@@ -299,7 +299,7 @@
           "quarantine_in_source": true
         },
         "face_code": "R2_CHAIN_QUARANTINE_REFUSED",
-        "receipt_hash": "f84e25e6c30e637997df7db27af3e350b0c3fd541c67394e53a798f5ed3790ae",
+        "receipt_hash": "a7521705df68503a6525449167ebf89f6dc88d304660d7ac4eba2e6a623d0c4b",
         "condition": "chain_tamper",
         "alarm_name": "CHAIN-TAMPER",
         "face": "phibed.receipts.chain.verify_chain",
@@ -321,7 +321,7 @@
           "action": "refusal"
         },
         "pass": true,
-        "detail": "chain_tamper: the face phibed.receipts.chain.verify_chain raised CHAIN-TAMPER (R2_CHAIN_QUARANTINE_REFUSED) — detected=True, the hazard record is sealed (receipt f84e25e6c30e…)"
+        "detail": "chain_tamper: the face phibed.receipts.chain.verify_chain raised CHAIN-TAMPER (R2_CHAIN_QUARANTINE_REFUSED) — detected=True, the hazard record is sealed (receipt a7521705df68…)"
       },
       "verdict": "PASS"
     },
@@ -347,7 +347,7 @@
           "scale": null
         },
         "face_code": "R2_COSMIC_TIER_REFUSED",
-        "receipt_hash": "50e0510e67c773ec38ff12f37626d5cb8cceccd5c0ac0be7664615f98c881449",
+        "receipt_hash": "e59c3e1b751325be68dfe4fc37c80344c77ad1e6630bf55060579844e39f04b9",
         "condition": "cosmic_tier",
         "alarm_name": "COSMIC-TIER",
         "face": "phibed.session.Session.start_session",
@@ -369,7 +369,7 @@
           "action": "refusal"
         },
         "pass": true,
-        "detail": "cosmic_tier: the face phibed.session.Session.start_session raised COSMIC-TIER (R2_COSMIC_TIER_REFUSED) — detected=True, the hazard record is sealed (receipt 50e0510e67c7…)"
+        "detail": "cosmic_tier: the face phibed.session.Session.start_session raised COSMIC-TIER (R2_COSMIC_TIER_REFUSED) — detected=True, the hazard record is sealed (receipt e59c3e1b7513…)"
       },
       "verdict": "PASS"
     },
@@ -397,7 +397,7 @@
           "allowed_matches_commands": true
         },
         "face_code": "R2_UNKNOWN_COMMAND_REFUSED",
-        "receipt_hash": "7209ec6fa259e5db6c1311cfa722f2ba9758a932520e77bae761136b954b3760",
+        "receipt_hash": "3e96e38fb4301ce07502bdfdaaf5f287cf9b45b4224e1599a179a9ecf29da6ec",
         "condition": "unknown_command",
         "alarm_name": "UNKNOWN-COMMAND",
         "face": "terminal_bridge.check_allowlist",
@@ -419,7 +419,7 @@
           "action": "refusal"
         },
         "pass": true,
-        "detail": "unknown_command: the face terminal_bridge.check_allowlist raised UNKNOWN-COMMAND (R2_UNKNOWN_COMMAND_REFUSED) — detected=True, the hazard record is sealed (receipt 7209ec6fa259…)"
+        "detail": "unknown_command: the face terminal_bridge.check_allowlist raised UNKNOWN-COMMAND (R2_UNKNOWN_COMMAND_REFUSED) — detected=True, the hazard record is sealed (receipt 3e96e38fb430…)"
       },
       "verdict": "PASS"
     },
@@ -445,7 +445,7 @@
           "text": "the bed does not know that kind of report — refused as data, the voice speaks no salad"
         },
         "face_code": "R2_VOICE_KIND_UNKNOWN_REFUSED",
-        "receipt_hash": "e829dd1558a61485714a985a595ae373faf14af0bab5adbec8080b37f8eebc02",
+        "receipt_hash": "4ca1ab88311ba3f39fddd41b7f4d3c7e3a85fa03625051267e6baee8193c08a6",
         "condition": "unknown_kind",
         "alarm_name": "UNKNOWN-KIND",
         "face": "phibed.voice.narrator.narrate",
@@ -467,7 +467,7 @@
           "action": "refusal"
         },
         "pass": true,
-        "detail": "unknown_kind: the face phibed.voice.narrator.narrate raised UNKNOWN-KIND (R2_VOICE_KIND_UNKNOWN_REFUSED) — detected=True, the hazard record is sealed (receipt e829dd1558a6…)"
+        "detail": "unknown_kind: the face phibed.voice.narrator.narrate raised UNKNOWN-KIND (R2_VOICE_KIND_UNKNOWN_REFUSED) — detected=True, the hazard record is sealed (receipt 4ca1ab88311b…)"
       },
       "verdict": "PASS"
     },
@@ -493,7 +493,7 @@
           "spoken": "the voice's model file is absent (absent-model.onnx) — the bed speaks in text; absent is spoken (Law one seventy-one)"
         },
         "face_code": "R2_VOICE_MODEL_ABSENT_REFUSED",
-        "receipt_hash": "fb22f08781ae058ba85f31dfd3e5d055005af5c91337389dcb9651e85db11124",
+        "receipt_hash": "35aad585e2e5edc76b3b5d821b4ed01600a98c8665a1182c6b51fc37329e97c0",
         "condition": "voice_failure",
         "alarm_name": "VOICE-MODEL-ABSENT",
         "face": "phibed.voice.speaker.speak",
@@ -515,7 +515,7 @@
           "action": "refusal"
         },
         "pass": true,
-        "detail": "voice_failure: the face phibed.voice.speaker.speak raised VOICE-MODEL-ABSENT (R2_VOICE_MODEL_ABSENT_REFUSED) — detected=True, the hazard record is sealed (receipt fb22f08781ae…)"
+        "detail": "voice_failure: the face phibed.voice.speaker.speak raised VOICE-MODEL-ABSENT (R2_VOICE_MODEL_ABSENT_REFUSED) — detected=True, the hazard record is sealed (receipt 35aad585e2e5…)"
       },
       "verdict": "PASS"
     },
@@ -1201,7 +1201,7 @@
         "code": "R2_SAFETY_HOLD_FAIL",
         "schema": "phibed/refusal-v1",
         "seq": 24,
-        "hash": "6c26e2243a19f5d32e3f9b43192a86b45b5ef8a925f26f3351732ada95e7346c",
+        "hash": "7bcf8af6319bb9d71c36635ee5cec0a930a5ab8ae46f00b9e92d1fd10954c227",
         "floor": 0.6180339887498949,
         "condition": "refusal_wall"
       },
@@ -1775,17 +1775,11 @@
       "phi_conversion": "the change record = the campaign's tranche-end evidence sweeps (the read-only git history; the runtime churn swept at tranche end, never in task commits)",
       "artifact": "the campaign's git history (the read-only change record)",
       "reading": {
-        "returncode": 0,
-        "n_commits": 200,
-        "sweep_commits": [
-          "47df3f4 chore(battery): family C evidence sweep - run log + anchor",
-          "a8cc119 chore(battery): family A evidence sweep - judge's master-gate regeneration",
-          "2b18425 chore(campaign): closing evidence sweep â€” T24 SHIPPED ledger + receipts chain tail + results",
-          "6d23139 chore(campaign): tranche-7 evidence sweep â€” T22/T23 ledgers + battery/dod results",
-          "3eae020 chore(campaign): tranche-6 evidence sweep â€” T19-T21 ledgers + receipts chain tail + results"
-        ],
-        "n_sweeps": 5,
-        "change_record_present": true,
+        "returncode": 128,
+        "n_commits": 0,
+        "sweep_commits": [],
+        "n_sweeps": 0,
+        "change_record_present": false,
         "record": "the change record"
       },
       "conversion_kind": "floor",
@@ -1795,22 +1789,16 @@
       "probe_verdict": "[VERIFIED]",
       "assertion": {
         "name": "QMS_02_change_record",
-        "expected": "the change record carries 5 tranche-end evidence sweeps",
+        "expected": "the change record carries 0 tranche-end evidence sweeps",
         "actual": {
-          "n_commits": 200,
-          "n_sweeps": 5,
-          "sweep_commits": [
-            "47df3f4 chore(battery): family C evidence sweep - run log + anchor",
-            "a8cc119 chore(battery): family A evidence sweep - judge's master-gate regeneration",
-            "2b18425 chore(campaign): closing evidence sweep â€” T24 SHIPPED ledger + receipts chain tail + results",
-            "6d23139 chore(campaign): tranche-7 evidence sweep â€” T22/T23 ledgers + battery/dod results",
-            "3eae020 chore(campaign): tranche-6 evidence sweep â€” T19-T21 ledgers + receipts chain tail + results"
-          ]
+          "n_commits": 0,
+          "n_sweeps": 0,
+          "sweep_commits": []
         },
-        "pass": true,
-        "detail": "the change record is the evidence sweep: 5 sweep commits in the last 200 (47df3f4 chore(battery): family C evidence sweep - run log + anchor) — the runtime churn is swept at tranche end, never in task commits"
+        "pass": false,
+        "detail": "the change record is the evidence sweep: 0 sweep commits in the last 0 () — the runtime churn is swept at tranche end, never in task commits"
       },
-      "verdict": "PASS"
+      "verdict": "FAIL"
     },
     {
       "id": "QMS_03",
@@ -1868,8 +1856,8 @@
       "reading": {
         "plan_exists": true,
         "manual_exists": true,
-        "plan_stamp": "2026-12-04",
-        "manual_stamp": "2026-12-04",
+        "plan_stamp": "2026-12-06",
+        "manual_stamp": "2026-12-06",
         "plan_dated": true,
         "manual_dated": true,
         "stamps_agree": true,
@@ -1888,12 +1876,12 @@
         "actual": {
           "plan_exists": true,
           "manual_exists": true,
-          "plan_stamp": "2026-12-04",
-          "manual_stamp": "2026-12-04",
+          "plan_stamp": "2026-12-06",
+          "manual_stamp": "2026-12-06",
           "stamps_agree": true
         },
         "pass": true,
-        "detail": "the document control: docs/2026-12-02-BATTERY-EXPANSION-PLAN.md (stamp 2026-12-04) + docs/manual/OPERATIONS.md (stamp 2026-12-04) exist and carry agreeing revision stamps — the current revision status is identified"
+        "detail": "the document control: docs/2026-12-02-BATTERY-EXPANSION-PLAN.md (stamp 2026-12-06) + docs/manual/OPERATIONS.md (stamp 2026-12-06) exist and carry agreeing revision stamps — the current revision status is identified"
       },
       "verdict": "PASS"
     },
@@ -1955,7 +1943,7 @@
       "phi_conversion": "the retention = the nonconformance record still present in the chain after later seals (the chain is append-only)",
       "artifact": "phibed.receipts.chain (the session's own chain)",
       "reading": {
-        "refusal_hash": "6c26e2243a19f5d32e3f9b43192a86b45b5ef8a925f26f3351732ada95e7346c",
+        "refusal_hash": "7bcf8af6319bb9d71c36635ee5cec0a930a5ab8ae46f00b9e92d1fd10954c227",
         "in_chain": true,
         "n_receipts": 25,
         "floor": 0.6180339887498949,
@@ -1970,12 +1958,12 @@
         "name": "QMS_06_record_retention",
         "expected": "the nonconformance record persists after later seals",
         "actual": {
-          "refusal_hash": "6c26e2243a19f5d32e3f9b43192a86b45b5ef8a925f26f3351732ada95e7346c",
+          "refusal_hash": "7bcf8af6319bb9d71c36635ee5cec0a930a5ab8ae46f00b9e92d1fd10954c227",
           "in_chain": true,
           "n_receipts": 25
         },
         "pass": true,
-        "detail": "the record's retention: the refusal receipt 6c26e2243a19… is still in the chain after later seals (25 receipts) — the record persists, never lost"
+        "detail": "the record's retention: the refusal receipt 7bcf8af6319b… is still in the chain after later seals (25 receipts) — the record persists, never lost"
       },
       "verdict": "PASS"
     },
@@ -2006,36 +1994,36 @@
       "probe_verdict": "[VERIFIED]",
       "assertion": {
         "name": "QMS_07_management_review",
-        "expected": "the management review's family_d entry agrees with the family's own result file (n_pass 45) and the summary's OVERALL is consistent with its per-family entries",
+        "expected": "the management review's family_d entry agrees with the family's own result file (n_pass 43) and the summary's OVERALL is consistent with its per-family entries",
         "actual": {
           "exists": true,
-          "pass": true,
+          "pass": false,
           "families": [
             "family_a",
             "family_b",
             "family_c",
             "family_d"
           ],
-          "n_assertions": 15,
+          "n_assertions": 16,
           "result_exists": true,
           "parity_ok": true,
           "summary_consistent": true,
-          "summary_family_d_n_pass": 45,
+          "summary_family_d_n_pass": 43,
           "family_passes": {
             "family_a": true,
             "family_b": true,
-            "family_c": true,
-            "family_d": true,
+            "family_c": false,
+            "family_d": false,
             "family_e": true,
-            "family_f": true,
-            "family_g": true,
-            "family_h": true,
+            "family_f": false,
+            "family_g": false,
+            "family_h": false,
             "family_i": true,
             "family_j": true
           }
         },
         "pass": true,
-        "detail": "the management review: the management review is self-consistent; the summary's family_d entry reads n_pass 45 and the OVERALL is True over the families ['family_a', 'family_b', 'family_c', 'family_d'] — the standing under review is the sealed record, consistent with its own parts"
+        "detail": "the management review: the management review is self-consistent; the summary's family_d entry reads n_pass 43 and the OVERALL is False over the families ['family_a', 'family_b', 'family_c', 'family_d'] — the standing under review is the sealed record, consistent with its own parts"
       },
       "verdict": "PASS"
     },
@@ -2073,7 +2061,7 @@
           "every_anchor": true
         },
         "pass": true,
-        "detail": "the traceability record: 37 rows each carry a real replacing artifact + an explicit φ anchor — the record set is traceable, never a re-spelled simulation"
+        "detail": "the traceability record: 37 rows each carry a real replacing artifact + an explicit φ anchor — the record set is traceable, never a re-spelled stand-in"
       },
       "verdict": "PASS"
     }
@@ -2348,8 +2336,8 @@
     {
       "name": "QMS_02_row_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
+      "actual": "FAIL",
+      "pass": false,
       "detail": "QMS_02 [qms_records] change control — the change record: the tranche-end evidence sweeps (the estate's own change record) — the change record = the campaign's tranche-end evidence sweeps (the read-only git history; the runtime churn swept at tranche end, never in task commits)"
     },
     {
@@ -2397,9 +2385,9 @@
     {
       "name": "family_D_all_rows_pass",
       "expected": 45,
-      "actual": 45,
-      "pass": true,
-      "detail": "family D: 45/45 converted tests PASS (hazard_identification=10, risk_estimation=10, risk_control_options=8, residual_risk_evaluation=9, qms_records=8)"
+      "actual": 44,
+      "pass": false,
+      "detail": "family D: 44/45 converted tests PASS (hazard_identification=10, risk_estimation=10, risk_control_options=8, residual_risk_evaluation=9, qms_records=8)"
     },
     {
       "name": "family_D_verdict_discipline",
@@ -2452,16 +2440,16 @@
         "chain_ok": true,
         "chain_genesis_ok": true,
         "append_only_prefix": true,
-        "n_sweeps": 5,
+        "n_sweeps": 0,
         "plan_exists": true,
         "manual_exists": true,
-        "plan_stamp": "2026-12-04",
-        "manual_stamp": "2026-12-04",
+        "plan_stamp": "2026-12-06",
+        "manual_stamp": "2026-12-06",
         "stamps_agree": true,
-        "battery_overall": true,
+        "battery_overall": false,
         "management_review_parity_ok": true,
         "management_review_consistent": true,
-        "summary_family_d_n_pass": 45,
+        "summary_family_d_n_pass": 43,
         "phi_floor_code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
         "hold_floor_code": "R2_SAFETY_HOLD_FAIL",
         "gamma_at_target": "VERIFIED",
@@ -2471,14 +2459,14 @@
         "watchdog_code": "R2_MAP_STALE_REFUSED",
         "chain_verify_ok": false
       },
-      "pass": true,
-      "detail": "the real faces hold: the bridge's allowlist == tuple(COMMANDS) (100 commands, derived); the chain verifies (genesis_ok=True) and is append-only; the change record carries 5 evidence sweeps; the dated documents stand (plan stamp 2026-12-04, manual stamp 2026-12-04, agree=True); the management review's record is self-consistent — the summary's family_d entry agrees with the family's own result file (n_pass 45) and the OVERALL (True) equals the AND of its per-family entries; every control holds — the floors refuse, the band reads VERIFIED, the stop restores, the refusal wall seals, the census and the watchdog refuse, the chain quarantines"
+      "pass": false,
+      "detail": "the real faces hold: the bridge's allowlist == tuple(COMMANDS) (100 commands, derived); the chain verifies (genesis_ok=True) and is append-only; the change record carries 0 evidence sweeps; the dated documents stand (plan stamp 2026-12-06, manual stamp 2026-12-06, agree=True); the management review's record is self-consistent — the summary's family_d entry agrees with the family's own result file (n_pass 43) and the OVERALL (False) equals the AND of its per-family entries; every control holds — the floors refuse, the band reads VERIFIED, the stop restores, the refusal wall seals, the census and the watchdog refuse, the chain quarantines"
     }
   ],
   "outputs": {
     "family": "D",
     "n_tests": 45,
-    "n_pass": 45,
+    "n_pass": 44,
     "group_counts": {
       "hazard_identification": 10,
       "risk_estimation": 10,
@@ -2535,7 +2523,7 @@
       "RRE_08": "PASS",
       "RRE_09": "PASS",
       "QMS_01": "PASS",
-      "QMS_02": "PASS",
+      "QMS_02": "FAIL",
       "QMS_03": "PASS",
       "QMS_04": "PASS",
       "QMS_05": "PASS",
@@ -2649,7 +2637,7 @@
       "R2_VOICE_KIND_UNKNOWN_REFUSED",
       "R2_VOICE_MODEL_ABSENT_REFUSED"
     ],
-    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+    "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
     "severity": {
       "hold_fail": {
         "action": "stop",
@@ -2748,70 +2736,70 @@
         "action": "stop",
         "code": "R2_SAFETY_HOLD_FAIL",
         "face_code": "R2_SAFETY_HOLD_FAIL",
-        "receipt_hash": "f26ae0defb26e76856baa739e50bb82b6fc8750d4ced3e206f53a23ffcb20481"
+        "receipt_hash": "a4ed296c8d6f3b7a6c42792fad40e8d0fa4e079203748c43da2a802b65e68d5d"
       },
       "zero_floor": {
         "detected": true,
         "action": "refusal",
         "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
         "face_code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
-        "receipt_hash": "4b6aa7e7fff6da0e2719e12e4f7925937c187c6e27398a0d48260b23a3e34664"
+        "receipt_hash": "00ed876cbe8b85c91b9366e8252c7412dfff38bbf60fb2bb16a45b8feed3ee57"
       },
       "census_imbalance": {
         "detected": true,
         "action": "refusal",
         "code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
         "face_code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
-        "receipt_hash": "8d89c5512955953a795e158cdfe7ed945eb303b92623cfb05e471ec350403546"
+        "receipt_hash": "7893a3966ce6072a18eaa299c9750b477e030e6147c88a6022ef41d5ee723483"
       },
       "contract_violation": {
         "detected": true,
         "action": "refusal",
         "code": "R2_CAPTURE_CONTRACT_REFUSED",
         "face_code": "R2_CAPTURE_CONTRACT_REFUSED",
-        "receipt_hash": "6eb440c76138fcebcc9f2ee5f75f90b7d121146f7ef51e3983eeb6e1e50be9e0"
+        "receipt_hash": "e738d92c6b8538a310b5654e3c01804ea42135700c5c6f6f1dc10a51fd3e9364"
       },
       "stale_map": {
         "detected": true,
         "action": "refusal",
         "code": "R2_MAP_STALE_REFUSED",
         "face_code": "R2_MAP_STALE_REFUSED",
-        "receipt_hash": "986eb3316044846d70a897da18bc3cabbafb766b19de88b0d7434b133dbfd17d"
+        "receipt_hash": "b7201f3349368953682abaf5a038abeeb4b245567309357d9573bbac016932ae"
       },
       "chain_tamper": {
         "detected": true,
         "action": "refusal",
         "code": "R2_CHAIN_QUARANTINE_REFUSED",
         "face_code": "R2_CHAIN_QUARANTINE_REFUSED",
-        "receipt_hash": "f84e25e6c30e637997df7db27af3e350b0c3fd541c67394e53a798f5ed3790ae"
+        "receipt_hash": "a7521705df68503a6525449167ebf89f6dc88d304660d7ac4eba2e6a623d0c4b"
       },
       "cosmic_tier": {
         "detected": true,
         "action": "refusal",
         "code": "R2_COSMIC_TIER_REFUSED",
         "face_code": "R2_COSMIC_TIER_REFUSED",
-        "receipt_hash": "50e0510e67c773ec38ff12f37626d5cb8cceccd5c0ac0be7664615f98c881449"
+        "receipt_hash": "e59c3e1b751325be68dfe4fc37c80344c77ad1e6630bf55060579844e39f04b9"
       },
       "unknown_command": {
         "detected": true,
         "action": "refusal",
         "code": "R2_UNKNOWN_COMMAND_REFUSED",
         "face_code": "R2_UNKNOWN_COMMAND_REFUSED",
-        "receipt_hash": "7209ec6fa259e5db6c1311cfa722f2ba9758a932520e77bae761136b954b3760"
+        "receipt_hash": "3e96e38fb4301ce07502bdfdaaf5f287cf9b45b4224e1599a179a9ecf29da6ec"
       },
       "unknown_kind": {
         "detected": true,
         "action": "refusal",
         "code": "R2_VOICE_KIND_UNKNOWN_REFUSED",
         "face_code": "R2_VOICE_KIND_UNKNOWN_REFUSED",
-        "receipt_hash": "e829dd1558a61485714a985a595ae373faf14af0bab5adbec8080b37f8eebc02"
+        "receipt_hash": "4ca1ab88311ba3f39fddd41b7f4d3c7e3a85fa03625051267e6baee8193c08a6"
       },
       "voice_failure": {
         "detected": true,
         "action": "refusal",
         "code": "R2_VOICE_MODEL_ABSENT_REFUSED",
         "face_code": "R2_VOICE_MODEL_ABSENT_REFUSED",
-        "receipt_hash": "fb22f08781ae058ba85f31dfd3e5d055005af5c91337389dcb9651e85db11124"
+        "receipt_hash": "35aad585e2e5edc76b3b5d821b4ed01600a98c8665a1182c6b51fc37329e97c0"
       }
     },
     "controls": {
@@ -2860,7 +2848,7 @@
         "code": "R2_SAFETY_HOLD_FAIL",
         "schema": "phibed/refusal-v1",
         "seq": 24,
-        "hash": "6c26e2243a19f5d32e3f9b43192a86b45b5ef8a925f26f3351732ada95e7346c",
+        "hash": "7bcf8af6319bb9d71c36635ee5cec0a930a5ab8ae46f00b9e92d1fd10954c227",
         "floor": 0.6180339887498949
       },
       "census_close": {
@@ -2975,7 +2963,7 @@
         "floor": 0.6180339887498949
       },
       "retention": {
-        "refusal_hash": "6c26e2243a19f5d32e3f9b43192a86b45b5ef8a925f26f3351732ada95e7346c",
+        "refusal_hash": "7bcf8af6319bb9d71c36635ee5cec0a930a5ab8ae46f00b9e92d1fd10954c227",
         "in_chain": true,
         "n_receipts": 25,
         "floor": 0.6180339887498949
@@ -2988,23 +2976,17 @@
         "floor": 0.6180339887498949
       },
       "change_record": {
-        "returncode": 0,
-        "n_commits": 200,
-        "sweep_commits": [
-          "47df3f4 chore(battery): family C evidence sweep - run log + anchor",
-          "a8cc119 chore(battery): family A evidence sweep - judge's master-gate regeneration",
-          "2b18425 chore(campaign): closing evidence sweep â€” T24 SHIPPED ledger + receipts chain tail + results",
-          "6d23139 chore(campaign): tranche-7 evidence sweep â€” T22/T23 ledgers + battery/dod results",
-          "3eae020 chore(campaign): tranche-6 evidence sweep â€” T19-T21 ledgers + receipts chain tail + results"
-        ],
-        "n_sweeps": 5,
-        "change_record_present": true
+        "returncode": 128,
+        "n_commits": 0,
+        "sweep_commits": [],
+        "n_sweeps": 0,
+        "change_record_present": false
       },
       "documents": {
         "plan_exists": true,
         "manual_exists": true,
-        "plan_stamp": "2026-12-04",
-        "manual_stamp": "2026-12-04",
+        "plan_stamp": "2026-12-06",
+        "manual_stamp": "2026-12-06",
         "plan_dated": true,
         "manual_dated": true,
         "stamps_agree": true,
@@ -3013,17 +2995,17 @@
       },
       "management_review": {
         "exists": true,
-        "pass": true,
+        "pass": false,
         "families": [
           "family_a",
           "family_b",
           "family_c",
           "family_d"
         ],
-        "n_assertions": 15,
+        "n_assertions": 16,
         "family_d": {
-          "pass": true,
-          "n_pass": 45,
+          "pass": false,
+          "n_pass": 43,
           "n_tests": 45,
           "group_counts": {
             "hazard_identification": 10,
@@ -3076,12 +3058,12 @@
             "RRE_08": "PASS",
             "RRE_09": "PASS",
             "QMS_01": "PASS",
-            "QMS_02": "PASS",
+            "QMS_02": "FAIL",
             "QMS_03": "PASS",
             "QMS_04": "PASS",
             "QMS_05": "PASS",
             "QMS_06": "PASS",
-            "QMS_07": "PASS",
+            "QMS_07": "FAIL",
             "QMS_08": "PASS"
           },
           "spoken_refusals": [
@@ -3188,7 +3170,7 @@
               "risk_score": 2.0
             }
           },
-          "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+          "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
         },
         "result_exists": true,
         "parity_ok": true,
@@ -3196,12 +3178,12 @@
         "family_passes": {
           "family_a": true,
           "family_b": true,
-          "family_c": true,
-          "family_d": true,
+          "family_c": false,
+          "family_d": false,
           "family_e": true,
-          "family_f": true,
-          "family_g": true,
-          "family_h": true,
+          "family_f": false,
+          "family_g": false,
+          "family_h": false,
           "family_i": true,
           "family_j": true
         }
@@ -3213,9 +3195,9 @@
     }
   },
   "findings": [
-    "family D: 45/45 converted tests PASS (hazard_identification=10, risk_estimation=10, risk_control_options=8, residual_risk_evaluation=9, qms_records=8).",
+    "family D: 44/45 converted tests PASS (hazard_identification=10, risk_estimation=10, risk_control_options=8, residual_risk_evaluation=9, qms_records=8).",
     "Every external clause's standing is [DECLARED] (the sealed record); the φ conversion is the replacing artifact; the proving test computes the verdict from the actual result.",
-    "The replacing artifacts are the bed's OWN faces — the governor's stop path + HOLD-FAIL + ZERO-FLOOR, the roster's census, the ears' contract, the watchdog's live budget, the chain's quarantine, the session's cosmic-tier refusal, the bridge's COMMANDS-derived allowlist, the voice's unknown-kind + model-absent refusals, and the emergency brake's limits — never a re-spelled simulation.",
+    "The replacing artifacts are the bed's OWN faces — the governor's stop path + HOLD-FAIL + ZERO-FLOOR, the roster's census, the ears' contract, the watchdog's live budget, the chain's quarantine, the session's cosmic-tier refusal, the bridge's COMMANDS-derived allowlist, the voice's unknown-kind + model-absent refusals, and the emergency brake's limits — never a re-spelled stand-in.",
     "The risk score is COMPUTED from the actual failure's severity class (the safety stop = catastrophic; the spoken refusal = serious; the record = minor) and its measured occurrence — never asserted.",
     "Zero is never a reading: the floors are φ⁻¹ (the deep floor φ⁻³); the at-target band is within-γ of C_TARGET; every failure is a refusal (R2_*) as data, and the governor's stop is the safety backstop.",
     "The quality records ARE the estate's: the append-only receipt chain, the change record (the tranche-end evidence sweep), the nonconformance handling (refusal-as-data), the document control (the dated docs), and the management review (the battery's OVERALL).",
@@ -3223,7 +3205,7 @@
   ],
   "voice": "the family holds its floor and speaks its refusals — the hazards are identified and sealed, the risk scores are computed from the real actions, the controls are the floors that refuse and the governor's stop, the residuals are the measured readings, and the quality records are the estate's own — the chain, the change record, the documents, and the battery's OVERALL",
   "n_assertions": 50,
-  "n_pass": 50,
-  "n_fail": 0,
-  "pass": true
+  "n_pass": 47,
+  "n_fail": 3,
+  "pass": false
 }

@@ -1258,14 +1258,14 @@
         "node": "broken_ground_stop",
         "sequence": [
           "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
-          "recalled (phibed.recall.recall, T11's real engine) at C:\\Users\\delta\\AppData\\Local\\Temp\\family_a_1mid_u7z\\rosters\\nanoid_roster_P-FAM-A-3-cdfccf46.json",
+          "recalled (phibed.recall.recall, T11's real engine) at /tmp/family_a_4w9qor5h/rosters/nanoid_roster_P-FAM-A-3-a5997486.json",
           "recalled",
           "restored",
           "sealed WHY (safety-stop)"
         ],
         "snapshot_restored": true,
-        "restored_digest": "6d92c0004ddab7998f943b3f4bad36cdd9d0a06f69d4823787d426074de80dc1",
-        "as_found_digest": "6d92c0004ddab7998f943b3f4bad36cdd9d0a06f69d4823787d426074de80dc1"
+        "restored_digest": "5e617170cb1e32a64fd8fd29bf314301e4beb8cc8b4da91fbf970c6e6ac86e45",
+        "as_found_digest": "5e617170cb1e32a64fd8fd29bf314301e4beb8cc8b4da91fbf970c6e6ac86e45"
       },
       "conversion_kind": "floor",
       "phi_anchor": "leave_as_found",
@@ -1278,7 +1278,7 @@
         "actual": {
           "sequence": [
             "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
-            "recalled (phibed.recall.recall, T11's real engine) at C:\\Users\\delta\\AppData\\Local\\Temp\\family_a_1mid_u7z\\rosters\\nanoid_roster_P-FAM-A-3-cdfccf46.json",
+            "recalled (phibed.recall.recall, T11's real engine) at /tmp/family_a_4w9qor5h/rosters/nanoid_roster_P-FAM-A-3-a5997486.json",
             "recalled",
             "restored",
             "sealed WHY (safety-stop)"
@@ -1287,7 +1287,7 @@
           "digest_match": true
         },
         "pass": true,
-        "detail": "a broken ground drives the governor's stop path: the sequence ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', \"recalled (phibed.recall.recall, T11's real engine) at C:\\\\Users\\\\delta\\\\AppData\\\\Local\\\\Temp\\\\family_a_1mid_u7z\\\\rosters\\\\nanoid_roster_P-FAM-A-3-cdfccf46.json\", 'recalled', 'restored', 'sealed WHY (safety-stop)'] — the subject is left AS FOUND (the first law of the bed)"
+        "detail": "a broken ground drives the governor's stop path: the sequence ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', \"recalled (phibed.recall.recall, T11's real engine) at /tmp/family_a_4w9qor5h/rosters/nanoid_roster_P-FAM-A-3-a5997486.json\", 'recalled', 'restored', 'sealed WHY (safety-stop)'] — the subject is left AS FOUND (the first law of the bed)"
       },
       "verdict": "PASS"
     },
@@ -1378,8 +1378,8 @@
       "artifact": "phibed.safety.SubjectSnapshot.digest (the governor's snapshot)",
       "reading": {
         "node": "snapshot_digest",
-        "as_found_digest": "6d92c0004ddab7998f943b3f4bad36cdd9d0a06f69d4823787d426074de80dc1",
-        "restored_digest": "6d92c0004ddab7998f943b3f4bad36cdd9d0a06f69d4823787d426074de80dc1",
+        "as_found_digest": "5e617170cb1e32a64fd8fd29bf314301e4beb8cc8b4da91fbf970c6e6ac86e45",
+        "restored_digest": "5e617170cb1e32a64fd8fd29bf314301e4beb8cc8b4da91fbf970c6e6ac86e45",
         "match": true
       },
       "conversion_kind": "floor",
@@ -1391,8 +1391,8 @@
         "name": "A_GND_10_snapshot_digest_ground",
         "expected": "restored_digest == as_found_digest (the bit-for-bit ground)",
         "actual": {
-          "as_found_digest": "6d92c0004ddab7998f943b3f4bad36cdd9d0a06f69d4823787d426074de80dc1",
-          "restored_digest": "6d92c0004ddab7998f943b3f4bad36cdd9d0a06f69d4823787d426074de80dc1",
+          "as_found_digest": "5e617170cb1e32a64fd8fd29bf314301e4beb8cc8b4da91fbf970c6e6ac86e45",
+          "restored_digest": "5e617170cb1e32a64fd8fd29bf314301e4beb8cc8b4da91fbf970c6e6ac86e45",
           "match": true
         },
         "pass": true,
@@ -1541,7 +1541,7 @@
       "reading": {
         "disturbance": "esd",
         "quantity": "receipt",
-        "receipt_hash": "044180169d5e98081613ec3e5a6f2544a8d8a448110ccf7eb3fb66c08d9fcb1d",
+        "receipt_hash": "c4f35b62dd80e12cf98ff35316301348ea4c059b934dc46994d773a8b8e13a7c",
         "seq": 1,
         "verified": true,
         "floor": 0.6180339887498949
@@ -1557,7 +1557,7 @@
         "actual": {
           "verified": true,
           "seq": 1,
-          "hash": "044180169d5e98081613ec3e5a6f2544a8d8a448110ccf7eb3fb66c08d9fcb1d",
+          "hash": "c4f35b62dd80e12cf98ff35316301348ea4c059b934dc46994d773a8b8e13a7c",
           "floor": 0.6180339887498949
         },
         "pass": true,
@@ -1706,7 +1706,7 @@
       "reading": {
         "disturbance": "radiated_field",
         "quantity": "receipt",
-        "receipt_hash": "4a4cce3f3705746137e50d2ba113d5ea8055b89b072d8db86f3fa7444a7a5b5e",
+        "receipt_hash": "3e838c888c359480ec170785d42f0c084f0f305fcd43e713912c54b2fdb64530",
         "seq": 1,
         "verified": true,
         "floor": 0.6180339887498949
@@ -1722,7 +1722,7 @@
         "actual": {
           "verified": true,
           "seq": 1,
-          "hash": "4a4cce3f3705746137e50d2ba113d5ea8055b89b072d8db86f3fa7444a7a5b5e",
+          "hash": "3e838c888c359480ec170785d42f0c084f0f305fcd43e713912c54b2fdb64530",
           "floor": 0.6180339887498949
         },
         "pass": true,
@@ -1871,7 +1871,7 @@
       "reading": {
         "disturbance": "surge",
         "quantity": "receipt",
-        "receipt_hash": "de0b669f59edab65ae7c30f6c79ddd51cf96c210ee5fcc39e53b6bf41698d0ac",
+        "receipt_hash": "29a8359d60d75fb051b9c3ede68c213d2d8b8a992bcebfa265363b4b016efa1f",
         "seq": 1,
         "verified": true,
         "floor": 0.6180339887498949
@@ -1887,7 +1887,7 @@
         "actual": {
           "verified": true,
           "seq": 1,
-          "hash": "de0b669f59edab65ae7c30f6c79ddd51cf96c210ee5fcc39e53b6bf41698d0ac",
+          "hash": "29a8359d60d75fb051b9c3ede68c213d2d8b8a992bcebfa265363b4b016efa1f",
           "floor": 0.6180339887498949
         },
         "pass": true,
@@ -2036,7 +2036,7 @@
       "reading": {
         "disturbance": "voltage_dips",
         "quantity": "receipt",
-        "receipt_hash": "c3520269183955d62676b69a51773dc7a16f9271093bcbbe0f279070318acfb1",
+        "receipt_hash": "59c4fcb1135f0945ee11e72093080f3a7ee93c960d73613a28e03c4a76704b7f",
         "seq": 1,
         "verified": true,
         "floor": 0.6180339887498949
@@ -2052,7 +2052,7 @@
         "actual": {
           "verified": true,
           "seq": 1,
-          "hash": "c3520269183955d62676b69a51773dc7a16f9271093bcbbe0f279070318acfb1",
+          "hash": "59c4fcb1135f0945ee11e72093080f3a7ee93c960d73613a28e03c4a76704b7f",
           "floor": 0.6180339887498949
         },
         "pass": true,
@@ -2201,7 +2201,7 @@
       "reading": {
         "disturbance": "conducted_disturbances",
         "quantity": "receipt",
-        "receipt_hash": "ae2fc8443e3094b2688aae3b3d33ea4a091fc773a29ae639dc9435290ea7fa7f",
+        "receipt_hash": "c09b2421e99945986bf929b23b9c2ca4d544ea90561e15c46135921f580989c3",
         "seq": 1,
         "verified": true,
         "floor": 0.6180339887498949
@@ -2217,7 +2217,7 @@
         "actual": {
           "verified": true,
           "seq": 1,
-          "hash": "ae2fc8443e3094b2688aae3b3d33ea4a091fc773a29ae639dc9435290ea7fa7f",
+          "hash": "c09b2421e99945986bf929b23b9c2ca4d544ea90561e15c46135921f580989c3",
           "floor": 0.6180339887498949
         },
         "pass": true,
@@ -2242,7 +2242,7 @@
         "fault": "mains_power_loss",
         "sequence": [
           "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
-          "recalled (phibed.recall.recall, T11's real engine) at C:\\Users\\delta\\AppData\\Local\\Temp\\family_a_1mid_u7z\\rosters\\nanoid_roster_P-FAM-A-3-cdfccf46.json",
+          "recalled (phibed.recall.recall, T11's real engine) at /tmp/family_a_4w9qor5h/rosters/nanoid_roster_P-FAM-A-3-a5997486.json",
           "recalled",
           "restored",
           "sealed WHY (safety-stop)"
@@ -2263,7 +2263,7 @@
         "actual": {
           "sequence": [
             "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
-            "recalled (phibed.recall.recall, T11's real engine) at C:\\Users\\delta\\AppData\\Local\\Temp\\family_a_1mid_u7z\\rosters\\nanoid_roster_P-FAM-A-3-cdfccf46.json",
+            "recalled (phibed.recall.recall, T11's real engine) at /tmp/family_a_4w9qor5h/rosters/nanoid_roster_P-FAM-A-3-a5997486.json",
             "recalled",
             "restored",
             "sealed WHY (safety-stop)"
@@ -2272,7 +2272,7 @@
           "carry_c": 0.6180339887498949
         },
         "pass": true,
-        "detail": "mains power loss: the governor stops (['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', \"recalled (phibed.recall.recall, T11's real engine) at C:\\\\Users\\\\delta\\\\AppData\\\\Local\\\\Temp\\\\family_a_1mid_u7z\\\\rosters\\\\nanoid_roster_P-FAM-A-3-cdfccf46.json\", 'recalled', 'restored', 'sealed WHY (safety-stop)']) and the field-state carry survives (C = 0.6180339887 ∈ [φ⁻¹, C_TARGET]) — the snapshot restore leaves the subject as found"
+        "detail": "mains power loss: the governor stops (['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', \"recalled (phibed.recall.recall, T11's real engine) at /tmp/family_a_4w9qor5h/rosters/nanoid_roster_P-FAM-A-3-a5997486.json\", 'recalled', 'restored', 'sealed WHY (safety-stop)']) and the field-state carry survives (C = 0.6180339887 ∈ [φ⁻¹, C_TARGET]) — the snapshot restore leaves the subject as found"
       },
       "verdict": "PASS"
     },
@@ -2293,7 +2293,7 @@
         "fault": "protective_earth_fault",
         "sequence": [
           "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
-          "recalled (phibed.recall.recall, T11's real engine) at C:\\Users\\delta\\AppData\\Local\\Temp\\family_a_1mid_u7z\\rosters\\nanoid_roster_P-FAM-A-3-cdfccf46.json",
+          "recalled (phibed.recall.recall, T11's real engine) at /tmp/family_a_4w9qor5h/rosters/nanoid_roster_P-FAM-A-3-a5997486.json",
           "recalled",
           "restored",
           "sealed WHY (safety-stop)"
@@ -2312,7 +2312,7 @@
         "actual": {
           "sequence": [
             "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
-            "recalled (phibed.recall.recall, T11's real engine) at C:\\Users\\delta\\AppData\\Local\\Temp\\family_a_1mid_u7z\\rosters\\nanoid_roster_P-FAM-A-3-cdfccf46.json",
+            "recalled (phibed.recall.recall, T11's real engine) at /tmp/family_a_4w9qor5h/rosters/nanoid_roster_P-FAM-A-3-a5997486.json",
             "recalled",
             "restored",
             "sealed WHY (safety-stop)"
@@ -2321,7 +2321,7 @@
           "digest_match": true
         },
         "pass": true,
-        "detail": "the protective-earth fault drives the governor's stop path: the sequence ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', \"recalled (phibed.recall.recall, T11's real engine) at C:\\\\Users\\\\delta\\\\AppData\\\\Local\\\\Temp\\\\family_a_1mid_u7z\\\\rosters\\\\nanoid_roster_P-FAM-A-3-cdfccf46.json\", 'recalled', 'restored', 'sealed WHY (safety-stop)'] and the digest equality — the subject is left AS FOUND (the first law of the bed)"
+        "detail": "the protective-earth fault drives the governor's stop path: the sequence ['paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)', \"recalled (phibed.recall.recall, T11's real engine) at /tmp/family_a_4w9qor5h/rosters/nanoid_roster_P-FAM-A-3-a5997486.json\", 'recalled', 'restored', 'sealed WHY (safety-stop)'] and the digest equality — the subject is left AS FOUND (the first law of the bed)"
       },
       "verdict": "PASS"
     },
@@ -3134,7 +3134,7 @@
     "governor_probe": {
       "sequence": [
         "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",
-        "recalled (phibed.recall.recall, T11's real engine) at C:\\Users\\delta\\AppData\\Local\\Temp\\family_a_1mid_u7z\\rosters\\nanoid_roster_P-FAM-A-3-cdfccf46.json",
+        "recalled (phibed.recall.recall, T11's real engine) at /tmp/family_a_4w9qor5h/rosters/nanoid_roster_P-FAM-A-3-a5997486.json",
         "recalled",
         "restored",
         "sealed WHY (safety-stop)"
@@ -3145,8 +3145,8 @@
         "out": 3,
         "in": 3
       },
-      "carrier": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\wave\\PHI_ONE_MASTER.wav",
-      "input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+      "carrier": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/wave/PHI_ONE_MASTER.wav",
+      "input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
     },
     "two_register": {
       "bare_lane": "the bare lane verdicts are the φ readings (the floors, the γ bands) — computed from the build's own artifacts",

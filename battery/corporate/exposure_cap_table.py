@@ -12,6 +12,15 @@ coil makes — declared, not oversold.  The cap table becomes a PLAYBACK-GAIN
 envelope (dimensionless), not a uT cap; the magnetic role is carried in the
 register as a declaration.  A19's substitute asserts the playback chain's
 50 Hz emission stays within the consumer audio envelope.
+
+Static | motion pair (Stage 2, Review 2 conversion item 4): the guard's
+decided quantity — the default playback gain, the wave-mode cap that
+replaced the retired uT caps — stands as the static leg against its
+0.5 envelope cap, and is carried in motion as coupled C through the
+bed's coupling form ``phibed.datasets.coupling.couple`` (direction -1,
+half-scale = the cap; Review 2's recipe for this group in its own
+words), read back at the deciding site in ``run_a5`` and rowed as one
+pair.  No resident field form is claimed (there is none in the bed).
 """
 from __future__ import annotations
 
@@ -50,6 +59,28 @@ def _magnitude_at(signal: np.ndarray, f: float, sr: int) -> float:
     t = np.arange(n) / sr
     c = np.sum(signal * np.exp(-2j * math.pi * f * t))
     return 2.0 * float(abs(c)) / n
+
+
+def guard_pair() -> dict:
+    """The A5/A19 guard's static | motion pair (Stage 2 item 4)."""
+    from phibed.datasets.coupling import couple
+    static_value = PLAYBACK_GAIN_ENVELOPE["default"]
+    cap = 0.5
+    motion_value = couple(static_value, cap, -1)
+    motion_at_bound = couple(cap, cap, -1)
+    return {
+        "quantity": "default playback gain (the wave-mode exposure cap, dimensionless)",
+        "static": static_value, "static_bound": cap,
+        "static_within_bound": static_value <= cap,
+        "motion": motion_value, "motion_form": (
+            "phibed.datasets.coupling.couple(gain, half_scale=cap, "
+            "direction=-1) — the coupled C of the drive amplitude"),
+        "motion_at_bound": motion_at_bound,
+        "deviation_motion_minus_bound_image": motion_value - motion_at_bound,
+        "pass": static_value <= cap and motion_value >= motion_at_bound,
+        "source": "battery/corporate/exposure_cap_table.py::"
+                  "PLAYBACK_GAIN_ENVELOPE + phibed/datasets/coupling.py::couple",
+    }
 
 
 def run_a5() -> dict:
@@ -92,6 +123,19 @@ def run_a5() -> dict:
                             / CANONICAL_MODE_U_T["supervised"] - 76.0) <= 0.05,
                         "the corrected arithmetic (PLAN.md:177); the 04-doc "
                         "72% is a declared error"))
+    gp = guard_pair()
+    assertions.append(A("A5_guard_pair_static_motion",
+                        {"static": "default playback gain vs 0.5 cap",
+                         "motion": "couple(gain) vs couple(cap)"},
+                        gp, gp["pass"],
+                        f"static default gain = {gp['static']!r} <= "
+                        f"{gp['static_bound']!r}; motion coupled C = "
+                        f"{gp['motion']!r} >= the cap's image "
+                        f"{gp['motion_at_bound']!r}; deviation motion - "
+                        f"bound image = "
+                        f"{gp['deviation_motion_minus_bound_image']!r} "
+                        "(the gain stands exactly at its cap, so the "
+                        "motion leg stands exactly at the cap's image)"))
     assertions.append(A("A5_earth_field_50_uT_observed", EARTH_B_U_T,
                         EARTH_B_U_T, EARTH_B_U_T == 50.0,
                         "the Earth field is 50 uT; the retired 250 uT coil "
@@ -102,6 +146,7 @@ def run_a5() -> dict:
                     "magnetic_role": MAGNETIC_ROLE,
                     "retired_coil_caps_ut": RETIRED_COIL_CAPS_UT,
                     "canonical_exposure_cap_ut": CANONICAL_EXPOSURE_CAP,
+                    "guard_pair": gp,
                     "units": "dimensionless gain (NOT uT)"},
         "spoken_drop": ("A5 ICNIRP LF 200 uT exposure cap goes quiet in wave "
                         "mode: there is no coil, so there is no coil-current "
@@ -113,6 +158,11 @@ def run_a5() -> dict:
             "A5 QUIET (substitute PASS): the cap table is a playback-gain "
             "envelope (default 0.5 / supervised 1.0), not a uT cap; the "
             "magnetic role is declared in the register.",
+            f"A5 PAIR: static default gain = {gp['static']!r} vs the "
+            f"{gp['static_bound']!r} cap; motion coupled C "
+            f"{gp['motion']!r} vs the cap's image "
+            f"{gp['motion_at_bound']!r}; deviation "
+            f"{gp['deviation_motion_minus_bound_image']!r} — PASS.",
             "The retired 190/250 uT coil caps are recorded as declared "
             "history; 190/250 = 76% (the corrected arithmetic).",
             "TRANCHE-2 GATE FIX 2: the canonical EXPOSURE_CAP is the drive's "

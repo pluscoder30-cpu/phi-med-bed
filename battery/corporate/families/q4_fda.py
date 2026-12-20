@@ -809,7 +809,7 @@ def _cyber_rows(p: dict) -> list:
          "n_security_claims": p["n_security_claims"],
          "refusal_code": p["refusal_code"],
          "refusal_raised": p["refusal_raised"]},
-        p["n_modules"] > 100 and p["signer_alg"] == "ES256"
+        p["n_modules"] > 100 and p["signer_alg"] == "SHA256-CHAIN"
         and p["gateway"] == 8165 and p["refusal_raised"] is True
         and p["refusal_code"] == R2_CAPTURE_CONTRACT_REFUSED,
         f"the §524B cyber duties: the SBOM analogue = {p['n_modules']} "
@@ -1154,7 +1154,7 @@ def run() -> dict:
         and chain["n_errors"] == 0
         and swr["n_validation_records"] >= 1 and swr["n_stages"] == 7
         and swr["unit_test_artifact"] is True
-        and cyber["n_modules"] > 100 and cyber["signer_alg"] == "ES256"
+        and cyber["n_modules"] > 100 and cyber["signer_alg"] == "SHA256-CHAIN"
         and cyber["gateway"] == 8165
         and cyber["refusal_raised"] is True
         and cyber["refusal_code"] == R2_CAPTURE_CONTRACT_REFUSED

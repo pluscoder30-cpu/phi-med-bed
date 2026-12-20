@@ -9,162 +9,55 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "electrocautery coherence carrier: ladder_rung_hz at rung(s) [6, 7] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "electrocautery coherence carrier",
+        "rungs": [
+          6,
+          7
+        ],
+        "static": {
+          "6": 9474.575568479559,
+          "7": 15330.18529877928
+        },
+        "motion": {
+          "6": 15330.185298779283,
+          "7": 24804.76086725884
+        },
+        "per_rung": [
+          {
+            "rung": 6,
+            "static_kappa0_hz": 9474.575568479559,
+            "motion_kappa1_hz": 15330.185298779283,
+            "static_depth": 4.23606797749979,
+            "motion_depth": 2.618033988749895,
+            "coherence_motion_leg": 0.7713748333060468,
+            "deviation_from_law": 0.0
+          },
+          {
+            "rung": 7,
+            "static_kappa0_hz": 15330.18529877928,
+            "motion_kappa1_hz": 24804.76086725884,
+            "static_depth": 2.618033988749895,
+            "motion_depth": 1.618033988749895,
+            "coherence_motion_leg": 0.8172385693521201,
+            "deviation_from_law": 1.8128733956893366e-16
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "electrosurgical_coherence_budget",
           "electrosurgical_exact_ladder",
           "electrosurgical_floor_never_zero",
           "electrosurgical_dcap_ceiling",
-          "electrosurgical_declaration"
-        ],
-        "n": 5,
-        "n_pass": 5
-      },
-      "verdict": "PASS",
-      "assertions": [
-        {
-          "name": "electrosurgical_coherence_budget",
-          "expected": "every rung coherence > C_crit = 0.563263",
-          "actual": {
-            "6": 0.771375,
-            "7": 0.817239
-          },
-          "pass": true,
-          "detail": "the field's coherence at the rung (the standard's performance ceiling); the rung lane is the DECLARED LiveEarModel stand-in"
-        },
-        {
-          "name": "electrosurgical_exact_ladder",
-          "expected": "<= 1e-12 relative",
-          "actual": 0.0,
-          "pass": true,
-          "detail": "rung_hz = 528*phi^n and depth = phi^(9-n) — the exact ladder (Law 2394/2395)"
-        },
-        {
-          "name": "electrosurgical_floor_never_zero",
-          "expected": "every floor == COHERENCE_FLOOR = 1e-300 > 0",
-          "actual": {
-            "6": 1e-300,
-            "7": 1e-300
-          },
-          "pass": true,
-          "detail": "the floor is never zero — zero does not exist (Law 171)"
-        },
-        {
-          "name": "electrosurgical_dcap_ceiling",
-          "expected": "D_cap == 0.43673700000000004 = 1 - C_crit (the category mapping carried)",
-          "actual": {
-            "D_cap": 0.43673700000000004,
-            "C_crit": 0.563263
-          },
-          "pass": true,
-          "detail": "the declared energy-deposition ceiling (3D-008; the standard's dose / energy quantity is the κ→0 reading of the D-cap)"
-        },
-        {
-          "name": "electrosurgical_declaration",
-          "expected": "[PREDICTED] + every standard + every rung + a verdict code",
-          "actual": {
-            "n_standards": 3,
-            "n_rungs": 2,
-            "missing_standards": [],
-            "missing_rungs": [],
-            "verdict_codes": [
-              "[PREDICTED]"
-            ]
-          },
-          "pass": true,
-          "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
-        }
-      ]
-    },
-    {
-      "device": "Electrosurgical unit (bed readout)",
-      "standard": "IEC 60601-1",
-      "phi_equivalent": "the basic electrical safety is the floor (never zero) + the spoken declaration",
-      "performance_criterion": null,
-      "verdict_code": "[PREDICTED]",
-      "family": "device",
-      "assertion": {
-        "names": [
-          "electrosurgical_coherence_budget",
-          "electrosurgical_exact_ladder",
-          "electrosurgical_floor_never_zero",
-          "electrosurgical_comb_invariant",
-          "electrosurgical_declaration"
-        ],
-        "n": 5,
-        "n_pass": 5
-      },
-      "verdict": "PASS",
-      "assertions": [
-        {
-          "name": "electrosurgical_coherence_budget",
-          "expected": "every rung coherence > C_crit = 0.563263",
-          "actual": {
-            "6": 0.771375,
-            "7": 0.817239
-          },
-          "pass": true,
-          "detail": "the field's coherence at the rung (the standard's performance ceiling); the rung lane is the DECLARED LiveEarModel stand-in"
-        },
-        {
-          "name": "electrosurgical_exact_ladder",
-          "expected": "<= 1e-12 relative",
-          "actual": 0.0,
-          "pass": true,
-          "detail": "rung_hz = 528*phi^n and depth = phi^(9-n) — the exact ladder (Law 2394/2395)"
-        },
-        {
-          "name": "electrosurgical_floor_never_zero",
-          "expected": "every floor == COHERENCE_FLOOR = 1e-300 > 0",
-          "actual": {
-            "6": 1e-300,
-            "7": 1e-300
-          },
-          "pass": true,
-          "detail": "the floor is never zero — zero does not exist (Law 171)"
-        },
-        {
-          "name": "electrosurgical_comb_invariant",
-          "expected": "comb_invariant_hz == 528*phi^9 = 40134.946166 Hz",
-          "actual": {
-            "comb_invariant_hz": 40134.94616603813,
-            "n_frequencies": 10
-          },
-          "pass": true,
-          "detail": "the temporal frequency ladder 528*phi^n (Law 2394/2395) — the comb invariant is conserved at every rung"
-        },
-        {
-          "name": "electrosurgical_declaration",
-          "expected": "[PREDICTED] + every standard + every rung + a verdict code",
-          "actual": {
-            "n_standards": 3,
-            "n_rungs": 2,
-            "missing_standards": [],
-            "missing_rungs": [],
-            "verdict_codes": [
-              "[PREDICTED]"
-            ]
-          },
-          "pass": true,
-          "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
-        }
-      ]
-    },
-    {
-      "device": "Electrosurgical unit (bed readout)",
-      "standard": "ISO 80601-2-77",
-      "phi_equivalent": "the robotically-assisted motion coherence is the D-cap ceiling + the comb's delivery timing",
-      "performance_criterion": null,
-      "verdict_code": "[PREDICTED]",
-      "family": "device",
-      "assertion": {
-        "names": [
-          "electrosurgical_coherence_budget",
-          "electrosurgical_exact_ladder",
-          "electrosurgical_floor_never_zero",
-          "electrosurgical_dcap_ceiling",
-          "electrosurgical_comb_invariant",
-          "electrosurgical_declaration"
+          "electrosurgical_declaration",
+          "electrosurgical_device_pair"
         ],
         "n": 6,
         "n_pass": 6
@@ -209,6 +102,134 @@
           "detail": "the declared energy-deposition ceiling (3D-008; the standard's dose / energy quantity is the κ→0 reading of the D-cap)"
         },
         {
+          "name": "electrosurgical_declaration",
+          "expected": "[PREDICTED] + every standard + every rung + a verdict code",
+          "actual": {
+            "n_standards": 3,
+            "n_rungs": 2,
+            "missing_standards": [],
+            "missing_rungs": [],
+            "verdict_codes": [
+              "[PREDICTED]"
+            ]
+          },
+          "pass": true,
+          "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "electrosurgical_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "electrocautery coherence carrier",
+            "rungs": [
+              6,
+              7
+            ],
+            "static_kappa0_hz": {
+              "6": 9474.575568479559,
+              "7": 15330.18529877928
+            },
+            "motion_kappa1_hz": {
+              "6": 15330.185298779283,
+              "7": 24804.76086725884
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
+        }
+      ]
+    },
+    {
+      "device": "Electrosurgical unit (bed readout)",
+      "standard": "IEC 60601-1",
+      "phi_equivalent": "the basic electrical safety is the floor (never zero) + the spoken declaration",
+      "performance_criterion": null,
+      "verdict_code": "[PREDICTED]",
+      "family": "device",
+      "pair": {
+        "quantity": "electrocautery coherence carrier: ladder_rung_hz at rung(s) [6, 7] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "electrocautery coherence carrier",
+        "rungs": [
+          6,
+          7
+        ],
+        "static": {
+          "6": 9474.575568479559,
+          "7": 15330.18529877928
+        },
+        "motion": {
+          "6": 15330.185298779283,
+          "7": 24804.76086725884
+        },
+        "per_rung": [
+          {
+            "rung": 6,
+            "static_kappa0_hz": 9474.575568479559,
+            "motion_kappa1_hz": 15330.185298779283,
+            "static_depth": 4.23606797749979,
+            "motion_depth": 2.618033988749895,
+            "coherence_motion_leg": 0.7713748333060468,
+            "deviation_from_law": 0.0
+          },
+          {
+            "rung": 7,
+            "static_kappa0_hz": 15330.18529877928,
+            "motion_kappa1_hz": 24804.76086725884,
+            "static_depth": 2.618033988749895,
+            "motion_depth": 1.618033988749895,
+            "coherence_motion_leg": 0.8172385693521201,
+            "deviation_from_law": 1.8128733956893366e-16
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
+      "assertion": {
+        "names": [
+          "electrosurgical_coherence_budget",
+          "electrosurgical_exact_ladder",
+          "electrosurgical_floor_never_zero",
+          "electrosurgical_comb_invariant",
+          "electrosurgical_declaration",
+          "electrosurgical_device_pair"
+        ],
+        "n": 6,
+        "n_pass": 6
+      },
+      "verdict": "PASS",
+      "assertions": [
+        {
+          "name": "electrosurgical_coherence_budget",
+          "expected": "every rung coherence > C_crit = 0.563263",
+          "actual": {
+            "6": 0.771375,
+            "7": 0.817239
+          },
+          "pass": true,
+          "detail": "the field's coherence at the rung (the standard's performance ceiling); the rung lane is the DECLARED LiveEarModel stand-in"
+        },
+        {
+          "name": "electrosurgical_exact_ladder",
+          "expected": "<= 1e-12 relative",
+          "actual": 0.0,
+          "pass": true,
+          "detail": "rung_hz = 528*phi^n and depth = phi^(9-n) — the exact ladder (Law 2394/2395)"
+        },
+        {
+          "name": "electrosurgical_floor_never_zero",
+          "expected": "every floor == COHERENCE_FLOOR = 1e-300 > 0",
+          "actual": {
+            "6": 1e-300,
+            "7": 1e-300
+          },
+          "pass": true,
+          "detail": "the floor is never zero — zero does not exist (Law 171)"
+        },
+        {
           "name": "electrosurgical_comb_invariant",
           "expected": "comb_invariant_hz == 528*phi^9 = 40134.946166 Hz",
           "actual": {
@@ -232,6 +253,177 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "electrosurgical_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "electrocautery coherence carrier",
+            "rungs": [
+              6,
+              7
+            ],
+            "static_kappa0_hz": {
+              "6": 9474.575568479559,
+              "7": 15330.18529877928
+            },
+            "motion_kappa1_hz": {
+              "6": 15330.185298779283,
+              "7": 24804.76086725884
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
+        }
+      ]
+    },
+    {
+      "device": "Electrosurgical unit (bed readout)",
+      "standard": "ISO 80601-2-77",
+      "phi_equivalent": "the robotically-assisted motion coherence is the D-cap ceiling + the comb's delivery timing",
+      "performance_criterion": null,
+      "verdict_code": "[PREDICTED]",
+      "family": "device",
+      "pair": {
+        "quantity": "electrocautery coherence carrier: ladder_rung_hz at rung(s) [6, 7] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "electrocautery coherence carrier",
+        "rungs": [
+          6,
+          7
+        ],
+        "static": {
+          "6": 9474.575568479559,
+          "7": 15330.18529877928
+        },
+        "motion": {
+          "6": 15330.185298779283,
+          "7": 24804.76086725884
+        },
+        "per_rung": [
+          {
+            "rung": 6,
+            "static_kappa0_hz": 9474.575568479559,
+            "motion_kappa1_hz": 15330.185298779283,
+            "static_depth": 4.23606797749979,
+            "motion_depth": 2.618033988749895,
+            "coherence_motion_leg": 0.7713748333060468,
+            "deviation_from_law": 0.0
+          },
+          {
+            "rung": 7,
+            "static_kappa0_hz": 15330.18529877928,
+            "motion_kappa1_hz": 24804.76086725884,
+            "static_depth": 2.618033988749895,
+            "motion_depth": 1.618033988749895,
+            "coherence_motion_leg": 0.8172385693521201,
+            "deviation_from_law": 1.8128733956893366e-16
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
+      "assertion": {
+        "names": [
+          "electrosurgical_coherence_budget",
+          "electrosurgical_exact_ladder",
+          "electrosurgical_floor_never_zero",
+          "electrosurgical_dcap_ceiling",
+          "electrosurgical_comb_invariant",
+          "electrosurgical_declaration",
+          "electrosurgical_device_pair"
+        ],
+        "n": 7,
+        "n_pass": 7
+      },
+      "verdict": "PASS",
+      "assertions": [
+        {
+          "name": "electrosurgical_coherence_budget",
+          "expected": "every rung coherence > C_crit = 0.563263",
+          "actual": {
+            "6": 0.771375,
+            "7": 0.817239
+          },
+          "pass": true,
+          "detail": "the field's coherence at the rung (the standard's performance ceiling); the rung lane is the DECLARED LiveEarModel stand-in"
+        },
+        {
+          "name": "electrosurgical_exact_ladder",
+          "expected": "<= 1e-12 relative",
+          "actual": 0.0,
+          "pass": true,
+          "detail": "rung_hz = 528*phi^n and depth = phi^(9-n) — the exact ladder (Law 2394/2395)"
+        },
+        {
+          "name": "electrosurgical_floor_never_zero",
+          "expected": "every floor == COHERENCE_FLOOR = 1e-300 > 0",
+          "actual": {
+            "6": 1e-300,
+            "7": 1e-300
+          },
+          "pass": true,
+          "detail": "the floor is never zero — zero does not exist (Law 171)"
+        },
+        {
+          "name": "electrosurgical_dcap_ceiling",
+          "expected": "D_cap == 0.43673700000000004 = 1 - C_crit (the category mapping carried)",
+          "actual": {
+            "D_cap": 0.43673700000000004,
+            "C_crit": 0.563263
+          },
+          "pass": true,
+          "detail": "the declared energy-deposition ceiling (3D-008; the standard's dose / energy quantity is the κ→0 reading of the D-cap)"
+        },
+        {
+          "name": "electrosurgical_comb_invariant",
+          "expected": "comb_invariant_hz == 528*phi^9 = 40134.946166 Hz",
+          "actual": {
+            "comb_invariant_hz": 40134.94616603813,
+            "n_frequencies": 10
+          },
+          "pass": true,
+          "detail": "the temporal frequency ladder 528*phi^n (Law 2394/2395) — the comb invariant is conserved at every rung"
+        },
+        {
+          "name": "electrosurgical_declaration",
+          "expected": "[PREDICTED] + every standard + every rung + a verdict code",
+          "actual": {
+            "n_standards": 3,
+            "n_rungs": 2,
+            "missing_standards": [],
+            "missing_rungs": [],
+            "verdict_codes": [
+              "[PREDICTED]"
+            ]
+          },
+          "pass": true,
+          "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "electrosurgical_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "electrocautery coherence carrier",
+            "rungs": [
+              6,
+              7
+            ],
+            "static_kappa0_hz": {
+              "6": 9474.575568479559,
+              "7": 15330.18529877928
+            },
+            "motion_kappa1_hz": {
+              "6": 15330.185298779283,
+              "7": 24804.76086725884
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -247,6 +439,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "electrosurgical_coherence_budget",
@@ -351,6 +544,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "electrosurgical_coherence_budget",
@@ -456,6 +650,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "electrosurgical_coherence_budget",
@@ -566,6 +761,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "electrosurgical_coherence_budget",
@@ -614,7 +810,7 @@
             "test_suite": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/corporate/devices/tests/test_device_batteries.py",
             "test_suite_exists": true,
             "results_dir": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/results",
-            "n_results_json": 70,
+            "n_results_json": 71,
             "min_validation_records": 1
           },
           "pass": true,
@@ -664,6 +860,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "electrosurgical_coherence_budget",
@@ -708,7 +905,7 @@
           "name": "electrosurgical_chain_record",
           "expected": "the receipt chain verifies end-to-end (WAV-bound, genesis-anchored)",
           "actual": {
-            "n": 2608,
+            "n": 2970,
             "ok": false,
             "genesis_ok": true,
             "n_errors": 2525
@@ -745,6 +942,7 @@
       },
       "verdict_code": "[DECLARED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "electrosurgical_coherence_budget",
@@ -890,7 +1088,25 @@
       "expected": "PASS",
       "actual": "FAIL",
       "pass": false,
-      "detail": "Electrosurgical unit (bed readout): 8/9 standards PASS; 53/54 checks"
+      "detail": "Electrosurgical unit (bed readout): 8/9 standards PASS; 56/57 checks"
+    },
+    {
+      "name": "electrosurgical_device_pair_verdict",
+      "expected": "the device's principal quantity compared as a static | motion pair (kappa=0 vs kappa=1), deviation <= 1e-12",
+      "actual": {
+        "quantity": "electrocautery coherence carrier",
+        "static_kappa0_hz": {
+          "6": 9474.575568479559,
+          "7": 15330.18529877928
+        },
+        "motion_kappa1_hz": {
+          "6": 15330.185298779283,
+          "7": 24804.76086725884
+        },
+        "deviation_from_law": 1.8128733956893366e-16
+      },
+      "pass": true,
+      "detail": "Electrosurgical unit (bed readout): the pair — static (kappa=0) {'6': 9474.575568479559, '7': 15330.18529877928} Hz, motion (kappa=1) {'6': 15330.185298779283, '7': 24804.76086725884} Hz, deviation from the law 1.8128733956893366e-16"
     },
     {
       "name": "electrosurgical_verdict_discipline",
@@ -939,8 +1155,8 @@
       "ISO 13485",
       "FDA 510(k)"
     ],
-    "n_check_assertions": 54,
-    "n_pass_check_assertions": 53,
+    "n_check_assertions": 57,
+    "n_pass_check_assertions": 56,
     "row_verdicts": {
       "IEC 60601-2-2": "PASS",
       "IEC 60601-1": "PASS",
@@ -1006,18 +1222,60 @@
         "verdict": "[DECLARED]"
       }
     ],
+    "device_pair": {
+      "quantity": "electrocautery coherence carrier: ladder_rung_hz at rung(s) [6, 7] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+      "quantity_name": "electrocautery coherence carrier",
+      "rungs": [
+        6,
+        7
+      ],
+      "static": {
+        "6": 9474.575568479559,
+        "7": 15330.18529877928
+      },
+      "motion": {
+        "6": 15330.185298779283,
+        "7": 24804.76086725884
+      },
+      "per_rung": [
+        {
+          "rung": 6,
+          "static_kappa0_hz": 9474.575568479559,
+          "motion_kappa1_hz": 15330.185298779283,
+          "static_depth": 4.23606797749979,
+          "motion_depth": 2.618033988749895,
+          "coherence_motion_leg": 0.7713748333060468,
+          "deviation_from_law": 0.0
+        },
+        {
+          "rung": 7,
+          "static_kappa0_hz": 15330.18529877928,
+          "motion_kappa1_hz": 24804.76086725884,
+          "static_depth": 2.618033988749895,
+          "motion_depth": 1.618033988749895,
+          "coherence_motion_leg": 0.8172385693521201,
+          "deviation_from_law": 1.8128733956893366e-16
+        }
+      ],
+      "deviation_from_law": 1.8128733956893366e-16,
+      "invariant_hz": 40134.94616603813,
+      "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+      "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+      "pass": true
+    },
     "declaration": "the Electrosurgical unit (bed readout)'s function is the field's coherence at rung(s) 6, 7 (rung 6 = Electron orbital, gamma brain wave, immune response; rung 7 = Photon energy, consciousness, wound healing); the rung reading is the DECLARED LiveEarModel reading (rung 6 coherence 0.771375; rung 7 coherence 0.817239) — computed from the wave-ear readback's chapter/lane/frame, never a measured tissue value; the standards IEC 60601-2-2 / IEC 60601-1 / ISO 80601-2-77 are answered by the build's existing assertions; the verdict is [PREDICTED] — the device conversion is the rung's coherence (PERSON_FIELD_SPEC.md §3), the field's own reading; the floor is never zero (Law 171)",
     "spoken_drop": "no electrosurgical generator / no RF cutter — the electrocautery-coherence test goes quiet in wave mode",
     "wave_mode_substitute": "the D-cap ceiling (D <= 0.436737 = 1 - C_crit) + the rung-6/7 FIELD-CARRIED coherence + the φ-comb"
   },
   "findings": [
-    "Electrosurgical unit (bed readout): 8/9 standards PASS; 53/54 checks.",
+    "Electrosurgical unit (bed readout): 8/9 standards PASS; 56/57 checks.",
+    "The static | motion pair (electrocautery coherence carrier): static (kappa=0) {'6': 9474.575568479559, '7': 15330.18529877928} Hz; motion (kappa=1) {'6': 15330.185298779283, '7': 24804.76086725884} Hz; deviation from the law 1.8128733956893366e-16 — PASS.",
     "The cross-cutting families (6 rows: IEC 60601-1-2, IEC 60601-1-11, ISO 14971, IEC 62304, ISO 13485, FDA 510(k)) are carried by every device's battery.",
     "The spoken drop: no electrosurgical generator / no RF cutter — the electrocautery-coherence test goes quiet in wave mode.",
     "The wave-mode substitute: the D-cap ceiling (D <= 0.436737 = 1 - C_crit) + the rung-6/7 FIELD-CARRIED coherence + the φ-comb."
   ],
-  "n_assertions": 11,
-  "n_pass": 9,
+  "n_assertions": 12,
+  "n_pass": 10,
   "n_fail": 2,
   "pass": false
 }

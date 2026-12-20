@@ -12,8 +12,11 @@ Row 23 — PARITY_dose_check_notification_and_alert.
 
   The D values are the build's own: the kappa=1 D-cap receipt and the
   decoherent-room guard are computed by ``phibed/box/receipt.py`` (the real
-  phi_fdtd-2D-TMz grid); the kappa=0 baseline is the declared classical limit
-  (C = c_vacuum = 0.7 → D = 0.3).
+  phi_fdtd-2D-TMz grid); the kappa=0 leg is MEASURED — the S4 grid run at
+  kappa=0 (``SIMS/results/s4.json``, the same measured record A8 reads),
+  not declared arithmetic.  The two legs stand as a static | motion pair
+  row {static: D_kappa0, motion: D_kappa1, deviation = motion - static,
+  both vs D_cap} (Stage 2, Review 2 conversion item 2).
 
   The refusal is exercised through the REAL compiler gate:
   ``phibed/drive/prescription_compiler.py::compile_burst`` refuses a burst at
@@ -36,13 +39,28 @@ Pass criteria (PARITY_MATRIX.md §2.2):
 """
 from __future__ import annotations
 
+import json
 import math
 import tempfile
 from pathlib import Path
 
 from _parity_common import (
-    A, C_CRIT, D_CAP, make_result, verify_chain, S1_WAV,
+    A, C_CRIT, D_CAP, make_result, verify_chain, S1_WAV, SIMS_DIR,
 )
+
+
+def s4_measured_D(run_key: str) -> float:
+    """A D value MEASURED by the S4 grid (phi_fdtd-2D-TMz, 2000 steps).
+
+    Reads ``SIMS/results/s4.json`` — the standing measured record of the
+    S4 box-grid runs (``SIMS/s4_box_grid.py``: ``PhiFDTD`` at the run's
+    kappa, D_mean = 1 - C_mean over the voxel set) — the same record
+    A8 (``corporate/budget_receipt.py``) reads.  This is a measured leg
+    read back from its record, never declared arithmetic.
+    """
+    path = SIMS_DIR / "results" / "s4.json"
+    s4 = json.loads(path.read_text(encoding="utf-8"))
+    return float(s4["outputs"]["runs"][run_key]["D_mean"])
 
 #: The session length the alert ceiling is defined over (one-minute receipts).
 N_MINUTES = 60
@@ -94,8 +112,25 @@ def run_dose_check() -> dict:
     D_kappa1 = float(receipt["D"])
     guard = decoherent_room_guard(wav_path=S1_WAV)
     D_decoherent = float(guard["D"])
-    # the kappa=0 classical limit: C = c_vacuum = 0.7 -> D = 0.3 (declared)
-    D_kappa0 = 1.0 - 0.7
+    # the kappa=0 leg, MEASURED: the S4 grid run at kappa=0 (the same
+    # measured record A8 reads) — not the declared 1.0 - 0.7 arithmetic
+    # this leg carried before Stage 2 item 2.
+    D_kappa0 = s4_measured_D("kappa0")
+    # the pair's cross-check: this run's fresh kappa=1 grid D (the box
+    # receipt above) against the S4 measured kappa=1 run, digit for digit.
+    D_kappa1_s4 = s4_measured_D("kappa1")
+    d_pair = {"static_kappa0": D_kappa0, "motion_kappa1": D_kappa1,
+              "deviation_motion_minus_static": D_kappa1 - D_kappa0,
+              "D_cap": D_CAP,
+              "static_within_cap": D_kappa0 <= D_CAP,
+              "motion_within_cap": D_kappa1 <= D_CAP,
+              "motion_matches_s4_kappa1": D_kappa1 == D_kappa1_s4,
+              "static_source": "SIMS/results/s4.json "
+                               "outputs.runs.kappa0.D_mean (measured "
+                               "phi_fdtd-2D-TMz grid run at kappa=0)",
+              "motion_source": "phibed/box/receipt.py::issue_box_receipt "
+                               "(fresh phi_fdtd-2D-TMz grid run at "
+                               "kappa=1, this run)"}
 
     # -- the three sessions --------------------------------------------------
     session_a = dose_check_ledger(D_kappa1)      # the A8 measured D
@@ -192,6 +227,19 @@ def run_dose_check() -> dict:
           compiler_gate_ok,
           "the refusal is the build's own prescription_compiler D_cap gate, "
           "not a console message"),
+        A("PARITY_dose_pair_static_motion",
+          {"static": "D at kappa=0, measured (S4 grid run)",
+           "motion": "D at kappa=1, measured (fresh box-receipt grid run)",
+           "deviation": "motion - static", "both_vs_D_cap": D_CAP},
+          d_pair,
+          D_kappa0 <= D_CAP and D_kappa1 <= D_CAP
+          and D_kappa1 == D_kappa1_s4,
+          f"static (kappa=0, S4 measured) D = {D_kappa0!r} <= "
+          f"{D_CAP!r}; motion (kappa=1, fresh grid run) D = "
+          f"{D_kappa1!r} <= {D_CAP!r}; deviation motion - static = "
+          f"{D_kappa1 - D_kappa0!r}; the fresh motion leg reproduces "
+          f"the S4 measured kappa=1 D digit for digit: "
+          f"{D_kappa1 == D_kappa1_s4}"),
         A("PARITY_omega_C_coherence_dose",
           round(omega_expected, 9), round(s.omega_C, 9), omega_ok,
           f"the build's coherence dose Ω_C = ∫(C − C_crit)⁺ dt accrues "
@@ -203,6 +251,7 @@ def run_dose_check() -> dict:
     outputs = {
         "D_kappa1": D_kappa1,
         "D_kappa0": D_kappa0,
+        "D_pair": d_pair,
         "D_decoherent": D_decoherent,
         "D_cap": D_CAP,
         "alert_ceiling": ALERT_CEILING,
@@ -240,6 +289,11 @@ def run_dose_check() -> dict:
         f"decoherent-room D {D_decoherent:.6f}/min is refused at minute 1.",
         "The refusal is exercised through the build's real "
         "prescription_compiler D_cap gate (failing_gate='D_cap').",
+        f"PAIR: static (kappa=0, S4 measured) D = {D_kappa0!r} and "
+        f"motion (kappa=1, fresh grid run) D = {D_kappa1!r} compared in "
+        f"one row; deviation motion - static = {D_kappa1 - D_kappa0!r}; "
+        f"both legs hold against D_cap = {D_CAP!r}; the fresh motion "
+        f"leg reproduces the S4 measured kappa=1 D digit for digit.",
         f"The build's coherence dose Ω_C = ∫(C − C_crit)⁺ dt accrues "
         f"{s.omega_C:.6f} over 60 cycles (closed form "
         f"{s.coherence_dose_expected():.6f}).",
@@ -252,7 +306,8 @@ def run_dose_check() -> dict:
         "parity_dose_check",
         "row 23 — NEMA XR-25 dose-check notification + cumulative alert",
         assertions, outputs, findings,
-        inputs={"D_kappa1": D_kappa1, "D_decoherent": D_decoherent,
+        inputs={"D_kappa1": D_kappa1, "D_kappa0": D_kappa0,
+                "D_decoherent": D_decoherent,
                 "D_cap": D_CAP, "n_minutes": N_MINUTES},
     )
 

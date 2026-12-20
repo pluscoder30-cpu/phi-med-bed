@@ -2,8 +2,8 @@
   "id": "s11",
   "title": "wave_ear (PT3)",
   "inputs": {
-    "manifest": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\SIMS\\results\\s1_manifest.json",
-    "offset_s": 577.2868437273418,
+    "manifest": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/SIMS/results/s1_manifest.json",
+    "offset_s": 577.2868437273416,
     "source_chapter": 3,
     "declared_lanes": {
       "L_room_field": {
@@ -59,7 +59,7 @@
     "sample_rate_hz": 96000
   },
   "outputs": {
-    "offset_s": 577.2868437273418,
+    "offset_s": 577.2868437273416,
     "source_chapter": 3,
     "sample_readback": [
       {
@@ -148,7 +148,7 @@
       },
       {
         "label": "ch2 start",
-        "t_min": 3.6750668840949254,
+        "t_min": 3.675066884094925,
         "expected_chapter": 2,
         "actual_chapter": 2,
         "lane": "biocouple_handshake_carriers",
@@ -166,7 +166,7 @@
       },
       {
         "label": "ch3 start",
-        "t_min": 9.621448395455696,
+        "t_min": 9.621448395455694,
         "expected_chapter": 3,
         "actual_chapter": 3,
         "lane": "gene_pair_lanes + ladder_comb",
@@ -184,7 +184,7 @@
       },
       {
         "label": "ch4 start",
-        "t_min": 19.242895790911394,
+        "t_min": 19.242895790911387,
         "expected_chapter": 4,
         "actual_chapter": 4,
         "lane": "schumann_ladder_loops_12.67-963.07Hz",
@@ -202,7 +202,7 @@
       },
       {
         "label": "ch5 start",
-        "t_min": 34.81072469772785,
+        "t_min": 34.81072469772784,
         "expected_chapter": 5,
         "actual_chapter": 5,
         "lane": "composite_standdown_rung_descent",
@@ -247,11 +247,11 @@
     "chapter_map": {
       "duration_min": 60.0,
       "weights_exact": [
-        0.06125109806824876,
-        0.0991063585226795,
-        0.16035745659092823,
-        0.2594638151136077,
-        0.4198212717045359
+        0.06125109806824875,
+        0.09910635852267949,
+        0.1603574565909282,
+        0.25946381511360767,
+        0.4198212717045358
       ],
       "weights_percent_1dp": [
         6.1,
@@ -266,45 +266,45 @@
           "index": 1,
           "name": "ch1 rung-0 / standby",
           "k": 4,
-          "weight_exact": 0.06125109806824876,
+          "weight_exact": 0.06125109806824875,
           "weight_percent_1dp": 6.1,
           "start_min": 0.0,
-          "end_min": 3.6750658840949253
+          "end_min": 3.675065884094925
         },
         {
           "index": 2,
           "name": "ch2 biocouple ceremony",
           "k": 3,
-          "weight_exact": 0.0991063585226795,
+          "weight_exact": 0.09910635852267949,
           "weight_percent_1dp": 9.9,
-          "start_min": 3.6750658840949253,
-          "end_min": 9.621447395455696
+          "start_min": 3.675065884094925,
+          "end_min": 9.621447395455695
         },
         {
           "index": 3,
           "name": "ch3 micro band",
           "k": 2,
-          "weight_exact": 0.16035745659092823,
+          "weight_exact": 0.1603574565909282,
           "weight_percent_1dp": 16.0,
-          "start_min": 9.621447395455696,
-          "end_min": 19.242894790911393
+          "start_min": 9.621447395455695,
+          "end_min": 19.242894790911386
         },
         {
           "index": 4,
           "name": "ch4 macro band",
           "k": 1,
-          "weight_exact": 0.2594638151136077,
+          "weight_exact": 0.25946381511360767,
           "weight_percent_1dp": 25.9,
-          "start_min": 19.242894790911393,
-          "end_min": 34.81072369772785
+          "start_min": 19.242894790911386,
+          "end_min": 34.810723697727845
         },
         {
           "index": 5,
           "name": "ch5 release / return",
           "k": 0,
-          "weight_exact": 0.4198212717045359,
+          "weight_exact": 0.4198212717045358,
           "weight_percent_1dp": 42.0,
-          "start_min": 34.81072369772785,
+          "start_min": 34.810723697727845,
           "end_min": 60.0
         }
       ],
@@ -316,8 +316,8 @@
         "chapter": 5
       },
       "ch3_silence_windows": {
-        "start_min": 9.621447395455696,
-        "end_min": 19.242894790911393,
+        "start_min": 9.621447395455695,
+        "end_min": 19.242894790911386,
         "duty": 0.1
       }
     }

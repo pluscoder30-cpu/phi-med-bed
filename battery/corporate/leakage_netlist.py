@@ -12,6 +12,15 @@ dielectric seat/bed top; the audio amps are transformer-isolated).  The
 netlist models the pad capacitance and the amp output isolation capacitance
 at the mains frequency and asserts the worst single-fault (PE-lift) patient
 leakage <= 1 uA — a 10x margin under the CF limit of 10 uA.
+
+Static | motion pair (Stage 2, Review 2 conversion item 4): the guard's
+decided quantity — the worst single-fault leakage ``i_leak_ua`` — stands
+as the static leg against its 1 uA bound, and is carried in motion
+through the bed's coupling form ``phibed.datasets.coupling.couple``
+(direction -1, half-scale = the bound: the coherence falls as the
+leakage rises), read back at the deciding site in ``run_a1`` and rowed
+as one pair.  The pair is a static | motion pair of the bed's own two
+registers; no resident field form is claimed (there is none in the bed).
 """
 from __future__ import annotations
 
@@ -81,6 +90,37 @@ def leakage_netlist(c_pad_pf: float = 13.0, c_amp_iso_pf: float = 2.0,
     }
 
 
+def guard_pair() -> dict:
+    """The A1/A18 guard's static | motion pair (Stage 2 item 4).
+
+    Static leg: ``leakage_netlist()``'s worst single-fault leakage
+    (the guard's decided quantity, as computed standing).  Motion leg:
+    that same quantity carried through ``couple`` (direction -1,
+    half-scale = BOUND_UA) and read back here; its gate is the
+    coupling form's image of the bound itself, ``couple(BOUND_UA,
+    BOUND_UA, -1)`` — the pair passes iff the static leg holds its
+    bound and the motion leg holds the bound's image.
+    """
+    from phibed.datasets.coupling import couple
+    r = leakage_netlist()
+    static_value = r["i_leak_ua"]
+    motion_value = couple(static_value, BOUND_UA, -1)
+    motion_at_bound = couple(BOUND_UA, BOUND_UA, -1)
+    return {
+        "quantity": "worst single-fault patient leakage i_leak_ua (uA)",
+        "static": static_value, "static_bound": BOUND_UA,
+        "static_within_bound": static_value <= BOUND_UA,
+        "motion": motion_value, "motion_form": (
+            "phibed.datasets.coupling.couple(i_leak_ua, half_scale="
+            "BOUND_UA, direction=-1) — the coupled coherence reading"),
+        "motion_at_bound": motion_at_bound,
+        "deviation_motion_minus_bound_image": motion_value - motion_at_bound,
+        "pass": static_value <= BOUND_UA and motion_value >= motion_at_bound,
+        "source": "battery/corporate/leakage_netlist.py::leakage_netlist "
+                  "+ phibed/datasets/coupling.py::couple",
+    }
+
+
 def run_a1() -> dict:
     assertions: list = []
     r = leakage_netlist()
@@ -96,6 +136,19 @@ def run_a1() -> dict:
                         r["galvanic_path"], r["galvanic_path"] is False,
                         "the accessory-present path is purely capacitive "
                         "(water-pad dielectric + transformer-isolated amps)"))
+    # the static | motion pair row (Stage 2 item 4): the guard's decided
+    # quantity carried in both registers, compared in one assertion.
+    gp = guard_pair()
+    assertions.append(A("A1_guard_pair_static_motion", 
+                        {"static": "i_leak_ua vs BOUND_UA",
+                         "motion": "couple(i_leak_ua) vs couple(BOUND_UA)"},
+                        gp, gp["pass"],
+                        f"static i_leak = {gp['static']!r} uA <= "
+                        f"{gp['static_bound']!r} uA; motion coupled coherence "
+                        f"= {gp['motion']!r} >= the bound's image "
+                        f"{gp['motion_at_bound']!r}; deviation motion - "
+                        f"bound image = "
+                        f"{gp['deviation_motion_minus_bound_image']!r}"))
     # the WAVE-MODE replacement: no patient electrical path at all
     wm = wave_mode_patient_path()
     assertions.append(A("A1_wave_mode_no_patient_electrical_path", False,
@@ -108,11 +161,17 @@ def run_a1() -> dict:
     return {
         "assertions": assertions,
         "outputs": {"accessory_present_netlist": r,
-                    "wave_mode_patient_path": wm},
+                    "wave_mode_patient_path": wm,
+                    "guard_pair": gp},
         "findings": [
             f"A1 PASS: the worst single-fault (PE-lift) patient leakage is "
             f"{r['i_leak_ua']:.4f} uA <= 1 uA (10x CF margin; margin "
             f"{r['margin_x']:.2f}x).",
+            f"A1 PAIR: static i_leak = {gp['static']!r} uA vs the "
+            f"{gp['static_bound']!r} uA bound; motion coupled coherence "
+            f"{gp['motion']!r} vs the bound's image "
+            f"{gp['motion_at_bound']!r}; deviation "
+            f"{gp['deviation_motion_minus_bound_image']!r} — PASS.",
             "The WAVE-MODE replacement is the absence of a patient electrical "
             "path (the patient touches only the dielectric surface); the "
             "accessory-present netlist (water pad + isolated amps) is the "

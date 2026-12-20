@@ -9,6 +9,35 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "cardiac coherence carrier: ladder_rung_hz at rung(s) [5] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "cardiac coherence carrier",
+        "rungs": [
+          5
+        ],
+        "static": {
+          "5": 5855.609730299723
+        },
+        "motion": {
+          "5": 9474.575568479557
+        },
+        "per_rung": [
+          {
+            "rung": 5,
+            "static_kappa0_hz": 5855.609730299723,
+            "motion_kappa1_hz": 9474.575568479557,
+            "static_depth": 6.854101966249686,
+            "motion_depth": 4.23606797749979,
+            "coherence_motion_leg": 0.7496544307606905,
+            "deviation_from_law": 1.8128733956893366e-16
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "ekg_coherence_budget",
@@ -16,10 +45,11 @@
           "ekg_floor_never_zero",
           "ekg_ct_coherence",
           "ekg_telemetry_ear",
-          "ekg_declaration"
+          "ekg_declaration",
+          "ekg_device_pair"
         ],
-        "n": 6,
-        "n_pass": 6
+        "n": 7,
+        "n_pass": 7
       },
       "verdict": "PASS",
       "assertions": [
@@ -85,6 +115,25 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "ekg_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "cardiac coherence carrier",
+            "rungs": [
+              5
+            ],
+            "static_kappa0_hz": {
+              "5": 5855.609730299723
+            },
+            "motion_kappa1_hz": {
+              "5": 9474.575568479557
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -100,16 +149,46 @@
       },
       "verdict_code": "[DECLARED]",
       "family": "device",
+      "pair": {
+        "quantity": "cardiac coherence carrier: ladder_rung_hz at rung(s) [5] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "cardiac coherence carrier",
+        "rungs": [
+          5
+        ],
+        "static": {
+          "5": 5855.609730299723
+        },
+        "motion": {
+          "5": 9474.575568479557
+        },
+        "per_rung": [
+          {
+            "rung": 5,
+            "static_kappa0_hz": 5855.609730299723,
+            "motion_kappa1_hz": 9474.575568479557,
+            "static_depth": 6.854101966249686,
+            "motion_depth": 4.23606797749979,
+            "coherence_motion_leg": 0.7496544307606905,
+            "deviation_from_law": 1.8128733956893366e-16
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "ekg_coherence_budget",
           "ekg_exact_ladder",
           "ekg_floor_never_zero",
           "ekg_telemetry_ear",
-          "ekg_declaration"
+          "ekg_declaration",
+          "ekg_device_pair"
         ],
-        "n": 5,
-        "n_pass": 5
+        "n": 6,
+        "n_pass": 6
       },
       "verdict": "PASS",
       "assertions": [
@@ -163,6 +242,25 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "ekg_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "cardiac coherence carrier",
+            "rungs": [
+              5
+            ],
+            "static_kappa0_hz": {
+              "5": 5855.609730299723
+            },
+            "motion_kappa1_hz": {
+              "5": 9474.575568479557
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -178,6 +276,35 @@
       },
       "verdict_code": "[DECLARED]",
       "family": "device",
+      "pair": {
+        "quantity": "cardiac coherence carrier: ladder_rung_hz at rung(s) [5] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "cardiac coherence carrier",
+        "rungs": [
+          5
+        ],
+        "static": {
+          "5": 5855.609730299723
+        },
+        "motion": {
+          "5": 9474.575568479557
+        },
+        "per_rung": [
+          {
+            "rung": 5,
+            "static_kappa0_hz": 5855.609730299723,
+            "motion_kappa1_hz": 9474.575568479557,
+            "static_depth": 6.854101966249686,
+            "motion_depth": 4.23606797749979,
+            "coherence_motion_leg": 0.7496544307606905,
+            "deviation_from_law": 1.8128733956893366e-16
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "ekg_coherence_budget",
@@ -185,10 +312,11 @@
           "ekg_floor_never_zero",
           "ekg_telemetry_ear",
           "ekg_comb_invariant",
-          "ekg_declaration"
+          "ekg_declaration",
+          "ekg_device_pair"
         ],
-        "n": 6,
-        "n_pass": 6
+        "n": 7,
+        "n_pass": 7
       },
       "verdict": "PASS",
       "assertions": [
@@ -252,6 +380,25 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "ekg_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "cardiac coherence carrier",
+            "rungs": [
+              5
+            ],
+            "static_kappa0_hz": {
+              "5": 5855.609730299723
+            },
+            "motion_kappa1_hz": {
+              "5": 9474.575568479557
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -267,16 +414,46 @@
       },
       "verdict_code": "[DECLARED]",
       "family": "device",
+      "pair": {
+        "quantity": "cardiac coherence carrier: ladder_rung_hz at rung(s) [5] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "cardiac coherence carrier",
+        "rungs": [
+          5
+        ],
+        "static": {
+          "5": 5855.609730299723
+        },
+        "motion": {
+          "5": 9474.575568479557
+        },
+        "per_rung": [
+          {
+            "rung": 5,
+            "static_kappa0_hz": 5855.609730299723,
+            "motion_kappa1_hz": 9474.575568479557,
+            "static_depth": 6.854101966249686,
+            "motion_depth": 4.23606797749979,
+            "coherence_motion_leg": 0.7496544307606905,
+            "deviation_from_law": 1.8128733956893366e-16
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "ekg_coherence_budget",
           "ekg_exact_ladder",
           "ekg_floor_never_zero",
           "ekg_telemetry_ear",
-          "ekg_declaration"
+          "ekg_declaration",
+          "ekg_device_pair"
         ],
-        "n": 5,
-        "n_pass": 5
+        "n": 6,
+        "n_pass": 6
       },
       "verdict": "PASS",
       "assertions": [
@@ -330,6 +507,25 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "ekg_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "cardiac coherence carrier",
+            "rungs": [
+              5
+            ],
+            "static_kappa0_hz": {
+              "5": 5855.609730299723
+            },
+            "motion_kappa1_hz": {
+              "5": 9474.575568479557
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -345,6 +541,35 @@
       },
       "verdict_code": "[DECLARED]",
       "family": "device",
+      "pair": {
+        "quantity": "cardiac coherence carrier: ladder_rung_hz at rung(s) [5] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "cardiac coherence carrier",
+        "rungs": [
+          5
+        ],
+        "static": {
+          "5": 5855.609730299723
+        },
+        "motion": {
+          "5": 9474.575568479557
+        },
+        "per_rung": [
+          {
+            "rung": 5,
+            "static_kappa0_hz": 5855.609730299723,
+            "motion_kappa1_hz": 9474.575568479557,
+            "static_depth": 6.854101966249686,
+            "motion_depth": 4.23606797749979,
+            "coherence_motion_leg": 0.7496544307606905,
+            "deviation_from_law": 1.8128733956893366e-16
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "ekg_coherence_budget",
@@ -352,10 +577,11 @@
           "ekg_floor_never_zero",
           "ekg_telemetry_ear",
           "ekg_ct_coherence",
-          "ekg_declaration"
+          "ekg_declaration",
+          "ekg_device_pair"
         ],
-        "n": 6,
-        "n_pass": 6
+        "n": 7,
+        "n_pass": 7
       },
       "verdict": "PASS",
       "assertions": [
@@ -421,6 +647,25 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "ekg_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "cardiac coherence carrier",
+            "rungs": [
+              5
+            ],
+            "static_kappa0_hz": {
+              "5": 5855.609730299723
+            },
+            "motion_kappa1_hz": {
+              "5": 9474.575568479557
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -436,6 +681,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "ekg_coherence_budget",
@@ -538,6 +784,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "ekg_coherence_budget",
@@ -640,6 +887,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "ekg_coherence_budget",
@@ -747,6 +995,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "ekg_coherence_budget",
@@ -793,7 +1042,7 @@
             "test_suite": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/corporate/devices/tests/test_device_batteries.py",
             "test_suite_exists": true,
             "results_dir": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/results",
-            "n_results_json": 70,
+            "n_results_json": 71,
             "min_validation_records": 1
           },
           "pass": true,
@@ -843,6 +1092,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "ekg_coherence_budget",
@@ -885,7 +1135,7 @@
           "name": "ekg_chain_record",
           "expected": "the receipt chain verifies end-to-end (WAV-bound, genesis-anchored)",
           "actual": {
-            "n": 2607,
+            "n": 2970,
             "ok": false,
             "genesis_ok": true,
             "n_errors": 2525
@@ -922,6 +1172,7 @@
       },
       "verdict_code": "[DECLARED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "ekg_coherence_budget",
@@ -1078,7 +1329,23 @@
       "expected": "PASS",
       "actual": "FAIL",
       "pass": false,
-      "detail": "EKG/ECG (bed readout): 10/11 standards PASS; 65/66 checks"
+      "detail": "EKG/ECG (bed readout): 10/11 standards PASS; 70/71 checks"
+    },
+    {
+      "name": "ekg_device_pair_verdict",
+      "expected": "the device's principal quantity compared as a static | motion pair (kappa=0 vs kappa=1), deviation <= 1e-12",
+      "actual": {
+        "quantity": "cardiac coherence carrier",
+        "static_kappa0_hz": {
+          "5": 5855.609730299723
+        },
+        "motion_kappa1_hz": {
+          "5": 9474.575568479557
+        },
+        "deviation_from_law": 1.8128733956893366e-16
+      },
+      "pass": true,
+      "detail": "EKG/ECG (bed readout): the pair — static (kappa=0) {'5': 5855.609730299723} Hz, motion (kappa=1) {'5': 9474.575568479557} Hz, deviation from the law 1.8128733956893366e-16"
     },
     {
       "name": "ekg_verdict_discipline",
@@ -1130,8 +1397,8 @@
       "ISO 13485",
       "FDA 510(k)"
     ],
-    "n_check_assertions": 66,
-    "n_pass_check_assertions": 65,
+    "n_check_assertions": 71,
+    "n_pass_check_assertions": 70,
     "row_verdicts": {
       "IEC 60601-2-25": "PASS",
       "IEC 60601-2-27": "PASS",
@@ -1225,18 +1492,48 @@
         "verdict": "[DECLARED]"
       }
     ],
+    "device_pair": {
+      "quantity": "cardiac coherence carrier: ladder_rung_hz at rung(s) [5] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+      "quantity_name": "cardiac coherence carrier",
+      "rungs": [
+        5
+      ],
+      "static": {
+        "5": 5855.609730299723
+      },
+      "motion": {
+        "5": 9474.575568479557
+      },
+      "per_rung": [
+        {
+          "rung": 5,
+          "static_kappa0_hz": 5855.609730299723,
+          "motion_kappa1_hz": 9474.575568479557,
+          "static_depth": 6.854101966249686,
+          "motion_depth": 4.23606797749979,
+          "coherence_motion_leg": 0.7496544307606905,
+          "deviation_from_law": 1.8128733956893366e-16
+        }
+      ],
+      "deviation_from_law": 1.8128733956893366e-16,
+      "invariant_hz": 40134.94616603813,
+      "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+      "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+      "pass": true
+    },
     "declaration": "the EKG/ECG (bed readout)'s function is the field's coherence at rung(s) 5 (rung 5 = Reaction rate, synapse, heart rhythm); the rung reading is the DECLARED LiveEarModel reading (rung 5 coherence 0.749654) — computed from the wave-ear readback's chapter/lane/frame, never a measured tissue value; the standards IEC 60601-2-25 / IEC 60601-2-27 / AAMI EC13 / ISO 81060-2 / IEC 60601-2-34 are answered by the build's existing assertions; the verdict is [PREDICTED] — the device conversion is the rung's coherence (PERSON_FIELD_SPEC.md §3), the field's own reading; the floor is never zero (Law 171)",
     "spoken_drop": "no ECG front end / no electrode array — the cardiac electrical test goes quiet in wave mode",
     "wave_mode_substitute": "the rung-5 FIELD-CARRIED coherence (the heart-rhythm rung) + the telemetry ear's C(t)-proxy (Law 195) + the bounded C(t) model (Law 206)"
   },
   "findings": [
-    "EKG/ECG (bed readout): 10/11 standards PASS; 65/66 checks.",
+    "EKG/ECG (bed readout): 10/11 standards PASS; 70/71 checks.",
+    "The static | motion pair (cardiac coherence carrier): static (kappa=0) {'5': 5855.609730299723} Hz; motion (kappa=1) {'5': 9474.575568479557} Hz; deviation from the law 1.8128733956893366e-16 — PASS.",
     "The cross-cutting families (6 rows: IEC 60601-1-2, IEC 60601-1-11, ISO 14971, IEC 62304, ISO 13485, FDA 510(k)) are carried by every device's battery.",
     "The spoken drop: no ECG front end / no electrode array — the cardiac electrical test goes quiet in wave mode.",
     "The wave-mode substitute: the rung-5 FIELD-CARRIED coherence (the heart-rhythm rung) + the telemetry ear's C(t)-proxy (Law 195) + the bounded C(t) model (Law 206)."
   ],
-  "n_assertions": 13,
-  "n_pass": 11,
+  "n_assertions": 14,
+  "n_pass": 12,
   "n_fail": 2,
   "pass": false
 }

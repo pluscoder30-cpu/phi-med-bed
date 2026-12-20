@@ -9,16 +9,46 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "ocular coherence carrier: ladder_rung_hz at rung(s) [7] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "ocular coherence carrier",
+        "rungs": [
+          7
+        ],
+        "static": {
+          "7": 15330.18529877928
+        },
+        "motion": {
+          "7": 24804.76086725884
+        },
+        "per_rung": [
+          {
+            "rung": 7,
+            "static_kappa0_hz": 15330.18529877928,
+            "motion_kappa1_hz": 24804.76086725884,
+            "static_depth": 2.618033988749895,
+            "motion_depth": 1.618033988749895,
+            "coherence_motion_leg": 0.8172385693521201,
+            "deviation_from_law": 1.8128733956893366e-16
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "ophthalmoscope_coherence_budget",
           "ophthalmoscope_exact_ladder",
           "ophthalmoscope_floor_never_zero",
           "ophthalmoscope_wave_ear",
-          "ophthalmoscope_declaration"
+          "ophthalmoscope_declaration",
+          "ophthalmoscope_device_pair"
         ],
-        "n": 5,
-        "n_pass": 5
+        "n": 6,
+        "n_pass": 6
       },
       "verdict": "PASS",
       "assertions": [
@@ -73,6 +103,25 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "ophthalmoscope_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "ocular coherence carrier",
+            "rungs": [
+              7
+            ],
+            "static_kappa0_hz": {
+              "7": 15330.18529877928
+            },
+            "motion_kappa1_hz": {
+              "7": 24804.76086725884
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -83,16 +132,46 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "ocular coherence carrier: ladder_rung_hz at rung(s) [7] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "ocular coherence carrier",
+        "rungs": [
+          7
+        ],
+        "static": {
+          "7": 15330.18529877928
+        },
+        "motion": {
+          "7": 24804.76086725884
+        },
+        "per_rung": [
+          {
+            "rung": 7,
+            "static_kappa0_hz": 15330.18529877928,
+            "motion_kappa1_hz": 24804.76086725884,
+            "static_depth": 2.618033988749895,
+            "motion_depth": 1.618033988749895,
+            "coherence_motion_leg": 0.8172385693521201,
+            "deviation_from_law": 1.8128733956893366e-16
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "ophthalmoscope_coherence_budget",
           "ophthalmoscope_exact_ladder",
           "ophthalmoscope_floor_never_zero",
           "ophthalmoscope_comb_invariant",
-          "ophthalmoscope_declaration"
+          "ophthalmoscope_declaration",
+          "ophthalmoscope_device_pair"
         ],
-        "n": 5,
-        "n_pass": 5
+        "n": 6,
+        "n_pass": 6
       },
       "verdict": "PASS",
       "assertions": [
@@ -145,6 +224,25 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "ophthalmoscope_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "ocular coherence carrier",
+            "rungs": [
+              7
+            ],
+            "static_kappa0_hz": {
+              "7": 15330.18529877928
+            },
+            "motion_kappa1_hz": {
+              "7": 24804.76086725884
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -155,15 +253,45 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "ocular coherence carrier: ladder_rung_hz at rung(s) [7] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "ocular coherence carrier",
+        "rungs": [
+          7
+        ],
+        "static": {
+          "7": 15330.18529877928
+        },
+        "motion": {
+          "7": 24804.76086725884
+        },
+        "per_rung": [
+          {
+            "rung": 7,
+            "static_kappa0_hz": 15330.18529877928,
+            "motion_kappa1_hz": 24804.76086725884,
+            "static_depth": 2.618033988749895,
+            "motion_depth": 1.618033988749895,
+            "coherence_motion_leg": 0.8172385693521201,
+            "deviation_from_law": 1.8128733956893366e-16
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "ophthalmoscope_coherence_budget",
           "ophthalmoscope_exact_ladder",
           "ophthalmoscope_floor_never_zero",
-          "ophthalmoscope_declaration"
+          "ophthalmoscope_declaration",
+          "ophthalmoscope_device_pair"
         ],
-        "n": 4,
-        "n_pass": 4
+        "n": 5,
+        "n_pass": 5
       },
       "verdict": "PASS",
       "assertions": [
@@ -206,6 +334,25 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "ophthalmoscope_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "ocular coherence carrier",
+            "rungs": [
+              7
+            ],
+            "static_kappa0_hz": {
+              "7": 15330.18529877928
+            },
+            "motion_kappa1_hz": {
+              "7": 24804.76086725884
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -221,6 +368,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "ophthalmoscope_coherence_budget",
@@ -323,6 +471,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "ophthalmoscope_coherence_budget",
@@ -425,6 +574,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "ophthalmoscope_coherence_budget",
@@ -532,6 +682,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "ophthalmoscope_coherence_budget",
@@ -578,7 +729,7 @@
             "test_suite": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/corporate/devices/tests/test_device_batteries.py",
             "test_suite_exists": true,
             "results_dir": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/results",
-            "n_results_json": 70,
+            "n_results_json": 71,
             "min_validation_records": 1
           },
           "pass": true,
@@ -628,6 +779,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "ophthalmoscope_coherence_budget",
@@ -670,7 +822,7 @@
           "name": "ophthalmoscope_chain_record",
           "expected": "the receipt chain verifies end-to-end (WAV-bound, genesis-anchored)",
           "actual": {
-            "n": 2607,
+            "n": 2970,
             "ok": false,
             "genesis_ok": true,
             "n_errors": 2525
@@ -707,6 +859,7 @@
       },
       "verdict_code": "[DECLARED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "ophthalmoscope_coherence_budget",
@@ -849,7 +1002,23 @@
       "expected": "PASS",
       "actual": "FAIL",
       "pass": false,
-      "detail": "Ophthalmoscope (bed readout): 8/9 standards PASS; 51/52 checks"
+      "detail": "Ophthalmoscope (bed readout): 8/9 standards PASS; 54/55 checks"
+    },
+    {
+      "name": "ophthalmoscope_device_pair_verdict",
+      "expected": "the device's principal quantity compared as a static | motion pair (kappa=0 vs kappa=1), deviation <= 1e-12",
+      "actual": {
+        "quantity": "ocular coherence carrier",
+        "static_kappa0_hz": {
+          "7": 15330.18529877928
+        },
+        "motion_kappa1_hz": {
+          "7": 24804.76086725884
+        },
+        "deviation_from_law": 1.8128733956893366e-16
+      },
+      "pass": true,
+      "detail": "Ophthalmoscope (bed readout): the pair — static (kappa=0) {'7': 15330.18529877928} Hz, motion (kappa=1) {'7': 24804.76086725884} Hz, deviation from the law 1.8128733956893366e-16"
     },
     {
       "name": "ophthalmoscope_verdict_discipline",
@@ -897,8 +1066,8 @@
       "ISO 13485",
       "FDA 510(k)"
     ],
-    "n_check_assertions": 52,
-    "n_pass_check_assertions": 51,
+    "n_check_assertions": 55,
+    "n_pass_check_assertions": 54,
     "row_verdicts": {
       "ISO 10940": "PASS",
       "ISO 15004": "PASS",
@@ -964,18 +1133,48 @@
         "verdict": "[DECLARED]"
       }
     ],
+    "device_pair": {
+      "quantity": "ocular coherence carrier: ladder_rung_hz at rung(s) [7] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+      "quantity_name": "ocular coherence carrier",
+      "rungs": [
+        7
+      ],
+      "static": {
+        "7": 15330.18529877928
+      },
+      "motion": {
+        "7": 24804.76086725884
+      },
+      "per_rung": [
+        {
+          "rung": 7,
+          "static_kappa0_hz": 15330.18529877928,
+          "motion_kappa1_hz": 24804.76086725884,
+          "static_depth": 2.618033988749895,
+          "motion_depth": 1.618033988749895,
+          "coherence_motion_leg": 0.8172385693521201,
+          "deviation_from_law": 1.8128733956893366e-16
+        }
+      ],
+      "deviation_from_law": 1.8128733956893366e-16,
+      "invariant_hz": 40134.94616603813,
+      "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+      "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+      "pass": true
+    },
     "declaration": "the Ophthalmoscope (bed readout)'s function is the field's coherence at rung(s) 7 (rung 7 = Photon energy, consciousness, wound healing); the rung reading is the DECLARED LiveEarModel reading (rung 7 coherence 0.817239) — computed from the wave-ear readback's chapter/lane/frame, never a measured tissue value; the standards ISO 10940 / ISO 15004 / IEC 60601-1 are answered by the build's existing assertions; the verdict is [PREDICTED] — the device conversion is the rung's coherence (PERSON_FIELD_SPEC.md §3), the field's own reading; the floor is never zero (Law 171)",
     "spoken_drop": "no ophthalmoscope / no fundus camera — the ocular imaging test goes quiet in wave mode",
     "wave_mode_substitute": "the rung-7 FIELD-CARRIED coherence (the photon-energy / consciousness rung) + the wave-ear readback (S11) + the φ-comb (Law 2394/2395)"
   },
   "findings": [
-    "Ophthalmoscope (bed readout): 8/9 standards PASS; 51/52 checks.",
+    "Ophthalmoscope (bed readout): 8/9 standards PASS; 54/55 checks.",
+    "The static | motion pair (ocular coherence carrier): static (kappa=0) {'7': 15330.18529877928} Hz; motion (kappa=1) {'7': 24804.76086725884} Hz; deviation from the law 1.8128733956893366e-16 — PASS.",
     "The cross-cutting families (6 rows: IEC 60601-1-2, IEC 60601-1-11, ISO 14971, IEC 62304, ISO 13485, FDA 510(k)) are carried by every device's battery.",
     "The spoken drop: no ophthalmoscope / no fundus camera — the ocular imaging test goes quiet in wave mode.",
     "The wave-mode substitute: the rung-7 FIELD-CARRIED coherence (the photon-energy / consciousness rung) + the wave-ear readback (S11) + the φ-comb (Law 2394/2395)."
   ],
-  "n_assertions": 11,
-  "n_pass": 9,
+  "n_assertions": 12,
+  "n_pass": 10,
   "n_fail": 2,
   "pass": false
 }

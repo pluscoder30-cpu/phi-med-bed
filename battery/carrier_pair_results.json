@@ -1,0 +1,455 @@
+{
+ "pair": "carrier (item 9a): the plain standing roads vs the resident field form (phibed/carrier.py)",
+ "n_rows": 52,
+ "n_failures": 0,
+ "per_quantity": {
+  "C": {
+   "rows": 3,
+   "failures": 0,
+   "max_deviation": 0.0
+  },
+  "dose": {
+   "rows": 3,
+   "failures": 0,
+   "max_deviation": 0.0
+  },
+  "rung": {
+   "rows": 20,
+   "failures": 0,
+   "max_deviation": 0.0
+  },
+  "depth": {
+   "rows": 20,
+   "failures": 0,
+   "max_deviation": 0.0
+  },
+  "kappa": {
+   "rows": 6,
+   "failures": 0,
+   "max_deviation": 0.0
+  }
+ },
+ "verdict": "PASS",
+ "rows": [
+  {
+   "quantity": "C",
+   "case": "fresh C (the phi-ground)",
+   "static": 0.6180339887498949,
+   "motion": 0.6180339887498949,
+   "deviation_from_law": 0.0,
+   "source": "Session().C vs a fresh Carrier's C readback"
+  },
+  {
+   "quantity": "C",
+   "case": "C after 1 Law-206 cycle",
+   "static": 0.6219511876826461,
+   "motion": 0.6219511876826461,
+   "deviation_from_law": 0.0,
+   "source": "Session.advance(1).C vs Carrier.advance(1) readback"
+  },
+  {
+   "quantity": "dose",
+   "case": "dose after 1 Law-206 cycle",
+   "static": 0.058688187682646165,
+   "motion": 0.058688187682646165,
+   "deviation_from_law": 0.0,
+   "source": "Session.omega_C vs Carrier dose readback"
+  },
+  {
+   "quantity": "C",
+   "case": "C after 776 Law-206 cycles",
+   "static": 0.9499668337115406,
+   "motion": 0.9499668337115406,
+   "deviation_from_law": 0.0,
+   "source": "Session.advance(776).C vs Carrier.advance(776) readback"
+  },
+  {
+   "quantity": "dose",
+   "case": "dose after 776 Law-206 cycles",
+   "static": 272.3099427295681,
+   "motion": 272.3099427295681,
+   "deviation_from_law": 0.0,
+   "source": "Session.omega_C vs Carrier dose readback"
+  },
+  {
+   "quantity": "dose",
+   "case": "dose closed form after 776 cycles",
+   "static": 272.309942729568,
+   "motion": 272.309942729568,
+   "deviation_from_law": 0.0,
+   "source": "Session.coherence_dose_expected() vs Carrier.dose_expected()"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(0, kappa=0.0)",
+   "static": 528.0,
+   "motion": 528.0,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(0, kappa=0.0)",
+   "static": 76.01315561749645,
+   "motion": 76.01315561749645,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(1, kappa=0.0)",
+   "static": 854.3219460599445,
+   "motion": 854.3219460599445,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(1, kappa=0.0)",
+   "static": 46.978713763747805,
+   "motion": 46.978713763747805,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(2, kappa=0.0)",
+   "static": 1382.3219460599446,
+   "motion": 1382.3219460599446,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(2, kappa=0.0)",
+   "static": 29.03444185374864,
+   "motion": 29.03444185374864,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(3, kappa=0.0)",
+   "static": 2236.643892119889,
+   "motion": 2236.643892119889,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(3, kappa=0.0)",
+   "static": 17.944271909999163,
+   "motion": 17.944271909999163,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(4, kappa=0.0)",
+   "static": 3618.965838179834,
+   "motion": 3618.965838179834,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(4, kappa=0.0)",
+   "static": 11.090169943749476,
+   "motion": 11.090169943749476,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(5, kappa=0.0)",
+   "static": 5855.609730299723,
+   "motion": 5855.609730299723,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(5, kappa=0.0)",
+   "static": 6.854101966249686,
+   "motion": 6.854101966249686,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(6, kappa=0.0)",
+   "static": 9474.575568479559,
+   "motion": 9474.575568479559,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(6, kappa=0.0)",
+   "static": 4.23606797749979,
+   "motion": 4.23606797749979,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(7, kappa=0.0)",
+   "static": 15330.18529877928,
+   "motion": 15330.18529877928,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(7, kappa=0.0)",
+   "static": 2.618033988749895,
+   "motion": 2.618033988749895,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(8, kappa=0.0)",
+   "static": 24804.76086725884,
+   "motion": 24804.76086725884,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(8, kappa=0.0)",
+   "static": 1.618033988749895,
+   "motion": 1.618033988749895,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(9, kappa=0.0)",
+   "static": 40134.94616603813,
+   "motion": 40134.94616603813,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(9, kappa=0.0)",
+   "static": 1.0,
+   "motion": 1.0,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(0, kappa=1.0)",
+   "static": 854.3219460599445,
+   "motion": 854.3219460599445,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(0, kappa=1.0)",
+   "static": 46.978713763747805,
+   "motion": 46.978713763747805,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(1, kappa=1.0)",
+   "static": 1382.3219460599446,
+   "motion": 1382.3219460599446,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(1, kappa=1.0)",
+   "static": 29.03444185374864,
+   "motion": 29.03444185374864,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(2, kappa=1.0)",
+   "static": 2236.643892119889,
+   "motion": 2236.643892119889,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(2, kappa=1.0)",
+   "static": 17.944271909999163,
+   "motion": 17.944271909999163,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(3, kappa=1.0)",
+   "static": 3618.965838179834,
+   "motion": 3618.965838179834,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(3, kappa=1.0)",
+   "static": 11.090169943749476,
+   "motion": 11.090169943749476,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(4, kappa=1.0)",
+   "static": 5855.609730299723,
+   "motion": 5855.609730299723,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(4, kappa=1.0)",
+   "static": 6.854101966249686,
+   "motion": 6.854101966249686,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(5, kappa=1.0)",
+   "static": 9474.575568479557,
+   "motion": 9474.575568479557,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(5, kappa=1.0)",
+   "static": 4.23606797749979,
+   "motion": 4.23606797749979,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(6, kappa=1.0)",
+   "static": 15330.185298779283,
+   "motion": 15330.185298779283,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(6, kappa=1.0)",
+   "static": 2.618033988749895,
+   "motion": 2.618033988749895,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(7, kappa=1.0)",
+   "static": 24804.76086725884,
+   "motion": 24804.76086725884,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(7, kappa=1.0)",
+   "static": 1.618033988749895,
+   "motion": 1.618033988749895,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(8, kappa=1.0)",
+   "static": 40134.94616603812,
+   "motion": 40134.94616603812,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(8, kappa=1.0)",
+   "static": 1.0,
+   "motion": 1.0,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "rung",
+   "case": "ladder_rung_hz(9, kappa=1.0)",
+   "static": 64939.707033296974,
+   "motion": 64939.707033296974,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_rung_hz vs Carrier.rung_hz readback"
+  },
+  {
+   "quantity": "depth",
+   "case": "ladder_depth(9, kappa=1.0)",
+   "static": 0.6180339887498948,
+   "motion": 0.6180339887498948,
+   "deviation_from_law": 0.0,
+   "source": "helix.ladder_depth vs Carrier.depth readback"
+  },
+  {
+   "quantity": "kappa",
+   "case": "q_multiplier(0.0)",
+   "static": 1.0,
+   "motion": 1.0,
+   "deviation_from_law": 0.0,
+   "source": "qclock.q_multiplier vs Carrier.q_multiplier (kappa seated)"
+  },
+  {
+   "quantity": "kappa",
+   "case": "q_multiplier(0.5)",
+   "static": 1.3090169943749475,
+   "motion": 1.3090169943749475,
+   "deviation_from_law": 0.0,
+   "source": "qclock.q_multiplier vs Carrier.q_multiplier (kappa seated)"
+  },
+  {
+   "quantity": "kappa",
+   "case": "q_multiplier(1.0)",
+   "static": 1.618033988749895,
+   "motion": 1.618033988749895,
+   "deviation_from_law": 0.0,
+   "source": "qclock.q_multiplier vs Carrier.q_multiplier (kappa seated)"
+  },
+  {
+   "quantity": "kappa",
+   "case": "F_q(kappa=1)",
+   "static": 854.3219460599445,
+   "motion": 854.3219460599445,
+   "deviation_from_law": 0.0,
+   "source": "qclock.F_q vs Carrier.F_q readback"
+  },
+  {
+   "quantity": "kappa",
+   "case": "kappa_for_rung(0)",
+   "static": 0.0,
+   "motion": 0.0,
+   "deviation_from_law": 0.0,
+   "source": "qclock.kappa_for_rung vs Carrier.kappa_for_rung"
+  },
+  {
+   "quantity": "kappa",
+   "case": "kappa_for_rung(1)",
+   "static": 1.0,
+   "motion": 1.0,
+   "deviation_from_law": 0.0,
+   "source": "qclock.kappa_for_rung vs Carrier.kappa_for_rung"
+  }
+ ],
+ "constants": {
+  "phi_inv": 0.6180339887498949,
+  "C_crit": 0.563263
+ }
+}

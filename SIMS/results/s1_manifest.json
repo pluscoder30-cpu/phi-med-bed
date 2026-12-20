@@ -7,7 +7,7 @@
   "bit_depth": 16,
   "duration_s": 10.0,
   "source_chapter": 3,
-  "offset_s": 577.2868437273418,
+  "offset_s": 577.2868437273416,
   "lanes": {
     "L_room_field": {
       "carriers_hz": [
@@ -71,9 +71,9 @@
       0.055728090000841245,
       0.034441853748633046
     ],
-    "static_realized_sum": 2.562306960147591,
-    "temporal_realized_sum": 2.562304938849548,
-    "ideal_sum": 2.5623058987490532
+    "static_realized_sum": 2.5623069601475916,
+    "temporal_realized_sum": 2.5623049388495502,
+    "ideal_sum": 2.562305898749054
   },
   "duty": {
     "cycle_s": 1.0,
@@ -88,17 +88,17 @@
     "amplitude_L_fs": 0.035682208977309,
     "amplitude_R_fs": 0.0687144212328345,
     "drive_reference_L_fs": 0.05773502691896258,
-    "drive_reference_R_fs": 0.11118226907200367,
+    "drive_reference_R_fs": 0.11118226907200365,
     "ramp_s": 0.02
   },
   "chapter_map": {
     "duration_min": 60.0,
     "weights_exact": [
-      0.06125109806824876,
-      0.0991063585226795,
-      0.16035745659092823,
-      0.2594638151136077,
-      0.4198212717045359
+      0.06125109806824875,
+      0.09910635852267949,
+      0.1603574565909282,
+      0.25946381511360767,
+      0.4198212717045358
     ],
     "weights_percent_1dp": [
       6.1,
@@ -113,45 +113,45 @@
         "index": 1,
         "name": "ch1 rung-0 / standby",
         "k": 4,
-        "weight_exact": 0.06125109806824876,
+        "weight_exact": 0.06125109806824875,
         "weight_percent_1dp": 6.1,
         "start_min": 0.0,
-        "end_min": 3.6750658840949253
+        "end_min": 3.675065884094925
       },
       {
         "index": 2,
         "name": "ch2 biocouple ceremony",
         "k": 3,
-        "weight_exact": 0.0991063585226795,
+        "weight_exact": 0.09910635852267949,
         "weight_percent_1dp": 9.9,
-        "start_min": 3.6750658840949253,
-        "end_min": 9.621447395455696
+        "start_min": 3.675065884094925,
+        "end_min": 9.621447395455695
       },
       {
         "index": 3,
         "name": "ch3 micro band",
         "k": 2,
-        "weight_exact": 0.16035745659092823,
+        "weight_exact": 0.1603574565909282,
         "weight_percent_1dp": 16.0,
-        "start_min": 9.621447395455696,
-        "end_min": 19.242894790911393
+        "start_min": 9.621447395455695,
+        "end_min": 19.242894790911386
       },
       {
         "index": 4,
         "name": "ch4 macro band",
         "k": 1,
-        "weight_exact": 0.2594638151136077,
+        "weight_exact": 0.25946381511360767,
         "weight_percent_1dp": 25.9,
-        "start_min": 19.242894790911393,
-        "end_min": 34.81072369772785
+        "start_min": 19.242894790911386,
+        "end_min": 34.810723697727845
       },
       {
         "index": 5,
         "name": "ch5 release / return",
         "k": 0,
-        "weight_exact": 0.4198212717045359,
+        "weight_exact": 0.4198212717045358,
         "weight_percent_1dp": 42.0,
-        "start_min": 34.81072369772785,
+        "start_min": 34.810723697727845,
         "end_min": 60.0
       }
     ],
@@ -163,8 +163,8 @@
       "chapter": 5
     },
     "ch3_silence_windows": {
-      "start_min": 9.621447395455696,
-      "end_min": 19.242894790911393,
+      "start_min": 9.621447395455695,
+      "end_min": 19.242894790911386,
       "duty": 0.1
     }
   },
@@ -174,111 +174,111 @@
       "f_expected_hz": 528.0,
       "f_peak_hz": 529.0005436003398,
       "f_centroid_hz": 527.9963587267075,
-      "f_hilbert_hz": 528.0015334622572,
+      "f_hilbert_hz": 528.0015334622573,
       "ratio_peak": 1.0018949689400376,
       "ratio_centroid": 0.9999931036490672,
-      "ratio_hilbert": 1.000002904284578,
+      "ratio_hilbert": 1.0000029042845782,
       "phi^k": 1.0,
       "dev_peak": 0.0018949689400376002,
       "dev_centroid": 6.896350932761308e-06,
-      "dev_hilbert": 2.904284577942562e-06
+      "dev_hilbert": 2.9042845781646065e-06
     },
     {
       "k": 1,
       "f_expected_hz": 854.3219460599445,
       "f_peak_hz": 854.321747817509,
-      "f_centroid_hz": 854.2934627910512,
-      "f_hilbert_hz": 854.3084729744395,
+      "f_centroid_hz": 854.2934627910511,
+      "f_hilbert_hz": 854.3084729744392,
       "ratio_peak": 1.618033613290737,
-      "ratio_centroid": 1.6179800431648697,
-      "ratio_hilbert": 1.618008471542499,
+      "ratio_centroid": 1.6179800431648694,
+      "ratio_hilbert": 1.6180084715424985,
       "phi^k": 1.618033988749895,
       "dev_peak": 3.7545915798631313e-07,
-      "dev_centroid": 5.3945585025250153e-05,
-      "dev_hilbert": 2.5517207395964192e-05
+      "dev_centroid": 5.39455850254722e-05,
+      "dev_hilbert": 2.551720739640828e-05
     },
     {
       "k": 2,
       "f_expected_hz": 1382.3219460599446,
       "f_peak_hz": 1383.3223888296518,
-      "f_centroid_hz": 1382.3997564016545,
-      "f_hilbert_hz": 1382.3693609494292,
+      "f_centroid_hz": 1382.399756401655,
+      "f_hilbert_hz": 1382.369360949429,
       "ratio_peak": 2.6199287667228255,
-      "ratio_centroid": 2.6181813568213155,
-      "ratio_hilbert": 2.6181237896769494,
+      "ratio_centroid": 2.6181813568213164,
+      "ratio_hilbert": 2.618123789676949,
       "phi^k": 2.618033988749895,
       "dev_peak": 0.0018947779729305836,
-      "dev_centroid": 0.00014736807142057273,
-      "dev_hilbert": 8.980092705446197e-05
+      "dev_centroid": 0.0001473680714214609,
+      "dev_hilbert": 8.980092705401788e-05
     },
     {
       "k": 3,
       "f_expected_hz": 2236.643892119889,
       "f_peak_hz": 2237.644210478807,
       "f_centroid_hz": 2236.6639264468818,
-      "f_hilbert_hz": 2236.6603698010854,
+      "f_hilbert_hz": 2236.6603698010863,
       "ratio_peak": 4.237962519846225,
       "ratio_centroid": 4.236105921300912,
-      "ratio_hilbert": 4.236099185229328,
+      "ratio_hilbert": 4.23609918522933,
       "phi^k": 4.23606797749979,
       "dev_peak": 0.0018945423464353794,
       "dev_centroid": 3.79438011224309e-05,
-      "dev_hilbert": 3.1207729538351714e-05
+      "dev_hilbert": 3.120772954012807e-05
     },
     {
       "k": 4,
       "f_expected_hz": 3618.965838179834,
       "f_peak_hz": 3617.965318314388,
       "f_centroid_hz": 3618.999877913456,
-      "f_hilbert_hz": 3618.985503185129,
+      "f_hilbert_hz": 3618.985503185128,
       "ratio_peak": 6.852207042262098,
       "ratio_centroid": 6.854166435442152,
-      "ratio_hilbert": 6.8541392105778955,
+      "ratio_hilbert": 6.854139210577894,
       "phi^k": 6.854101966249686,
       "dev_peak": 0.0018949239875878376,
       "dev_centroid": 6.446919246627658e-05,
-      "dev_hilbert": 3.724432820995105e-05
+      "dev_hilbert": 3.724432820817469e-05
     },
     {
       "k": 5,
       "f_expected_hz": 5855.609730299723,
       "f_peak_hz": 5854.6096344661355,
-      "f_centroid_hz": 5855.596828248676,
-      "f_hilbert_hz": 5855.60067173166,
+      "f_centroid_hz": 5855.5968282486765,
+      "f_hilbert_hz": 5855.600671731657,
       "ratio_peak": 11.088275822852529,
-      "ratio_centroid": 11.090145508046733,
-      "ratio_hilbert": 11.090152787370569,
+      "ratio_centroid": 11.090145508046735,
+      "ratio_hilbert": 11.090152787370561,
       "phi^k": 11.090169943749476,
       "dev_peak": 0.0018941208969476264,
-      "dev_centroid": 2.443570274301976e-05,
-      "dev_hilbert": 1.7156378907756675e-05
+      "dev_centroid": 2.4435702741243404e-05,
+      "dev_hilbert": 1.7156378914862103e-05
     },
     {
       "k": 6,
       "f_expected_hz": 9474.575568479559,
       "f_peak_hz": 9475.575947281406,
       "f_centroid_hz": 9474.575811818815,
-      "f_hilbert_hz": 9474.580292954754,
+      "f_hilbert_hz": 9474.580292954752,
       "ratio_peak": 17.946166566820846,
       "ratio_centroid": 17.94427237086897,
-      "ratio_hilbert": 17.94428085786885,
+      "ratio_hilbert": 17.944280857868847,
       "phi^k": 17.944271909999163,
       "dev_peak": 0.001894656821683327,
       "dev_centroid": 4.6086980631798724e-07,
-      "dev_hilbert": 8.947869687858656e-06
+      "dev_hilbert": 8.947869684305942e-06
     },
     {
       "k": 7,
       "f_expected_hz": 15330.18529877928,
       "f_peak_hz": 15330.185434443505,
-      "f_centroid_hz": 15330.18342875524,
+      "f_centroid_hz": 15330.183428755237,
       "f_hilbert_hz": 15330.184492372693,
       "ratio_peak": 29.034442110688456,
-      "ratio_centroid": 29.03443831203644,
+      "ratio_centroid": 29.034438312036436,
       "ratio_hilbert": 29.034440326463432,
       "phi^k": 29.03444185374864,
       "dev_peak": 2.569398169782744e-07,
-      "dev_centroid": 3.5417121999614665e-06,
+      "dev_centroid": 3.54171220351418e-06,
       "dev_hilbert": 1.5272852067482745e-06
     },
     {
@@ -286,28 +286,28 @@
       "f_expected_hz": 24804.76086725884,
       "f_peak_hz": 24805.761235812282,
       "f_centroid_hz": 24804.773423195893,
-      "f_hilbert_hz": 24804.771283238682,
+      "f_hilbert_hz": 24804.771283238693,
       "ratio_peak": 46.98060840115963,
       "ratio_centroid": 46.978737543931615,
-      "ratio_hilbert": 46.97873349098235,
+      "ratio_hilbert": 46.97873349098237,
       "phi^k": 46.978713763747805,
       "dev_peak": 0.0018946374118229414,
       "dev_centroid": 2.3780183809662958e-05,
-      "dev_hilbert": 1.9727234544575367e-05
+      "dev_hilbert": 1.972723456589165e-05
     },
     {
       "k": 9,
       "f_expected_hz": 40134.94616603813,
       "f_peak_hz": 40135.94654287515,
       "f_centroid_hz": 40134.892657498865,
-      "f_hilbert_hz": 40134.9236987932,
+      "f_hilbert_hz": 40134.92369879321,
       "ratio_peak": 76.01505027059687,
       "ratio_centroid": 76.01305427556603,
-      "ratio_hilbert": 76.01311306589622,
+      "ratio_hilbert": 76.01311306589623,
       "phi^k": 76.01315561749645,
       "dev_peak": 0.001894653100421806,
       "dev_centroid": 0.00010134193041722028,
-      "dev_hilbert": 4.2551600230922304e-05
+      "dev_hilbert": 4.255160021671145e-05
     }
   ]
 }

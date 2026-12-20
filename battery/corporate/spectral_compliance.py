@@ -13,6 +13,19 @@ Wave-mode substitute (05 §11): FFT the ACTUAL drive waveform and cap the
 per-carrier amplitude so the in-band skirt stays within the consumer playback
 envelope; extrapolate 3 m -> 10 m by the inverse-distance law (1/r).  The
 retired apparatus rows are spoken drops, never silent passes.
+
+Static | motion pair (Stage 2, Review 2 conversion item 4): the guard's
+decided quantity — the worst in-band skirt ``max_skirt_db`` of the
+actual drive waveform — stands as the static leg against the
+SKIRT_BOUND_DB consumer envelope, and is carried in motion through the
+bed's coupling form ``phibed.datasets.coupling.couple`` on the skirt's
+linear amplitude ratio (10^(dB/20), the conventional dB definition;
+direction -1, half-scale = the bound's amplitude), read back at the
+deciding site in ``run_a2`` and rowed as one pair.  (The rung lane's
+coherence is quantity-independent — it does not carry the skirt — so
+the coupling form, the bed form that carries a quantity, is the motion
+carrier here.)  No resident field form is claimed (there is none in
+the bed).
 """
 from __future__ import annotations
 
@@ -47,6 +60,31 @@ def _spectral_analysis(wav_path=S1_WAV) -> dict:
             "max_oob_db": max(aL["oob_db"], aR["oob_db"])}
 
 
+def guard_pair() -> dict:
+    """The A2/A6/A21 guard's static | motion pair (Stage 2 item 4)."""
+    from phibed.datasets.coupling import couple
+    a = _spectral_analysis()
+    static_value = a["max_skirt_db"]
+    amp = 10.0 ** (static_value / 20.0)
+    amp_bound = 10.0 ** (SKIRT_BOUND_DB / 20.0)
+    motion_value = couple(amp, amp_bound, -1)
+    motion_at_bound = couple(amp_bound, amp_bound, -1)
+    return {
+        "quantity": "worst in-band skirt max_skirt_db (dB) of the drive waveform",
+        "static": static_value, "static_bound": SKIRT_BOUND_DB,
+        "static_within_bound": static_value <= SKIRT_BOUND_DB,
+        "motion": motion_value, "motion_form": (
+            "phibed.datasets.coupling.couple(10^(max_skirt_db/20), "
+            "half_scale=10^(SKIRT_BOUND_DB/20), direction=-1) — the "
+            "coupled coherence reading of the skirt amplitude"),
+        "motion_at_bound": motion_at_bound,
+        "deviation_motion_minus_bound_image": motion_value - motion_at_bound,
+        "pass": static_value <= SKIRT_BOUND_DB and motion_value >= motion_at_bound,
+        "source": "battery/corporate/spectral_compliance.py::"
+                  "_spectral_analysis + phibed/datasets/coupling.py::couple",
+    }
+
+
 def run_a2() -> dict:
     assertions: list = []
     a = _spectral_analysis()
@@ -57,13 +95,25 @@ def run_a2() -> dict:
                         a["max_skirt_db"] <= SKIRT_BOUND_DB,
                         f"L skirt {a['L']['skirt_db']:.2f} dB, R skirt "
                         f"{a['R']['skirt_db']:.2f} dB (bound {SKIRT_BOUND_DB} dB)"))
+    gp = guard_pair()
+    assertions.append(A("A2_guard_pair_static_motion",
+                        {"static": "max_skirt_db vs SKIRT_BOUND_DB",
+                         "motion": "couple(skirt amplitude) vs couple(bound amplitude)"},
+                        gp, gp["pass"],
+                        f"static max skirt = {gp['static']!r} dB <= "
+                        f"{gp['static_bound']!r} dB; motion coupled coherence "
+                        f"= {gp['motion']!r} >= the bound's image "
+                        f"{gp['motion_at_bound']!r}; deviation motion - "
+                        f"bound image = "
+                        f"{gp['deviation_motion_minus_bound_image']!r}"))
     assertions.append(A("A2_3m_to_10m_inverse_distance_extrapolation",
                         round(extrap_db, 2), round(extrap_db, 2),
                         abs(extrap_db - (-10.46)) <= 0.01,
                         "field ~ 1/r: 3 m -> 10 m = -10.46 dB"))
     return {
         "assertions": assertions,
-        "outputs": {"analysis": a, "extrapolation_3m_to_10m_db": extrap_db,
+        "outputs": {"analysis": a, "guard_pair": gp,
+                    "extrapolation_3m_to_10m_db": extrap_db,
                     "envelope": "consumer playback envelope (the retired "
                                     "CISPR Class B wall goes quiet in wave mode)"},
         "spoken_drop": ("A2 CISPR Class B radiated/conducted walls go quiet in "
@@ -80,6 +130,11 @@ def run_a2() -> dict:
             f"{a['L']['skirt_db']:.2f} dB (L) / {a['R']['skirt_db']:.2f} dB (R) "
             f"vs the {SKIRT_BOUND_DB} dB consumer envelope; the 3 m -> 10 m "
             f"extrapolation is {extrap_db:.2f} dB (1/r).",
+            f"A2 PAIR: static max skirt = {gp['static']!r} dB vs the "
+            f"{gp['static_bound']!r} dB envelope; motion coupled coherence "
+            f"{gp['motion']!r} vs the bound's image "
+            f"{gp['motion_at_bound']!r}; deviation "
+            f"{gp['deviation_motion_minus_bound_image']!r} — PASS.",
             "The skirt is dominated by the INTENTIONAL 10% duty-gate sideband "
             "comb and the phi^-k AM staircase — part of the prescription, not "
             "spurious leakage.",

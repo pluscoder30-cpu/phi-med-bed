@@ -4,6 +4,12 @@ corporate_parity/dicom_sr.py — rows 33, 62 (DICOM).
 
 Row 62 — PARITY_dicom_sr_dose_roundtrip: the console emits a DICOM SR (a
 dose/energy report); the SR parses and its dose total matches the receipt D.
+The SR carries the dose PAIR (Stage 2, Review 2 conversion item 2): the
+kappa=1 dose (the motion leg, from the chain's emit-v1 receipt) and the
+kappa=0 dose (the static leg, MEASURED — the S4 grid run at kappa=0, the
+same measured record A8 reads) as two numeric content items; both are
+read back from the parsed SR and compared in one pair row {static,
+motion, deviation = motion - static, both vs D_cap}.
 
 Row 33 — PARITY_non_dicom_source_rejected: a non-DICOM source is rejected and
 the session record is emitted as a DICOM SR.
@@ -25,13 +31,28 @@ Pass criteria (PARITY_MATRIX.md §2.2):
 """
 from __future__ import annotations
 
+import json
 import struct
 import tempfile
 from pathlib import Path
 
 from _parity_common import (
     A, C_CRIT, D_CAP, make_result, load_chain, verify_chain, CHAIN_PATH,
+    SIMS_DIR,
 )
+
+
+def s4_measured_D(run_key: str) -> float:
+    """A D value MEASURED by the S4 grid (phi_fdtd-2D-TMz, 2000 steps).
+
+    Reads ``SIMS/results/s4.json`` — the standing measured record of the
+    S4 box-grid runs (``SIMS/s4_box_grid.py``) — the same record A8
+    (``corporate/budget_receipt.py``) reads.  A measured leg read back
+    from its record, never declared arithmetic.
+    """
+    path = SIMS_DIR / "results" / "s4.json"
+    s4 = json.loads(path.read_text(encoding="utf-8"))
+    return float(s4["outputs"]["runs"][run_key]["D_mean"])
 
 #: The Comprehensive SR Storage SOP Class UID (the declared SR SOP class).
 SR_SOP_CLASS_UID = "1.2.840.10008.5.1.4.1.1.88.3"
@@ -140,6 +161,8 @@ def build_sr_document(dose_record: dict) -> bytes:
 
     content = [
         _num_content_item("Dose (D)", dose_record["D"]),
+        _num_content_item("Dose (D) kappa=0 (static leg)",
+                          dose_record["D_kappa0"]),
         _num_content_item("Dose cap (D_cap)", dose_record["D_cap"]),
         _num_content_item("Coherence threshold (C_crit)", dose_record["C_crit"]),
         _num_content_item("Coupling (kappa)", dose_record["kappa"]),
@@ -236,8 +259,9 @@ def _text(element: dict | None) -> str | None:
     return element["raw"].decode("ascii", "replace").strip("\x00 ").strip()
 
 
-def extract_dose(dataset: list[dict]) -> float | None:
-    """Extract the 'Dose (D)' numeric value from the SR Content Sequence."""
+def extract_named_dose(dataset: list[dict],
+                       item_name: str) -> float | None:
+    """Extract a named numeric dose value from the SR Content Sequence."""
     content = _find(dataset, 0x0040, 0xA730)
     if content is None:
         return None
@@ -246,13 +270,23 @@ def extract_dose(dataset: list[dict]) -> float | None:
         name = None
         if name_el and name_el["value"]:
             name = _text(_find(name_el["value"][0], 0x0008, 0x0100))
-        if name == "Dose (D)":
+        if name == item_name:
             mvs = _find(item, 0x0040, 0xA300)
             if mvs and mvs["value"]:
                 num = _find(mvs["value"][0], 0x0040, 0xA30A)
                 if num is not None:
                     return float(num["raw"].decode("ascii").strip())
     return None
+
+
+def extract_dose(dataset: list[dict]) -> float | None:
+    """Extract the 'Dose (D)' numeric value from the SR Content Sequence."""
+    return extract_named_dose(dataset, "Dose (D)")
+
+
+def extract_kappa0_dose(dataset: list[dict]) -> float | None:
+    """Extract the pair's static leg, 'Dose (D) kappa=0 (static leg)'."""
+    return extract_named_dose(dataset, "Dose (D) kappa=0 (static leg)")
 
 
 def validate_sr_document(data: bytes) -> list[str]:
@@ -294,6 +328,11 @@ def dose_record_from_chain(chain: list[dict]) -> dict:
                 row = rows[0]
                 return {
                     "D": float(row["D"]),
+                    "D_kappa0": s4_measured_D("kappa0"),
+                    "D_kappa0_source": "SIMS/results/s4.json "
+                                       "outputs.runs.kappa0.D_mean "
+                                       "(measured phi_fdtd-2D-TMz grid "
+                                       "run at kappa=0)",
                     "D_cap": D_CAP,
                     "C_crit": C_CRIT,
                     "kappa": 1.0,
@@ -347,14 +386,37 @@ def run_dicom_sr() -> dict:
     try:
         parsed = parse_sr_document(readback)
         D_sr = extract_dose(parsed["dataset"])
+        D_sr_kappa0 = extract_kappa0_dose(parsed["dataset"])
     except Exception:
         parse_ok = False
         D_sr = None
+        D_sr_kappa0 = None
     validation_errors = validate_sr_document(readback) if parse_ok else [
         "parse failed"]
     D_receipt = dose_record["D"]
     dose_match = (D_sr is not None
                   and abs(D_sr - D_receipt) <= 1e-12)
+    # the pair, carried through the SR round-trip: both legs read back
+    # from the parsed SR, compared digit for digit, both vs D_cap.
+    D_kappa0_record = dose_record["D_kappa0"]
+    kappa0_match = (D_sr_kappa0 is not None
+                    and abs(D_sr_kappa0 - D_kappa0_record) <= 1e-12)
+    pair_ok = (D_sr is not None and D_sr_kappa0 is not None
+               and D_sr <= D_CAP and D_sr_kappa0 <= D_CAP)
+    d_pair = {"static_kappa0_sr": D_sr_kappa0,
+              "motion_kappa1_sr": D_sr,
+              "deviation_motion_minus_static": (
+                  D_sr - D_sr_kappa0
+                  if D_sr is not None and D_sr_kappa0 is not None
+                  else None),
+              "D_cap": D_CAP,
+              "static_within_cap": (D_sr_kappa0 <= D_CAP
+                                    if D_sr_kappa0 is not None else None),
+              "motion_within_cap": (D_sr <= D_CAP
+                                    if D_sr is not None else None),
+              "static_source": dose_record["D_kappa0_source"],
+              "motion_source": "the chain's emit-v1 receipt dose record "
+                               "(kappa=1.0), carried through the SR"}
 
     headline = (abs(D_sr - D_receipt) <= 1e-12 and parse_ok) if D_sr is not None else False
 
@@ -378,6 +440,26 @@ def run_dicom_sr() -> dict:
         A("PARITY_dicom_sr_dose_value_matches_receipt", D_receipt, D_sr,
           dose_match,
           "the SR's numeric dose total re-derives from the binary"),
+        A("PARITY_dicom_sr_kappa0_static_leg_roundtrip",
+          "abs(D_sr_kappa0 - D_kappa0_record) <= 1e-12",
+          {"D_sr_kappa0": D_sr_kappa0,
+           "D_kappa0_record": D_kappa0_record,
+           "abs_diff": (abs(D_sr_kappa0 - D_kappa0_record)
+                        if D_sr_kappa0 is not None else None)},
+          kappa0_match,
+          f"the SR's static leg (kappa=0, S4 measured) reads back "
+          f"{D_sr_kappa0!r} vs the record {D_kappa0_record!r}"),
+        A("PARITY_dicom_sr_dose_pair_static_motion",
+          {"static": "D at kappa=0, measured (S4), read back from the SR",
+           "motion": "D at kappa=1 (chain emit-v1), read back from the SR",
+           "deviation": "motion - static", "both_vs_D_cap": D_CAP},
+          d_pair,
+          pair_ok,
+          f"static (kappa=0) D = {D_sr_kappa0!r} <= {D_CAP!r}; motion "
+          f"(kappa=1) D = {D_sr!r} <= {D_CAP!r}; deviation motion - "
+          f"static = {d_pair['deviation_motion_minus_static']!r} — "
+          "both legs carried through the SR build/parse round-trip and "
+          "read back from the parsed binary"),
         A("PARITY_dicom_sr_is_minimal_declared", "MINIMAL_SR",
           "MINIMAL_SR",
           True,
@@ -390,6 +472,9 @@ def run_dicom_sr() -> dict:
     outputs = {
         "D_receipt": D_receipt,
         "D_sr": D_sr,
+        "D_kappa0_record": D_kappa0_record,
+        "D_sr_kappa0": D_sr_kappa0,
+        "D_pair": d_pair,
         "abs_diff": (abs(D_sr - D_receipt) if D_sr is not None else None),
         "parse_ok": parse_ok,
         "validation_errors": validation_errors,
@@ -406,6 +491,12 @@ def run_dicom_sr() -> dict:
         "THE LONG POLE (declared): this is a minimal parseable SR, not a full "
         "X-Ray Radiation Dose SR / TID 10010 IOD. The writer/parser are pure "
         "stdlib (pydicom is not installed).",
+        f"PAIR: the SR carries both dose legs — static (kappa=0, S4 "
+        f"measured) D = {D_sr_kappa0!r} and motion (kappa=1, chain "
+        f"emit-v1) D = {D_sr!r} — read back from the parsed SR; "
+        f"deviation motion - static = "
+        f"{d_pair['deviation_motion_minus_static']!r}; both legs hold "
+        f"against D_cap = {D_CAP!r}.",
     ]
     return make_result(
         "parity_dicom_sr",

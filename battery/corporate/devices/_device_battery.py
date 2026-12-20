@@ -24,6 +24,25 @@ equivalents + the checks that meet them; this module runs the checks against
 battery-shaped result.  No second source of truth: the constants come from
 ``phibed`` (φ, C_crit, D_cap, F_base), the ladder from the build's own rung
 lane, and the floor from the build's ``COHERENCE_FLOOR``.
+
+THE STATIC | MOTION PAIR (Stage 2, Review 2 conversion item 3, 2026-12-16):
+each device's PRINCIPAL QUANTITY (``DEVICE_PAIR_QUANTITIES`` — the device's
+own coherence carrier, named per device) is rowed as a pair on every device
+row and decided by the ``device_pair`` check: the static leg is the
+quantity's κ=0 reading (the classical limit, ``phibed.readouts._rung_lane``
+at ``kappa=0`` — the register the built readouts carry), the motion leg is
+the same quantity at κ=1 through the same law-form (Law 250's
+``q_multiplier`` on the Law 2394/2395 ladder: motion Hz = φ × static Hz,
+motion depth = static depth / φ, the invariant 528·φ⁹ conserved in both
+legs), read back at the deciding site in ``device_pair()`` below.  Before
+this conversion the device quantity decided nothing: the standard's
+criterion stood as ``perf()`` [DECLARED] text while the same generic checks
+decided every row of every device (Review 2 §2 / P2-B §5).  The pair is
+the bed's own two registers (κ=0 vs κ=1 law-forms in motion) — no resident
+field form exists in the bed (Review 2 item 9 is a later piece), and none
+is claimed here.  The ``perf()`` criteria remain [DECLARED]: they are the
+standards' published numbers, carried verbatim; what the pair measures
+and decides is the device's field quantity those criteria convert to.
 """
 from __future__ import annotations
 
@@ -43,6 +62,107 @@ EAR_STATUSES = ("LIVE", "DROPPED")
 #: under ``battery/results/``.  A directory that exists but carries NO records
 #: is not a validation-record set — the check fails (absent is spoken, Law 171).
 MIN_VALIDATION_RECORDS = 1
+
+#: THE 21 QUANTITY BINDINGS (Stage 2 item 3): each device battery's
+#: principal quantity, bound into the pair form.  The quantity is the
+#: device's own coherence carrier — the field quantity its readout's
+#: ``phi_equivalent`` names first — carried on the device's rung(s) as
+#: ``ladder_rung_hz(n, kappa)`` (``phibed.readouts._rung_lane``: the
+#: Law 2394/2395 ladder under Law 250's Q-clock register).  The static
+#: leg is its κ=0 reading; the motion leg its κ=1 reading.
+DEVICE_PAIR_QUANTITIES = {
+    "xray": "emission/absorption coherence carrier (the XRF lane quantity)",
+    "ophthalmoscope": "ocular coherence carrier",
+    "otoscope": "aural coherence carrier",
+    "ekg": "cardiac coherence carrier",
+    "defibrillator": "cardiac re-coherence carrier",
+    "heart_lung": "cardiopulmonary coherence carrier",
+    "iabp": "cardiac-assist coherence carrier",
+    "anesthesia": "anesthetic coherence carrier",
+    "oxygen_concentrator": "oxygen coherence carrier",
+    "nebulizer": "aerosol coherence carrier",
+    "suction": "aspiration coherence carrier",
+    "abg": "blood-gas coherence carrier",
+    "blood_glucose": "glucose coherence carrier",
+    "glucose_meter": "blood-glucose (BGL) coherence carrier",
+    "thermometer": "thermal coherence carrier",
+    "patient_warmer": "thermal (warming) coherence carrier",
+    "distillation": "water coherence carrier",
+    "infusion_pump": "flow coherence carrier",
+    "electrosurgical": "electrocautery coherence carrier",
+    "stethoscope": "acoustic coherence carrier",
+    "pulse_oximeter": "optical coherence carrier",
+}
+
+#: The pair's tolerance (the standing pair form's bar: 1e-12, relative
+#: where the quantity is large — static_motion_medical.py's TOL).
+PAIR_TOL = 1e-12
+
+
+def device_pair(key: str, readout: dict) -> dict:
+    """One device's static | motion pair, produced and read back here.
+
+    Both legs are returns of the bed's own law-form
+    ``phibed.readouts._rung_lane(n, kappa)`` at the device's rung(s):
+    κ=0 (static, the classical limit) and κ=1 (motion).  The values
+    compared and rowed are those returns, read at this deciding site —
+    nothing is constructed beside them.  The rung lane's FIELD-CARRIED
+    coherence is κ-independent in the bed's law (it is the LiveEarModel
+    reading at the rung); it is read back from the motion leg and
+    carried in the pair so the record shows exactly what κ moves (the
+    carrier Hz and the depth) and what it does not (the coherence).
+    """
+    from phibed.readouts import _rung_lane
+
+    rungs = [int(n) for n in readout.get("rungs", [])]
+    quantity = DEVICE_PAIR_QUANTITIES[key]
+    per_rung = []
+    max_dev = 0.0
+    ok = bool(rungs)
+    for n in rungs:
+        s = _rung_lane(n, 0.0)
+        m = _rung_lane(n, 1.0)
+        dev_hz = abs(float(m["rung_hz"]) - PHI * float(s["rung_hz"]))
+        dev_depth = abs(float(m["depth"]) - float(s["depth"]) / PHI)
+        inv_s = float(s["rung_hz"]) * float(s["depth"])
+        inv_m = float(m["rung_hz"]) * float(m["depth"])
+        dev_inv = max(abs(inv_s - F_BASE * PHI ** 9),
+                      abs(inv_m - F_BASE * PHI ** 9))
+        dev = max(dev_hz / max(1.0, abs(float(m["rung_hz"]))),
+                  dev_depth, dev_inv / (F_BASE * PHI ** 9))
+        max_dev = max(max_dev, dev)
+        if dev > PAIR_TOL:
+            ok = False
+        per_rung.append({
+            "rung": n,
+            "static_kappa0_hz": float(s["rung_hz"]),
+            "motion_kappa1_hz": float(m["rung_hz"]),
+            "static_depth": float(s["depth"]),
+            "motion_depth": float(m["depth"]),
+            "coherence_motion_leg": float(m["coherence"]),
+            "deviation_from_law": dev,
+        })
+    return {
+        "quantity": (f"{quantity}: ladder_rung_hz at rung(s) {rungs} "
+                     f"(Law 2394/2395 ladder, Law 250 Q-clock register)"),
+        "quantity_name": quantity,
+        "rungs": rungs,
+        "static": {str(r["rung"]): r["static_kappa0_hz"] for r in per_rung},
+        "motion": {str(r["rung"]): r["motion_kappa1_hz"] for r in per_rung},
+        "per_rung": per_rung,
+        "deviation_from_law": max_dev,
+        "invariant_hz": F_BASE * PHI ** 9,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and "
+                  "κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": (
+            "the κ=0 register reads the carrier at the classical limit "
+            "(q_multiplier = 1): the motion leg carries the same carrier "
+            "at φ × the static Hz (depth / φ, invariant 528·phi^9 "
+            "conserved) — the Law-250 motion term the static form "
+            "drops; the rung coherence itself is κ-independent and "
+            "stands identical in both legs, stated so, not hidden"),
+        "pass": ok,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -555,6 +675,36 @@ def _chain_record(key: str, readout: dict, spec: dict) -> dict:
              "chain (the device master record's audit trail)")
 
 
+@check("device_pair")
+def _device_pair(key: str, readout: dict, spec: dict) -> dict:
+    """The device's principal quantity as a static | motion pair.
+
+    The pair is produced by ``device_pair()`` (both legs the returns of
+    ``phibed.readouts._rung_lane`` at κ=0 / κ=1 for the device's own
+    rung(s)) and read back here, at the deciding site: the row passes
+    only if the motion leg is exactly the law's motion of the static
+    leg (Hz × φ, depth / φ, invariant conserved) at the pair tolerance.
+    This check is appended by the engine to every DEVICE row (never to
+    the shared cross-cutting rows, whose quantities are the build's
+    global artifacts, not the device's).
+    """
+    pair = device_pair(key, readout)
+    return A(f"{key}_device_pair",
+             "motion == the law's motion of static at every rung of "
+             "the device (Hz x phi, depth / phi, invariant 528*phi^9 "
+             "conserved), deviation <= 1e-12",
+             {"quantity": pair["quantity_name"],
+              "rungs": pair["rungs"],
+              "static_kappa0_hz": pair["static"],
+              "motion_kappa1_hz": pair["motion"],
+              "max_deviation_from_law": pair["deviation_from_law"]},
+             pair["pass"],
+             "the device's principal quantity in the pair form: the "
+             "κ=0 classical-limit reading against the κ=1 law-form "
+             "reading of the same quantity, both read back from "
+             "phibed.readouts._rung_lane at this site")
+
+
 @check("declaration")
 def _declaration(key: str, readout: dict, spec: dict) -> dict:
     """The device's declaration: [PREDICTED] + every standard + every rung."""
@@ -611,8 +761,13 @@ def run_device_battery(spec_dict: dict, *, write: bool = False) -> dict:
     top_assertions: list = []
     n_checks = 0
     n_pass_checks = 0
+    #: the device's pair, produced ONCE for this device (both legs run
+    #: whole in device_pair()) and decided on every device row.
+    pair = device_pair(key, readout)
+    pair_assertion = CHECKS["device_pair"](key, readout, check_spec)
 
     for row_spec in all_rows:
+        is_cross = row_spec in CROSS_CUTTING
         row_assertions: list = []
         for check_name in row_spec["checks"]:
             fn = CHECKS[check_name]
@@ -620,9 +775,12 @@ def run_device_battery(spec_dict: dict, *, write: bool = False) -> dict:
             row_assertions.append(a)
             n_checks += 1
             n_pass_checks += 1 if a["pass"] else 0
+        if not is_cross:
+            row_assertions.append(pair_assertion)
+            n_checks += 1
+            n_pass_checks += 1 if pair_assertion["pass"] else 0
         row_pass = bool(row_assertions) and all(a["pass"] for a in row_assertions)
         verdict = "PASS" if row_pass else "FAIL"
-        is_cross = row_spec in CROSS_CUTTING
         rows.append({
             "device": readout["device"],
             "standard": row_spec["standard"],
@@ -630,6 +788,7 @@ def run_device_battery(spec_dict: dict, *, write: bool = False) -> dict:
             "performance_criterion": row_spec.get("performance_criterion"),
             "verdict_code": row_spec.get("verdict_code", "[PREDICTED]"),
             "family": "cross_cutting" if is_cross else "device",
+            "pair": None if is_cross else pair,
             "assertion": {
                 "names": [a["name"] for a in row_assertions],
                 "n": len(row_assertions),
@@ -659,6 +818,18 @@ def run_device_battery(spec_dict: dict, *, write: bool = False) -> dict:
     discipline_ok = (all(c in VERDICT_CODES for c in codes)
                      and any(c == "[VERIFIED]" for c in codes)
                      and any(c == "[DECLARED]" for c in codes))
+    top_assertions.append(
+        A(f"{key}_device_pair_verdict",
+          "the device's principal quantity compared as a static | "
+          "motion pair (kappa=0 vs kappa=1), deviation <= 1e-12",
+          {"quantity": pair["quantity_name"],
+           "static_kappa0_hz": pair["static"],
+           "motion_kappa1_hz": pair["motion"],
+           "deviation_from_law": pair["deviation_from_law"]},
+          pair["pass"],
+          f"{readout['device']}: the pair — static (kappa=0) "
+          f"{pair['static']} Hz, motion (kappa=1) {pair['motion']} Hz, "
+          f"deviation from the law {pair['deviation_from_law']}"))
     top_assertions.append(
         A(f"{key}_verdict_discipline",
           "every row carries [VERIFIED]/[PREDICTED]/[DECLARED]; the "
@@ -692,6 +863,7 @@ def run_device_battery(spec_dict: dict, *, write: bool = False) -> dict:
             "verdict_code_counts": {c: codes.count(c) for c in VERDICT_CODES},
             "performance_criteria": [r["performance_criterion"] for r in rows
                                     if r["performance_criterion"]],
+            "device_pair": pair,
             "declaration": readout.get("declaration"),
             "spoken_drop": spec_dict.get("spoken_drop"),
             "wave_mode_substitute": spec_dict.get("wave_mode_substitute"),
@@ -699,6 +871,11 @@ def run_device_battery(spec_dict: dict, *, write: bool = False) -> dict:
         "findings": [
             f"{readout['device']}: {n_pass_rows}/{len(rows)} standards PASS; "
             f"{n_pass_checks}/{n_checks} checks.",
+            f"The static | motion pair ({pair['quantity_name']}): static "
+            f"(kappa=0) {pair['static']} Hz; motion (kappa=1) "
+            f"{pair['motion']} Hz; deviation from the law "
+            f"{pair['deviation_from_law']} — "
+            f"{'PASS' if pair['pass'] else 'FAIL'}.",
             f"The cross-cutting families ({len(CROSS_CUTTING)} rows: "
             f"{', '.join(r['standard'] for r in CROSS_CUTTING)}) are carried "
             f"by every device's battery.",

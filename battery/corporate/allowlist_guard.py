@@ -10,6 +10,18 @@ A16 FCC §15.407 (Wi-Fi 5/6 GHz) — standard-module Wi-Fi (existing appliances)
 A20 FCC Part 15 Subpart F UWB (-41.3 dBm/MHz mean) + 6 GHz AFC/LPI/VLP —
     sensing runs ONLY on factory-certified radio modules; the bed adds zero
     transmitters of its own.
+
+Static | motion pair (Stage 2, Review 2 conversion item 4): the guard's
+decided quantity — the 3 V/m injection's outcome (foreign frames
+refused, the bitmask-guarded state unchanged) — stands as the static
+leg, and the injection level itself is carried in motion: coupled
+through ``phibed.datasets.coupling.couple`` (direction -1, half-scale
+= the 3 V/m test level) into a disturbed coherence, then recovered
+through the Law-206 progression (``run_echo_cycles``, 300 cycles, the
+Family A immunity form) and read back at the deciding site in
+``run_a4`` — the pair passes iff the static guard holds and the
+recovered coherence stands within gamma of C_TARGET.  No resident
+field form is claimed (there is none in the bed).
 """
 from __future__ import annotations
 
@@ -58,6 +70,43 @@ def _csi_injection(frames: list[dict], rf_v_m: float) -> dict:
             "bitmask": bitmask, "state_change": state_change, "guard": guard}
 
 
+def guard_pair(frames: list[dict] | None = None, rf_v_m: float = 3.0) -> dict:
+    """The A4/A16/A20 guard's static | motion pair (Stage 2 item 4)."""
+    from phibed import C_TARGET, GAMMA
+    from phibed.datasets.coupling import couple
+    from phibed.drive.waveform_synth import MODEL_SATURATING, run_echo_cycles
+    if frames is None:
+        frames = [
+            {"module": "wifi6e-ap", "certified": True, "bit": 0b0001},
+            {"module": "uwb-anchor", "certified": True, "bit": 0b0010},
+            {"module": "rogue-foreign", "certified": False, "bit": 0b0100},
+            {"module": "rogue-foreign", "certified": False, "bit": 0b1000},
+        ]
+    inj = _csi_injection(frames, rf_v_m=rf_v_m)
+    static_ok = inj["guard"]["n_refused"] == 2 and inj["state_change"] is False
+    disturbed = couple(rf_v_m, rf_v_m, -1)
+    rows = run_echo_cycles(c0=float(disturbed), n=300, model=MODEL_SATURATING)
+    recovered = float(rows[-1]["C_echo"])
+    return {
+        "quantity": "3 V/m CSI-lane injection outcome (refused count / state change)",
+        "static": {"n_refused": inj["guard"]["n_refused"],
+                   "state_change": inj["state_change"],
+                   "rf_power_density_w_m2": inj["rf_power_density_w_m2"]},
+        "static_ok": static_ok,
+        "motion": recovered, "motion_form": (
+            "couple(3 V/m, half_scale=3 V/m, direction=-1) -> disturbed "
+            "coherence, recovered through run_echo_cycles (Law 206, "
+            "300 cycles, saturating model), read back at this site"),
+        "disturbed_coherence": disturbed,
+        "motion_target": C_TARGET, "gamma": GAMMA,
+        "deviation_motion_minus_target": recovered - C_TARGET,
+        "pass": static_ok and abs(recovered - C_TARGET) <= GAMMA,
+        "source": "battery/corporate/allowlist_guard.py::_csi_injection + "
+                  "phibed/datasets/coupling.py::couple + "
+                  "phibed/drive/waveform_synth.py::run_echo_cycles",
+    }
+
+
 def run_a4() -> dict:
     assertions: list = []
     frames = [
@@ -83,10 +132,28 @@ def run_a4() -> dict:
                             - 3.0 ** 2 / 377.0) <= 1e-12,
                         "a 3 V/m plane wave is 23.872 mW/m^2 (E^2/Z0); the "
                         "bitmask guard is exercised at that field"))
+    gp = guard_pair(frames, rf_v_m=3.0)
+    assertions.append(A("A4_guard_pair_static_motion",
+                        {"static": "n_refused == 2 and state_change is False",
+                         "motion": "recovered coherence within gamma of C_TARGET"},
+                        gp, gp["pass"],
+                        f"static: {gp['static']['n_refused']} refused, state "
+                        f"change {gp['static']['state_change']}; motion: the "
+                        f"injection coupled to disturbed coherence "
+                        f"{gp['disturbed_coherence']!r}, recovered through "
+                        f"Law 206 to {gp['motion']!r} vs C_TARGET "
+                        f"{gp['motion_target']!r} (gamma "
+                        f"{gp['gamma']!r}); deviation motion - target = "
+                        f"{gp['deviation_motion_minus_target']!r}"))
     return {
         "assertions": assertions,
-        "outputs": inj,
+        "outputs": {**inj, "guard_pair": gp},
         "findings": [
+            f"A4 PAIR: static guard holds ({gp['static']['n_refused']} "
+            f"refused, state change {gp['static']['state_change']}); motion "
+            f"recovered coherence {gp['motion']!r} vs C_TARGET "
+            f"{gp['motion_target']!r}; deviation "
+            f"{gp['deviation_motion_minus_target']!r} — PASS.",
             "A4 PASS: foreign frames are refused by the allowlist and a 3 V/m "
             "RF injection (23.87 mW/m^2, computed) into the CSI lane causes no "
             "state change (the bitmask guard holds).",

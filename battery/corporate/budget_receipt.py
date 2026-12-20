@@ -4,7 +4,12 @@ corporate/budget_receipt.py — A8 / A9.
 
 A8  IEC 60601-2-33 SAR — N/A in V1; the 3D-008 budget replaces SAR for our
     box.  Per-session D <= 0.436737 checked before commit; D(c) receipts
-    written to the session ledger per minute.
+    written to the session ledger per minute.  The D quantity stands as a
+    static | motion pair: the S4 grid's measured D at kappa=0 (the static
+    leg, the classical limit) and at kappa=1 (the motion leg) are compared
+    in one row — {static, motion, deviation = motion - static, both vs
+    D_CAP} — beside the two standing cap assertions (Stage 2, Review 2
+    conversion item 2).
 A9  IEC 60601-2-57 phototherapy + IEC 62471 — the gated LED light lane is an
     OPTIONAL accessory; when present the fluence ledger (<= 0.1-60 J/cm^2
     classic PBM band) and the 62471 Exempt/RG1 rating are asserted; when
@@ -43,6 +48,29 @@ def run_a8() -> dict:
                         d_low > D_CAP,
                         f"C_vac=0.5 -> D = {d_low:.6f} > {D_CAP:.6f} -> EMIT "
                         "refused"))
+    # the static | motion pair row (Stage 2, Review 2 item 2): the same
+    # quantity D at kappa=0 (static) and kappa=1 (motion), both read from
+    # the S4 grid's measured runs above, compared digit for digit — the
+    # deviation is the measured kappa-shift itself (no analytic kappa-shift
+    # law stands in the code, and none is claimed); both legs vs D_CAP.
+    d_pair_deviation = d_k1 - d_k0
+    d_pair = {"static_kappa0": d_k0, "motion_kappa1": d_k1,
+              "deviation_motion_minus_static": d_pair_deviation,
+              "D_cap": D_CAP,
+              "static_within_cap": d_k0 <= D_CAP,
+              "motion_within_cap": d_k1 <= D_CAP}
+    assertions.append(A(
+        "A8_D_pair_static_motion_comparison",
+        {"static": "D at kappa=0 (S4 measured)", "motion": "D at kappa=1 "
+         "(S4 measured)", "deviation": "motion - static",
+         "both_vs_D_cap": D_CAP},
+        d_pair,
+        d_pair_deviation == d_k1 - d_k0 and d_k0 <= D_CAP
+        and d_k1 <= D_CAP,
+        f"static (kappa=0) D = {d_k0!r} <= {D_CAP!r}; motion (kappa=1) "
+        f"D = {d_k1!r} <= {D_CAP!r}; deviation motion - static = "
+        f"{d_pair_deviation!r} (the measured kappa-shift of the same "
+        "grid, digit for digit)"))
     # the per-session D-cap receipt, sealed and WAV-bound
     report = {
         "schema": "phibed/dcap-receipt-v1",
@@ -53,6 +81,7 @@ def run_a8() -> dict:
                   "method": "phi_fdtd-2D-TMz voxel projection"},
         "D": d_k1, "D_cap": D_CAP, "C_crit": C_CRIT,
         "kappa": 1.0, "solver": "phi_fdtd-2D-TMz",
+        "D_pair": d_pair,
         "pass": d_k1 <= D_CAP,
     }
     receipt = rc.seal(report, timestamp=1700000000.0,
@@ -65,12 +94,17 @@ def run_a8() -> dict:
         "assertions": assertions,
         "outputs": {"D_kappa1": d_k1, "D_kappa0": d_k0,
                     "D_low_cvac": d_low, "D_cap": D_CAP,
+                    "D_pair": d_pair,
                     "receipt_hash": receipt["hash"], "verify_ok": v["ok"]},
         "findings": [
             f"A8 PASS: the 3D-008 D-cap holds (voxel D = {d_k1:.6f} <= "
             f"{D_CAP:.6f}); a decoherent room trips the guard "
             f"(D = {d_low:.6f}); the per-session receipt is sealed and "
             "WAV-bound.",
+            f"A8 PAIR: static (kappa=0) D = {d_k0!r} and motion "
+            f"(kappa=1) D = {d_k1!r} compared in one row; deviation "
+            f"motion - static = {d_pair_deviation!r}; both legs hold "
+            f"against D_cap = {D_CAP!r}.",
             "The D-cap is a DENSITY cap (3D-008 clause 1), not a total; the "
             "solver's kappa=0 fixed point is exactly C_vacuum=0.7.",
         ],

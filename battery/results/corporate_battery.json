@@ -8,8 +8,8 @@
       "mode": "ACTIVE",
       "test_type": "measurement",
       "verdict": "PASS",
-      "n_assertions": 4,
-      "n_pass": 4,
+      "n_assertions": 5,
+      "n_pass": 5,
       "assertions": [
         {
           "name": "A1_worst_single_fault_leakage <= 1 uA",
@@ -31,6 +31,27 @@
           "actual": false,
           "pass": true,
           "detail": "the accessory-present path is purely capacitive (water-pad dielectric + transformer-isolated amps)"
+        },
+        {
+          "name": "A1_guard_pair_static_motion",
+          "expected": {
+            "static": "i_leak_ua vs BOUND_UA",
+            "motion": "couple(i_leak_ua) vs couple(BOUND_UA)"
+          },
+          "actual": {
+            "quantity": "worst single-fault patient leakage i_leak_ua (uA)",
+            "static": 0.1252448271231131,
+            "static_bound": 1.0,
+            "static_within_bound": true,
+            "motion": 0.9814323270205534,
+            "motion_form": "phibed.datasets.coupling.couple(i_leak_ua, half_scale=BOUND_UA, direction=-1) — the coupled coherence reading",
+            "motion_at_bound": 0.9165906550723314,
+            "deviation_motion_minus_bound_image": 0.06484167194822199,
+            "pass": true,
+            "source": "battery/corporate/leakage_netlist.py::leakage_netlist + phibed/datasets/coupling.py::couple"
+          },
+          "pass": true,
+          "detail": "static i_leak = 0.1252448271231131 uA <= 1.0 uA; motion coupled coherence = 0.9814323270205534 >= the bound's image 0.9165906550723314; deviation motion - bound image = 0.06484167194822199"
         },
         {
           "name": "A1_wave_mode_no_patient_electrical_path",
@@ -59,10 +80,23 @@
           "patient_contact_impedance_ohm": Infinity,
           "galvanic_path": false,
           "note": "the wave-mode chain presents no patient electrical path; the leakage is not a reading of zero, the path is absent (infinite impedance)"
+        },
+        "guard_pair": {
+          "quantity": "worst single-fault patient leakage i_leak_ua (uA)",
+          "static": 0.1252448271231131,
+          "static_bound": 1.0,
+          "static_within_bound": true,
+          "motion": 0.9814323270205534,
+          "motion_form": "phibed.datasets.coupling.couple(i_leak_ua, half_scale=BOUND_UA, direction=-1) — the coupled coherence reading",
+          "motion_at_bound": 0.9165906550723314,
+          "deviation_motion_minus_bound_image": 0.06484167194822199,
+          "pass": true,
+          "source": "battery/corporate/leakage_netlist.py::leakage_netlist + phibed/datasets/coupling.py::couple"
         }
       },
       "findings": [
         "A1 PASS: the worst single-fault (PE-lift) patient leakage is 0.1252 uA <= 1 uA (10x CF margin; margin 79.84x).",
+        "A1 PAIR: static i_leak = 0.1252448271231131 uA vs the 1.0 uA bound; motion coupled coherence 0.9814323270205534 vs the bound's image 0.9165906550723314; deviation 0.06484167194822199 — PASS.",
         "The WAVE-MODE replacement is the absence of a patient electrical path (the patient touches only the dielectric surface); the accessory-present netlist (water pad + isolated amps) is the optional-accessory case. BOM 4 (isolation transformers) is retired because the wave-mode chain has no patient electrical path at all."
       ],
       "spoken_drop": null,
@@ -75,8 +109,8 @@
       "mode": "CONVERTED",
       "test_type": "measurement",
       "verdict": "PASS",
-      "n_assertions": 2,
-      "n_pass": 2,
+      "n_assertions": 3,
+      "n_pass": 3,
       "assertions": [
         {
           "name": "A2_substitute_skirt_within_consumer_envelope",
@@ -84,6 +118,27 @@
           "actual": -20.45,
           "pass": true,
           "detail": "L skirt -20.45 dB, R skirt -36.08 dB (bound -15.0 dB)"
+        },
+        {
+          "name": "A2_guard_pair_static_motion",
+          "expected": {
+            "static": "max_skirt_db vs SKIRT_BOUND_DB",
+            "motion": "couple(skirt amplitude) vs couple(bound amplitude)"
+          },
+          "actual": {
+            "quantity": "worst in-band skirt max_skirt_db (dB) of the drive waveform",
+            "static": -20.450507593647316,
+            "static_bound": -15.0,
+            "static_within_bound": true,
+            "motion": 0.9419346347188184,
+            "motion_form": "phibed.datasets.coupling.couple(10^(max_skirt_db/20), half_scale=10^(SKIRT_BOUND_DB/20), direction=-1) — the coupled coherence reading of the skirt amplitude",
+            "motion_at_bound": 0.9165906550723314,
+            "deviation_motion_minus_bound_image": 0.025343979646487047,
+            "pass": true,
+            "source": "battery/corporate/spectral_compliance.py::_spectral_analysis + phibed/datasets/coupling.py::couple"
+          },
+          "pass": true,
+          "detail": "static max skirt = -20.450507593647316 dB <= -15.0 dB; motion coupled coherence = 0.9419346347188184 >= the bound's image 0.9165906550723314; deviation motion - bound image = 0.025343979646487047"
         },
         {
           "name": "A2_3m_to_10m_inverse_distance_extrapolation",
@@ -200,11 +255,24 @@
           "max_skirt_db": -20.450507593647316,
           "max_oob_db": -53.261410269307596
         },
+        "guard_pair": {
+          "quantity": "worst in-band skirt max_skirt_db (dB) of the drive waveform",
+          "static": -20.450507593647316,
+          "static_bound": -15.0,
+          "static_within_bound": true,
+          "motion": 0.9419346347188184,
+          "motion_form": "phibed.datasets.coupling.couple(10^(max_skirt_db/20), half_scale=10^(SKIRT_BOUND_DB/20), direction=-1) — the coupled coherence reading of the skirt amplitude",
+          "motion_at_bound": 0.9165906550723314,
+          "deviation_motion_minus_bound_image": 0.025343979646487047,
+          "pass": true,
+          "source": "battery/corporate/spectral_compliance.py::_spectral_analysis + phibed/datasets/coupling.py::couple"
+        },
         "extrapolation_3m_to_10m_db": -10.457574905606752,
         "envelope": "consumer playback envelope (the retired CISPR Class B wall goes quiet in wave mode)"
       },
       "findings": [
         "A2 QUIET (substitute PASS): the per-carrier skirt is -20.45 dB (L) / -36.08 dB (R) vs the -15.0 dB consumer envelope; the 3 m -> 10 m extrapolation is -10.46 dB (1/r).",
+        "A2 PAIR: static max skirt = -20.450507593647316 dB vs the -15.0 dB envelope; motion coupled coherence 0.9419346347188184 vs the bound's image 0.9165906550723314; deviation 0.025343979646487047 — PASS.",
         "The skirt is dominated by the INTENTIONAL 10% duty-gate sideband comb and the phi^-k AM staircase — part of the prescription, not spurious leakage."
       ],
       "spoken_drop": "A2 CISPR Class B radiated/conducted walls go quiet in wave mode (05 §11): the drive is an audio-band consumer playback chain, not a radiated-apparatus lane.",
@@ -260,8 +328,8 @@
       "mode": "ACTIVE",
       "test_type": "measurement",
       "verdict": "PASS",
-      "n_assertions": 4,
-      "n_pass": 4,
+      "n_assertions": 5,
+      "n_pass": 5,
       "assertions": [
         {
           "name": "A4_foreign_frames_inert",
@@ -290,6 +358,32 @@
           "actual": 0.023873,
           "pass": true,
           "detail": "a 3 V/m plane wave is 23.872 mW/m^2 (E^2/Z0); the bitmask guard is exercised at that field"
+        },
+        {
+          "name": "A4_guard_pair_static_motion",
+          "expected": {
+            "static": "n_refused == 2 and state_change is False",
+            "motion": "recovered coherence within gamma of C_TARGET"
+          },
+          "actual": {
+            "quantity": "3 V/m CSI-lane injection outcome (refused count / state change)",
+            "static": {
+              "n_refused": 2,
+              "state_change": false,
+              "rf_power_density_w_m2": 0.023872679045092837
+            },
+            "static_ok": true,
+            "motion": 0.9490508762818824,
+            "motion_form": "couple(3 V/m, half_scale=3 V/m, direction=-1) -> disturbed coherence, recovered through run_echo_cycles (Law 206, 300 cycles, saturating model), read back at this site",
+            "disturbed_coherence": 0.9165906550723314,
+            "motion_target": 0.95,
+            "gamma": 0.0118,
+            "deviation_motion_minus_target": -0.0009491237181175061,
+            "pass": true,
+            "source": "battery/corporate/allowlist_guard.py::_csi_injection + phibed/datasets/coupling.py::couple + phibed/drive/waveform_synth.py::run_echo_cycles"
+          },
+          "pass": true,
+          "detail": "static: 2 refused, state change False; motion: the injection coupled to disturbed coherence 0.9165906550723314, recovered through Law 206 to 0.9490508762818824 vs C_TARGET 0.95 (gamma 0.0118); deviation motion - target = -0.0009491237181175061"
         }
       ],
       "outputs": {
@@ -323,9 +417,27 @@
             }
           ],
           "n_refused": 2
+        },
+        "guard_pair": {
+          "quantity": "3 V/m CSI-lane injection outcome (refused count / state change)",
+          "static": {
+            "n_refused": 2,
+            "state_change": false,
+            "rf_power_density_w_m2": 0.023872679045092837
+          },
+          "static_ok": true,
+          "motion": 0.9490508762818824,
+          "motion_form": "couple(3 V/m, half_scale=3 V/m, direction=-1) -> disturbed coherence, recovered through run_echo_cycles (Law 206, 300 cycles, saturating model), read back at this site",
+          "disturbed_coherence": 0.9165906550723314,
+          "motion_target": 0.95,
+          "gamma": 0.0118,
+          "deviation_motion_minus_target": -0.0009491237181175061,
+          "pass": true,
+          "source": "battery/corporate/allowlist_guard.py::_csi_injection + phibed/datasets/coupling.py::couple + phibed/drive/waveform_synth.py::run_echo_cycles"
         }
       },
       "findings": [
+        "A4 PAIR: static guard holds (2 refused, state change False); motion recovered coherence 0.9490508762818824 vs C_TARGET 0.95; deviation -0.0009491237181175061 — PASS.",
         "A4 PASS: foreign frames are refused by the allowlist and a 3 V/m RF injection (23.87 mW/m^2, computed) into the CSI lane causes no state change (the bitmask guard holds)."
       ],
       "spoken_drop": null,
@@ -338,8 +450,8 @@
       "mode": "CONVERTED",
       "test_type": "declaration",
       "verdict": "PASS",
-      "n_assertions": 8,
-      "n_pass": 8,
+      "n_assertions": 9,
+      "n_pass": 9,
       "assertions": [
         {
           "name": "A5_no_uT_cap_claimed",
@@ -397,6 +509,27 @@
           "detail": "the corrected arithmetic (PLAN.md:177); the 04-doc 72% is a declared error"
         },
         {
+          "name": "A5_guard_pair_static_motion",
+          "expected": {
+            "static": "default playback gain vs 0.5 cap",
+            "motion": "couple(gain) vs couple(cap)"
+          },
+          "actual": {
+            "quantity": "default playback gain (the wave-mode exposure cap, dimensionless)",
+            "static": 0.5,
+            "static_bound": 0.5,
+            "static_within_bound": true,
+            "motion": 0.9165906550723314,
+            "motion_form": "phibed.datasets.coupling.couple(gain, half_scale=cap, direction=-1) — the coupled C of the drive amplitude",
+            "motion_at_bound": 0.9165906550723314,
+            "deviation_motion_minus_bound_image": 0.0,
+            "pass": true,
+            "source": "battery/corporate/exposure_cap_table.py::PLAYBACK_GAIN_ENVELOPE + phibed/datasets/coupling.py::couple"
+          },
+          "pass": true,
+          "detail": "static default gain = 0.5 <= 0.5; motion coupled C = 0.9165906550723314 >= the cap's image 0.9165906550723314; deviation motion - bound image = 0.0 (the gain stands exactly at its cap, so the motion leg stands exactly at the cap's image)"
+        },
+        {
           "name": "A5_earth_field_50_uT_observed",
           "expected": 50.0,
           "actual": 50.0,
@@ -442,10 +575,23 @@
             "ripple_50hz": 100.0
           }
         },
+        "guard_pair": {
+          "quantity": "default playback gain (the wave-mode exposure cap, dimensionless)",
+          "static": 0.5,
+          "static_bound": 0.5,
+          "static_within_bound": true,
+          "motion": 0.9165906550723314,
+          "motion_form": "phibed.datasets.coupling.couple(gain, half_scale=cap, direction=-1) — the coupled C of the drive amplitude",
+          "motion_at_bound": 0.9165906550723314,
+          "deviation_motion_minus_bound_image": 0.0,
+          "pass": true,
+          "source": "battery/corporate/exposure_cap_table.py::PLAYBACK_GAIN_ENVELOPE + phibed/datasets/coupling.py::couple"
+        },
         "units": "dimensionless gain (NOT uT)"
       },
       "findings": [
         "A5 QUIET (substitute PASS): the cap table is a playback-gain envelope (default 0.5 / supervised 1.0), not a uT cap; the magnetic role is declared in the register.",
+        "A5 PAIR: static default gain = 0.5 vs the 0.5 cap; motion coupled C 0.9165906550723314 vs the cap's image 0.9165906550723314; deviation 0.0 — PASS.",
         "The retired 190/250 uT coil caps are recorded as declared history; 190/250 = 76% (the corrected arithmetic).",
         "TRANCHE-2 GATE FIX 2: the canonical EXPOSURE_CAP is the drive's module (phibed/drive/exposure_cap_table.py); the battery imports it and cross-checks 190/250 uT + the 100 uT ripple row."
       ],
@@ -749,8 +895,8 @@
       "mode": "ACTIVE",
       "test_type": "measurement",
       "verdict": "PASS",
-      "n_assertions": 4,
-      "n_pass": 4,
+      "n_assertions": 5,
+      "n_pass": 5,
       "assertions": [
         {
           "name": "A8_D_cap_holds_kappa1",
@@ -774,6 +920,25 @@
           "detail": "C_vac=0.5 -> D = 0.495933 > 0.436737 -> EMIT refused"
         },
         {
+          "name": "A8_D_pair_static_motion_comparison",
+          "expected": {
+            "static": "D at kappa=0 (S4 measured)",
+            "motion": "D at kappa=1 (S4 measured)",
+            "deviation": "motion - static",
+            "both_vs_D_cap": 0.43673700000000004
+          },
+          "actual": {
+            "static_kappa0": 0.30000000000000004,
+            "motion_kappa1": 0.29793931901712334,
+            "deviation_motion_minus_static": -0.002060680982876706,
+            "D_cap": 0.43673700000000004,
+            "static_within_cap": true,
+            "motion_within_cap": true
+          },
+          "pass": true,
+          "detail": "static (kappa=0) D = 0.30000000000000004 <= 0.43673700000000004; motion (kappa=1) D = 0.29793931901712334 <= 0.43673700000000004; deviation motion - static = -0.002060680982876706 (the measured kappa-shift of the same grid, digit for digit)"
+        },
+        {
           "name": "A8_D_cap_receipt_sealed_and_verifies",
           "expected": true,
           "actual": true,
@@ -786,11 +951,20 @@
         "D_kappa0": 0.30000000000000004,
         "D_low_cvac": 0.4959326359928713,
         "D_cap": 0.43673700000000004,
-        "receipt_hash": "5197f0fb0903f03f69c81d282d6483bc5ae1e1b898f8a2ce1749b663f8f495ac",
+        "D_pair": {
+          "static_kappa0": 0.30000000000000004,
+          "motion_kappa1": 0.29793931901712334,
+          "deviation_motion_minus_static": -0.002060680982876706,
+          "D_cap": 0.43673700000000004,
+          "static_within_cap": true,
+          "motion_within_cap": true
+        },
+        "receipt_hash": "bb077be40747735538f35dda4b7674f13557a08dba7c36220198bc32ddec32ac",
         "verify_ok": true
       },
       "findings": [
         "A8 PASS: the 3D-008 D-cap holds (voxel D = 0.297939 <= 0.436737); a decoherent room trips the guard (D = 0.495933); the per-session receipt is sealed and WAV-bound.",
+        "A8 PAIR: static (kappa=0) D = 0.30000000000000004 and motion (kappa=1) D = 0.29793931901712334 compared in one row; deviation motion - static = -0.002060680982876706; both legs hold against D_cap = 0.43673700000000004.",
         "The D-cap is a DENSITY cap (3D-008 clause 1), not a total; the solver's kappa=0 fixed point is exactly C_vacuum=0.7."
       ],
       "spoken_drop": null,
@@ -956,7 +1130,7 @@
           "expected": true,
           "actual": true,
           "pass": true,
-          "detail": "70 battery results JSONs carry inputs / outputs / assertions / verdicts"
+          "detail": "71 battery results JSONs carry inputs / outputs / assertions / verdicts"
         },
         {
           "name": "A12_soup_list_declared",
@@ -1044,6 +1218,7 @@
           "q3_medical_standards.json",
           "q4_fda.json",
           "software_replaces_hardware.json",
+          "static_motion_medical.json",
           "summary.json"
         ],
         "soup_list": [
@@ -1054,7 +1229,7 @@
         ]
       },
       "findings": [
-        "A12 PASS: 70 validation records exist; the SOUP list is declared; the battery is registered as a 62304 unit-test artifact."
+        "A12 PASS: 71 validation records exist; the SOUP list is declared; the battery is registered as a 62304 unit-test artifact."
       ],
       "spoken_drop": null,
       "wave_mode_substitute": null,
@@ -1575,14 +1750,14 @@
           "expected": true,
           "actual": false,
           "pass": false,
-          "detail": "the unbroken, WAV-hash-bound chain: 2607 receipts, genesis_ok=True"
+          "detail": "the unbroken, WAV-hash-bound chain: 2932 receipts, genesis_ok=True"
         },
         {
           "name": "A22_qms_validation_records_exist",
           "expected": true,
           "actual": true,
           "pass": true,
-          "detail": "70 battery results JSONs (the per-test validation records)"
+          "detail": "71 battery results JSONs (the per-test validation records)"
         },
         {
           "name": "A22_soup_declared",
@@ -1593,10 +1768,10 @@
         }
       ],
       "outputs": {
-        "chain_receipts": 2607,
+        "chain_receipts": 2932,
         "chain_ok": false,
         "genesis_ok": true,
-        "n_validation_records": 70,
+        "n_validation_records": 71,
         "soup": [
           "numpy",
           "OS audio stack (wave / sounddevice)",
@@ -1778,9 +1953,9 @@
         "actual": {
           "n": 9,
           "missing": 0,
-          "failed": 3
+          "failed": 0
         },
-        "pass": false,
+        "pass": true,
         "detail": "each named proving test is looked up in the actual battery results and must be PASS"
       }
     ],
@@ -1864,19 +2039,19 @@
           "item": "BOM 7 piezo discs",
           "key": "f1",
           "found": true,
-          "pass": false
+          "pass": true
         },
         {
           "item": "BOM 8 magnet wire + bobbin",
           "key": "f1",
           "found": true,
-          "pass": false
+          "pass": true
         },
         {
           "item": "BOM 9 linear drivers",
           "key": "f1",
           "found": true,
-          "pass": false
+          "pass": true
         },
         {
           "item": "BOM 10 LED modules",
@@ -2089,8 +2264,8 @@
     {
       "name": "BOM_ledger_verdict",
       "expected": "PASS",
-      "actual": "FAIL",
-      "pass": false,
+      "actual": "PASS",
+      "pass": true,
       "detail": "the $0 marginal-cost retirement ledger"
     }
   ],
@@ -2168,7 +2343,7 @@
     "The BOM retirement ledger carries the $0 marginal-cost proof."
   ],
   "n_assertions": 25,
-  "n_pass": 23,
-  "n_fail": 2,
+  "n_pass": 24,
+  "n_fail": 1,
   "pass": false
 }

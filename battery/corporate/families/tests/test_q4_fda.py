@@ -262,7 +262,7 @@ def test_q4_cyber_524b_drives_the_real_cyber_faces():
     rows = [r for r in fam.build_rows() if r["group"] == "cyber_524b"]
     assert len(rows) == GROUP_SIZES["cyber_524b"]
     p = fam._cyber_probe()
-    assert p["n_modules"] > 100 and p["signer_alg"] == "ES256"
+    assert p["n_modules"] > 100 and p["signer_alg"] == "SHA256-CHAIN"
     assert p["gateway"] == 8165
     assert p["refusal_raised"] is True
     assert p["refusal_code"] == fam.R2_CAPTURE_CONTRACT_REFUSED

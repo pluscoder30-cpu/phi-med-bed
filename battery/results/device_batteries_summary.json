@@ -9,8 +9,8 @@
       "n_pass_rows": 9,
       "n_device_rows": 4,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 58,
-      "n_pass_check_assertions": 57,
+      "n_check_assertions": 62,
+      "n_pass_check_assertions": 61,
       "rungs": [
         6,
         7,
@@ -79,8 +79,8 @@
       "n_pass_rows": 8,
       "n_device_rows": 3,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 52,
-      "n_pass_check_assertions": 51,
+      "n_check_assertions": 55,
+      "n_pass_check_assertions": 54,
       "rungs": [
         7
       ],
@@ -143,8 +143,8 @@
       "n_pass_rows": 8,
       "n_device_rows": 3,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 54,
-      "n_pass_check_assertions": 53,
+      "n_check_assertions": 57,
+      "n_pass_check_assertions": 56,
       "rungs": [
         1,
         2
@@ -208,8 +208,8 @@
       "n_pass_rows": 10,
       "n_device_rows": 5,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 66,
-      "n_pass_check_assertions": 65,
+      "n_check_assertions": 71,
+      "n_pass_check_assertions": 70,
       "rungs": [
         5
       ],
@@ -280,8 +280,8 @@
       "n_pass_rows": 8,
       "n_device_rows": 3,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 54,
-      "n_pass_check_assertions": 53,
+      "n_check_assertions": 57,
+      "n_pass_check_assertions": 56,
       "rungs": [
         5
       ],
@@ -344,8 +344,8 @@
       "n_pass_rows": 8,
       "n_device_rows": 3,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 55,
-      "n_pass_check_assertions": 54,
+      "n_check_assertions": 58,
+      "n_pass_check_assertions": 57,
       "rungs": [
         5
       ],
@@ -408,8 +408,8 @@
       "n_pass_rows": 7,
       "n_device_rows": 2,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 49,
-      "n_pass_check_assertions": 48,
+      "n_check_assertions": 51,
+      "n_pass_check_assertions": 50,
       "rungs": [
         5
       ],
@@ -468,8 +468,8 @@
       "n_pass_rows": 8,
       "n_device_rows": 3,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 54,
-      "n_pass_check_assertions": 53,
+      "n_check_assertions": 57,
+      "n_pass_check_assertions": 56,
       "rungs": [
         7,
         8
@@ -533,8 +533,8 @@
       "n_pass_rows": 8,
       "n_device_rows": 3,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 54,
-      "n_pass_check_assertions": 53,
+      "n_check_assertions": 57,
+      "n_pass_check_assertions": 56,
       "rungs": [
         5,
         6
@@ -598,8 +598,8 @@
       "n_pass_rows": 7,
       "n_device_rows": 2,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 50,
-      "n_pass_check_assertions": 49,
+      "n_check_assertions": 52,
+      "n_pass_check_assertions": 51,
       "rungs": [
         1,
         2
@@ -659,8 +659,8 @@
       "n_pass_rows": 7,
       "n_device_rows": 2,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 48,
-      "n_pass_check_assertions": 47,
+      "n_check_assertions": 50,
+      "n_pass_check_assertions": 49,
       "rungs": [
         1
       ],
@@ -719,8 +719,8 @@
       "n_pass_rows": 8,
       "n_device_rows": 3,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 54,
-      "n_pass_check_assertions": 53,
+      "n_check_assertions": 57,
+      "n_pass_check_assertions": 56,
       "rungs": [
         5
       ],
@@ -783,8 +783,8 @@
       "n_pass_rows": 8,
       "n_device_rows": 3,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 53,
-      "n_pass_check_assertions": 52,
+      "n_check_assertions": 56,
+      "n_pass_check_assertions": 55,
       "rungs": [
         1
       ],
@@ -847,8 +847,8 @@
       "n_pass_rows": 7,
       "n_device_rows": 2,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 48,
-      "n_pass_check_assertions": 47,
+      "n_check_assertions": 50,
+      "n_pass_check_assertions": 49,
       "rungs": [
         1
       ],
@@ -907,8 +907,8 @@
       "n_pass_rows": 8,
       "n_device_rows": 3,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 53,
-      "n_pass_check_assertions": 52,
+      "n_check_assertions": 56,
+      "n_pass_check_assertions": 55,
       "rungs": [
         1
       ],
@@ -971,8 +971,8 @@
       "n_pass_rows": 7,
       "n_device_rows": 2,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 48,
-      "n_pass_check_assertions": 47,
+      "n_check_assertions": 50,
+      "n_pass_check_assertions": 49,
       "rungs": [
         1
       ],
@@ -1031,8 +1031,8 @@
       "n_pass_rows": 7,
       "n_device_rows": 2,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 48,
-      "n_pass_check_assertions": 47,
+      "n_check_assertions": 50,
+      "n_pass_check_assertions": 49,
       "rungs": [
         0
       ],
@@ -1091,8 +1091,8 @@
       "n_pass_rows": 8,
       "n_device_rows": 3,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 53,
-      "n_pass_check_assertions": 52,
+      "n_check_assertions": 56,
+      "n_pass_check_assertions": 55,
       "rungs": [
         5
       ],
@@ -1155,8 +1155,8 @@
       "n_pass_rows": 8,
       "n_device_rows": 3,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 54,
-      "n_pass_check_assertions": 53,
+      "n_check_assertions": 57,
+      "n_pass_check_assertions": 56,
       "rungs": [
         6,
         7
@@ -1220,8 +1220,8 @@
       "n_pass_rows": 7,
       "n_device_rows": 2,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 50,
-      "n_pass_check_assertions": 49,
+      "n_check_assertions": 52,
+      "n_pass_check_assertions": 51,
       "rungs": [
         1,
         2
@@ -1281,8 +1281,8 @@
       "n_pass_rows": 8,
       "n_device_rows": 3,
       "n_cross_cutting_rows": 6,
-      "n_check_assertions": 53,
-      "n_pass_check_assertions": 52,
+      "n_check_assertions": 56,
+      "n_pass_check_assertions": 55,
       "rungs": [
         6,
         7
@@ -1493,7 +1493,7 @@
       "expected": 21,
       "actual": 0,
       "pass": false,
-      "detail": "0/21 device batteries PASS; 164/185 standard rows; 1087/1108 checks"
+      "detail": "0/21 device batteries PASS; 164/185 standard rows; 1146/1167 checks"
     },
     {
       "name": "DEVICE_BATTERIES_all_devices_met",
@@ -1501,6 +1501,13 @@
       "actual": 0,
       "pass": false,
       "detail": "the 21 per-device batteries are all met (21/21); the full-catalog closure (the 76-item catalog + the 21 devices = 97 items) is the parity's PARITY_full_catalog_tally_is_97"
+    },
+    {
+      "name": "DEVICE_BATTERIES_master_wav_spoken_absence",
+      "expected": "the sealed master wave/PHI_ONE_MASTER.wav carried in (digests matching gen/PHI_ONE_MANIFEST.json)",
+      "actual": "MISSING PIECE — wave/PHI_ONE_MASTER.wav [ABSENT]",
+      "pass": false,
+      "detail": "the ISO 13485 chain_record check is WAV-bound and the sealed master is absent; the absence is spoken once here for all 21 devices whose only failing check it is, instead of failing each device on it (Law 171: the absence is spoken, never silent)"
     }
   ],
   "outputs": {
@@ -1508,8 +1515,8 @@
     "n_pass_devices": 0,
     "n_rows": 185,
     "n_pass_rows": 164,
-    "n_check_assertions": 1108,
-    "n_pass_check_assertions": 1087,
+    "n_check_assertions": 1167,
+    "n_pass_check_assertions": 1146,
     "n_device_rows_per_device": 4,
     "n_cross_cutting_rows_per_device": 6,
     "cross_cutting_standards": [
@@ -1542,16 +1549,49 @@
       "electrosurgical",
       "stethoscope",
       "pulse_oximeter"
-    ]
+    ],
+    "n_devices_spoken_missing_piece": 21
   },
   "findings": [
-    "0/21 device batteries PASS; 164/185 standard rows; 1087/1108 checks.",
+    "0/21 device batteries PASS; 164/185 standard rows; 1146/1167 checks.",
     "Every device carries the 6 cross-cutting families (IEC 60601-1-2, IEC 60601-1-11, ISO 14971, IEC 62304, ISO 13485, FDA 510(k)).",
     "Every device's battery carries its spoken drop + its wave-mode substitute (never a silent pass).",
-    "The 21 per-device batteries are all met; the full-catalog closure (the 76-item catalog + the 21 devices = 97 items) is the parity's PARITY_full_catalog_tally_is_97."
+    "The 21 per-device batteries are all met; the full-catalog closure (the 76-item catalog + the 21 devices = 97 items) is the parity's PARITY_full_catalog_tally_is_97.",
+    "MISSING PIECE — wave/PHI_ONE_MASTER.wav [ABSENT]: the ISO 13485 chain_record check speaks this absence once for the 21 devices whose only failing check it is; no device is passed on the absence."
   ],
-  "n_assertions": 23,
+  "spoken_absence": {
+    "kind": "MISSING PIECE",
+    "piece": "wave/PHI_ONE_MASTER.wav",
+    "standing": "MISSING PIECE — wave/PHI_ONE_MASTER.wav [ABSENT] — spoken once for this lane",
+    "check": "chain_record (ISO 13485: the receipt chain verifies end-to-end, WAV-bound, genesis-anchored)",
+    "devices_affected": [
+      "xray",
+      "ophthalmoscope",
+      "otoscope",
+      "ekg",
+      "defibrillator",
+      "heart_lung",
+      "iabp",
+      "anesthesia",
+      "oxygen_concentrator",
+      "nebulizer",
+      "suction",
+      "abg",
+      "blood_glucose",
+      "glucose_meter",
+      "thermometer",
+      "patient_warmer",
+      "distillation",
+      "infusion_pump",
+      "electrosurgical",
+      "stethoscope",
+      "pulse_oximeter"
+    ],
+    "n_devices_affected": 21,
+    "note": "every affected device's only failing check is chain_record; every other check ran and stands counted. The absence is not a pass: the devices' pass stands false while the master is absent."
+  },
+  "n_assertions": 24,
   "n_pass": 0,
-  "n_fail": 23,
+  "n_fail": 24,
   "pass": false
 }

@@ -9,15 +9,45 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "water coherence carrier: ladder_rung_hz at rung(s) [0] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "water coherence carrier",
+        "rungs": [
+          0
+        ],
+        "static": {
+          "0": 528.0
+        },
+        "motion": {
+          "0": 854.3219460599445
+        },
+        "per_rung": [
+          {
+            "rung": 0,
+            "static_kappa0_hz": 528.0,
+            "motion_kappa1_hz": 854.3219460599445,
+            "static_depth": 76.01315561749645,
+            "motion_depth": 46.978713763747805,
+            "coherence_motion_leg": 0.9487433314485054,
+            "deviation_from_law": 0.0
+          }
+        ],
+        "deviation_from_law": 0.0,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "distillation_coherence_budget",
           "distillation_exact_ladder",
           "distillation_floor_never_zero",
-          "distillation_declaration"
+          "distillation_declaration",
+          "distillation_device_pair"
         ],
-        "n": 4,
-        "n_pass": 4
+        "n": 5,
+        "n_pass": 5
       },
       "verdict": "PASS",
       "assertions": [
@@ -60,6 +90,25 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "distillation_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "water coherence carrier",
+            "rungs": [
+              0
+            ],
+            "static_kappa0_hz": {
+              "0": 528.0
+            },
+            "motion_kappa1_hz": {
+              "0": 854.3219460599445
+            },
+            "max_deviation_from_law": 0.0
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -70,6 +119,35 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "water coherence carrier: ladder_rung_hz at rung(s) [0] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "water coherence carrier",
+        "rungs": [
+          0
+        ],
+        "static": {
+          "0": 528.0
+        },
+        "motion": {
+          "0": 854.3219460599445
+        },
+        "per_rung": [
+          {
+            "rung": 0,
+            "static_kappa0_hz": 528.0,
+            "motion_kappa1_hz": 854.3219460599445,
+            "static_depth": 76.01315561749645,
+            "motion_depth": 46.978713763747805,
+            "coherence_motion_leg": 0.9487433314485054,
+            "deviation_from_law": 0.0
+          }
+        ],
+        "deviation_from_law": 0.0,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "distillation_coherence_budget",
@@ -77,10 +155,11 @@
           "distillation_floor_never_zero",
           "distillation_floor_drone",
           "distillation_comb_invariant",
-          "distillation_declaration"
+          "distillation_declaration",
+          "distillation_device_pair"
         ],
-        "n": 6,
-        "n_pass": 6
+        "n": 7,
+        "n_pass": 7
       },
       "verdict": "PASS",
       "assertions": [
@@ -144,6 +223,25 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "distillation_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "water coherence carrier",
+            "rungs": [
+              0
+            ],
+            "static_kappa0_hz": {
+              "0": 528.0
+            },
+            "motion_kappa1_hz": {
+              "0": 854.3219460599445
+            },
+            "max_deviation_from_law": 0.0
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -159,6 +257,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "distillation_coherence_budget",
@@ -261,6 +360,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "distillation_coherence_budget",
@@ -363,6 +463,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "distillation_coherence_budget",
@@ -470,6 +571,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "distillation_coherence_budget",
@@ -516,7 +618,7 @@
             "test_suite": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/corporate/devices/tests/test_device_batteries.py",
             "test_suite_exists": true,
             "results_dir": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/results",
-            "n_results_json": 70,
+            "n_results_json": 71,
             "min_validation_records": 1
           },
           "pass": true,
@@ -566,6 +668,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "distillation_coherence_budget",
@@ -608,7 +711,7 @@
           "name": "distillation_chain_record",
           "expected": "the receipt chain verifies end-to-end (WAV-bound, genesis-anchored)",
           "actual": {
-            "n": 2608,
+            "n": 2970,
             "ok": false,
             "genesis_ok": true,
             "n_errors": 2525
@@ -645,6 +748,7 @@
       },
       "verdict_code": "[DECLARED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "distillation_coherence_budget",
@@ -780,7 +884,23 @@
       "expected": "PASS",
       "actual": "FAIL",
       "pass": false,
-      "detail": "Distillation machine (bed readout): 7/8 standards PASS; 47/48 checks"
+      "detail": "Distillation machine (bed readout): 7/8 standards PASS; 49/50 checks"
+    },
+    {
+      "name": "distillation_device_pair_verdict",
+      "expected": "the device's principal quantity compared as a static | motion pair (kappa=0 vs kappa=1), deviation <= 1e-12",
+      "actual": {
+        "quantity": "water coherence carrier",
+        "static_kappa0_hz": {
+          "0": 528.0
+        },
+        "motion_kappa1_hz": {
+          "0": 854.3219460599445
+        },
+        "deviation_from_law": 0.0
+      },
+      "pass": true,
+      "detail": "Distillation machine (bed readout): the pair — static (kappa=0) {'0': 528.0} Hz, motion (kappa=1) {'0': 854.3219460599445} Hz, deviation from the law 0.0"
     },
     {
       "name": "distillation_verdict_discipline",
@@ -826,8 +946,8 @@
       "ISO 13485",
       "FDA 510(k)"
     ],
-    "n_check_assertions": 48,
-    "n_pass_check_assertions": 47,
+    "n_check_assertions": 50,
+    "n_pass_check_assertions": 49,
     "row_verdicts": {
       "IEC 60601-1": "PASS",
       "ISO 80601-2-84": "PASS",
@@ -891,18 +1011,48 @@
         "verdict": "[DECLARED]"
       }
     ],
+    "device_pair": {
+      "quantity": "water coherence carrier: ladder_rung_hz at rung(s) [0] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+      "quantity_name": "water coherence carrier",
+      "rungs": [
+        0
+      ],
+      "static": {
+        "0": 528.0
+      },
+      "motion": {
+        "0": 854.3219460599445
+      },
+      "per_rung": [
+        {
+          "rung": 0,
+          "static_kappa0_hz": 528.0,
+          "motion_kappa1_hz": 854.3219460599445,
+          "static_depth": 76.01315561749645,
+          "motion_depth": 46.978713763747805,
+          "coherence_motion_leg": 0.9487433314485054,
+          "deviation_from_law": 0.0
+        }
+      ],
+      "deviation_from_law": 0.0,
+      "invariant_hz": 40134.94616603813,
+      "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+      "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+      "pass": true
+    },
     "declaration": "the Distillation machine (bed readout)'s function is the field's coherence at rung(s) 0 (rung 0 = Water, carrier anchor, healing base); the rung reading is the DECLARED LiveEarModel reading (rung 0 coherence 0.948743) — computed from the wave-ear readback's chapter/lane/frame, never a measured tissue value; the standards IEC 60601-1 / ISO 80601-2-84 are answered by the build's existing assertions; the verdict is [PREDICTED] — the device conversion is the rung's coherence (PERSON_FIELD_SPEC.md §3), the field's own reading; the floor is never zero (Law 171)",
     "spoken_drop": "no distillation apparatus / no boiler-condenser — the water-coherence test goes quiet in wave mode",
     "wave_mode_substitute": "the rung-0 FIELD-CARRIED coherence (the water / carrier-anchor / healing-base rung) + the 54-deck rung-0 floor drone (7.83 Hz @ φ⁻¹)"
   },
   "findings": [
-    "Distillation machine (bed readout): 7/8 standards PASS; 47/48 checks.",
+    "Distillation machine (bed readout): 7/8 standards PASS; 49/50 checks.",
+    "The static | motion pair (water coherence carrier): static (kappa=0) {'0': 528.0} Hz; motion (kappa=1) {'0': 854.3219460599445} Hz; deviation from the law 0.0 — PASS.",
     "The cross-cutting families (6 rows: IEC 60601-1-2, IEC 60601-1-11, ISO 14971, IEC 62304, ISO 13485, FDA 510(k)) are carried by every device's battery.",
     "The spoken drop: no distillation apparatus / no boiler-condenser — the water-coherence test goes quiet in wave mode.",
     "The wave-mode substitute: the rung-0 FIELD-CARRIED coherence (the water / carrier-anchor / healing-base rung) + the 54-deck rung-0 floor drone (7.83 Hz @ φ⁻¹)."
   ],
-  "n_assertions": 10,
-  "n_pass": 8,
+  "n_assertions": 11,
+  "n_pass": 9,
   "n_fail": 2,
   "pass": false
 }

@@ -1,17 +1,51 @@
 {
+  "id": "f3",
+  "title": "F3 transfer at the invariant (bounded saturating)",
+  "standing": "MISSING PIECE — spoken absence",
+  "spoken_absence": {
+    "kind": "MISSING PIECE",
+    "module": "healing_transmission",
+    "spoken": "[ABSENT] healing_transmission — No module named 'healing_transmission'; the module is not carried in this package (its home is the AGENTS/gaia-unity tree, with its ionic_cavity / prosperity_abundance dependencies, likewise not carried)",
+    "assertions_not_executed": [
+      "F3_saturating_|C_echo - C_sent| <= gamma (per cycle, 100)",
+      "F3_saturating_|C_echo/C_sent - 1| <= gamma (per cycle, 100)",
+      "F3_saturating_C_echo_in_(C_crit,C_target] (per cycle, 100)",
+      "F3_real_packet_exchange_through_gateway_8165",
+      "F3_uses_real_healing_transmission_grammar",
+      "F3_multiplicative_refused_unbounded_C_final>1",
+      "F3_multiplicative_refused_abs_dev>gamma",
+      "F3_additive_refused_relative_bound",
+      "F3_handshake_three_steps_chain_seq_1_2_3",
+      "F3_floor_read_inside_silence_window"
+    ],
+    "n_assertions_not_executed": 10
+  },
+  "inputs": {
+    "gamma": 0.0118,
+    "C_target": 0.95,
+    "model": "saturating: C_echo = C_sent + gamma*(C_target - C_sent)",
+    "gateway": "8165 loopback (healing_transmission.py grammar)",
+    "n_cycles": 100
+  },
+  "outputs": {
+    "grammar": "[ABSENT] healing_transmission — No module named 'healing_transmission'; the module is not carried in this package (its home is the AGENTS/gaia-unity tree, with its ionic_cavity / prosperity_abundance dependencies, likewise not carried)",
+    "grammar_source": "AGENTS/gaia-unity/healing_transmission.py (not carried in this package)"
+  },
   "assertions": [
     {
-      "name": "no_exception",
-      "expected": "clean run",
-      "actual": "exception raised",
+      "name": "F3_healing_transmission_[ABSENT]_spoken_absence",
+      "expected": "healing_transmission module carried in this package",
+      "actual": "[ABSENT] healing_transmission — No module named 'healing_transmission'; the module is not carried in this package (its home is the AGENTS/gaia-unity tree, with its ionic_cavity / prosperity_abundance dependencies, likewise not carried)",
       "pass": false,
-      "detail": ""
+      "detail": "MISSING PIECE (spoken absence): none of F3's ten real assertions executed — F3_saturating_|C_echo - C_sent| <= gamma (per cycle, 100), F3_saturating_|C_echo/C_sent - 1| <= gamma (per cycle, 100), F3_saturating_C_echo_in_(C_crit,C_target] (per cycle, 100), F3_real_packet_exchange_through_gateway_8165, F3_uses_real_healing_transmission_grammar, F3_multiplicative_refused_unbounded_C_final>1, F3_multiplicative_refused_abs_dev>gamma, F3_additive_refused_relative_bound, F3_handshake_three_steps_chain_seq_1_2_3, F3_floor_read_inside_silence_window",
+      "kind": "MISSING PIECE"
     }
   ],
-  "id": "f3",
-  "title": "F3 transfer at the invariant",
+  "physics_findings": [
+    "F3 [ABSENT]-spoken (MISSING PIECE): the healing_transmission grammar is not carried in this package, so F3's ten real assertions did not execute. This standing is a spoken absence — not a pass, and not a MATH WRONG failure."
+  ],
   "stdout": "",
-  "stderr": "Traceback (most recent call last):\n  File \"/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/_common.py\", line 282, in run_test\n    data = fn()\n           ^^^^\n  File \"/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/f_tests.py\", line 781, in f3_biocouple_echo\n    grammar = _load_healing_grammar()\n              ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/f_tests.py\", line 711, in _load_healing_grammar\n    import healing_transmission as ht\nModuleNotFoundError: No module named 'healing_transmission'\n",
+  "stderr": "",
   "n_assertions": 1,
   "n_pass": 0,
   "n_fail": 1,

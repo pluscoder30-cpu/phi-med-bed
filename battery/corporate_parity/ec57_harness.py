@@ -28,6 +28,15 @@ Real computation against the BUILT ``phibed/ears/telemetry_ear.py`` +
 
 Pass criterion (PARITY_MATRIX.md §2.2, row 43):
 ``deterministic == True`` and ``n_mitdb_records == 48``.
+
+Static | motion pair (Stage 2, Review 2 item 5): the C(t)-proxy is the
+one parity quantity a pair can honestly carry — the same RR series
+read two ways, in ``c_proxy_pair()`` below: the static leg is the
+proxy's own formula with its C_CRIT clamp dropped (the floor at 0, no
+C_crit gate — Review 2's named static leg for this module); the motion
+leg is the build's own ``TelemetryEar._c_proxy`` return, read back at
+the pair site.  Both legs run whole per series; the comparison is
+rowed digit for digit by ``run_ec57_static_motion_pair()``.
 """
 from __future__ import annotations
 
@@ -247,6 +256,111 @@ def run_ec57_pathway() -> dict:
                 "mitdb_records": n_mitdb,
                 "real_record": rec.id,
                 "mit_bih_markers": list(_MIT_BIH_MARKERS)},
+    )
+
+
+def _c_proxy_static(rr_intervals: list) -> list:
+    """The pair's static leg: the C(t)-proxy formula with the clamp
+    dropped — the floor at 0 and no C_crit gate (Review 2 item 5's
+    named static leg for this module).  The formula is the proxy's
+    own (``TelemetryEar._c_proxy`` minus its final clamp line):
+    ``c = 1 / (1 + cv)`` over the RR series, returned unclamped."""
+    import math
+    if not rr_intervals:
+        return []
+    n = len(rr_intervals)
+    mean = sum(rr_intervals) / n
+    var = sum((x - mean) ** 2 for x in rr_intervals) / n
+    sd = math.sqrt(var)
+    cv = sd / mean if mean else 1.0
+    c = 1.0 / (1.0 + cv)
+    return [c] * n
+
+
+#: The pair's series: the harness's own two in-code series
+#: (``run_ec57_pathway``'s rr_a / rr_b, verbatim), this pair's own
+#: floor-crossing probe (an alternating 0.2 / 1.8 s series whose
+#: unclamped proxy falls below C_CRIT, so the motion leg's floor is
+#: exhibited engaged, not merely present), and the empty series (the
+#: harness's spoken-absence face).
+_PAIR_SERIES = (
+    ("harness_rr_a", [0.850, 0.862, 0.841, 0.870, 0.855, 0.860, 0.848,
+                      0.853, 0.865, 0.858]),
+    ("harness_rr_b", [0.700, 0.980, 0.720, 0.950, 0.710, 0.970, 0.730,
+                      0.940, 0.715, 0.960]),
+    ("floor_probe", [0.2, 1.8] * 5),
+    ("empty", []),
+)
+
+
+def c_proxy_pair() -> dict:
+    """The static | motion pair for the C(t)-proxy, per series.
+
+    Motion leg: ``TelemetryEar._c_proxy(rr)`` — the build's return,
+    read back here.  Static leg: ``_c_proxy_static(rr)`` — the same
+    formula, floor at 0, no C_crit gate.  Per row: both values (the
+    proxy is a constant array per series, so the row carries its one
+    value and its length), the deviation motion − static, and the
+    pass bit (every motion value in (C_CRIT, 1]; the deviation
+    recomputes exactly; the floor probe's motion value is exactly
+    the clamp C_CRIT + 1e-6 while its static value stands below
+    C_CRIT — the floor engaged, exhibited)."""
+    from phibed.ears.telemetry_ear import TelemetryEar
+    ear = TelemetryEar(feed={"hrv_rr_intervals": _PAIR_SERIES[0][1],
+                             "spo2": 98, "cgm": 5.5})
+    rows = []
+    for name, rr in _PAIR_SERIES:
+        motion = ear._c_proxy(list(rr))
+        static = _c_proxy_static(list(rr))
+        if motion and static:
+            dev = motion[0] - static[0]
+            row_pass = (all(C_CRIT < c <= 1.0 for c in motion)
+                        and dev == motion[0] - static[0])
+            if name == "floor_probe":
+                row_pass = (row_pass and motion[0] == C_CRIT + 1e-6
+                            and static[0] < C_CRIT)
+            rows.append({"series": name, "n": len(rr),
+                         "static": static[0], "motion": motion[0],
+                         "deviation_motion_minus_static": dev,
+                         "pass": bool(row_pass)})
+        else:
+            rows.append({"series": name, "n": 0, "static": None,
+                         "motion": None,
+                         "deviation_motion_minus_static": 0.0,
+                         "pass": motion == [] and static == []})
+    return {"quantity": "the telemetry ear's C(t)-proxy coherence "
+                        "value (Law 195) per RR series",
+            "static_form": "_c_proxy_static: 1/(1+cv), floor at 0, "
+                           "no C_crit gate",
+            "motion_form": "TelemetryEar._c_proxy: 1/(1+cv) clamped "
+                           "to [C_CRIT + 1e-6, 1.0] (Law 183/195)",
+            "rows": rows,
+            "pass": all(r["pass"] for r in rows)}
+
+
+def run_ec57_static_motion_pair() -> dict:
+    pair = c_proxy_pair()
+    assertions = [
+        A("PARITY_ec57_pair_static_motion",
+          "every motion value in (C_CRIT, 1]; every deviation "
+          "recomputes exactly; the floor probe's floor engaged",
+          {"rows": pair["rows"], "C_crit": C_CRIT},
+          pair["pass"],
+          "the C(t)-proxy pair: static (floor at 0, no C_crit gate) "
+          "vs motion (the build's _c_proxy, C_CRIT-clamped), per "
+          "series, digit for digit"),
+    ]
+    return make_result(
+        "parity_ec57_static_motion_pair",
+        "row 43 pair — the C(t)-proxy static | motion pair (Stage 2 "
+        "item 5)",
+        assertions, {"D_pair": pair},
+        [f"C(t)-proxy pair: {sum(1 for r in pair['rows'] if r['pass'])}"
+         f"/{len(pair['rows'])} series rows PASS; deviations "
+         + ", ".join(f"{r['series']} "
+                     f"{r['deviation_motion_minus_static']}"
+                     for r in pair["rows"]) + "."],
+        inputs={"series": [name for name, _ in _PAIR_SERIES]},
     )
 
 

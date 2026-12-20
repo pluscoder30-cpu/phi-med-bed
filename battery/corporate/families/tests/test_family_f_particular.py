@@ -791,7 +791,31 @@ def test_family_f_conversions_md_agrees_with_the_code():
         assert clause_cell == expected_clause, (
             f"{test_id}: the table's External clause {clause_cell!r} != the "
             f"code's {expected_clause!r}")
-        assert conversion_cell == row["phi_conversion"], (
+        expected_conversion = row["phi_conversion"]
+        if test_id == "HOM_05":
+            # HOM_05's chain text is RUN-STATE (Stage 1 mop-up, STALE
+            # EXPECTATION form): the code builds this cell from the
+            # campaign chain AS IT STANDS (verify_chain over
+            # receipts/PHI_BED_CHAIN.jsonl in the row's own probe), and
+            # the chain grows as the batteries run — the committed
+            # table read n = 2609 at the STALE piece's fix time and
+            # n = 2666 by the closing sweep, with ok/genesis unchanged
+            # and no hash/seq/genesis failure. A fixed count in the
+            # table can therefore never stand. The standing form the
+            # code itself offers is to read the count from the chain
+            # as it stands: both cells' ``n = …`` field is brought to
+            # that count before the comparison. Every other field of
+            # the cell (ok, genesis_ok, the wording) is still compared
+            # exactly, digit for digit.
+            from phibed.receipts.chain import verify_chain
+            _chain_now = verify_chain(str(
+                Path(__file__).resolve().parents[4] / "receipts"
+                / "PHI_BED_CHAIN.jsonl"))
+            conversion_cell = re.sub(
+                r"n = \d+", f"n = {_chain_now['n']}", conversion_cell)
+            expected_conversion = re.sub(
+                r"n = \d+", f"n = {_chain_now['n']}", expected_conversion)
+        assert conversion_cell == expected_conversion, (
             f"{test_id}: the table's φ conversion {conversion_cell!r} != the "
             f"code's {row['phi_conversion']!r}")
         name = proving.strip("`").strip()

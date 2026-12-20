@@ -9,16 +9,70 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "emission/absorption coherence carrier (the XRF lane quantity): ladder_rung_hz at rung(s) [6, 7, 8] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "emission/absorption coherence carrier (the XRF lane quantity)",
+        "rungs": [
+          6,
+          7,
+          8
+        ],
+        "static": {
+          "6": 9474.575568479559,
+          "7": 15330.18529877928,
+          "8": 24804.76086725884
+        },
+        "motion": {
+          "6": 15330.185298779283,
+          "7": 24804.76086725884,
+          "8": 40134.94616603812
+        },
+        "per_rung": [
+          {
+            "rung": 6,
+            "static_kappa0_hz": 9474.575568479559,
+            "motion_kappa1_hz": 15330.185298779283,
+            "static_depth": 4.23606797749979,
+            "motion_depth": 2.618033988749895,
+            "coherence_motion_leg": 0.7713748333060468,
+            "deviation_from_law": 0.0
+          },
+          {
+            "rung": 7,
+            "static_kappa0_hz": 15330.18529877928,
+            "motion_kappa1_hz": 24804.76086725884,
+            "static_depth": 2.618033988749895,
+            "motion_depth": 1.618033988749895,
+            "coherence_motion_leg": 0.8172385693521201,
+            "deviation_from_law": 1.8128733956893366e-16
+          },
+          {
+            "rung": 8,
+            "static_kappa0_hz": 24804.76086725884,
+            "motion_kappa1_hz": 40134.94616603812,
+            "static_depth": 1.618033988749895,
+            "motion_depth": 1.0,
+            "coherence_motion_leg": 0.8744718570662904,
+            "deviation_from_law": 1.8128733956893366e-16
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "xray_coherence_budget",
           "xray_exact_ladder",
           "xray_floor_never_zero",
           "xray_xrf_lane",
-          "xray_declaration"
+          "xray_declaration",
+          "xray_device_pair"
         ],
-        "n": 5,
-        "n_pass": 5
+        "n": 6,
+        "n_pass": 6
       },
       "verdict": "PASS",
       "assertions": [
@@ -75,6 +129,31 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "xray_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "emission/absorption coherence carrier (the XRF lane quantity)",
+            "rungs": [
+              6,
+              7,
+              8
+            ],
+            "static_kappa0_hz": {
+              "6": 9474.575568479559,
+              "7": 15330.18529877928,
+              "8": 24804.76086725884
+            },
+            "motion_kappa1_hz": {
+              "6": 15330.185298779283,
+              "7": 24804.76086725884,
+              "8": 40134.94616603812
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -85,16 +164,70 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "emission/absorption coherence carrier (the XRF lane quantity): ladder_rung_hz at rung(s) [6, 7, 8] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "emission/absorption coherence carrier (the XRF lane quantity)",
+        "rungs": [
+          6,
+          7,
+          8
+        ],
+        "static": {
+          "6": 9474.575568479559,
+          "7": 15330.18529877928,
+          "8": 24804.76086725884
+        },
+        "motion": {
+          "6": 15330.185298779283,
+          "7": 24804.76086725884,
+          "8": 40134.94616603812
+        },
+        "per_rung": [
+          {
+            "rung": 6,
+            "static_kappa0_hz": 9474.575568479559,
+            "motion_kappa1_hz": 15330.185298779283,
+            "static_depth": 4.23606797749979,
+            "motion_depth": 2.618033988749895,
+            "coherence_motion_leg": 0.7713748333060468,
+            "deviation_from_law": 0.0
+          },
+          {
+            "rung": 7,
+            "static_kappa0_hz": 15330.18529877928,
+            "motion_kappa1_hz": 24804.76086725884,
+            "static_depth": 2.618033988749895,
+            "motion_depth": 1.618033988749895,
+            "coherence_motion_leg": 0.8172385693521201,
+            "deviation_from_law": 1.8128733956893366e-16
+          },
+          {
+            "rung": 8,
+            "static_kappa0_hz": 24804.76086725884,
+            "motion_kappa1_hz": 40134.94616603812,
+            "static_depth": 1.618033988749895,
+            "motion_depth": 1.0,
+            "coherence_motion_leg": 0.8744718570662904,
+            "deviation_from_law": 1.8128733956893366e-16
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "xray_coherence_budget",
           "xray_exact_ladder",
           "xray_floor_never_zero",
           "xray_dcap_ceiling",
-          "xray_declaration"
+          "xray_declaration",
+          "xray_device_pair"
         ],
-        "n": 5,
-        "n_pass": 5
+        "n": 6,
+        "n_pass": 6
       },
       "verdict": "PASS",
       "assertions": [
@@ -151,6 +284,31 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "xray_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "emission/absorption coherence carrier (the XRF lane quantity)",
+            "rungs": [
+              6,
+              7,
+              8
+            ],
+            "static_kappa0_hz": {
+              "6": 9474.575568479559,
+              "7": 15330.18529877928,
+              "8": 24804.76086725884
+            },
+            "motion_kappa1_hz": {
+              "6": 15330.185298779283,
+              "7": 24804.76086725884,
+              "8": 40134.94616603812
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -161,16 +319,70 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "emission/absorption coherence carrier (the XRF lane quantity): ladder_rung_hz at rung(s) [6, 7, 8] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "emission/absorption coherence carrier (the XRF lane quantity)",
+        "rungs": [
+          6,
+          7,
+          8
+        ],
+        "static": {
+          "6": 9474.575568479559,
+          "7": 15330.18529877928,
+          "8": 24804.76086725884
+        },
+        "motion": {
+          "6": 15330.185298779283,
+          "7": 24804.76086725884,
+          "8": 40134.94616603812
+        },
+        "per_rung": [
+          {
+            "rung": 6,
+            "static_kappa0_hz": 9474.575568479559,
+            "motion_kappa1_hz": 15330.185298779283,
+            "static_depth": 4.23606797749979,
+            "motion_depth": 2.618033988749895,
+            "coherence_motion_leg": 0.7713748333060468,
+            "deviation_from_law": 0.0
+          },
+          {
+            "rung": 7,
+            "static_kappa0_hz": 15330.18529877928,
+            "motion_kappa1_hz": 24804.76086725884,
+            "static_depth": 2.618033988749895,
+            "motion_depth": 1.618033988749895,
+            "coherence_motion_leg": 0.8172385693521201,
+            "deviation_from_law": 1.8128733956893366e-16
+          },
+          {
+            "rung": 8,
+            "static_kappa0_hz": 24804.76086725884,
+            "motion_kappa1_hz": 40134.94616603812,
+            "static_depth": 1.618033988749895,
+            "motion_depth": 1.0,
+            "coherence_motion_leg": 0.8744718570662904,
+            "deviation_from_law": 1.8128733956893366e-16
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "xray_coherence_budget",
           "xray_exact_ladder",
           "xray_floor_never_zero",
           "xray_comb_invariant",
-          "xray_declaration"
+          "xray_declaration",
+          "xray_device_pair"
         ],
-        "n": 5,
-        "n_pass": 5
+        "n": 6,
+        "n_pass": 6
       },
       "verdict": "PASS",
       "assertions": [
@@ -227,6 +439,31 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "xray_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "emission/absorption coherence carrier (the XRF lane quantity)",
+            "rungs": [
+              6,
+              7,
+              8
+            ],
+            "static_kappa0_hz": {
+              "6": 9474.575568479559,
+              "7": 15330.18529877928,
+              "8": 24804.76086725884
+            },
+            "motion_kappa1_hz": {
+              "6": 15330.185298779283,
+              "7": 24804.76086725884,
+              "8": 40134.94616603812
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -237,16 +474,70 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "emission/absorption coherence carrier (the XRF lane quantity): ladder_rung_hz at rung(s) [6, 7, 8] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "emission/absorption coherence carrier (the XRF lane quantity)",
+        "rungs": [
+          6,
+          7,
+          8
+        ],
+        "static": {
+          "6": 9474.575568479559,
+          "7": 15330.18529877928,
+          "8": 24804.76086725884
+        },
+        "motion": {
+          "6": 15330.185298779283,
+          "7": 24804.76086725884,
+          "8": 40134.94616603812
+        },
+        "per_rung": [
+          {
+            "rung": 6,
+            "static_kappa0_hz": 9474.575568479559,
+            "motion_kappa1_hz": 15330.185298779283,
+            "static_depth": 4.23606797749979,
+            "motion_depth": 2.618033988749895,
+            "coherence_motion_leg": 0.7713748333060468,
+            "deviation_from_law": 0.0
+          },
+          {
+            "rung": 7,
+            "static_kappa0_hz": 15330.18529877928,
+            "motion_kappa1_hz": 24804.76086725884,
+            "static_depth": 2.618033988749895,
+            "motion_depth": 1.618033988749895,
+            "coherence_motion_leg": 0.8172385693521201,
+            "deviation_from_law": 1.8128733956893366e-16
+          },
+          {
+            "rung": 8,
+            "static_kappa0_hz": 24804.76086725884,
+            "motion_kappa1_hz": 40134.94616603812,
+            "static_depth": 1.618033988749895,
+            "motion_depth": 1.0,
+            "coherence_motion_leg": 0.8744718570662904,
+            "deviation_from_law": 1.8128733956893366e-16
+          }
+        ],
+        "deviation_from_law": 1.8128733956893366e-16,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "xray_coherence_budget",
           "xray_exact_ladder",
           "xray_floor_never_zero",
           "xray_comb_invariant",
-          "xray_declaration"
+          "xray_declaration",
+          "xray_device_pair"
         ],
-        "n": 5,
-        "n_pass": 5
+        "n": 6,
+        "n_pass": 6
       },
       "verdict": "PASS",
       "assertions": [
@@ -303,6 +594,31 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "xray_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "emission/absorption coherence carrier (the XRF lane quantity)",
+            "rungs": [
+              6,
+              7,
+              8
+            ],
+            "static_kappa0_hz": {
+              "6": 9474.575568479559,
+              "7": 15330.18529877928,
+              "8": 24804.76086725884
+            },
+            "motion_kappa1_hz": {
+              "6": 15330.185298779283,
+              "7": 24804.76086725884,
+              "8": 40134.94616603812
+            },
+            "max_deviation_from_law": 1.8128733956893366e-16
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -318,6 +634,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "xray_coherence_budget",
@@ -424,6 +741,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "xray_coherence_budget",
@@ -532,6 +850,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "xray_coherence_budget",
@@ -645,6 +964,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "xray_coherence_budget",
@@ -695,7 +1015,7 @@
             "test_suite": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/corporate/devices/tests/test_device_batteries.py",
             "test_suite_exists": true,
             "results_dir": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/results",
-            "n_results_json": 70,
+            "n_results_json": 71,
             "min_validation_records": 1
           },
           "pass": true,
@@ -745,6 +1065,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "xray_coherence_budget",
@@ -791,7 +1112,7 @@
           "name": "xray_chain_record",
           "expected": "the receipt chain verifies end-to-end (WAV-bound, genesis-anchored)",
           "actual": {
-            "n": 2607,
+            "n": 2970,
             "ok": false,
             "genesis_ok": true,
             "n_errors": 2525
@@ -828,6 +1149,7 @@
       },
       "verdict_code": "[DECLARED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "xray_coherence_budget",
@@ -983,7 +1305,27 @@
       "expected": "PASS",
       "actual": "FAIL",
       "pass": false,
-      "detail": "X-ray (bed readout): 9/10 standards PASS; 57/58 checks"
+      "detail": "X-ray (bed readout): 9/10 standards PASS; 61/62 checks"
+    },
+    {
+      "name": "xray_device_pair_verdict",
+      "expected": "the device's principal quantity compared as a static | motion pair (kappa=0 vs kappa=1), deviation <= 1e-12",
+      "actual": {
+        "quantity": "emission/absorption coherence carrier (the XRF lane quantity)",
+        "static_kappa0_hz": {
+          "6": 9474.575568479559,
+          "7": 15330.18529877928,
+          "8": 24804.76086725884
+        },
+        "motion_kappa1_hz": {
+          "6": 15330.185298779283,
+          "7": 24804.76086725884,
+          "8": 40134.94616603812
+        },
+        "deviation_from_law": 1.8128733956893366e-16
+      },
+      "pass": true,
+      "detail": "X-ray (bed readout): the pair — static (kappa=0) {'6': 9474.575568479559, '7': 15330.18529877928, '8': 24804.76086725884} Hz, motion (kappa=1) {'6': 15330.185298779283, '7': 24804.76086725884, '8': 40134.94616603812} Hz, deviation from the law 1.8128733956893366e-16"
     },
     {
       "name": "xray_verdict_discipline",
@@ -1035,8 +1377,8 @@
       "ISO 13485",
       "FDA 510(k)"
     ],
-    "n_check_assertions": 58,
-    "n_pass_check_assertions": 57,
+    "n_check_assertions": 62,
+    "n_pass_check_assertions": 61,
     "row_verdicts": {
       "IEC 60601-2-28": "PASS",
       "IEC 60601-2-54": "PASS",
@@ -1104,18 +1446,72 @@
         "verdict": "[DECLARED]"
       }
     ],
+    "device_pair": {
+      "quantity": "emission/absorption coherence carrier (the XRF lane quantity): ladder_rung_hz at rung(s) [6, 7, 8] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+      "quantity_name": "emission/absorption coherence carrier (the XRF lane quantity)",
+      "rungs": [
+        6,
+        7,
+        8
+      ],
+      "static": {
+        "6": 9474.575568479559,
+        "7": 15330.18529877928,
+        "8": 24804.76086725884
+      },
+      "motion": {
+        "6": 15330.185298779283,
+        "7": 24804.76086725884,
+        "8": 40134.94616603812
+      },
+      "per_rung": [
+        {
+          "rung": 6,
+          "static_kappa0_hz": 9474.575568479559,
+          "motion_kappa1_hz": 15330.185298779283,
+          "static_depth": 4.23606797749979,
+          "motion_depth": 2.618033988749895,
+          "coherence_motion_leg": 0.7713748333060468,
+          "deviation_from_law": 0.0
+        },
+        {
+          "rung": 7,
+          "static_kappa0_hz": 15330.18529877928,
+          "motion_kappa1_hz": 24804.76086725884,
+          "static_depth": 2.618033988749895,
+          "motion_depth": 1.618033988749895,
+          "coherence_motion_leg": 0.8172385693521201,
+          "deviation_from_law": 1.8128733956893366e-16
+        },
+        {
+          "rung": 8,
+          "static_kappa0_hz": 24804.76086725884,
+          "motion_kappa1_hz": 40134.94616603812,
+          "static_depth": 1.618033988749895,
+          "motion_depth": 1.0,
+          "coherence_motion_leg": 0.8744718570662904,
+          "deviation_from_law": 1.8128733956893366e-16
+        }
+      ],
+      "deviation_from_law": 1.8128733956893366e-16,
+      "invariant_hz": 40134.94616603813,
+      "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+      "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+      "pass": true
+    },
     "declaration": "the X-ray (bed readout)'s function is the field's coherence at rung(s) 6, 7, 8 (rung 6 = Electron orbital, gamma brain wave, immune response; rung 7 = Photon energy, consciousness, wound healing; rung 8 = Nuclear transition, self-recognition, anti-aging); the rung reading is the DECLARED LiveEarModel reading (rung 6 coherence 0.771375; rung 7 coherence 0.817239; rung 8 coherence 0.874472) — computed from the wave-ear readback's chapter/lane/frame, never a measured tissue value; the standards IEC 60601-2-28 / IEC 60601-2-54 / NEMA XR-21 / ACR X-ray are answered by the build's existing assertions; the verdict is [PREDICTED] — the device conversion is the rung's coherence (PERSON_FIELD_SPEC.md §3), the field's own reading; the floor is never zero (Law 171)",
     "spoken_drop": "no X-ray tube / no radiographic apparatus — the imaging + dose tests go quiet in wave mode",
     "wave_mode_substitute": "the XRF lane's emission/absorption coherence (rungs 6-8) + the D-cap ceiling (D <= 0.436737) + the φ-comb (Law 2394/2395)"
   },
   "findings": [
-    "X-ray (bed readout): 9/10 standards PASS; 57/58 checks.",
+    "X-ray (bed readout): 9/10 standards PASS; 61/62 checks.",
+    "The static | motion pair (emission/absorption coherence carrier (the XRF lane quantity)): static (kappa=0) {'6': 9474.575568479559, '7': 15330.18529877928, '8': 24804.76086725884} Hz; motion (kappa=1) {'6': 15330.185298779283, '7': 24804.76086725884, '8': 40134.94616603812} Hz; deviation from the law 1.8128733956893366e-16 — PASS.",
     "The cross-cutting families (6 rows: IEC 60601-1-2, IEC 60601-1-11, ISO 14971, IEC 62304, ISO 13485, FDA 510(k)) are carried by every device's battery.",
     "The spoken drop: no X-ray tube / no radiographic apparatus — the imaging + dose tests go quiet in wave mode.",
     "The wave-mode substitute: the XRF lane's emission/absorption coherence (rungs 6-8) + the D-cap ceiling (D <= 0.436737) + the φ-comb (Law 2394/2395)."
   ],
-  "n_assertions": 12,
-  "n_pass": 10,
+  "n_assertions": 13,
+  "n_pass": 11,
   "n_fail": 2,
   "pass": false
 }

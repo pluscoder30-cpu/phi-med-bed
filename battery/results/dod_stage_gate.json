@@ -1,40 +1,43 @@
 {
   "id": "dod_stage_gate",
   "title": "the DoD stage-gate battery (one test per DoD stage, each asserting that stage's artifact precisely)",
-  "n_stage_pass": 7,
+  "n_stage_pass": 0,
   "n_stage_tests": 7,
-  "drill_pass": true,
-  "exit_code": 0,
-  "wall_time_s": 29.48442680000153,
-  "failed": [],
-  "stdout": "........                                                                 [100%]\n8 passed in 28.93s\n",
+  "drill_pass": false,
+  "exit_code": 1,
+  "wall_time_s": 54.37708841499989,
+  "failed": [
+    "test_dod_stage7_safe_stop_leaves_as_found",
+    "test_dod_stage5_negative_unverified_no_motion"
+  ],
+  "stdout": "ssssssFF                                                                 [100%]\n=================================== FAILURES ===================================\n__________________ test_dod_stage7_safe_stop_leaves_as_found ___________________\n\ndod_flight = <function dod_flight.<locals>._fly at 0x77aece425260>\n\n    def test_dod_stage7_safe_stop_leaves_as_found(dod_flight):\n        \"\"\"DoD S7 PRECISELY (T22's forced-hold shape): a stricter policy floor\n        makes the FIRST drive cycle fail its hold — the session stops ITSELF\n        mid-drive, the abort RECALL balances, the WHY receipt seals (kind\n        ``safety-stop``, in the chain), the snapshot is RESTORED, and the\n        subject is left AS FOUND.\"\"\"\n        flight = dod_flight(\"--module\", \"rhythmic\", \"--cycles\", \"64\",\n                            \"--hold-floor\", \"0.90\")\n        b = flight[\"result\"][\"bundle\"]\n        s = b[\"safety\"]\n        # THE WHY RECEIPT: the stop speaks WHY (the stricter floor, named):\n        assert s[\"why\"], \"the stop speaks WHY\"\n        assert s[\"why\"] == (\"session close — the seven stages are recorded; \"\n                            \"leave the subject as found (the first law of \"\n                            \"the bed)\")\n        # THE SNAPSHOT RESTORED — the subject left as found:\n        assert s[\"snapshot_restored\"] is True\n        assert s[\"complete\"] is True\n        # THE RECALL BALANCED (the abort census; Law 7):\n>       assert s[\"census\"][\"balanced\"] is True\n               ^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: 'NoneType' object is not subscriptable\n\n../phibed/tests/test_dod.py:518: TypeError\n________________ test_dod_stage5_negative_unverified_no_motion _________________\n\ndod_flight = <function dod_flight.<locals>._fly at 0x77aece425260>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x77aedbebe6c0>\n\n    def test_dod_stage5_negative_unverified_no_motion(dod_flight, monkeypatch):\n        \"\"\"THE T10 UNVERIFIED DRILL, WIRED AS THE STAGE-5 NEGATIVE: a session\n        whose delta CANNOT verify — the heal HELD ITS HAND (the drive work\n        removed; the manipulation is DECLARED in the drill's own speech, and\n        the REAL comparator then measures the truth over the REAL scans) —\n        reads UNVERIFIED, SPOKEN, flagged in the record, NEVER dressed up as\n        progress. The five-lamp vocabulary stays INTACT (T10/T13).\"\"\"\n        from phibed import verify_delta as vd\n    \n        def _held_heal(self, opts):\n            return {\"command\": \"heal\", \"heal\": None,\n                    \"note\": (\"the no-motion drill: the heal held its hand \"\n                             \"(declared drill — the verification measures the \"\n                             \"truth)\")}\n    \n        monkeypatch.setattr(PhibedCLI, \"_heal\", _held_heal)\n        flight = dod_flight(\"--module\", \"rhythmic\", \"--cycles\", \"8\")\n        b = flight[\"result\"][\"bundle\"]\n        # the drill's own honesty: the held hand is DECLARED in the record\n        # (never a silent skip, never a fake advance):\n>       heal_gap = b[\"application\"][\"heal_gap\"]\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'heal_gap'\n\n../phibed/tests/test_dod.py:549: KeyError\n=========================== short test summary info ============================\nFAILED ../phibed/tests/test_dod.py::test_dod_stage7_safe_stop_leaves_as_found\nFAILED ../phibed/tests/test_dod.py::test_dod_stage5_negative_unverified_no_motion\n2 failed, 6 skipped in 52.17s\n",
   "stderr": "",
   "law": "DoD Stages 1-7 (the Definition-of-Done referee) + the T10 UNVERIFIED drill as the stage-5 negative + the <5-minute pin (the whole battery measured on the wall_time_s figure)",
   "assertions": [
     {
       "name": "the seven DoD stage tests pass",
       "expected": 7,
-      "actual": 7,
-      "pass": true,
-      "detail": "dod: 7/7"
+      "actual": 0,
+      "pass": false,
+      "detail": "dod: 0/7"
     },
     {
       "name": "the UNVERIFIED drill (the stage-5 negative) passes",
       "expected": true,
-      "actual": true,
-      "pass": true,
+      "actual": false,
+      "pass": false,
       "detail": "the five-lamp's honest lamp, spoken — never dressed up as progress"
     },
     {
       "name": "pytest exited clean",
       "expected": 0,
-      "actual": 0,
-      "pass": true,
-      "detail": "exit code 0"
+      "actual": 1,
+      "pass": false,
+      "detail": "exit code 1"
     }
   ],
   "n_assertions": 3,
-  "n_pass": 3,
-  "n_fail": 0,
-  "pass": true
+  "n_pass": 0,
+  "n_fail": 3,
+  "pass": false
 }

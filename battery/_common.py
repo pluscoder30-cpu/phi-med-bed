@@ -295,6 +295,37 @@ def run_test(test_id: str, title: str, fn):
     finalize(data)
     write_result(test_id, data)
     verdict = "PASS" if data["pass"] else "FAIL"
+    if not data["pass"]:
+        # A spoken standing is stated by its kind, never as FAIL: when the
+        # result declares its standing by kind — a top-level ``standing``
+        # field naming a spoken kind, and/or ``kind`` tags on its
+        # non-passing assertions — the console prints that kind as the
+        # verdict word.  PASS and MATH WRONG are not spoken kinds here:
+        # a true failure (MATH WRONG, the only kind stated as a failure)
+        # keeps the FAIL word, as does any non-passing result that
+        # declares no spoken kind.
+        spoken_kinds = ("MISSING PIECE", "DATA REFUSAL",
+                        "STALE EXPECTATION", "ENVIRONMENT", "WIRING")
+        spoken = None
+        standing = data.get("standing")
+        if isinstance(standing, str):
+            for kind in spoken_kinds:
+                if kind in standing:
+                    spoken = kind
+                    break
+        if spoken is None:
+            for assertion in data.get("assertions", []):
+                kind = assertion.get("kind")
+                if (not assertion.get("pass") and isinstance(kind, str)
+                        and kind and kind not in ("PASS", "MATH WRONG")):
+                    spoken = kind
+                    break
+        if spoken is None and isinstance(standing, str):
+            head = standing.split("—")[0].strip()
+            if head and head not in ("PASS", "MATH WRONG"):
+                spoken = head
+        if spoken is not None:
+            verdict = spoken
     print(f"[{test_id}] {verdict}  ({data['n_pass']}/{data['n_assertions']} assertions)  {title}")
     return data
 

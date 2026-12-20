@@ -9,16 +9,58 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "aural coherence carrier: ladder_rung_hz at rung(s) [1, 2] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "aural coherence carrier",
+        "rungs": [
+          1,
+          2
+        ],
+        "static": {
+          "1": 854.3219460599445,
+          "2": 1382.3219460599446
+        },
+        "motion": {
+          "1": 1382.3219460599446,
+          "2": 2236.643892119889
+        },
+        "per_rung": [
+          {
+            "rung": 1,
+            "static_kappa0_hz": 854.3219460599445,
+            "motion_kappa1_hz": 1382.3219460599446,
+            "static_depth": 46.978713763747805,
+            "motion_depth": 29.03444185374864,
+            "coherence_motion_leg": 0.9051603633028047,
+            "deviation_from_law": 0.0
+          },
+          {
+            "rung": 2,
+            "static_kappa0_hz": 1382.3219460599446,
+            "motion_kappa1_hz": 2236.643892119889,
+            "static_depth": 29.03444185374864,
+            "motion_depth": 17.944271909999163,
+            "coherence_motion_leg": 0.8484593252095213,
+            "deviation_from_law": 0.0
+          }
+        ],
+        "deviation_from_law": 0.0,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "otoscope_coherence_budget",
           "otoscope_exact_ladder",
           "otoscope_floor_never_zero",
           "otoscope_acoustic_field",
-          "otoscope_declaration"
+          "otoscope_declaration",
+          "otoscope_device_pair"
         ],
-        "n": 5,
-        "n_pass": 5
+        "n": 6,
+        "n_pass": 6
       },
       "verdict": "PASS",
       "assertions": [
@@ -79,6 +121,28 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "otoscope_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "aural coherence carrier",
+            "rungs": [
+              1,
+              2
+            ],
+            "static_kappa0_hz": {
+              "1": 854.3219460599445,
+              "2": 1382.3219460599446
+            },
+            "motion_kappa1_hz": {
+              "1": 1382.3219460599446,
+              "2": 2236.643892119889
+            },
+            "max_deviation_from_law": 0.0
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -89,15 +153,57 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "aural coherence carrier: ladder_rung_hz at rung(s) [1, 2] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "aural coherence carrier",
+        "rungs": [
+          1,
+          2
+        ],
+        "static": {
+          "1": 854.3219460599445,
+          "2": 1382.3219460599446
+        },
+        "motion": {
+          "1": 1382.3219460599446,
+          "2": 2236.643892119889
+        },
+        "per_rung": [
+          {
+            "rung": 1,
+            "static_kappa0_hz": 854.3219460599445,
+            "motion_kappa1_hz": 1382.3219460599446,
+            "static_depth": 46.978713763747805,
+            "motion_depth": 29.03444185374864,
+            "coherence_motion_leg": 0.9051603633028047,
+            "deviation_from_law": 0.0
+          },
+          {
+            "rung": 2,
+            "static_kappa0_hz": 1382.3219460599446,
+            "motion_kappa1_hz": 2236.643892119889,
+            "static_depth": 29.03444185374864,
+            "motion_depth": 17.944271909999163,
+            "coherence_motion_leg": 0.8484593252095213,
+            "deviation_from_law": 0.0
+          }
+        ],
+        "deviation_from_law": 0.0,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "otoscope_coherence_budget",
           "otoscope_exact_ladder",
           "otoscope_floor_never_zero",
-          "otoscope_declaration"
+          "otoscope_declaration",
+          "otoscope_device_pair"
         ],
-        "n": 4,
-        "n_pass": 4
+        "n": 5,
+        "n_pass": 5
       },
       "verdict": "PASS",
       "assertions": [
@@ -142,6 +248,28 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "otoscope_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "aural coherence carrier",
+            "rungs": [
+              1,
+              2
+            ],
+            "static_kappa0_hz": {
+              "1": 854.3219460599445,
+              "2": 1382.3219460599446
+            },
+            "motion_kappa1_hz": {
+              "1": 1382.3219460599446,
+              "2": 2236.643892119889
+            },
+            "max_deviation_from_law": 0.0
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -152,6 +280,47 @@
       "performance_criterion": null,
       "verdict_code": "[PREDICTED]",
       "family": "device",
+      "pair": {
+        "quantity": "aural coherence carrier: ladder_rung_hz at rung(s) [1, 2] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+        "quantity_name": "aural coherence carrier",
+        "rungs": [
+          1,
+          2
+        ],
+        "static": {
+          "1": 854.3219460599445,
+          "2": 1382.3219460599446
+        },
+        "motion": {
+          "1": 1382.3219460599446,
+          "2": 2236.643892119889
+        },
+        "per_rung": [
+          {
+            "rung": 1,
+            "static_kappa0_hz": 854.3219460599445,
+            "motion_kappa1_hz": 1382.3219460599446,
+            "static_depth": 46.978713763747805,
+            "motion_depth": 29.03444185374864,
+            "coherence_motion_leg": 0.9051603633028047,
+            "deviation_from_law": 0.0
+          },
+          {
+            "rung": 2,
+            "static_kappa0_hz": 1382.3219460599446,
+            "motion_kappa1_hz": 2236.643892119889,
+            "static_depth": 29.03444185374864,
+            "motion_depth": 17.944271909999163,
+            "coherence_motion_leg": 0.8484593252095213,
+            "deviation_from_law": 0.0
+          }
+        ],
+        "deviation_from_law": 0.0,
+        "invariant_hz": 40134.94616603813,
+        "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+        "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+        "pass": true
+      },
       "assertion": {
         "names": [
           "otoscope_coherence_budget",
@@ -160,10 +329,11 @@
           "otoscope_gain_envelope",
           "otoscope_duty_gate",
           "otoscope_comb_invariant",
-          "otoscope_declaration"
+          "otoscope_declaration",
+          "otoscope_device_pair"
         ],
-        "n": 7,
-        "n_pass": 7
+        "n": 8,
+        "n_pass": 8
       },
       "verdict": "PASS",
       "assertions": [
@@ -240,6 +410,28 @@
           },
           "pass": true,
           "detail": "the device conversion is [PREDICTED] — the rung's coherence, never a physical sensor claim; the declaration names every standard it answers"
+        },
+        {
+          "name": "otoscope_device_pair",
+          "expected": "motion == the law's motion of static at every rung of the device (Hz x phi, depth / phi, invariant 528*phi^9 conserved), deviation <= 1e-12",
+          "actual": {
+            "quantity": "aural coherence carrier",
+            "rungs": [
+              1,
+              2
+            ],
+            "static_kappa0_hz": {
+              "1": 854.3219460599445,
+              "2": 1382.3219460599446
+            },
+            "motion_kappa1_hz": {
+              "1": 1382.3219460599446,
+              "2": 2236.643892119889
+            },
+            "max_deviation_from_law": 0.0
+          },
+          "pass": true,
+          "detail": "the device's principal quantity in the pair form: the κ=0 classical-limit reading against the κ=1 law-form reading of the same quantity, both read back from phibed.readouts._rung_lane at this site"
         }
       ]
     },
@@ -255,6 +447,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "otoscope_coherence_budget",
@@ -359,6 +552,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "otoscope_coherence_budget",
@@ -464,6 +658,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "otoscope_coherence_budget",
@@ -574,6 +769,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "otoscope_coherence_budget",
@@ -622,7 +818,7 @@
             "test_suite": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/corporate/devices/tests/test_device_batteries.py",
             "test_suite_exists": true,
             "results_dir": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/results",
-            "n_results_json": 70,
+            "n_results_json": 71,
             "min_validation_records": 1
           },
           "pass": true,
@@ -672,6 +868,7 @@
       },
       "verdict_code": "[VERIFIED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "otoscope_coherence_budget",
@@ -716,7 +913,7 @@
           "name": "otoscope_chain_record",
           "expected": "the receipt chain verifies end-to-end (WAV-bound, genesis-anchored)",
           "actual": {
-            "n": 2607,
+            "n": 2970,
             "ok": false,
             "genesis_ok": true,
             "n_errors": 2525
@@ -753,6 +950,7 @@
       },
       "verdict_code": "[DECLARED]",
       "family": "cross_cutting",
+      "pair": null,
       "assertion": {
         "names": [
           "otoscope_coherence_budget",
@@ -898,7 +1096,25 @@
       "expected": "PASS",
       "actual": "FAIL",
       "pass": false,
-      "detail": "Otoscope (bed readout): 8/9 standards PASS; 53/54 checks"
+      "detail": "Otoscope (bed readout): 8/9 standards PASS; 56/57 checks"
+    },
+    {
+      "name": "otoscope_device_pair_verdict",
+      "expected": "the device's principal quantity compared as a static | motion pair (kappa=0 vs kappa=1), deviation <= 1e-12",
+      "actual": {
+        "quantity": "aural coherence carrier",
+        "static_kappa0_hz": {
+          "1": 854.3219460599445,
+          "2": 1382.3219460599446
+        },
+        "motion_kappa1_hz": {
+          "1": 1382.3219460599446,
+          "2": 2236.643892119889
+        },
+        "deviation_from_law": 0.0
+      },
+      "pass": true,
+      "detail": "Otoscope (bed readout): the pair — static (kappa=0) {'1': 854.3219460599445, '2': 1382.3219460599446} Hz, motion (kappa=1) {'1': 1382.3219460599446, '2': 2236.643892119889} Hz, deviation from the law 0.0"
     },
     {
       "name": "otoscope_verdict_discipline",
@@ -947,8 +1163,8 @@
       "ISO 13485",
       "FDA 510(k)"
     ],
-    "n_check_assertions": 54,
-    "n_pass_check_assertions": 53,
+    "n_check_assertions": 57,
+    "n_pass_check_assertions": 56,
     "row_verdicts": {
       "ISO 10940": "PASS",
       "IEC 60601-1": "PASS",
@@ -1014,18 +1230,60 @@
         "verdict": "[DECLARED]"
       }
     ],
+    "device_pair": {
+      "quantity": "aural coherence carrier: ladder_rung_hz at rung(s) [1, 2] (Law 2394/2395 ladder, Law 250 Q-clock register)",
+      "quantity_name": "aural coherence carrier",
+      "rungs": [
+        1,
+        2
+      ],
+      "static": {
+        "1": 854.3219460599445,
+        "2": 1382.3219460599446
+      },
+      "motion": {
+        "1": 1382.3219460599446,
+        "2": 2236.643892119889
+      },
+      "per_rung": [
+        {
+          "rung": 1,
+          "static_kappa0_hz": 854.3219460599445,
+          "motion_kappa1_hz": 1382.3219460599446,
+          "static_depth": 46.978713763747805,
+          "motion_depth": 29.03444185374864,
+          "coherence_motion_leg": 0.9051603633028047,
+          "deviation_from_law": 0.0
+        },
+        {
+          "rung": 2,
+          "static_kappa0_hz": 1382.3219460599446,
+          "motion_kappa1_hz": 2236.643892119889,
+          "static_depth": 29.03444185374864,
+          "motion_depth": 17.944271909999163,
+          "coherence_motion_leg": 0.8484593252095213,
+          "deviation_from_law": 0.0
+        }
+      ],
+      "deviation_from_law": 0.0,
+      "invariant_hz": 40134.94616603813,
+      "source": "phibed/readouts.py::_rung_lane(n, kappa) — κ=0 and κ=1 returns read back in _device_battery.device_pair",
+      "what_the_static_hid": "the κ=0 register reads the carrier at the classical limit (q_multiplier = 1): the motion leg carries the same carrier at φ × the static Hz (depth / φ, invariant 528·phi^9 conserved) — the Law-250 motion term the static form drops; the rung coherence itself is κ-independent and stands identical in both legs, stated so, not hidden",
+      "pass": true
+    },
     "declaration": "the Otoscope (bed readout)'s function is the field's coherence at rung(s) 1, 2 (rung 1 = Molecular vibration, cell membrane, tissue repair; rung 2 = Bond stretching, protein folding, drug binding); the rung reading is the DECLARED LiveEarModel reading (rung 1 coherence 0.905160; rung 2 coherence 0.848459) — computed from the wave-ear readback's chapter/lane/frame, never a measured tissue value; the standards ISO 10940 / IEC 60601-1 / ISO 15004 are answered by the build's existing assertions; the verdict is [PREDICTED] — the device conversion is the rung's coherence (PERSON_FIELD_SPEC.md §3), the field's own reading; the floor is never zero (Law 171)",
     "spoken_drop": "no otoscope / no aural apparatus — the aural imaging test goes quiet in wave mode",
     "wave_mode_substitute": "the rung-1/2 FIELD-CARRIED coherence (the molecular / bond-stretching rungs) + the wave file's acoustic field + the playback-gain envelope"
   },
   "findings": [
-    "Otoscope (bed readout): 8/9 standards PASS; 53/54 checks.",
+    "Otoscope (bed readout): 8/9 standards PASS; 56/57 checks.",
+    "The static | motion pair (aural coherence carrier): static (kappa=0) {'1': 854.3219460599445, '2': 1382.3219460599446} Hz; motion (kappa=1) {'1': 1382.3219460599446, '2': 2236.643892119889} Hz; deviation from the law 0.0 — PASS.",
     "The cross-cutting families (6 rows: IEC 60601-1-2, IEC 60601-1-11, ISO 14971, IEC 62304, ISO 13485, FDA 510(k)) are carried by every device's battery.",
     "The spoken drop: no otoscope / no aural apparatus — the aural imaging test goes quiet in wave mode.",
     "The wave-mode substitute: the rung-1/2 FIELD-CARRIED coherence (the molecular / bond-stretching rungs) + the wave file's acoustic field + the playback-gain envelope."
   ],
-  "n_assertions": 11,
-  "n_pass": 9,
+  "n_assertions": 12,
+  "n_pass": 10,
   "n_fail": 2,
   "pass": false
 }
