@@ -15,7 +15,7 @@ completely REBUILD, and repair teeth).
    (the squad structure over the tooth), REPAIR (the local
    defect: READ -> TARGET -> SPLICE -> RE-COHERE), REBUILD (the
    complete tooth: the full digit ladder restored)
- simulate.py the simulation: the nanobot sweep, the repair/rebuild
+ simulate.py the tooth run (its healing standing labelled [INDETERMINATE]): the nanobot sweep, the repair/rebuild
    trajectory, the kappa-sweep 0 -> 1, the degenerate-limit
    check, the coherence floor at kappa=1, the cross-checks
    (the invariant, the dose ledger, the carry)

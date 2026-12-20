@@ -26,6 +26,7 @@ import {
   growthRingPolys,
   GROWTH_COLOUR,
   GROWTH_STROKE,
+  ABSENT,
 } from './anatomy_geom.mjs';
 
 // ── the injected console identity ─────────────────────────────────────
@@ -255,28 +256,37 @@ function wsSend(obj) {
   } else {
     term.write('\r\n\x1b[38;2;201;106;106m[console offline — the command was not sent]\x1b[0m');
     busy = false;
+    bridgeStatus(false);
     setOverlay(true, 'disconnected — reconnecting…');
     prompt();
   }
 }
 
+function bridgeStatus(online) {
+  const label = document.getElementById('linkState');
+  if (!label) return;
+  label.textContent = online ? 'Connected' : 'Offline';
+  label.toggleAttribute('data-on', online);
+}
 function wsConnect() {
   if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
   const url = `${WS_BASE}/ws/${encodeURIComponent(CONSOLE_ID)}`;
   try {
     ws = new WebSocket(url, [`phibed.${TOKEN}`]);
   } catch {
+    bridgeStatus(false);
     setOverlay(true, 'disconnected — reconnecting…');
     reconnectTimer = setTimeout(wsConnect, 2000);
     return;
   }
-  ws.onopen = () => { setOverlay(false); term.focus(); };
+  ws.onopen = () => { bridgeStatus(true); setOverlay(false); };
   ws.onmessage = (ev) => {
     let msg;
     try { msg = JSON.parse(ev.data); } catch { return; }
     handleMessage(msg);
   };
   ws.onclose = () => {
+    bridgeStatus(false);
     setOverlay(true, 'disconnected — reconnecting…');
     reconnectTimer = setTimeout(wsConnect, 2000);
   };
@@ -1435,4 +1445,6 @@ function startPolling() {
 prompt();
 wsConnect();
 startPolling();
-term.focus();
+new ResizeObserver(drawCoherenceChart).observe($('coherence-chart'));
+new ResizeObserver(() => renderAnatomy(anatomyPayload)).observe($('anatomy-canvas'));
+if (matchMedia('(pointer:fine)').matches) term.focus();

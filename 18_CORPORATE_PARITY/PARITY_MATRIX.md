@@ -164,7 +164,7 @@ All 11 land in Agent 4's deliverable tree, `17_PHI_BED_CAMPAIGN/battery/corporat
 
 ### 2.3 Notes on the two load-bearing NEW assertions
 
-- **Row 23 (NEMA XR-25).** The build's D-cap (0.436737) is the *notification value* (a per-session ceiling, asserted before EMIT by `compile_burst`'s `D_cap` gate). The *alert value* is the cumulative dose over the session's 60 one-minute receipts: 60 × 0.436737 = **26.20422**. The assertion runs a simulated 60-minute session at the A8 measured D (0.297939/min → 17.87634 cumulative, admitted) and at the decoherent-room D (0.495933/min → refused at the first minute).
+- **Row 23 (NEMA XR-25).** The build's D-cap (0.436737) is the *notification value* (a per-session ceiling, asserted before EMIT by `compile_burst`'s `D_cap` gate). The *alert value* is the cumulative dose over the session's 60 one-minute receipts: 60 × 0.436737 = **26.20422**. The assertion runs a 60-minute session on the test side (the test side is the simulated side) at the A8 measured D (0.297939/min → 17.87634 cumulative, admitted) and at the decoherent-room D (0.495933/min → refused at the first minute).
 - **Row 43 (AAMI EC57).** The build has **no rhythm classifier** and **no MIT-BIH dataset**; the prescription engine is a deterministic rule engine (A15). The implementable assertion is the *pathway*: the HRV coherence-band classifier (the telemetry ear's C(t)-proxy) is deterministic, and the MIT-BIH dataset is declared absent. The EC57 sensitivity/specificity metrics are a V2 add (see §5).
 
 ---

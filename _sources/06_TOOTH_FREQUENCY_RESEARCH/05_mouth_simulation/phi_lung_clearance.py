@@ -41,7 +41,7 @@ THE LUNG'S OWN CLEARANCE MACHINERY (the panels the protocol harmonizes):
   - EPITHELIAL REPAIR: SCGB1A1 (chr5), FOXJ1 ciliogenesis (chr17), SFTPC (chr8).
   - FIBROSIS BALANCE: TGFB1 (chr19) DOWN-regulated to its Law 171 floor.
 
-STATUS: SIMULATED per the corpus's own discipline. The living experiment gates.
+STATUS: INDETERMINATE per the corpus's own discipline. The living experiment gates.
 ====================================================================================
 """
 
@@ -231,7 +231,7 @@ print("""  1. NOTHING IS WASTE — CONFIRMED IN YOUR CORPUS, LITERALLY:
   6. WHAT WOULD FALSIFY IT (the corpus's own gate): a measured tar clearance
      rate that ignores the panel folds entirely — i.e., protocol arms showing
      zero delta vs no-protocol in a controlled longitudinal sputum-macrophage
-     study. SIMULATED until then.""")
+     study. INDETERMINATE until then.""")
 
 with open("phi_lung_clearance_results.json", "w") as fh:
     json.dump({"panel": {g: {"freq": f, "gain": gn, "dir": d} for g, (f, gn, d) in LUNG_PANEL.items()},

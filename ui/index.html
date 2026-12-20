@@ -10,6 +10,7 @@
   <title>PHI-BED CONSOLE</title>
   <link rel="stylesheet" href="vendor/xterm.min.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="orbit.css">
 </head>
 <body>
   <a class="skip-link" href="#terminal">Skip to the console</a>
@@ -17,20 +18,10 @@
   <header class="topbar">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">φ</span>
-      <span class="brand-name">PHI-BED CONSOLE</span>
+      <span class="brand-name">PHI-BED</span>
     </div>
-    <div class="header-chips" aria-label="Session summary">
-      <span class="chip chip-session" id="hdr-session" title="session id">—</span>
-      <span class="chip chip-state" id="hdr-state">LOADING</span>
-      <span class="chip chip-scale" id="hdr-scale">—</span>
-      <span class="chip chip-mode" id="hdr-mode">—</span>
-    </div>
-    <!-- a live region that announces ONLY state changes (the 1 s stats push
-         updates the chips above; it must not be a 1 s live region) -->
-    <span class="sr-only" id="hdr-live" role="status" aria-live="polite"
-          aria-atomic="true"></span>
-    <div class="header-right">
-      <span class="verdict-tag" title="Every number on this console is a real value from the built phibed tree, tagged with its verdict code.">[DECLARED]</span>
+<nav id="sections" aria-label="Console sections"><a href="#panel-overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Overview</a><a href="#panel-session"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Session</a><a href="#panel-ears"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a1 1 0 1 0 .1 0 M8 7q-5 5 0 10 M16 7q5 5 0 10 M5 4q-8 8 0 16 M19 4q8 8 0 16"/></svg>Sensors</a><a href="#panel-anatomy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg>Atlas</a><a href="#panel-register"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z M9 8h6 M9 12h6 M9 16h3"/></svg>Records</a><a href="#panel-manual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Manual</a></nav><button id="jump" aria-label="Find panel" title="Find panel (Ctrl K)"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button><span id="linkState" role="status">Connecting</span>    <div class="header-right">
+      <span class="verdict-tag" title="Console verdict class">[DECLARED]</span>
       <button id="motion-toggle" class="icon-btn" aria-label="Reduce motion" aria-pressed="false" title="Reduce motion">◐</button>
     </div>
   </header>
@@ -46,13 +37,14 @@
             aria-selected="false" aria-controls="pane-panels">REGISTER</button>
   </nav>
 
+  <dialog id="finder" aria-label="Find panel"><form method="dialog"><input type="search" placeholder="Find a panel…" autofocus aria-label="Panel name"><button aria-label="Close">Esc</button></form><div id="matches"></div></dialog>
   <main class="layout">
     <!-- ── the terminal (the primary control surface) ─────────────────── -->
     <section class="pane pane-terminal active" id="pane-terminal"
              role="tabpanel" aria-labelledby="tab-terminal">
       <div class="pane-header">
         <h2 class="pane-title">TERMINAL</h2>
-        <span class="pane-hint">the CLI is the security boundary — no shell</span>
+        <span class="pane-hint">the CLI is the security boundary — no shell</span><button id="expand" aria-expanded="false">Expand ↗</button>
       </div>
       <div class="terminal-wrap" id="terminal-wrap">
         <div id="terminal" role="region" aria-label="PHI-BED console" tabindex="0"></div>
@@ -77,11 +69,37 @@
     <section class="pane pane-panels" id="pane-panels"
              role="tabpanel" aria-labelledby="tab-session">
       <div class="panels-scroll">
+        <section id="panel-overview" aria-label="Overview">
+          <div id="scope">
+            <canvas id="portrait" aria-label="Illustrative human figure. Drag to rotate or use the left and right arrows." tabindex="0"></canvas>
+            <div class="scope-head"><span class="eyebrow">PHI / 01</span><h1>Field explorer</h1><span>Reference schematic</span></div>
+            <div class="scope-links"><a href="#panel-field">Field view ↗</a><a href="#panel-anatomy">Anatomy ↗</a></div>
+            <div class="tools"><button id="rotate" aria-pressed="false">↻ Rotate</button><button id="reset">Front</button><button id="rings" aria-pressed="true">Orbits</button></div>
+            <span id="angle">000°</span>
+          </div>
+          <div id="stack">
+            <section class="panel" id="telemetry">
+              <h3 class="panel-title">SESSION OVERVIEW <a href="#panel-session">Details ↗</a></h3>    <div class="header-chips" aria-label="Session summary">
+      <span class="chip chip-session" id="hdr-session" title="session id">—</span>
+      <span class="chip chip-state" id="hdr-state">LOADING</span>
+      <span class="chip chip-scale" id="hdr-scale">—</span>
+      <span class="chip chip-mode" id="hdr-mode">—</span>
+    </div>
+    <!-- a live region that announces ONLY state changes (the 1 s stats push
+         updates the chips above; it must not be a 1 s live region) -->
+    <span class="sr-only" id="hdr-live" role="status" aria-live="polite"
+          aria-atomic="true"></span>
+
+              <div id="numbers"><div>Coherence C<strong data-read="c">—</strong></div><div>Accumulator Ω_C<strong data-read="omega">—</strong></div><div>Cycles<strong data-read="cycles">—</strong></div></div>
+              <div id="flags">Quarantine <b data-read="quarantine">—</b> · Last refusal <b data-read="refusal">—</b></div>
+            </section>
+          </div>
+        </section>
 
         <section class="panel" id="panel-session" aria-labelledby="pnl-session-title">
           <h3 class="panel-title" id="pnl-session-title">SESSION</h3>
           <dl class="kv" id="session-kv">
-            <div class="kv-row"><dt>session</dt><dd id="sess-id">loading…</dd></div>
+            <div class="kv-row"><dt>session</dt><dd id="sess-id">awaiting data…</dd></div>
             <div class="kv-row"><dt>state</dt><dd id="sess-state">—</dd></div>
             <div class="kv-row"><dt>rung</dt><dd id="sess-rung">—</dd></div>
             <div class="kv-row"><dt>chapter</dt><dd id="sess-chapter">—</dd></div>
@@ -139,7 +157,7 @@
         <section class="panel" id="panel-sniffer" aria-labelledby="pnl-sniffer-title">
           <h3 class="panel-title" id="pnl-sniffer-title">WI-FI SNIFFER READOUT</h3>
           <div id="sniffer-body" class="panel-body">
-            <p class="state-line state-dim">loading…</p>
+            <p class="state-line state-dim">awaiting data…</p>
           </div>
           <p class="verdict-line">[DECLARED — presence / people count (±1, a declared
             heuristic) / coarse AoA+range position (AoA decimeter-class; RSSI range
@@ -161,7 +179,7 @@
                 </tr>
               </thead>
               <tbody id="register-body">
-                <tr><td colspan="4" class="state-line state-dim">loading…</td></tr>
+                <tr><td colspan="4" class="state-line state-dim">awaiting data…</td></tr>
               </tbody>
             </table>
           </div>
@@ -181,7 +199,7 @@
         <section class="panel" id="panel-chain" aria-labelledby="pnl-chain-title">
           <h3 class="panel-title" id="pnl-chain-title">RECEIPT CHAIN</h3>
           <div id="chain-body" class="panel-body">
-            <p class="state-line state-dim">loading…</p>
+            <p class="state-line state-dim">awaiting data…</p>
           </div>
           <p class="verdict-line">[VERIFIED — the chain's own hash + signature
             verify; the current-master binding count is spoken]</p>
@@ -234,5 +252,6 @@
   </main>
 
   <script type="module" src="app.js"></script>
+  <script type="module" src="orbit.mjs"></script>
 </body>
 </html>

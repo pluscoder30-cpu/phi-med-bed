@@ -148,7 +148,7 @@ Left pane (~46%): the xterm terminal — the primary control surface. Right pane
 
 - **Theme:** phi dark (tokens above). No pure black. Gold for state/emphasis only. Data in `Space Mono`; headings in `Cormorant Garamond`; body in `Inter`.
 - **State is a color + a word + a reason.** LIVE = gold/green pill + the ear's spoken reason. DROPPED = dim red pill + the spoken reason (never a silent blank). The four gates are pills: ✓/✗ plus the gate name. Refusals render as a sealed-receipt block with the refusal code (`R2_COSMIC_TIER_REFUSED`, `R6_LOSSY_SOURCE_REFUSED`) — the same grammar the CLI prints.
-- **Verdict codes on every claim.** Each panel that renders a console number carries a `[VERIFIED]`/`[DECLARED]`/`[SIMULATED]` tag (the corpus's R5 discipline). The C(t) chart is tagged `[DECLARED — saturating model, γ=0.0118/cycle]`; the register's FIELD-CARRIED column is tagged with its source.
+- **Verdict codes on every claim.** Each panel that renders a console number carries a `[VERIFIED]`/`[DECLARED]`/`[INDETERMINATE]` tag (the corpus's R5 discipline). The C(t) chart is tagged `[DECLARED — saturating model, γ=0.0118/cycle]`; the register's FIELD-CARRIED column is tagged with its source.
 - **Density.** The panels are data-dense but grouped: session → coherence → gates → ears → sniffer → register → drive/chain/battery. Sticky panel headers; the terminal never scrolls away.
 
 ### 3.3 Interactions

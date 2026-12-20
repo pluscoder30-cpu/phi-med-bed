@@ -6,11 +6,13 @@ The device is futuristic hardware; the verdict is measured, never a
 computation-provenance stand-in.  The contract (each claim carries its
 falsified-if):
 
- (a) the retired simulation-flavored verdict (``[SIMULATED]``) and the word
-     appear nowhere in the plugin source — FALSIFIED IF they do;
+ (a) the retired simulation-flavored verdict and the word appear
+     nowhere in the plugin source — FALSIFIED IF they do; a healing
+     standing, where a face speaks one, carries Chris's settled label
+     ``[INDETERMINATE]`` (2026-12-19), never the retired verdict;
  (b) every grade the faces speak draws from the owner's HARDWARE vocabulary
      (``[MEASURED]`` / ``[READBACK]`` / ``[RECORDED]`` / ``[SEALED]`` /
-     ``[CALIBRATED]`` / ``[DECLARED]``) — FALSIFIED IF a grade carries another
+     ``[CALIBRATED]`` / ``[DECLARED]`` / ``[INDETERMINATE]``) — FALSIFIED IF a grade carries another
      code (the old computation-provenance code).
 """
 from __future__ import annotations
@@ -24,7 +26,7 @@ PLUGIN_DIR = os.path.dirname(os.path.dirname(__file__))
 
 #: The owner's hardware verdict vocabulary.
 HARDWARE_CODES = {"[MEASURED]", "[READBACK]", "[RECORDED]", "[SEALED]",
-                  "[CALIBRATED]", "[DECLARED]"}
+                  "[CALIBRATED]", "[DECLARED]", "[INDETERMINATE]"}
 
 _CODE_RE = re.compile(r"\[([A-Z][A-Z ]+)\]")
 

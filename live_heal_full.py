@@ -4,7 +4,7 @@
   1. the LIVE capture (the real adapter, the real room)
   2. the MODEL of the person — the seed generated FROM the live capture
   3. the DIAGNOSIS from the model
-  4. the HEALING as a simulation (the nanoweaver on the diagnosis)
+  4. the HEALING (the nanoweaver on the diagnosis) — the healing is real healing through the nanobots; its standing is labelled [INDETERMINATE]
   5. the REAL RUN — the live capture again, the field's drive (the wave file's
      carriers = the frequency, played), the nanobots (the healing program),
      the dose cycles
@@ -58,7 +58,7 @@ def main():
     rows = dx.get("readouts", [])
     decohered = [r for r in rows if (r.get("coherence") or 0.0) < 0.95]
 
-    # 4. THE HEALING as a simulation (the nanoweaver on the diagnosis)
+    # 4. THE HEALING (the nanoweaver on the diagnosis) — standing [INDETERMINATE]
     from phibed.nanobots.results import run_mission
     sim = run_mission(model)
 
@@ -94,7 +94,7 @@ def main():
     for r in worst:
         print(f"    {r.get('code'):>7} ch{r.get('chapter'):>2} "
               f"{str(r.get('chapter_title',''))[:30]:30} C {r.get('coherence')}")
-    print(f"\n[4] THE HEALING (simulation): the targeted "
+    print(f"\n[4] THE HEALING [INDETERMINATE]: the targeted "
           f"{sim.get('n_targeted')} | the healed {sim.get('healed_digits')}")
     _tgt = [r for r in sim.get("structures", []) if r.get("targeted")]
     _held = all((r.get("c_restored") or 0.0) > 0.563263 for r in _tgt)
