@@ -33,7 +33,7 @@
         "n_variants": 5,
         "n_ops": 4,
         "ground": 0.6180339887498949,
-        "receipt_hash": "2a149b893a13f0ae41f356c1cd81e03eabe73c71272cc094edb3e7306ccf2210"
+        "receipt_hash": "74a827a82fa6cf5f2a876c7b4a2b9f486c3d10f2bc8ceaf073161bd89d932969"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -76,7 +76,7 @@
         "max_meshes": 2234,
         "mean_meshes": 99.23255813953489,
         "ground": 0.6180339887498949,
-        "receipt_hash": "a82746742342037e37a26dd6f26f201390b1b08b2cf0773bf74ed3dac7b4330c"
+        "receipt_hash": "69482fb7b65963ae1a990d8533d29e9cb5f7237fe6509e14e4046d46d2525bc8"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -116,7 +116,7 @@
         "max_rung_hz": 15330.18529877928,
         "ladder_hz_9": 40134.94616603813,
         "ground": 0.6180339887498949,
-        "receipt_hash": "2f3aefa25a3a7d4d0d8544dd3ee6290898eb68bf9ee6073e7c044f80972a2c4e"
+        "receipt_hash": "b3c65d2b2a01ce7b58df77c0cd2637cd1b4bf015d127e1819c16c809b72fc64f"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -164,7 +164,7 @@
           "whole": 1
         },
         "ground": 0.6180339887498949,
-        "receipt_hash": "85558a91094f632d7dcceffa3e16b99a5588527069335915a3d78163f0061999"
+        "receipt_hash": "49af9ec3adfc6c83fc32711b93e3d73c9dbc7a1cf9eceab78bca76c26c00ce4e"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -211,7 +211,7 @@
         "min_depth": 2.618033988749895,
         "max_depth": 76.01315561749645,
         "ground": 0.6180339887498949,
-        "receipt_hash": "f7f4dad3af530f09afc1570ed79dbb6539a7c1fe8301f898cf6d39422edf545b"
+        "receipt_hash": "027311104721e7f9b9575ed40d00fc9ccb4852807381df422b7fb204bb4a5437"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -263,7 +263,7 @@
         },
         "op_legality_ok": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "85f7f28db52e1802bdf44c950093f7503c5ad3a461897276bef0c3f60879debb"
+        "receipt_hash": "bb16cbab490741f8c1e4a5be0bbdad26bed13d812d470601c3e9bd39f3148ad4"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -316,7 +316,7 @@
         "invariant_max_dev": 7.275957614183426e-12,
         "invariant_conserved": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "18d9630745ae25b023dd3389e25864afcfad997277ad65f904ef51b72ad3e64e"
+        "receipt_hash": "4ea118ae6c9dc3926136a4e6796dd6b8d54fbd2579bc0851b9cf0fb195d811f3"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -356,7 +356,7 @@
         "isa_only_fj": 976,
         "partof_subset_of_isa": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "df7b4295dba72c5aba6f701486245ff205ee52b3927f362103c5b3595019369e"
+        "receipt_hash": "0ac9da09f01a41ffc0f71d2deca9bb9a393f8edfc2a034c29b0863e52f6a549b"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -395,7 +395,7 @@
         "n_structures": 43,
         "ratio": 51.95348837209303,
         "ground": 1,
-        "receipt_hash": "cea6de37b72be504b4d027fb946f6c17f59bb3bc86b652bc73aec1660ddbde0e"
+        "receipt_hash": "6191719e1c46d0a098fd4266a638257d36a5a6af20ae4d4e153fa9691f983b10"
       },
       "conversion_kind": "positive",
       "phi_anchor": "positive",
@@ -432,7 +432,7 @@
         "unknown_code": "R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED",
         "no_address_code": "R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED",
         "ground": 0.6180339887498949,
-        "receipt_hash": "f9b6081d4df5669a5420a553f56ddea94f5693c4617205b42f26328f8ea7bfa3"
+        "receipt_hash": "cddee876bb64b53c7c2a4951eb50eda0e696b0e3d5ebf1a7fbd4601e8d1e10d3"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED",
@@ -466,11 +466,11 @@
       "artifact": "phibed.atlas.address_book + phibed.readouts._rung_lane (the structure's coherence mass between floors)",
       "reading": {
         "n_structures": 43,
-        "mean_fraction": 0.644764991875342,
+        "mean_fraction": 0.6447649918753424,
         "max_fraction": 0.9962144662136879,
         "min_coherence": 0.6180339887498949,
         "ground": 0.6180339887498949,
-        "receipt_hash": "63b9a1764e76b986cfc6030778c045cc3e15f92e7b8884f076e119918ddbd7bd"
+        "receipt_hash": "18276edf5d10ed3d3d0ee2cc9543e9ed94568e6517cd37da83412b62cd2351a0"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -482,7 +482,7 @@
         "expected": "the underlying coherence >= φ⁻¹ = 0.6180339887 and every ECM fraction > 0",
         "actual": {
           "n_structures": 43,
-          "mean_fraction": 0.644764991875342,
+          "mean_fraction": 0.6447649918753424,
           "max_fraction": 0.9962144662136879,
           "min_coherence": 0.6180339887498949
         },
@@ -506,11 +506,11 @@
       "artifact": "phibed.atlas.address_book + phibed.readouts._rung_lane (the coherence mass above the floor)",
       "reading": {
         "n_structures": 43,
-        "mean_mass": 0.21404006254656388,
+        "mean_mass": 0.21404006254656383,
         "min_mass": 0.1316204420107956,
         "max_mass": 0.3307093426986105,
         "ground": 0.6180339887498949,
-        "receipt_hash": "22ec5c74aac61f1fe341a83ca5ee8999df42093574836eda25ec046844c24d29"
+        "receipt_hash": "758935a918284ddddbc20e95c4116239d914ebd16b4f88bee6698df78fd005f1"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -522,7 +522,7 @@
         "expected": "the coherence mass C − φ⁻¹ is positive (never a zero)",
         "actual": {
           "n_structures": 43,
-          "mean_mass": 0.21404006254656388,
+          "mean_mass": 0.21404006254656383,
           "min_mass": 0.1316204420107956,
           "max_mass": 0.3307093426986105
         },
@@ -546,12 +546,12 @@
       "artifact": "phibed.atlas.address_book (the per-structure mesh population as the wet-weight analogue)",
       "reading": {
         "n_structures": 43,
-        "mean_norm": 0.3552630577836858,
+        "mean_norm": 0.3552630577836857,
         "min_norm": 0.00044593306455402323,
         "max_norm": 0.8649270251242293,
         "min_fraction": 0.3964877052176044,
         "ground": 0.6180339887498949,
-        "receipt_hash": "ca114e71149722ea5ab01bcdda2c63e6ce2d69131e6c88077d0f169671797319"
+        "receipt_hash": "282851e3e7cb756af7b542d47c05bacc1f38a23017abcc9fffaeb963b05f8e69"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -563,7 +563,7 @@
         "expected": "the normalized ECM reading is positive (never a zero)",
         "actual": {
           "n_structures": 43,
-          "mean_norm": 0.3552630577836858,
+          "mean_norm": 0.3552630577836857,
           "min_norm": 0.00044593306455402323,
           "max_norm": 0.8649270251242293,
           "min_fraction": 0.3964877052176044
@@ -593,7 +593,7 @@
         "digit_carrier_1": 0.1111111111111111,
         "digit_carrier_9": 1.0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "040682a1027746261073c1229c7947d034bd2ce60ceee653ddc8a503916ceb3a"
+        "receipt_hash": "ac8cfa749a0db3fa47ee6367ef3e19a86207a194a22e1fb9b5afb708efa75d0f"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -639,7 +639,7 @@
         "replicate_spread": 0.0005681818181818565,
         "within_gamma": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "ddd1501b8cc8b1e923a3096d5aafe7cc5f9aaa68d5e353af4b3a83bc4d680251"
+        "receipt_hash": "ee094050a43ceaeb5eebd52e4530e0a4dc9543403d522e6338b5f4b7e373512d"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -694,7 +694,7 @@
         "seat_shares_sum": 0.9999,
         "n_seat_shares": 4,
         "ground": 0.6180339887498949,
-        "receipt_hash": "bc19e8a23539154f55f2bd75da6c7267edf8a2328354f835f82972d21466e81c"
+        "receipt_hash": "0040827724866a8dd858ef1c955a87b62490e0cc89c2c2bf7cdb2a391d1de488"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -736,16 +736,16 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the test report = the ECM reading sealed into the WAV-bound receipt chain (phibed.receipts.chain): ok = True, 6 receipts, genesis_ok = True; the display receipt (seq 5) binds the MASTER carrier 164791a3b8eca646…",
+      "phi_conversion": "the test report = the ECM reading sealed into the WAV-bound receipt chain (phibed.receipts.chain): ok = True, 6 receipts, genesis_ok = True; the display receipt (seq 5) binds the MASTER carrier 8bbb891807a5b290…",
       "artifact": "phibed.receipts.chain.ReceiptChain.verify + phibed.session._seal (the test report's sealed record)",
       "reading": {
         "chain_ok": true,
         "chain_n": 6,
         "chain_genesis_ok": true,
         "display_receipt_seq": 5,
-        "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+        "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
         "ground": 0.6180339887498949,
-        "receipt_hash": "15bf8e0a30dee445268ed55d878e43986867e0ad530255a229bfc7afc2a92b5c"
+        "receipt_hash": "2f3b03fc380ca0e8b06e7fc6025533de215ef6427f28b9609f8421033880d7d3"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -760,10 +760,10 @@
           "chain_n": 6,
           "chain_genesis_ok": true,
           "display_receipt_seq": 5,
-          "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+          "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
         },
         "pass": true,
-        "detail": "the test report is the sealed ECM reading: the WAV-bound chain verifies (6 receipts, genesis_ok = True); the display receipt (seq 5) binds the MASTER carrier 164791a3b8eca646…"
+        "detail": "the test report is the sealed ECM reading: the WAV-bound chain verifies (6 receipts, genesis_ok = True); the display receipt (seq 5) binds the MASTER carrier 8bbb891807a5b290…"
       },
       "verdict": "PASS"
     },
@@ -785,7 +785,7 @@
         "floor": 0.6180339887498949,
         "digit_refusal": "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
         "ground": 0.6180339887498949,
-        "receipt_hash": "957b161ab7915100f35c7f1f390ac4d982d09df267ac8716495c9430581395ff"
+        "receipt_hash": "814242f93728042c74299b58a5fc8201ac50937c0abe87a4b1c0e1136ee8fd1d"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED",
@@ -824,7 +824,7 @@
         "synovium": 0.6180339887498949,
         "verdict": "[VALIDATED]",
         "ground": 0.6180339887498949,
-        "receipt_hash": "181a225fab8bc3c0f72b76a7c1c6425873acc7c8a0d6d196daa8e219409d2432"
+        "receipt_hash": "2c23e191fc7c6f6fa97f4afd98f3305940f5304659814bf3478d7c5a28a50b8d"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -864,7 +864,7 @@
         "c_final": 0.9405692010553178,
         "within_gamma": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "26601d0e535f8674101c554ebb157966bf650fd7c6ccc26f34c3f489538846e8"
+        "receipt_hash": "ab39fe095637a8fa8f26007abc8d77b0ede2c51547a315e837ebb1528dc9572a"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -903,7 +903,7 @@
         "synovium": 0.6180339887498949,
         "residual": 0.29855474625314093,
         "ground": 0.6180339887498949,
-        "receipt_hash": "2f4a028ad8345c9cc0e34ae46107fa815d7fe594b8b57f998699133a3fbec259"
+        "receipt_hash": "a9d50b248978e9a820e4ee41ca547c44cd8f65ebab3de7533db92ddf70825434"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -943,7 +943,7 @@
         "window_min_h": 4.0,
         "window_max_h": 24.0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "c5982ced8086264a39d1f558129f58ee82e0891d6fad4b3e3b8321c5922ce81a"
+        "receipt_hash": "8a30dfc0c0df07335f2dfa91bec3afea6d97c71c3a6ed9dc5b0ef9d1e557fc33"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -984,7 +984,7 @@
         "window_min_h": 4.0,
         "window_max_h": 24.0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "74d4f91c5281b0907fd7fcd65fd791dad38170b846f99bc4e4fd79fb499d09f1"
+        "receipt_hash": "0813886edcd5b5f2082cd10e8c5929310f41b59780843342fde848182e39e07c"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1025,7 +1025,7 @@
         "void_cells": 140.8,
         "tower_gait": false,
         "ground": 0.6180339887498949,
-        "receipt_hash": "40f7d3f39a203ee8d31a96e388d19e89e60ab9ed93e73f328e30a3591cd23d31"
+        "receipt_hash": "94658d45b04bb1ebc5b6dec7e3a02c7cf437a4157d63168050170859eaa32daf"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1070,7 +1070,7 @@
         "mean_exact": 0.9998106060606061,
         "min_exact": 0.9994318181818181,
         "ground": 0.6180339887498949,
-        "receipt_hash": "3ec0180b4669786e6c70d14b5c1d5055f878a4d67a094a355a0aca932080dcce"
+        "receipt_hash": "5c9768e33b37b4eaf387063a57444c0d624f2fc743df6962c32da258cc217829"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1113,7 +1113,7 @@
         "zero_floor_code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
         "hold_fail_held": false,
         "ground": 0.6180339887498949,
-        "receipt_hash": "8eec9bfa74bd4cf050a0c93514d3b57cea4b9cba96706679a6e8a57006cc6234"
+        "receipt_hash": "4f2054b2d2456b1a9a75acf96f2956d908fa0d386537282557678b07098c154c"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -1157,7 +1157,7 @@
         "rung": 5,
         "rung_hz": 5855.609730299723,
         "ground": 0.6180339887498949,
-        "receipt_hash": "a3015546b544842d981f716c5eb2a41cfb4ad2bf116e61c5ff42f30772cf2b3f"
+        "receipt_hash": "bded2c7e5de46659c1a6170115286bd8db6f7b617fbe02fb62c5eee24b71a7f2"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1202,7 +1202,7 @@
         "c_final": 0.9499668337115406,
         "within_gamma": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "de48cc2231a9fa61b1b94944e4217d11a758b2cce263bb9aaf12fe5dabaedf89"
+        "receipt_hash": "d7bd80cce7766aef18c7bdcfcd55bf2eeb6ad09d35acaf8cb693a0c495848af4"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1241,7 +1241,7 @@
         "coherence": 0.7496544307606905,
         "window_h": 14.360817260272974,
         "ground": 0.6180339887498949,
-        "receipt_hash": "21e56e02ec27c76a2bfb4cc91f4063424c446dcfa311b92e98a39de8f5c5c9b9"
+        "receipt_hash": "9fc79c5c4cc30f7c26da437f76117b85d68d25d14a52bf97dd6c075c80093e49"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1279,7 +1279,7 @@
         "collagen_rise": 3.7998250532869,
         "verdict": "[VALIDATED]",
         "ground": 0.6180339887498949,
-        "receipt_hash": "5c06ab2ff8ae2659c6410268227543f0a2986895b1ebe2676bdef0a2c4a65918"
+        "receipt_hash": "0a869a1b25386490e32ea89bf75fded1df55454012c6eed9aa9784769f02598d"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1317,7 +1317,7 @@
         "hours": 0.6485,
         "remnant_r": 0.92,
         "ground": 0.6180339887498949,
-        "receipt_hash": "f99221fe9436c4c284816c343d3613ed7eea6a5b480214a2c4a581979ff8d74b"
+        "receipt_hash": "d26f9192832643cf1b3355b407ff35065c35c5e69b0d7f22c265c99779a39925"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1356,7 +1356,7 @@
         "carrier_coherence": 0.9487433314485054,
         "ratio": 0.7901551514635117,
         "ground": 0.6180339887498949,
-        "receipt_hash": "41ad89e4b29a12b1192c931af5cce8ceb30c3bd710573f42f784c0cfa5c90408"
+        "receipt_hash": "4223f6bbc399a3b86857452fa44d471fd69d4113adcb8c63a7f4e195086cdee2"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1394,7 +1394,7 @@
         "zero_floor_code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
         "hold_fail_code": "R2_SAFETY_HOLD_FAIL",
         "ground": 0.6180339887498949,
-        "receipt_hash": "5a871df385f931b4e136b16cacbac28eb363792d6015997d911ffb6610b13bbe"
+        "receipt_hash": "091c7df4e0379e9012a8a5eaa12ba9471bbeea503504dbd3b8c9674c4f795bde"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_ZERO_FLOOR_REFUSED",
@@ -1416,7 +1416,7 @@
     {
       "id": "VIR_01",
       "group": "animal_tissue_viral_validation",
-      "title": "the carrier's provenance = the DBW seed's determinism: two reads agree (the person_id PHIBED-2B04C689A8E1, the 55 rungs' digits equal)",
+      "title": "the carrier's provenance = the DBW seed's determinism: two reads agree (the person_id PHIBED-6863F9911F69, the 55 rungs' digits equal)",
       "clause": {
         "standard": "ISO 22442-3:2007",
         "clause": "§1 Scope — this part of ISO 22442 specifies requirements for the validation of the elimination and/or inactivation of viruses and TSE agents during the manufacture of medical devices utilizing animal tissue",
@@ -1424,15 +1424,15 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the carrier's provenance = the DBW seed's determinism (phibed.register.seed.build_seed_readout): two reads agree (the person_id PHIBED-2B04C689A8E1, the 55 rungs' digits equal: True)",
+      "phi_conversion": "the carrier's provenance = the DBW seed's determinism (phibed.register.seed.build_seed_readout): two reads agree (the person_id PHIBED-6863F9911F69, the 55 rungs' digits equal: True)",
       "artifact": "phibed.register.seed.build_seed_readout (the DBW seed's deterministic provenance)",
       "reading": {
-        "person_id": "PHIBED-2B04C689A8E1",
+        "person_id": "PHIBED-6863F9911F69",
         "deterministic": true,
         "n_rungs": 55,
         "dbw_digits_equal": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "55a9013ee6e4f4204ea4fecfc180c1de15828b8f881fb62ec28d5331f9b63603"
+        "receipt_hash": "c893786e6234d8c9dc4ff21bba0846e2dcd1af88f9409a701b5566640f832183"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1443,13 +1443,13 @@
         "name": "VIR_01_carrier_provenance_deterministic",
         "expected": "the carrier's provenance is deterministic (two reads agree)",
         "actual": {
-          "person_id": "PHIBED-2B04C689A8E1",
+          "person_id": "PHIBED-6863F9911F69",
           "deterministic": true,
           "n_rungs": 55,
           "dbw_digits_equal": true
         },
         "pass": true,
-        "detail": "the carrier's provenance is deterministic: two seed reads agree (the person_id PHIBED-2B04C689A8E1, the 55 rungs' digits equal)"
+        "detail": "the carrier's provenance is deterministic: two seed reads agree (the person_id PHIBED-6863F9911F69, the 55 rungs' digits equal)"
       },
       "verdict": "PASS"
     },
@@ -1482,7 +1482,7 @@
         "zero_free": true,
         "n_digits": 9,
         "ground": 0.6180339887498949,
-        "receipt_hash": "87c62273ffa52cedbf105d2b67bd9f8b87e3d68572144e5f8512f865ee6fa52f"
+        "receipt_hash": "c4f3d33c9500e542608e2e3b90aa82f9a0d88650a737a6b54cf45d792bf4ec3e"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
@@ -1530,7 +1530,7 @@
         "rung_bad_code": "R2_NANOBOT_RUNG_RANGE_REFUSED",
         "n_rungs": 55,
         "ground": 0.6180339887498949,
-        "receipt_hash": "bad9f3ca593ad514e7e5889d755cec5d635869b0c326ed70b7dfe92b22a1dd1f"
+        "receipt_hash": "89d26b83b62aa1cf5be8bf0324873a6b8b1d1d86697dfa6fa88c9e44b3b6f3df"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_NANOBOT_RUNG_RANGE_REFUSED",
@@ -1569,7 +1569,7 @@
         "lots_sum": 2.1,
         "funded": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "290b9fe21a2b9ac850c9bc2bf9ef9e0e51be3088a954c5b0dab986521e8d8096"
+        "receipt_hash": "09cce247daaf4c07f07bf1a125b8a28179775e0aeb393ba319a1bfd8867937e6"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
@@ -1616,7 +1616,7 @@
           "B4-alphabet-purity"
         ],
         "ground": 0.6180339887498949,
-        "receipt_hash": "cee6a6587e27acc6b018f043f96bc455cb2dae7be7b188bf5d3d0842a5435125"
+        "receipt_hash": "77ffaf3fc2a79d9e4b439a50393d8e7f080f9c44f9f1331a827d35d6597e9eb3"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1658,11 +1658,11 @@
       "artifact": "phibed.register.seed.build_seed_readout + phibed.receipts.chain (the sealed validation record)",
       "reading": {
         "retrieval_ok": true,
-        "person_id": "PHIBED-2B04C689A8E1",
+        "person_id": "PHIBED-6863F9911F69",
         "chain_ok": true,
         "display_receipt_seq": 5,
         "ground": 0.6180339887498949,
-        "receipt_hash": "1c32a09037552c706f097728477368c2dc11c304276f19ce9b0e6d7f6848ddc7"
+        "receipt_hash": "eb0e49bb3d8563f7c2337275afdf7a94284a33c9a2d352b0699a11aa1416f5ec"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1674,7 +1674,7 @@
         "expected": "the retrieval is exact and the validation record is sealed into the chain",
         "actual": {
           "retrieval_ok": true,
-          "person_id": "PHIBED-2B04C689A8E1",
+          "person_id": "PHIBED-6863F9911F69",
           "chain_ok": true,
           "display_receipt_seq": 5
         },
@@ -1700,7 +1700,7 @@
         "n_structures": 43,
         "catalog_n": 23,
         "ground": 0.6180339887498949,
-        "receipt_hash": "ec27bdf627889fe6beae0f04e2a65934856b0341503f09de88b4b426255c623c"
+        "receipt_hash": "5318c1448850c4ee823c16aca8321fc530a1c606e78cd43d9eb7e792a7f07d90"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1722,7 +1722,7 @@
     {
       "id": "TEMP_02",
       "group": "temp_general_regrowth_display",
-      "title": "the growth-direction C_eff delta measured = the regrowth heal_delta series (the mean 0.2457306310, the RMS 0.2943499096, the changed-digit COUNT 30), the comparator's VERIFIED verdict and the C_eff law's landing 0.9500000000 = C_TARGET",
+      "title": "the growth-direction C_eff delta measured = the regrowth heal_delta series (the mean 0.0878716654, the RMS 0.1741056095, the changed-digit COUNT 11), the comparator's VERIFIED verdict and the C_eff law's landing 0.9500000000 = C_TARGET",
       "clause": {
         "standard": "docs/2026-11-19-H-bodyparts3d-and-display.md",
         "clause": "§5.4 The live listen-back paint (the growth-direction measurement)",
@@ -1730,19 +1730,19 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the growth-direction C_eff delta measured = the mission's heal_delta series (the mean 0.2457306310, the RMS 0.2943499096, the changed-digit count 30), the direction-of-change comparator's VERIFIED verdict and the C_eff law's landing 0.9500000000 = C_TARGET (phibed.regen.coherence.reconstruction_demo: the equality proven True)",
+      "phi_conversion": "the growth-direction C_eff delta measured = the mission's heal_delta series (the mean 0.0878716654, the RMS 0.1741056095, the changed-digit count 11), the direction-of-change comparator's VERIFIED verdict and the C_eff law's landing 0.9500000000 = C_TARGET (phibed.regen.coherence.reconstruction_demo: the equality proven True)",
       "artifact": "phibed.atlas.display.paint + phibed.verify_delta.verify + phibed.regen.coherence.reconstruction_demo (the growth-direction C_eff delta)",
       "reading": {
-        "mean_heal_delta": 0.24573063104916915,
-        "rms_heal_delta": 0.294349909614975,
-        "n_changed": 30,
+        "mean_heal_delta": 0.08787166535965923,
+        "rms_heal_delta": 0.17410560954682727,
+        "n_changed": 11,
         "verify_verdict": "VERIFIED",
         "verify_within_gamma": true,
         "demo_final_C": 0.95,
         "demo_equality_proven": true,
         "void_guard": 0.23606797749978975,
         "ground": 0.6180339887498949,
-        "receipt_hash": "6ec2d0d35f750dd96005f225ab7662af40bd0e68e88943114742a4dfeeea2643"
+        "receipt_hash": "bba598d57461249707d3c1598a0b1002e2b4715e08fa38f651d0b7af4c75054f"
       },
       "conversion_kind": "floor",
       "phi_anchor": "void_guard",
@@ -1753,19 +1753,19 @@
         "name": "TEMP_02_growth_direction_ceff_delta",
         "expected": "the regrowth C_eff delta >= φ⁻³ = 0.2360679775, the comparator reads VERIFIED and the C_eff law lands at C_TARGET",
         "actual": {
-          "mean_heal_delta": 0.24573063104916915,
-          "rms_heal_delta": 0.294349909614975,
-          "n_changed": 30,
+          "mean_heal_delta": 0.08787166535965923,
+          "rms_heal_delta": 0.17410560954682727,
+          "n_changed": 11,
           "verify_verdict": "VERIFIED",
           "verify_within_gamma": true,
           "demo_final_C": 0.95,
           "demo_equality_proven": true,
           "void_guard": 0.23606797749978975
         },
-        "pass": true,
-        "detail": "the growth-direction C_eff delta is measured: the heal_delta series (the mean 0.2457306310, the RMS 0.2943499096, the changed-digit count 30), the comparator's VERIFIED verdict and the C_eff law's landing 0.9500000000 = C_TARGET — the growth is measured, never asserted"
+        "pass": false,
+        "detail": "the growth-direction C_eff delta is measured: the heal_delta series (the mean 0.0878716654, the RMS 0.1741056095, the changed-digit count 11), the comparator's VERIFIED verdict and the C_eff law's landing 0.9500000000 = C_TARGET — the growth is measured, never asserted"
       },
-      "verdict": "PASS"
+      "verdict": "FAIL"
     },
     {
       "id": "TEMP_03",
@@ -1790,7 +1790,7 @@
         "meta_mention": true,
         "falsifier_definition": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "0dc05e1d9e63c7944471f7a0e1ea943a07f18a5f1b9c542e315fcde46d35eeb0"
+        "receipt_hash": "6ebad127e800f8d75eafeda70588c55c9d166cf8d4e0190269c26f7847b7771e"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1840,7 +1840,7 @@
         "listen_back_unchanged": true,
         "chain_ok": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "ed5f157c0bb474888a28bb2c9174c569c60bc390b942811433b81017fe312f61"
+        "receipt_hash": "bbe0f0989f17555c2a58355058e8d86061f7471d49bfc2bf8efe52ebad977a46"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
@@ -1888,7 +1888,7 @@
         "n_matching": 4267,
         "overlay_purity": 1.0,
         "ground": 0.9882,
-        "receipt_hash": "6184a3604fbea385dd3090fc1a485cd6e709307f1b32f84265f9051bd6af2d2a"
+        "receipt_hash": "af5c656cd78b36f23d500609bf7ee76ca54484350807e0b03a9e9b5f81e5d34d"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1932,7 +1932,7 @@
         "balanced": true,
         "roundtrip_ok": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "87c5338b49f86291801cfdb6257482292c3eff655eb2230cb634f316faa07bae"
+        "receipt_hash": "c6351ccf42ac3c01beb023cdd8592fd2e9dbb0f84b3b2a1297c6ad83898c362a"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2074,7 +2074,7 @@
       "expected": "PASS",
       "actual": "PASS",
       "pass": true,
-      "detail": "ECM_07 [sgag_ecm_quantification] the test report = the ECM reading sealed into the WAV-bound receipt chain (phibed.receipts.chain): ok = True, 6 receipts, genesis_ok = True — the test report = the ECM reading sealed into the WAV-bound receipt chain (phibed.receipts.chain): ok = True, 6 receipts, genesis_ok = True; the display receipt (seq 5) binds the MASTER carrier 164791a3b8eca646…"
+      "detail": "ECM_07 [sgag_ecm_quantification] the test report = the ECM reading sealed into the WAV-bound receipt chain (phibed.receipts.chain): ok = True, 6 receipts, genesis_ok = True — the test report = the ECM reading sealed into the WAV-bound receipt chain (phibed.receipts.chain): ok = True, 6 receipts, genesis_ok = True; the display receipt (seq 5) binds the MASTER carrier 8bbb891807a5b290…"
     },
     {
       "name": "ECM_08_row_verdict",
@@ -2193,7 +2193,7 @@
       "expected": "PASS",
       "actual": "PASS",
       "pass": true,
-      "detail": "VIR_01 [animal_tissue_viral_validation] the carrier's provenance = the DBW seed's determinism: two reads agree (the person_id PHIBED-2B04C689A8E1, the 55 rungs' digits equal) — the carrier's provenance = the DBW seed's determinism (phibed.register.seed.build_seed_readout): two reads agree (the person_id PHIBED-2B04C689A8E1, the 55 rungs' digits equal: True)"
+      "detail": "VIR_01 [animal_tissue_viral_validation] the carrier's provenance = the DBW seed's determinism: two reads agree (the person_id PHIBED-6863F9911F69, the 55 rungs' digits equal) — the carrier's provenance = the DBW seed's determinism (phibed.register.seed.build_seed_readout): two reads agree (the person_id PHIBED-6863F9911F69, the 55 rungs' digits equal: True)"
     },
     {
       "name": "VIR_02_row_verdict",
@@ -2240,9 +2240,9 @@
     {
       "name": "TEMP_02_row_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
-      "detail": "TEMP_02 [temp_general_regrowth_display] the growth-direction C_eff delta measured = the regrowth heal_delta series (the mean 0.2457306310, the RMS 0.2943499096, the changed-digit COUNT 30), the comparator's VERIFIED verdict and the C_eff law's landing 0.9500000000 = C_TARGET — the growth-direction C_eff delta measured = the mission's heal_delta series (the mean 0.2457306310, the RMS 0.2943499096, the changed-digit count 30), the direction-of-change comparator's VERIFIED verdict and the C_eff law's landing 0.9500000000 = C_TARGET (phibed.regen.coherence.reconstruction_demo: the equality proven True)"
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "TEMP_02 [temp_general_regrowth_display] the growth-direction C_eff delta measured = the regrowth heal_delta series (the mean 0.0878716654, the RMS 0.1741056095, the changed-digit COUNT 11), the comparator's VERIFIED verdict and the C_eff law's landing 0.9500000000 = C_TARGET — the growth-direction C_eff delta measured = the mission's heal_delta series (the mean 0.0878716654, the RMS 0.1741056095, the changed-digit count 11), the direction-of-change comparator's VERIFIED verdict and the C_eff law's landing 0.9500000000 = C_TARGET (phibed.regen.coherence.reconstruction_demo: the equality proven True)"
     },
     {
       "name": "TEMP_03_row_verdict",
@@ -2275,9 +2275,9 @@
     {
       "name": "family_H_all_rows_pass",
       "expected": 45,
-      "actual": 45,
-      "pass": true,
-      "detail": "family H: 45/45 converted tests PASS (scaffold_characterization=10, sgag_ecm_quantification=8, cartilage_evaluation=8, heart_valve_characterization=7, animal_tissue_viral_validation=6, temp_general_regrowth_display=6)"
+      "actual": 44,
+      "pass": false,
+      "detail": "family H: 44/45 converted tests PASS (scaffold_characterization=10, sgag_ecm_quantification=8, cartilage_evaluation=8, heart_valve_characterization=7, animal_tissue_viral_validation=6, temp_general_regrowth_display=6)"
     },
     {
       "name": "family_H_verdict_discipline",
@@ -2340,17 +2340,17 @@
         "n_frequencies": 10,
         "meter_granted": 10,
         "meter_balanced": true,
-        "display_sha256": "f71c65cdde210bb29e9704bfda9879153c483201a3e894a75744201bd38b8d4d",
+        "display_sha256": "b595aca97e38ef8dd42a10f1bdacc3ec03bb21dedbcd9d934de4d7b8d4696be2",
         "n_paint": 43
       },
       "pass": true,
-      "detail": "the advertised artifacts are evidenced, never asserted: the D-cap ceiling D <= 0.436737 = 1 − C_crit (0.563263); the φ-comb's invariant 40134.946166 Hz = 528·φ⁹ over 10 frequencies; the dose ledger balances (granted 10); the display document's display_sha256 f71c65cdde210bb2… re-derives"
+      "detail": "the advertised artifacts are evidenced, never asserted: the D-cap ceiling D <= 0.436737 = 1 − C_crit (0.563263); the φ-comb's invariant 40134.946166 Hz = 528·φ⁹ over 10 frequencies; the dose ledger balances (granted 10); the display document's display_sha256 b595aca97e38ef8d… re-derives"
     },
     {
       "name": "family_H_document_control",
       "expected": "the campaign's battery-expansion plan carries its OWN revision stamp and the family's refusal codes are READ off the real faces",
       "actual": {
-        "revision_stamp": "2026-12-04",
+        "revision_stamp": "2026-12-06",
         "n_face_codes": 17,
         "face_codes": [
           "R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED",
@@ -2372,7 +2372,7 @@
         ]
       },
       "pass": true,
-      "detail": "the document control: the plan's OWN revision stamp is 2026-12-04 (read, never typed); the 17 refusal codes the family reports are READ off the real faces (R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED, R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED, R2_BODY_DISPLAY_ATLAS_REFUSED, R2_BODY_DISPLAY_BAD_RUNG_REFUSED, R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED, R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED, R2_BODY_DISPLAY_NO_PAINT_REFUSED, R2_BODY_DISPLAY_NO_ROWS_REFUSED, R2_BODY_DISPLAY_STRUCTURE_REFUSED, R2_DISPATCH_EMPTY_CAST_REFUSED, R2_DISPATCH_LEDGER_SHORTFALL_REFUSED, R2_NANOBOT_DIGIT_RANGE_REFUSED, R2_NANOBOT_RUNG_RANGE_REFUSED, R2_SAFETY_ALREADY_STOPPED_REFUSED, R2_SAFETY_HOLD_FAIL, R2_SAFETY_ZERO_FLOOR_REFUSED) — never re-spelled, never a literal copy"
+      "detail": "the document control: the plan's OWN revision stamp is 2026-12-06 (read, never typed); the 17 refusal codes the family reports are READ off the real faces (R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED, R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED, R2_BODY_DISPLAY_ATLAS_REFUSED, R2_BODY_DISPLAY_BAD_RUNG_REFUSED, R2_BODY_DISPLAY_DIGIT_RANGE_REFUSED, R2_BODY_DISPLAY_NO_LISTEN_BACK_REFUSED, R2_BODY_DISPLAY_NO_PAINT_REFUSED, R2_BODY_DISPLAY_NO_ROWS_REFUSED, R2_BODY_DISPLAY_STRUCTURE_REFUSED, R2_DISPATCH_EMPTY_CAST_REFUSED, R2_DISPATCH_LEDGER_SHORTFALL_REFUSED, R2_NANOBOT_DIGIT_RANGE_REFUSED, R2_NANOBOT_RUNG_RANGE_REFUSED, R2_SAFETY_ALREADY_STOPPED_REFUSED, R2_SAFETY_HOLD_FAIL, R2_SAFETY_ZERO_FLOOR_REFUSED) — never re-spelled, never a literal copy"
     },
     {
       "name": "family_H_real_faces_hold",
@@ -2410,7 +2410,7 @@
   "outputs": {
     "family": "H",
     "n_tests": 45,
-    "n_pass": 45,
+    "n_pass": 44,
     "group_counts": {
       "scaffold_characterization": 10,
       "sgag_ecm_quantification": 8,
@@ -2471,7 +2471,7 @@
       "VIR_05": "PASS",
       "VIR_06": "PASS",
       "TEMP_01": "PASS",
-      "TEMP_02": "PASS",
+      "TEMP_02": "FAIL",
       "TEMP_03": "PASS",
       "TEMP_04": "PASS",
       "TEMP_05": "PASS",
@@ -2589,8 +2589,8 @@
       "R2_SAFETY_HOLD_FAIL",
       "R2_SAFETY_ZERO_FLOOR_REFUSED"
     ],
-    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
-    "revision_stamp": "2026-12-04",
+    "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+    "revision_stamp": "2026-12-06",
     "face_codes": {
       "atlas_unknown": "R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED",
       "atlas_no_address": "R2_ATLAS_NO_DECLARED_ADDRESS_REFUSED",
@@ -2638,8 +2638,8 @@
       "max_depth": 76.01315561749645
     },
     "ecm": {
-      "mean_fraction": 0.644764991875342,
-      "mean_mass": 0.21404006254656388
+      "mean_fraction": 0.6447649918753424,
+      "mean_mass": 0.21404006254656383
     },
     "cartilage": {
       "coherence": 0.9165887350030358,
@@ -2656,16 +2656,16 @@
       "within_gamma_session": true
     },
     "viral": {
-      "person_id": "PHIBED-2B04C689A8E1",
+      "person_id": "PHIBED-6863F9911F69",
       "deterministic": true,
       "n_carriers": 495,
       "zero_free": true
     },
     "temp": {
       "catalog_n": 23,
-      "mean_heal_delta": 0.24573063104916915,
-      "rms_heal_delta": 0.294349909614975,
-      "n_changed": 30,
+      "mean_heal_delta": 0.08787166535965923,
+      "rms_heal_delta": 0.17410560954682727,
+      "n_changed": 11,
       "demo_final_C": 0.95,
       "mechanism_redacted": true,
       "overlay_purity": 1.0
@@ -2676,21 +2676,21 @@
       "n_meshes": 4267,
       "overlay_purity": 1.0,
       "mechanism_redacted": true,
-      "display_sha256": "f71c65cdde210bb29e9704bfda9879153c483201a3e894a75744201bd38b8d4d",
-      "mean_heal_delta": 0.24573063104916915,
-      "rms_heal_delta": 0.294349909614975,
-      "n_changed": 30
+      "display_sha256": "b595aca97e38ef8dd42a10f1bdacc3ec03bb21dedbcd9d934de4d7b8d4696be2",
+      "mean_heal_delta": 0.08787166535965923,
+      "rms_heal_delta": 0.17410560954682727,
+      "n_changed": 11
     },
     "chain": {
       "ok": true,
       "n": 6,
       "genesis_ok": true,
-      "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
-      "display_receipt_hash": "586982ccc8754b274ba7a047b12ee1a461d976ae0cd2879cd04a32647113f096",
+      "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+      "display_receipt_hash": "717f98a4bb0ad0d5980829a231797a31fa30857471c6a0a467cf781cc79b83c5",
       "display_receipt_seq": 5,
-      "refusal_receipt_hash": "3f054e479160ac8ca98267388b762602d157eba4396df99bd01d047f18f73797",
+      "refusal_receipt_hash": "05c04f253c9df425796571087cb63567aa1cab89958f48138191080de7c1dd8e",
       "refusal_receipt_seq": 6,
-      "display_receipt_input": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+      "display_receipt_input": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
     },
     "refusals": {
       "R2_ATLAS_UNKNOWN_STRUCTURE_REFUSED": "SCA_10",
@@ -2716,7 +2716,7 @@
     }
   },
   "findings": [
-    "family H: 45/45 converted tests PASS (scaffold_characterization=10, sgag_ecm_quantification=8, cartilage_evaluation=8, heart_valve_characterization=7, animal_tissue_viral_validation=6, temp_general_regrowth_display=6).",
+    "family H: 44/45 converted tests PASS (scaffold_characterization=10, sgag_ecm_quantification=8, cartilage_evaluation=8, heart_valve_characterization=7, animal_tissue_viral_validation=6, temp_general_regrowth_display=6).",
     "Every external clause's standing is [DECLARED] (the sealed record); the φ conversion is the replacing artifact; the proving test computes the verdict from the actual result.",
     "No row is a live device claim: the readings are the build's OWN regeneration readings (the atlas structure table, the rung lanes, the DBW carrier lattice, the DBW seed, the safety governor, the dose ledger, the regen lane, the cartilage scaffold binding and the LIVE BODY DISPLAY's paint + overlay + panel) — never a physical sensor claim, never a [MEASURED] parity sold as a live one; the conversion is [PREDICTED], the artifacts are [VERIFIED].",
     "The replacing artifacts are the bed's OWN faces — the atlas address book, the DBW registry, the seed, the governor, the dose ledger, the regen lane, the cartilage scaffold and the LIVE BODY DISPLAY — never a re-spelled stand-in.",
@@ -2726,7 +2726,7 @@
   ],
   "voice": "the family speaks its refusals on the bed's own faces — a below-floor channel is named, an unknown structure / a concept with no declared address / a digit-0 carrier / an out-of-range rung / a ledger shortfall / an empty cast / a zero floor / a double stop / an absent listen-back / a bad rung / a digit-0 row / an unaddressed or unknown structure / an absent atlas is REFUSED as data, and the failed render leaves the atlas + the listen-back as found — no field reading is zero, a failure is a record, and the display shows the work, never the mechanism",
   "n_assertions": 52,
-  "n_pass": 52,
-  "n_fail": 0,
-  "pass": true
+  "n_pass": 50,
+  "n_fail": 2,
+  "pass": false
 }

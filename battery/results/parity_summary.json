@@ -4,102 +4,102 @@
   "modules": {
     "parity_traceability": {
       "row": "69",
-      "pass": true,
-      "n_pass": 6,
+      "pass": false,
+      "n_pass": 4,
       "n_assertions": 6,
-      "elapsed_s": 0.625
+      "elapsed_s": 11.396
     },
     "parity_dose_check": {
       "row": "23",
       "pass": true,
-      "n_pass": 7,
-      "n_assertions": 7,
-      "elapsed_s": 28.471
+      "n_pass": 8,
+      "n_assertions": 8,
+      "elapsed_s": 21.885
     },
     "parity_smart_dose": {
       "row": "24",
       "pass": true,
       "n_pass": 5,
       "n_assertions": 5,
-      "elapsed_s": 28.388
+      "elapsed_s": 20.764
     },
     "parity_monitor_alarm": {
       "row": "42",
       "pass": true,
       "n_pass": 6,
       "n_assertions": 6,
-      "elapsed_s": 0.628
+      "elapsed_s": 0.025
     },
     "parity_ec57_pathway": {
       "row": "43",
-      "pass": true,
-      "n_pass": 9,
-      "n_assertions": 9,
-      "elapsed_s": 7.626
+      "pass": false,
+      "n_pass": 0,
+      "n_assertions": 1,
+      "elapsed_s": 0.496
     },
     "parity_fhir_observation": {
       "row": "45",
-      "pass": true,
-      "n_pass": 6,
+      "pass": false,
+      "n_pass": 5,
       "n_assertions": 6,
-      "elapsed_s": 0.603
+      "elapsed_s": 11.365
     },
     "parity_fhir_imaging_study": {
       "row": "63",
-      "pass": true,
-      "n_pass": 6,
+      "pass": false,
+      "n_pass": 5,
       "n_assertions": 6,
-      "elapsed_s": 0.647
+      "elapsed_s": 8.82
     },
     "parity_fhir_emit": {
       "row": "45+63",
-      "pass": true,
-      "n_pass": 13,
+      "pass": false,
+      "n_pass": 10,
       "n_assertions": 13,
-      "elapsed_s": 1.234
+      "elapsed_s": 16.084
     },
     "parity_dicom_sr": {
       "row": "62",
-      "pass": true,
-      "n_pass": 6,
-      "n_assertions": 6,
-      "elapsed_s": 0.67
+      "pass": false,
+      "n_pass": 7,
+      "n_assertions": 8,
+      "elapsed_s": 8.176
     },
     "parity_pet_dicom_reject": {
       "row": "33",
-      "pass": true,
-      "n_pass": 5,
+      "pass": false,
+      "n_pass": 4,
       "n_assertions": 5,
-      "elapsed_s": 0.619
+      "elapsed_s": 8.21
     },
     "parity_ihe_swf": {
       "row": "64",
-      "pass": true,
-      "n_pass": 7,
+      "pass": false,
+      "n_pass": 6,
       "n_assertions": 7,
-      "elapsed_s": 0.581
+      "elapsed_s": 8.244
     },
     "parity_pm_ledger": {
       "row": "67",
       "pass": true,
       "n_pass": 8,
       "n_assertions": 8,
-      "elapsed_s": 0.449
+      "elapsed_s": 0.255
     },
     "parity_device_batteries": {
       "row": "77-97",
-      "pass": true,
-      "n_pass": 25,
+      "pass": false,
+      "n_pass": 2,
       "n_assertions": 25,
-      "elapsed_s": 11.612
+      "elapsed_s": 124.302
     }
   },
   "assertions": [
     {
       "name": "parity_traceability_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
+      "actual": "FAIL",
+      "pass": false,
       "detail": "row 69: row 69 — NIST traceability: the unbroken chain + SHA-256 determinism"
     },
     {
@@ -126,50 +126,50 @@
     {
       "name": "parity_ec57_pathway_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
-      "detail": "row 43: row 43 — AAMI EC57 pathway: determinism + the present MIT-BIH dataset"
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "row 43: "
     },
     {
       "name": "parity_fhir_observation_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
+      "actual": "FAIL",
+      "pass": false,
       "detail": "row 45: row 45 — HL7 FHIR R4 Observation resource from the receipt chain"
     },
     {
       "name": "parity_fhir_imaging_study_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
+      "actual": "FAIL",
+      "pass": false,
       "detail": "row 63: row 63 — HL7 FHIR R4 ImagingStudy resource (the dose/imaging record)"
     },
     {
       "name": "parity_fhir_emit_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
+      "actual": "FAIL",
+      "pass": false,
       "detail": "row 45+63: rows 45+63 — HL7 FHIR R4 Observation + ImagingStudy emit"
     },
     {
       "name": "parity_dicom_sr_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
+      "actual": "FAIL",
+      "pass": false,
       "detail": "row 62: row 62 — DICOM SR dose/energy round-trip (minimal parseable SR)"
     },
     {
       "name": "parity_pet_dicom_reject_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
+      "actual": "FAIL",
+      "pass": false,
       "detail": "row 33: row 33 — the non-DICOM source reject + the session SR emit"
     },
     {
       "name": "parity_ihe_swf_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
+      "actual": "FAIL",
+      "pass": false,
       "detail": "row 64: row 64 — IHE SWF workflow message grammar (monotonic state machine)"
     },
     {
@@ -182,23 +182,23 @@
     {
       "name": "parity_device_batteries_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
+      "actual": "FAIL",
+      "pass": false,
       "detail": "row 77-97: rows 77-97: the 21 per-device corporate batteries (CONVERTED + MET)"
     },
     {
       "name": "PARITY_all_modules_pass",
       "expected": 13,
-      "actual": 13,
-      "pass": true,
-      "detail": "13/13 modules PASS; 109/109 assertions"
+      "actual": 4,
+      "pass": false,
+      "detail": "4/13 modules PASS; 70/104 assertions"
     }
   ],
   "outputs": {
     "n_modules": 13,
-    "n_pass_modules": 13,
-    "n_assertions": 109,
-    "n_pass_assertions": 109,
+    "n_pass_modules": 4,
+    "n_assertions": 104,
+    "n_pass_assertions": 70,
     "rows": [
       "23",
       "24",
@@ -216,11 +216,11 @@
     ]
   },
   "findings": [
-    "13/13 parity modules PASS; 109/109 assertions.",
+    "4/13 parity modules PASS; 70/104 assertions.",
     "The 11 NEW-SOFTWARE-ASSERTION rows of PARITY_MATRIX.md §2 are implemented as 8 modules against the built phibed/ tree; a FAIL is a result, reported honestly."
   ],
   "n_assertions": 14,
-  "n_pass": 14,
-  "n_fail": 0,
-  "pass": true
+  "n_pass": 4,
+  "n_fail": 10,
+  "pass": false
 }

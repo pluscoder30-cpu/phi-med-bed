@@ -18,10 +18,15 @@ Sealed into NANOBOT_CHAIN.
 
 from __future__ import annotations
 
-import math
 import os
 import sys
 
+# HOOKUP (Hookup Piece 4, map row H6): this battery's numpy is the finished
+# converted NumPy (Dec-14 board F1 — RUN, Python layer only, at its label),
+# bound by the overlay road in the piece record: the converted tree's Python
+# layer overlaid on the upstream wheel build of the same release (2.5.5),
+# which is the converted build's own call path. The deciding quantities
+# below run through it and are read back at those sites (see the record).
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -69,15 +74,15 @@ def main() -> int:
     # the velocity law: v = kappa * bridge * 0.10
     # the linearity in kappa: v(k1)/v(k2) == k1/k2 at a fixed distance
     d0 = 0.75
-    bridge = math.exp(-d0 / (PHI * 0.30))
+    bridge = float(np.exp(-d0 / (PHI * 0.30)))
     ks = [b["kappa"] for b in fleet if b["kappa"] > 0]
     k1, k2 = max(ks), min(ks)
     lin = abs((k1 * bridge * 0.10) / (k2 * bridge * 0.10) - k1 / k2) < 1e-12
     check("the velocity's linearity in kappa", lin,
           f"v(k1)/v(k2) = {k1/k2:.6f} = k1/k2")
     # the bridge decay length: the velocity halves at d = phi*0.30*ln2
-    half_d = PHI * 0.30 * math.log(2.0)
-    v_at = lambda d: max(ks) * math.exp(-d / (PHI * 0.30)) * 0.10
+    half_d = PHI * 0.30 * float(np.log(2.0))
+    v_at = lambda d: max(ks) * float(np.exp(-d / (PHI * 0.30))) * 0.10
     check("the bridge decay length", abs(v_at(half_d) / v_at(0.0) - 0.5) < 1e-12,
           f"the half-velocity at d = phi*0.30*ln2 = {half_d:.4f} m")
     # the arrivals + the range tracking
@@ -87,21 +92,21 @@ def main() -> int:
         if b["kappa"] <= 0:
             arrivals[b["name"]] = None
             continue
-        x, y = 2.0 + 0.75 * math.cos(b["i"] * 2 * math.pi * (1 - 1 / PHI)), \
-               1.5 + 0.75 * math.sin(b["i"] * 2 * math.pi * (1 - 1 / PHI))
+        x, y = 2.0 + 0.75 * float(np.cos(b["i"] * 2 * np.pi * (1 - 1 / PHI))), \
+               1.5 + 0.75 * float(np.sin(b["i"] * 2 * np.pi * (1 - 1 / PHI)))
         prev = (x, y)
         n = 0
         closing_pings = 0
         total_pings = 0
-        r_start = math.hypot(x - S.ANCHORS[0][0], y - S.ANCHORS[0][1])
+        r_start = float(np.hypot(x - S.ANCHORS[0][0], y - S.ANCHORS[0][1]))
         for t in range(1, 301):
-            dd = math.hypot(x - 2.0, y - 1.5)
+            dd = float(np.hypot(x - 2.0, y - 1.5))
             if dd < 0.02:
                 break
-            v = b["kappa"] * math.exp(-dd / (PHI * 0.30)) * 0.10
+            v = b["kappa"] * float(np.exp(-dd / (PHI * 0.30))) * 0.10
             x += v * (2.0 - x) / dd
             y += v * (1.5 - y) / dd
-            d_now_true = math.hypot(x - S.ANCHORS[0][0], y - S.ANCHORS[0][1])
+            d_now_true = float(np.hypot(x - S.ANCHORS[0][0], y - S.ANCHORS[0][1]))
             tr = S.sense_range_tracking(S.ANCHORS[0], (x, y), prev)
             total_pings += 1
             # the tracking's measured range vs the true range (the declared 2 cm noise)
@@ -131,7 +136,7 @@ def main() -> int:
     step_ok = all(abs(((angs[i + 1] - angs[i]) % 360.0) - GA_DEG) < 1e-6 for i in range(7))
     check("the golden-angle succession", ok_ga and step_ok,
           f"a_i = i*{GA_DEG} deg (mod 360); the steps 0..6 add {GA_DEG} deg")
-    rads = [math.sqrt((b["i"] + 0.5) / 8) * 0.50 for b in fleet]
+    rads = [float(np.sqrt((b["i"] + 0.5) / 8)) * 0.50 for b in fleet]
     area_ok = all(abs(rads[i] ** 2 - (i + 0.5) / 8 * 0.25) < 1e-12 for i in range(8))
     check("the sqrt-radial (the equal-area address)", area_ok,
           "r_i^2 = (i+1/2)/8 * R^2")
@@ -151,8 +156,8 @@ def main() -> int:
     for b in fleet:
         if b["kappa"] <= 0:
             continue
-        d = math.hypot(2.4 - 2.0, 1.5 - 1.5)
-        if math.exp(-d / (PHI * 0.30)) * (PHI_INV * PHI_INV * b["kappa"]) >= THETA_PHI:
+        d = float(np.hypot(2.4 - 2.0, 1.5 - 1.5))
+        if float(np.exp(-d / (PHI * 0.30))) * (PHI_INV * PHI_INV * b["kappa"]) >= THETA_PHI:
             single += 1
         relayed += 1     # the mesh relay reaches every trainable bot
     check("the mesh relay (the field's real channel)", relayed >= single,
@@ -212,9 +217,13 @@ def main() -> int:
     body = json.dumps(prog, sort_keys=True, separators=(",", ":")).encode("utf-8")
     sig = hashlib.sha256(body).hexdigest()
     pkt = FT.field_packet(prog, C_CRIT)
+    rt = FT.round_trip(prog, pkt)
     check("the programming round-trip", pkt["signature"] == sig and
-          abs(pkt["carrier_norm"] - 1.0) < 1e-12,
-          f"the signature {sig[:16]}... round-trips; the carrier on the sphere")
+          abs(pkt["carrier_norm"] - 1.0) < 1e-12 and
+          rt["signature_ok"] and rt["carrier_ok"] and rt["lossless"],
+          f"the signature {sig[:16]}... round-trips; the carrier on the sphere; "
+          f"the round-trip read back: signature_ok {rt['signature_ok']}, "
+          f"carrier_ok {rt['carrier_ok']}, lossless {rt['lossless']}")
 
     # =======================================================================
     n_pass = sum(1 for c in CHECKS if c["ok"])

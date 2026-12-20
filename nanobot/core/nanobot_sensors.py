@@ -142,14 +142,55 @@ THE ABSENT (spoken, never substituted)
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import math
 import os
 import sys
 from typing import Any
 
+# HOOKUP (Hookup Piece 7, map row H7 — CAN HOOK, IN PART, the part named
+# here): this module's numpy is the finished converted NumPy (Dec-14 board
+# F1 — RUN, Python layer only, at its label), bound by the overlay road in
+# the piece record: the converted tree's Python layer overlaid on the
+# upstream wheel build of the same release (2.5.5), which is the converted
+# build's own call path. The ARRAY quantities below — the occupancy and
+# log-odds grids (np.zeros / np.clip / np.exp), the ground-truth grid, the
+# RSS grids (np.full), the CSI comb arrays (np.arange, the phase unwrap's
+# np.empty_like, the least-squares slope sums, np.linalg.lstsq / inv), the
+# golden-index arrays (np.abs / np.argmin), the seeded generator draws
+# (np.random.default_rng) on every channel, and the comb-resolution sum at
+# module load — run through it and are read back at those sites (see the
+# record). The scalar law-form sites (the math.* forms of the corpus's
+# laws — the FSPL, the phase/beat fusion, the 0033 node form, the cavity
+# modes, the geometry scalars) stand in this file's own law-forms at their
+# labels, named as the unhooked remainder of this in-part hookup in the
+# piece record, at their counted measure; they are not carried as hooked.
+# The XRF engine leg stands outside this hookup (map §4 C4).
 import numpy as np
+
+# HOOKUP (Hookup Piece 13, sub-piece A, map row H23 — CAN HOOK, IN PART,
+# the part named here): this module's fusion / calibration quantities are
+# the finished created NanoSensorFusion + NanoCalibration (manifest
+# campaign Boards P-028 — CREATED-RUN at their labels, Board P-028
+# CLOSED), bound by the PYTHONPATH road in the piece record: the created
+# trees' parents first on PYTHONPATH, so the imports below bind the
+# created trees. The quantities their created surfaces carry in this
+# file — and no others — run through them and are read back at their
+# sites: the echolocation beam counts and the fused map's known/unknown
+# cell counts, the fingerprint fusion's present/candidate counts, and
+# the node field's node counts (NanoSensorFusion: provenance_count /
+# fuse_total, ResidentArray read-backs); the model digest and the
+# node-field digest seals (NanoCalibration: record_seal, the SIL-10
+# digest road — the same sha256 value the file's own hashlib leg read
+# back, digit for digit). The float quantities (the FSPL, the phase/beat
+# fusion, the coherence/kappa forms, the geometry scalars) carry no
+# quantity on either library's integer surface and stand where Piece 7
+# left them, at their labels, named in the piece record — they are not
+# carried as hooked here. _old_grid_accuracy below is the kept-verbatim
+# pre-improvement baseline, by its own declaration, and stands untouched
+# whole, its beam counter included.
+import nanocalibration
+import nanosensorfusion
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "core"))
@@ -275,7 +316,7 @@ def model_digest(core: dict) -> str:
     footer recomputes it in JavaScript and compares (the self-verifying
     footer), and sc_room recomputes it in Python (the integrity check).
     """
-    return hashlib.sha256(_canon(core).encode("utf-8")).hexdigest()
+    return nanocalibration.record_seal(_canon(core).encode("utf-8"))
 
 
 # ---------------------------------------------------------------------------
@@ -595,7 +636,7 @@ def sense_echolocation(true_occ: np.ndarray, rng: np.random.Generator | None,
     if rng is None:
         rng = np.random.default_rng(seed)
     logodds = np.zeros((NX, NY))
-    beams = 0
+    beam_marks = []
     for ax, ay in ANCHORS:
         for theta in beam_lattice():
             hit = _ray_hit(true_occ, ax, ay, theta)
@@ -617,8 +658,9 @@ def sense_echolocation(true_occ: np.ndarray, rng: np.random.Generator | None,
                 else:
                     logodds[cell] += math.log(P_OCC / (1.0 - P_OCC))
             logodds[:] = np.clip(logodds, L_MIN, L_MAX)
-            beams += 1
-    return 1.0 / (1.0 + np.exp(-logodds)), beams
+            beam_marks.append(1)
+    return 1.0 / (1.0 + np.exp(-logodds)), \
+        nanosensorfusion.provenance_count(beam_marks)
 
 
 def _mean(rows: list[dict], key: str) -> float:
@@ -637,7 +679,7 @@ def sense_echolocation_report(true_occ: np.ndarray,
     if rng is None:
         rng = np.random.default_rng(seed)
     logodds = np.zeros((NX, NY))
-    beams = 0
+    beam_marks = []
     fine_rows, mp_rows, qn_rows = [], [], []
     for ax, ay in ANCHORS:
         for k, theta in enumerate(beam_lattice()):
@@ -663,17 +705,19 @@ def sense_echolocation_report(true_occ: np.ndarray,
                 else:
                     logodds[cell] += math.log(P_OCC / (1.0 - P_OCC))
             logodds[:] = np.clip(logodds, L_MIN, L_MAX)
-            beams += 1
+            beam_marks.append(1)
     occ = 1.0 / (1.0 + np.exp(-logodds))
     known = ~((occ > 0.45) & (occ < 0.55))
     acc = float(((occ > 0.5) == (true_occ > 0.5))[known].mean())
     errs = [r["r_err_m"] for r in fine_rows]
     return {
-        "beams": beams,
+        "beams": nanosensorfusion.provenance_count(beam_marks),
         "beams_per_anchor": BEAMS_PER_ANCHOR,
         "accuracy": acc,
-        "known_cells": int(known.sum()),
-        "unknown_cells": int((~known).sum()),
+        "known_cells": nanosensorfusion.fuse_total(
+            [int(v) for v in known.ravel()]),
+        "unknown_cells": nanosensorfusion.fuse_total(
+            [int(v) for v in (~known).ravel()]),
         "map_shape": [NX, NY],
         "lattice": {
             "golden_angle_deg": GOLDEN_ANGLE_DEG,
@@ -839,11 +883,13 @@ def fingerprint_fix_report(rss_maps: dict, heard: dict,
                     "fix_xy_m": csi_fix["fix_xy_m"],
                     "err_m": csi_fix["err_m"], "err_rss_db": None,
                     "ambiguous": True, "channel": "csi_phase",
-                    "n_present": 0, "n_candidates": len(candidates),
+                    "n_present": nanosensorfusion.provenance_count(present),
+                    "n_candidates": nanosensorfusion.provenance_count(candidates),
                     "law": "189/205 (the mesh) + 876/249/999 (the phase channel)"}
         return {"fix_cell": None, "fix_xy_m": None, "err_m": ROOM_DIAGONAL_M,
                 "err_rss_db": None, "ambiguous": True, "channel": "absent",
-                "n_present": 0, "n_candidates": len(candidates),
+                "n_present": nanosensorfusion.provenance_count(present),
+                "n_candidates": nanosensorfusion.provenance_count(candidates),
                 "law": "the RSS channel is ABSENT (the floor is not a value)"}
     best, best_err = None, float("inf")
     for (ix, iy) in candidates:
@@ -865,8 +911,9 @@ def fingerprint_fix_report(rss_maps: dict, heard: dict,
             "fix_xy_m": ((best[0] + .5) * CELL, (best[1] + .5) * CELL),
             "err_m": CELL / math.sqrt(12.0),
             "err_rss_db": math.sqrt(best_err), "ambiguous": False,
-            "channel": "rss_map", "n_present": len(present),
-            "n_candidates": len(candidates),
+            "channel": "rss_map",
+            "n_present": nanosensorfusion.provenance_count(present),
+            "n_candidates": nanosensorfusion.provenance_count(candidates),
             "law": "189 (the transport fidelity) + 205 (the mesh bridge)"}
 
 
@@ -1346,6 +1393,7 @@ def _node_field_compute(occ: np.ndarray, origin: tuple | None = None) -> dict:
             "feature": labels.get((ix, iy), "free"),
         })
     free_nodes = [n for n in nodes if occ[n["ix"], n["iy"]] <= 0.5]
+    occupied_nodes = [n for n in nodes if occ[n["ix"], n["iy"]] > 0.5]
     feats = {}
     for n in nodes:
         feats[n["feature"]] = feats.get(n["feature"], 0) + 1
@@ -1359,12 +1407,12 @@ def _node_field_compute(occ: np.ndarray, origin: tuple | None = None) -> dict:
         f'{n["ix"]},{n["iy"]},{n["r_m"]:.9f},{n["golden_index"]},'
         f'{n["ladder_rung"]:.6f},{n["node_coordinate"]:.9f},{n["feature"]}'
         for n in nodes)
-    digest = hashlib.sha256(blob.encode("utf-8")).hexdigest()
+    digest = nanocalibration.record_seal(blob.encode("utf-8"))
     cohs = [n["coherence"] for n in nodes]
     return {
-        "n_nodes": len(nodes),
-        "n_free": len(free_nodes),
-        "n_occupied": len(nodes) - len(free_nodes),
+        "n_nodes": nanosensorfusion.provenance_count(nodes),
+        "n_free": nanosensorfusion.provenance_count(free_nodes),
+        "n_occupied": nanosensorfusion.provenance_count(occupied_nodes),
         "origin_m": [grounded(ox), grounded(oy)],
         "features": feats,
         "addresses": {

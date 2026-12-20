@@ -7,11 +7,11 @@
       "expected": "validation_errors == 0 and n_resources == n_sessions and n_resources > 0",
       "actual": {
         "validation_errors": 0,
-        "n_resources": 2,
-        "n_sessions": 2
+        "n_resources": 3,
+        "n_sessions": 3
       },
       "pass": true,
-      "detail": "2 ImagingStudy resources for 2 distinct sessions; 0 validation errors"
+      "detail": "3 ImagingStudy resources for 3 distinct sessions; 0 validation errors"
     },
     {
       "name": "PARITY_fhir_imaging_study_validation_errors",
@@ -22,8 +22,8 @@
     },
     {
       "name": "PARITY_fhir_imaging_study_count_matches_sessions",
-      "expected": 2,
-      "actual": 2,
+      "expected": 3,
+      "actual": 3,
       "pass": true,
       "detail": "one ImagingStudy per distinct session in the chain"
     },
@@ -34,7 +34,7 @@
         "sopclass_systems": [
           "urn:oid:1.2.840.10008"
         ],
-        "n_sopclass": 2
+        "n_sopclass": 3
       },
       "pass": true,
       "detail": "every instance.sopClass codes the SOP Class UID under the DICOM UID root — a SOP Class UID is a UID, not a DCM modality code"
@@ -49,17 +49,17 @@
     {
       "name": "PARITY_chain_verify_before_imaging_study",
       "expected": true,
-      "actual": true,
-      "pass": true,
-      "detail": "verify_chain: n=800 errors=[]"
+      "actual": false,
+      "pass": false,
+      "detail": "verify_chain: n=2970 errors=['receipt[0] seq=1: signature', 'receipt[1] seq=2: signature']"
     }
   ],
   "outputs": {
-    "n_resources": 2,
-    "n_sessions": 2,
+    "n_resources": 3,
+    "n_sessions": 3,
     "validation_errors": [],
     "roundtrip_ok": true,
-    "chain_verify_ok": true,
+    "chain_verify_ok": false,
     "sopclass_systems": [
       "urn:oid:1.2.840.10008"
     ],
@@ -73,6 +73,11 @@
       {
         "key": "c51007121d92fe27",
         "n_receipts": 29,
+        "state": "PRESCRIBE"
+      },
+      {
+        "key": "747d726174d5fab8",
+        "n_receipts": 19,
         "state": "PRESCRIBE"
       }
     ],
@@ -182,23 +187,76 @@
             "text": "the imaging record is the phibed D-cap SR; the SOP class is Comprehensive SR Storage (1.2.840.10008.5.1.4.1.1.88.3)"
           }
         ]
+      },
+      {
+        "resourceType": "ImagingStudy",
+        "id": "phibed-img-34cd29a4e1576b4e",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "session-logical:1700000001"
+        },
+        "status": "available",
+        "subject": {
+          "reference": "Patient/PHIBED-34cd29a4e1576b4e",
+          "display": "PHI-BED user (the data owner)"
+        },
+        "started": "session-logical:1700000001",
+        "numberOfSeries": 1,
+        "numberOfInstances": 1,
+        "modality": {
+          "coding": [
+            {
+              "system": "http://dicom.nema.org/resources/ontology/DCM",
+              "code": "SR",
+              "display": "Structured Report"
+            }
+          ]
+        },
+        "series": [
+          {
+            "uid": "1.2.826.0.1.3680043.8.498.990",
+            "number": 1,
+            "modality": {
+              "system": "http://dicom.nema.org/resources/ontology/DCM",
+              "code": "SR",
+              "display": "Structured Report"
+            },
+            "description": "PHI-BED dose/energy record (the D-cap receipt)",
+            "instance": [
+              {
+                "uid": "1.2.826.0.1.3680043.8.498.990.1",
+                "sopClass": {
+                  "system": "urn:oid:1.2.840.10008",
+                  "code": "1.2.840.10008.5.1.4.1.1.88.3"
+                },
+                "title": "PHI-BED D-cap SR",
+                "number": 1
+              }
+            ]
+          }
+        ],
+        "note": [
+          {
+            "text": "the imaging record is the phibed D-cap SR; the SOP class is Comprehensive SR Storage (1.2.840.10008.5.1.4.1.1.88.3)"
+          }
+        ]
       }
     ]
   },
   "findings": [
-    "Row 63 (HL7 FHIR R4): 2 ImagingStudy resources emitted for 2 distinct sessions in the chain; 0 validation errors.",
+    "Row 63 (HL7 FHIR R4): 3 ImagingStudy resources emitted for 3 distinct sessions in the chain; 0 validation errors.",
     "The ImagingStudy carries the PHI-BED D-cap SR as the imaging record (Comprehensive SR Storage, 1.2.840.10008.5.1.4.1.1.88.3)."
   ],
   "inputs": {
-    "chain": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\receipts\\PHI_BED_CHAIN.jsonl",
+    "chain": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/receipts/PHI_BED_CHAIN.jsonl",
     "fhir_version": "4.0.1"
   },
   "n_assertions": 6,
-  "n_pass": 6,
-  "n_fail": 0,
-  "pass": true,
+  "n_pass": 5,
+  "n_fail": 1,
+  "pass": false,
   "row": "63",
   "module": "battery/corporate_parity/fhir_emit.py",
   "function": "run_fhir_imaging_study",
-  "elapsed_s": 0.647
+  "elapsed_s": 8.82
 }

@@ -146,12 +146,12 @@
         "f3"
       ],
       "proving_test_verdicts": {
-        "f3": "PASS"
+        "f3": "FAIL"
       },
       "test_type": "measurement",
       "note": "F3 now sends a REAL packet through a gateway-8165 loopback using the real healing_transmission.py grammar.",
       "missing_tests": [],
-      "verdict": "PASS"
+      "verdict": "FAIL"
     },
     {
       "n": 10,
@@ -357,10 +357,10 @@
       "detail": "Sense lane: RM3100, UWB, mmWave, OPM, Rydberg (§2.5)... -> corp:A4, corp:A20, sim:s3, sim:s7"
     },
     {
-      "name": "SW-09_PASS",
+      "name": "SW-09_FAIL",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
+      "actual": "FAIL",
+      "pass": false,
       "detail": "Gateway lane, 8165 client (§2.6)... -> f3"
     },
     {
@@ -429,15 +429,15 @@
   ],
   "outputs": {
     "n_rows": 18,
-    "n_pass": 18,
-    "n_fail": 0,
-    "verdict": "PASS",
+    "n_pass": 17,
+    "n_fail": 1,
+    "verdict": "FAIL",
     "n_measurement_rows": 17,
     "n_declaration_rows": 1,
     "lookup": {
       "f1": true,
       "f2": true,
-      "f3": true,
+      "f3": false,
       "f4": true,
       "f5": true,
       "f6": true,
@@ -464,12 +464,12 @@
       "corp:A19": true,
       "corp:A20": true,
       "corp:A21": true,
-      "corp:A22": true,
+      "corp:A22": false,
       "corp:A23": true,
       "corp:A24": true,
       "corp:BOM_ledger": true,
       "gate4:a": true,
-      "gate4:b": true,
+      "gate4:b": false,
       "gate4:c": true,
       "gate4:d": true,
       "sim:s3": true,
@@ -477,12 +477,12 @@
     }
   },
   "physics_findings": [
-    "18/18 retired hardware functions are replaced by a software artifact with a PASSING proving test.",
+    "17/18 retired hardware functions are replaced by a software artifact with a PASSING proving test.",
     "17 rows are measurements; 1 rows are declarations (no measurement runs — the magnetic-role row is a declaration, not a measurement).",
     "A replacement without a proving test is not a replacement: every row names its tests and the verdict is computed from the actual battery / sim results."
   ],
   "n_assertions": 18,
-  "n_pass": 18,
-  "n_fail": 0,
-  "pass": true
+  "n_pass": 17,
+  "n_fail": 1,
+  "pass": false
 }

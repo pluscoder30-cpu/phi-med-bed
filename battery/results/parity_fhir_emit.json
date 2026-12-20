@@ -8,10 +8,10 @@
       "actual": {
         "validation_errors": 0,
         "roundtrip_ok": true,
-        "n_observations": 30
+        "n_observations": 49
       },
       "pass": true,
-      "detail": "30 Observation resources emitted from the chain; 0 validation errors; JSON round-trip ok"
+      "detail": "49 Observation resources emitted from the chain; 0 validation errors; JSON round-trip ok"
     },
     {
       "name": "PARITY_fhir_observation_validation_errors",
@@ -29,8 +29,8 @@
     },
     {
       "name": "PARITY_fhir_observation_n_resources",
-      "expected": 30,
-      "actual": 30,
+      "expected": 49,
+      "actual": 49,
       "pass": true,
       "detail": "one Observation per session-v1 receipt in the chain"
     },
@@ -44,20 +44,20 @@
     {
       "name": "PARITY_chain_verify_before_fhir_emit",
       "expected": true,
-      "actual": true,
-      "pass": true,
-      "detail": "verify_chain: n=800 errors=[]"
+      "actual": false,
+      "pass": false,
+      "detail": "verify_chain: n=2970 errors=['receipt[0] seq=1: signature', 'receipt[1] seq=2: signature']"
     },
     {
       "name": "PARITY_fhir_imaging_study_resource_valid",
       "expected": "validation_errors == 0 and n_resources == n_sessions and n_resources > 0",
       "actual": {
         "validation_errors": 0,
-        "n_resources": 2,
-        "n_sessions": 2
+        "n_resources": 3,
+        "n_sessions": 3
       },
       "pass": true,
-      "detail": "2 ImagingStudy resources for 2 distinct sessions; 0 validation errors"
+      "detail": "3 ImagingStudy resources for 3 distinct sessions; 0 validation errors"
     },
     {
       "name": "PARITY_fhir_imaging_study_validation_errors",
@@ -68,8 +68,8 @@
     },
     {
       "name": "PARITY_fhir_imaging_study_count_matches_sessions",
-      "expected": 2,
-      "actual": 2,
+      "expected": 3,
+      "actual": 3,
       "pass": true,
       "detail": "one ImagingStudy per distinct session in the chain"
     },
@@ -80,7 +80,7 @@
         "sopclass_systems": [
           "urn:oid:1.2.840.10008"
         ],
-        "n_sopclass": 2
+        "n_sopclass": 3
       },
       "pass": true,
       "detail": "every instance.sopClass codes the SOP Class UID under the DICOM UID root — a SOP Class UID is a UID, not a DCM modality code"
@@ -95,27 +95,27 @@
     {
       "name": "PARITY_chain_verify_before_imaging_study",
       "expected": true,
-      "actual": true,
-      "pass": true,
-      "detail": "verify_chain: n=800 errors=[]"
+      "actual": false,
+      "pass": false,
+      "detail": "verify_chain: n=2970 errors=['receipt[0] seq=1: signature', 'receipt[1] seq=2: signature']"
     },
     {
       "name": "PARITY_fhir_emit_umbrella",
       "expected": "observation and imaging-study both valid",
       "actual": {
-        "observation": true,
-        "imaging_study": true
+        "observation": false,
+        "imaging_study": false
       },
-      "pass": true,
+      "pass": false,
       "detail": "rows 45 + 63 emitted from the same verified chain"
     }
   ],
   "outputs": {
     "observation": {
-      "n_observations": 30,
+      "n_observations": 49,
       "validation_errors": [],
       "roundtrip_ok": true,
-      "chain_verify_ok": true,
+      "chain_verify_ok": false,
       "observations": [
         {
           "resourceType": "Observation",
@@ -3476,15 +3476,2143 @@
               "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
             }
           ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-34cd29a4e1576b4e",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-34cd29a4e1576b4e",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-018f59ffa7958a95",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-018f59ffa7958a95",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-98cb545a2a7716f3",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-98cb545a2a7716f3",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-c36962ef377cb704",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-c36962ef377cb704",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-edf3bccef8dc5cf9",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-edf3bccef8dc5cf9",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-36e989480f86028d",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-36e989480f86028d",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-b52e097836e81457",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-b52e097836e81457",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-8f2d6b699d225f0c",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-8f2d6b699d225f0c",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-c1c015c7f1bd8030",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-c1c015c7f1bd8030",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-c866d9ce8977ba5f",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-c866d9ce8977ba5f",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-412315c08ad01a1d",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-412315c08ad01a1d",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-969960f32bdbaaf2",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-969960f32bdbaaf2",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-fa7f10fb159f9947",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-fa7f10fb159f9947",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-6c332f20d08e9ecf",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-6c332f20d08e9ecf",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-9d730ab6c956e587",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-9d730ab6c956e587",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-bb3977315620f252",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-bb3977315620f252",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-0b0bdfea3982e30f",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-0b0bdfea3982e30f",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-69492a40a36a3faa",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-69492a40a36a3faa",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "phibed-obs-0216f24e349928d9",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ],
+              "text": "Vital Signs (the session coherence state)"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                "code": "coherence",
+                "display": "PHI-BED coherence (C)"
+              }
+            ],
+            "text": "PHI-BED coherence (C) — a LOCAL code, not LOINC/SNOMED"
+          },
+          "subject": {
+            "reference": "Patient/PHIBED-0216f24e349928d9",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "effectiveDateTime": "session-logical:1700000001",
+          "issued": "session-logical:1700000001",
+          "performer": [
+            {
+              "display": "PHI-BED wave console"
+            }
+          ],
+          "valueQuantity": {
+            "value": 0.9499999999999953,
+            "unit": "dimensionless",
+            "system": "http://unitsofmeasure.org",
+            "code": "1"
+          },
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "state"
+                  }
+                ]
+              },
+              "valueString": "PRESCRIBE"
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "rung"
+                  }
+                ]
+              },
+              "valueInteger": 0
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "C_crit"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.563263,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://phibed.local/fhir/CodeSystem/phi-bed",
+                    "code": "D_cap"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 0.43673700000000004,
+                "unit": "dimensionless",
+                "system": "http://unitsofmeasure.org",
+                "code": "1"
+              }
+            }
+          ],
+          "device": {
+            "display": "PHI-BED wave console (phibed)"
+          },
+          "note": [
+            {
+              "text": "the coherence/state/rung codes are LOCAL codes under http://phibed.local/fhir/CodeSystem/phi-bed; they are not LOINC/SNOMED codes"
+            }
+          ]
         }
       ]
     },
     "imaging_study": {
-      "n_resources": 2,
-      "n_sessions": 2,
+      "n_resources": 3,
+      "n_sessions": 3,
       "validation_errors": [],
       "roundtrip_ok": true,
-      "chain_verify_ok": true,
+      "chain_verify_ok": false,
       "sopclass_systems": [
         "urn:oid:1.2.840.10008"
       ],
@@ -3498,6 +5626,11 @@
         {
           "key": "c51007121d92fe27",
           "n_receipts": 29,
+          "state": "PRESCRIBE"
+        },
+        {
+          "key": "747d726174d5fab8",
+          "n_receipts": 19,
           "state": "PRESCRIBE"
         }
       ],
@@ -3607,26 +5740,79 @@
               "text": "the imaging record is the phibed D-cap SR; the SOP class is Comprehensive SR Storage (1.2.840.10008.5.1.4.1.1.88.3)"
             }
           ]
+        },
+        {
+          "resourceType": "ImagingStudy",
+          "id": "phibed-img-34cd29a4e1576b4e",
+          "meta": {
+            "versionId": "1",
+            "lastUpdated": "session-logical:1700000001"
+          },
+          "status": "available",
+          "subject": {
+            "reference": "Patient/PHIBED-34cd29a4e1576b4e",
+            "display": "PHI-BED user (the data owner)"
+          },
+          "started": "session-logical:1700000001",
+          "numberOfSeries": 1,
+          "numberOfInstances": 1,
+          "modality": {
+            "coding": [
+              {
+                "system": "http://dicom.nema.org/resources/ontology/DCM",
+                "code": "SR",
+                "display": "Structured Report"
+              }
+            ]
+          },
+          "series": [
+            {
+              "uid": "1.2.826.0.1.3680043.8.498.990",
+              "number": 1,
+              "modality": {
+                "system": "http://dicom.nema.org/resources/ontology/DCM",
+                "code": "SR",
+                "display": "Structured Report"
+              },
+              "description": "PHI-BED dose/energy record (the D-cap receipt)",
+              "instance": [
+                {
+                  "uid": "1.2.826.0.1.3680043.8.498.990.1",
+                  "sopClass": {
+                    "system": "urn:oid:1.2.840.10008",
+                    "code": "1.2.840.10008.5.1.4.1.1.88.3"
+                  },
+                  "title": "PHI-BED D-cap SR",
+                  "number": 1
+                }
+              ]
+            }
+          ],
+          "note": [
+            {
+              "text": "the imaging record is the phibed D-cap SR; the SOP class is Comprehensive SR Storage (1.2.840.10008.5.1.4.1.1.88.3)"
+            }
+          ]
         }
       ]
     }
   },
   "findings": [
-    "Row 45 (HL7 FHIR R4): 30 Observation resources emitted from the campaign chain; 0 validation errors; JSON round-trip ok.",
+    "Row 45 (HL7 FHIR R4): 49 Observation resources emitted from the campaign chain; 0 validation errors; JSON round-trip ok.",
     "The PHI-BED coherence/state/rung codes are declared LOCAL codes (http://phibed.local/fhir/CodeSystem/phi-bed); the only external code system is UCUM (dimensionless).",
-    "Row 63 (HL7 FHIR R4): 2 ImagingStudy resources emitted for 2 distinct sessions in the chain; 0 validation errors.",
+    "Row 63 (HL7 FHIR R4): 3 ImagingStudy resources emitted for 3 distinct sessions in the chain; 0 validation errors.",
     "The ImagingStudy carries the PHI-BED D-cap SR as the imaging record (Comprehensive SR Storage, 1.2.840.10008.5.1.4.1.1.88.3)."
   ],
   "inputs": {
-    "chain": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\receipts\\PHI_BED_CHAIN.jsonl",
+    "chain": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/receipts/PHI_BED_CHAIN.jsonl",
     "fhir_version": "4.0.1"
   },
   "n_assertions": 13,
-  "n_pass": 13,
-  "n_fail": 0,
-  "pass": true,
+  "n_pass": 10,
+  "n_fail": 3,
+  "pass": false,
   "row": "45+63",
   "module": "battery/corporate_parity/fhir_emit.py",
   "function": "run_fhir_emit",
-  "elapsed_s": 1.234
+  "elapsed_s": 16.084
 }

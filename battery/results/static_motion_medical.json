@@ -1,0 +1,43 @@
+{
+  "id": "static_motion_medical",
+  "title": "the static | motion pair for the medical batteries (legs A-D the pair proper — carriers, floors, C_eff, coupling — plus leg E, the corporate census, a census pair in form only as the file states)",
+  "n_rows": 101,
+  "n_failures": 0,
+  "exit_code": 0,
+  "leg_row_counts": {
+    "carriers": 31,
+    "floors": 47,
+    "ceff": 9,
+    "coupling": 6,
+    "corporate": 8
+  },
+  "pair_verdict": "PASS",
+  "failures": [],
+  "assertions": [
+    {
+      "name": "the pair runs whole — every row compared",
+      "expected": 101,
+      "actual": 101,
+      "pass": true,
+      "detail": "101 rows: carriers 31, floors 47, ceff 9, coupling 6, corporate 8"
+    },
+    {
+      "name": "no named difference that is not the law's own",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": "PASS"
+    },
+    {
+      "name": "the pair's own runner exited clean",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "detail": "exit code 0"
+    }
+  ],
+  "n_assertions": 3,
+  "n_pass": 3,
+  "n_fail": 0,
+  "pass": true
+}

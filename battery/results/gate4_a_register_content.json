@@ -68,7 +68,7 @@
         ]
       }
     ],
-    "refusal_receipt_hash": "06217b8d9e18b9ee2798fc73b148e5a698fbc7b9d5c54d8661c6f1cb9e4890c7",
+    "refusal_receipt_hash": "67eb0251508bbe04026630d2c38045a9ae1aa7682a230c7b131da514be17dec0",
     "guard_provenance": {
       "guard": "phibed.register.dna_register.RegisterContentGuard",
       "source": "the SHIPPED register module (BUILD_PLAN Task 2)",

@@ -60,6 +60,78 @@ def arrange(n: int, radius: float = ROOM_R_M) -> list:
     return out
 
 
+def sort_pair() -> dict:
+    """The static | motion pair for the sort's swarm coherence (Stage 2,
+    item 6).
+
+    Quantity: the members' mean coherence (phi^-2 x the coupling model,
+    per endmember) and the Law-207 swarm coherence it decides. Static leg:
+    this module's own plain arithmetic, as it stood. Motion leg: the same
+    member coherences carried as the collected mass register (grams per
+    element Z, over the declared 1 cm^2 spot) through the plugin's
+    standing read-back leg (`NB.readback_quantity`: the forward spectrum
+    + the inversion, gated two-sided against the blank); the motion mean
+    is read back at this site over the members whose marker the read-back
+    detected, and the swarm coherence is recomputed from that read-back
+    mean. The comparison is stated digit for digit.
+    """
+    members = []
+    for name, e in NB.NANOBOT_ENDEMMEMBERS.items():
+        marker = e["marker"] if isinstance(e["marker"], str) else e["marker"][0]
+        members.append({"endmember": name, "marker": marker,
+                        "coherence": NB.coupling_model(marker) * PHI ** -2})
+    static_mean = sum(m["coherence"] for m in members) / len(members)
+
+    def _swarm(mean_c, kappa, c_coupling):
+        return mean_c * (1.0 + kappa * (PHI - 1.0) * (1.0 - c_coupling))
+
+    mass_by_z = {}
+    for m in members:
+        if m["coherence"] > 0.0:
+            z = NB.EL.element(m["marker"]).z
+            mass_by_z[z] = mass_by_z.get(z, 0.0) + m["coherence"]
+    rb = NB.readback_quantity(mass_by_z, "the sort swarm register")
+    detected = set(rb["detected"])
+    read_members = [m for m in members if m["marker"] in detected]
+    motion_mean = (sum(m["coherence"] for m in read_members) / len(members)
+                   if read_members else None)
+    grid = [(k, c) for k in (0.0, 0.5, 1.0) for c in (0.0, 0.5, 0.9)]
+    rows = []
+    for kappa, c_coupling in grid:
+        s_val = _swarm(static_mean, kappa, c_coupling)
+        m_val = _swarm(motion_mean, kappa, c_coupling) if motion_mean is not None else None
+        rows.append({"kappa": kappa, "C_coupling": c_coupling,
+                     "static_C_swarm": s_val, "motion_C_swarm": m_val,
+                     "deviation_motion_minus_static":
+                         (m_val - s_val) if m_val is not None else None})
+    n_star_static = (math.log(C_CRIT / static_mean) / math.log(1.0 + GAMMA)
+                     if static_mean > 0 else None)
+    n_star_motion = (math.log(C_CRIT / motion_mean) / math.log(1.0 + GAMMA)
+                     if motion_mean else None)
+    return {
+        "quantity": "the members' mean coherence and the Law-207 swarm "
+                    "coherence C_swarm it decides",
+        "static_form": "the module's plain arithmetic: member coherence "
+                       "phi^-2 x coupling_model, averaged; C_swarm by the "
+                       "Law-207 formula on that mean",
+        "motion_form": "the member coherences carried as the mass register "
+                       "through NB.readback_quantity (the plugin's read-back "
+                       "leg: forward + inversion, gated vs the blank); "
+                       "the mean read back over the detected markers, the "
+                       "gate's spurious side named in the pair's record",
+        "readback": rb,
+        "static_mean_coherence": static_mean,
+        "motion_mean_coherence": motion_mean,
+        "deviation_mean": (motion_mean - static_mean) if motion_mean is not None else None,
+        "rows": rows,
+        "n_star_static": n_star_static, "n_star_motion": n_star_motion,
+        "pass": bool(not rb["gate"]["missing"] and motion_mean is not None
+                     and motion_mean - static_mean == 0.0
+                     and all(r["deviation_motion_minus_static"] == 0.0
+                             for r in rows)),
+    }
+
+
 def main() -> int:
     print("=" * 78)
     print("THE NANOBOT SORT — the candidates for molecular assembly")
@@ -142,6 +214,22 @@ def main() -> int:
         print(f"  after {n:5d} cycles: C = {growth[n]:.4f}  "
               f"{'EMERGENT' if growth[n] > C_CRIT else 'growing'}")
 
+    # --- the static | motion pair (Stage 2, item 6) ---
+    pair = sort_pair()
+    print("\n" + "=" * 78)
+    print("THE STATIC | MOTION PAIR (the swarm coherence through the plugin's "
+          "read-back leg)")
+    print("=" * 78)
+    print(f"  the read-back: arranged {pair['readback']['arranged']}  "
+          f"detected {pair['readback']['detected']}  "
+          f"blank {pair['readback']['blank']}  "
+          f"missing {pair['readback']['gate']['missing']}  "
+          f"spurious {pair['readback']['gate']['spurious']}")
+    print(f"  the mean coherence: static {pair['static_mean_coherence']!r}  "
+          f"motion {pair['motion_mean_coherence']!r}  "
+          f"deviation {pair['deviation_mean']!r}")
+    print(f"  THE PAIR: {'PASS' if pair['pass'] else 'CHECK'}")
+
     # --- the seal: the coordination run enters the honest chain ---
     report = {
         "run": "the spiked coordination run (the candidates at the 3d-001 positions)",
@@ -156,6 +244,15 @@ def main() -> int:
         "swarm": {"member_coherence_mean": mean_c, "state_at_kappa1": "a collection",
                   "growth_cycles_to_emergence": n_star},
         "growth": {str(n): growth[n] for n in growth},
+        "static_motion_pair": {
+            "quantity": pair["quantity"],
+            "static_mean_coherence": pair["static_mean_coherence"],
+            "motion_mean_coherence": pair["motion_mean_coherence"],
+            "deviation_mean": pair["deviation_mean"],
+            "readback_balanced_two_sided": pair["readback"]["balanced"],
+            "readback_missing": pair["readback"]["gate"]["missing"],
+            "readback_spurious": pair["readback"]["gate"]["spurious"],
+            "pass": pair["pass"]},
     }
     try:
         import nanobot_plugin as _plug

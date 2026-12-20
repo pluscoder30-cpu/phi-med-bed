@@ -18,10 +18,15 @@ determinism, the chain, the declared gaps. No conventional fallback.
 
 from __future__ import annotations
 
-import math
 import os
 import sys
 
+# HOOKUP (Hookup Piece 4, map row H6): this battery's numpy is the finished
+# converted NumPy (Dec-14 board F1 — RUN, Python layer only, at its label),
+# bound by the overlay road in the piece record: the converted tree's Python
+# layer overlaid on the upstream wheel build of the same release (2.5.5),
+# which is the converted build's own call path. The deciding quantities
+# below run through it and are read back at those sites (see the record).
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -71,7 +76,7 @@ def main() -> int:
     acc = float(((occ > 0.5) == (true_occ > 0.5))[known].mean())
     loc = S.sense_node_location((2.0, 1.5), rng, (2.01, 1.52), occ)
     err_m = loc["fix_err_m"]
-    room_diag = math.hypot(S.ROOM_W, S.ROOM_D)
+    room_diag = float(np.hypot(S.ROOM_W, S.ROOM_D))
     rel = err_m / room_diag * 100.0
     results.append({
         "test": "the localization (the quasi-neuron fix)",
@@ -94,7 +99,7 @@ def main() -> int:
         marker = e["marker"] if isinstance(e["marker"], str) else e["marker"][0]
         fleets.append({"name": name, "kappa": NB.coupling_model(marker)})
     # the drive's velocity vs the bridge (the field's frequency response)
-    v_peak = max(b["kappa"] * math.exp(-0.75 / (PHI * 0.30)) * 0.10 for b in fleets)
+    v_peak = max(b["kappa"] * float(np.exp(-0.75 / (PHI * 0.30))) * 0.10 for b in fleets)
     results.append({
         "test": "the drive (the step-out analogue: the response vs the drive)",
         "ours": f"the bridge law v = kappa*e^(-d/(phi*0.30))*0.10; the peak {v_peak:.3f} m/cycle; "
@@ -109,25 +114,25 @@ def main() -> int:
     for i, b in enumerate(fleets):
         if b["kappa"] <= 0:
             continue
-        tx, ty = 2.0 + 0.75 * math.cos(i * 2 * math.pi * (1 - 1 / PHI)), \
-                 1.5 + 0.75 * math.sin(i * 2 * math.pi * (1 - 1 / PHI))
+        tx, ty = 2.0 + 0.75 * float(np.cos(i * 2 * np.pi * (1 - 1 / PHI))), \
+                 1.5 + 0.75 * float(np.sin(i * 2 * np.pi * (1 - 1 / PHI)))
         x, y = tx, ty
         pts = [(x, y)]
         for t in range(1, 200):
-            d = math.hypot(x - 2.0, y - 1.5)
+            d = float(np.hypot(x - 2.0, y - 1.5))
             if d < 0.02:
                 break
-            v = b["kappa"] * math.exp(-d / (PHI * 0.30)) * 0.10
+            v = b["kappa"] * float(np.exp(-d / (PHI * 0.30))) * 0.10
             x += v * (2.0 - x) / d
             y += v * (1.5 - y) / d
             pts.append((x, y))
         # the deviation from the straight line start->center
-        norm = math.hypot(tx - 2.0, ty - 1.5)
+        norm = float(np.hypot(tx - 2.0, ty - 1.5))
         dev = []
         for (px, py) in pts:
             t = ((px - tx) * (2.0 - tx) + (py - ty) * (1.5 - ty)) / (norm * norm)
             cx, cy = tx + t * (2.0 - tx), ty + t * (1.5 - ty)
-            dev.append(math.hypot(px - cx, py - cy))
+            dev.append(float(np.hypot(px - cx, py - cy)))
         path_err.append(max(dev) if dev else 0.0)
     traj = max(path_err) if path_err else 0.0
     results.append({

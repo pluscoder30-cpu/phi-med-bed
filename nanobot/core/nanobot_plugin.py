@@ -60,6 +60,23 @@ register_paths()
 #: (the walk-up + the XRF_DIR / PHYLLO_DIR env overrides). The instrument is
 #: never edited; it is imported read-only.
 
+# HOOKUP (Hookup Piece 13, sub-piece A, map row H23 — CAN HOOK, IN PART,
+# the part named here): this plugin's fusion counts are the finished
+# created NanoSensorFusion (manifest campaign Board P-028 — CREATED-RUN
+# at its label, Board P-028 CLOSED), bound by the PYTHONPATH road in the
+# piece record: the created tree's parent first on PYTHONPATH, so the
+# import below binds the created tree. The detection report's three
+# counts — the fused air search's found / flagged / usable counts — run
+# through it (provenance_count, a ResidentArray read-back) and are read
+# back at their sites in detect_air. The plugin's coupling/calibration
+# quantities proper (the sigma/mu_r coupling model, the channel reading,
+# the emergence cycles) are float law-forms: neither created surface
+# carries a float quantity, so they stand in this file's own forms at
+# their labels, named in the piece record — not carried as hooked. The
+# read-back leg and the XRF receipt seal leg stand at their own
+# standings (item 6; map §4 C4), untouched.
+import nanosensorfusion  # noqa: E402
+
 from engine import constants as C          # noqa: E402
 from engine import detector as DET          # noqa: E402
 from engine import elements as EL          # noqa: E402
@@ -256,6 +273,34 @@ def readback_gate(arranged, detected, blank_detected) -> dict:
             "blank": sorted(blank_detected)}
 
 
+def readback_quantity(mass_by_z_g: dict, label: str,
+                      spot_cm2: float = 1.0) -> dict:
+    """The read-back leg as a quantity carrier (Stage 2, item 6).
+
+    A caller's decided quantity is carried as the collected mass register
+    (grams per element, keyed by Z) over the declared spot; the register
+    passes through this module's standing read-back leg — `readback()`
+    (the forward spectrum + the inversion) read against the blank through
+    the two-sided `readback_gate()` — and the gate's return is what the
+    caller reads back at its deciding site. Returns the arranged symbols
+    (the register's elements), the detected symbols, the blank, and the
+    gate dict itself. The gate's two sides stand as they stand: on
+    multi-element registers the inversion also reports trace elements
+    beyond the register (the spurious side — the same superset the EM-ear
+    battery records while its own gate reads the arranged subset), so a
+    caller deciding a carried quantity reads the gate's missing side
+    (every arranged element detected) and names the spurious side in its
+    own record; nothing here masks either side.
+    """
+    arranged = sorted({EL.element(int(z)).symbol for z, m in mass_by_z_g.items()
+                       if float(m) > 0.0})
+    detected = readback(mass_by_z_g, label, spot_cm2=spot_cm2)
+    blank = readback({}, f"{label} (the blank)")
+    gate = readback_gate(arranged, detected, blank)
+    return {"arranged": arranged, "detected": detected, "blank": blank,
+            "gate": gate, "balanced": gate["balanced"]}
+
+
 # ---------------------------------------------------------------------------
 # THE DETECTION
 # ---------------------------------------------------------------------------
@@ -294,7 +339,9 @@ def detect_air(element_areal_ug_cm2: dict, radius_nm: float = PARTICLE_RADIUS_NM
                     "(the kappa-coupling) + programmable (the 816D carrier)",
         "sampling": {"radius_nm": radius_nm, "ef_threshold": ef_threshold,
                      "C_min": C.C_CRIT},
-        "n_found": len(found), "n_flagged": len(flagged), "n_usable": len(usable),
+        "n_found": nanosensorfusion.provenance_count(found),
+        "n_flagged": nanosensorfusion.provenance_count(flagged),
+        "n_usable": nanosensorfusion.provenance_count(usable),
         "found": found, "flagged": flagged, "usable": usable,
         "falsifier": "a flagged candidate fails if a blank filter (no air draw) "
                      "reads the same signature; a usable candidate fails if the "

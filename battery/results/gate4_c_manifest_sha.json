@@ -26,7 +26,7 @@
     "manifest_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
     "pcm_payload_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
     "file_sha256": "627233d4ad88db07aadd35acb27eb90e3d11e2692ddc9afc46a7709b948fde4b",
-    "corrected_manifest": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\battery\\results\\gate4_c_manifest_corrected.json"
+    "corrected_manifest": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/battery/results/gate4_c_manifest_corrected.json"
   },
   "findings": [
     "(c) CLOSED: the manifest's sha256 is correctly labelled pcm_payload_sha256; the whole-file hash is labelled file_sha256; the corrected manifest carries both."

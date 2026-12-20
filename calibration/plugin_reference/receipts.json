@@ -5,7 +5,7 @@
     {
       "kind": "calibration-reference",
       "file": "mesh_reference.json",
-      "sha256": "95908dfea469452d00f0eca8d673b8058cb42fa55b621299f88300f1231ea92a",
+      "sha256": "f7eb8cbb4d693fbcbca3b0deab5a566c4c7a6fd3571ace26c8924c55d8bb0243",
       "verdict": "[DECLARED]",
       "model": {
         "name": "phibed_calibration",
@@ -61,7 +61,7 @@
     {
       "kind": "calibration-reference",
       "file": "plugin_tables.json",
-      "sha256": "0f6f2781f0cedddb20765d46a598df806cd529c996ef5fb027b133e620c645e3",
+      "sha256": "151d1d16379180666935ea9f569a104deba55e04e8ab93395b6ea6dda686cb53",
       "verdict": "[DECLARED]",
       "model": {
         "name": "phibed_calibration",
@@ -73,7 +73,7 @@
       }
     }
   ],
-  "folder_sha256": "9e72ced3c364ab7df8047b030e95eed09118a53ce83d735e4c614d6cf05a83f5",
+  "folder_sha256": "12898c6ddcf2b11db208351ee1b1d1298dee99983b94ddc1443e848d064cc943",
   "verdict": "[DECLARED]",
   "model": {
     "name": "phibed_calibration",

@@ -1100,8 +1100,27 @@ def run_one(entry: dict) -> dict:
         numbers, verdict, notes = res["numbers"], res["verdict"], res["notes"]
         error = None
     except Exception as exc:  # noqa: BLE001
-        numbers, verdict, notes = {}, "FAIL", f"the test raised: {exc!r}"
         error = repr(exc)
+        if (isinstance(exc, ModuleNotFoundError)
+                and exc.name in ("recipe_book", "phyllo_lsystem")):
+            # MISSING PIECE -- spoken absence (Stage 1, 2026-12-16): the
+            # module is not carried in this package; its home, as the code
+            # states it (core/nanobot_paths.py), is the assembler's phyllo
+            # grow-sim root (assembler/phyllo/phyllo_portable/sim). The
+            # absence is spoken in this battery's own verdict form, naming
+            # the module; the test's work did not execute, and no module is
+            # substituted or invented to satisfy it.
+            numbers = {"absent_module": exc.name}
+            verdict = "MISSING PIECE"
+            notes = (f"MISSING PIECE -- spoken absence: the module "
+                     f"`{exc.name}` [ABSENT] is not carried in this package "
+                     f"(its home is the assembler's phyllo grow-sim root, "
+                     f"assembler/phyllo/phyllo_portable/sim -- see "
+                     f"core/nanobot_paths.py); this test's work did not "
+                     f"execute. The absence is not a pass. No module is "
+                     f"substituted.")
+        else:
+            numbers, verdict, notes = {}, "FAIL", f"the test raised: {exc!r}"
     return {"id": tid, "external_test": name,
             "corpus_mapping": entry["mapping"],
             "command": f"python batteries/nanobot_competitor_tests.py --test {tid:02d}",
@@ -1153,9 +1172,11 @@ def main(argv=None) -> int:
     n = len(results)
     n_pass = sum(1 for r in results if r["verdict"] == "PASS")
     n_fail = sum(1 for r in results if r["verdict"] == "FAIL")
+    n_missing = sum(1 for r in results if r["verdict"] == "MISSING PIECE")
     n_absent = sum(1 for r in results if r["verdict"] == "ABSENT")
     print("\n" + "=" * 78)
-    print(f"THE SUMMARY: {n} tests  {n_pass} PASS  {n_fail} FAIL  {n_absent} ABSENT")
+    print(f"THE SUMMARY: {n} tests  {n_pass} PASS  {n_fail} FAIL  "
+          f"{n_missing} MISSING PIECE  {n_absent} ABSENT")
     print("=" * 78)
     for r in results:
         print(f"  {r['id']:02d}  {r['verdict']:6s}  {r['external_test']}")
@@ -1201,7 +1222,12 @@ def main(argv=None) -> int:
                       "golden_angle_deg": GA_DEG, "cycle_s": CYCLE_S,
                       "carrier_dim": DIM},
         "summary": {"n_tests": n, "n_pass": n_pass, "n_fail": n_fail,
+                    "n_missing_piece": n_missing,
                     "n_absent": n_absent},
+        "missing_piece": [{"id": r["id"], "external_test": r["external_test"],
+                           "absent_module": r["numbers"].get("absent_module"),
+                           "reason": r["notes"]} for r in results
+                          if r["verdict"] == "MISSING PIECE"],
         "absent": [{"id": r["id"], "external_test": r["external_test"],
                     "reason": r["notes"]} for r in results
                    if r["verdict"] == "ABSENT"],
@@ -1218,7 +1244,10 @@ def main(argv=None) -> int:
     print(f"\nsealed: seq {rc['seq']}  hash {rc['hash'][:16]}...  -> NANOBOT_CHAIN.jsonl")
 
     from sniffer import receipt as R
-    v = R.verify_chain("NANOBOT_CHAIN.jsonl")
+    # the chain's home is the plugin's own data folder (the same road
+    # NB._seal_report sealed through: NB_ROOT/data) — never the caller's
+    # working directory (the wiring fix of Stage 1, 2026-12-16)
+    v = R.verify_chain(os.path.join(NB_ROOT, "data", "NANOBOT_CHAIN.jsonl"))
     print(f"chain verify: n={v['n']} ok={v['ok']} genesis_ok={v['genesis_ok']} "
           f"errors={len(v['errors'])}")
     if v["errors"]:

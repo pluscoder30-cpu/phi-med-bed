@@ -47,7 +47,7 @@
     {
       "kind": "calibration-fixture",
       "file": "ui_reference/session_view_faces.json",
-      "sha256": "324f2c60f9738ff1f79efec0ac20cc94a7b090ade400abed3d17c1157b01cbc6",
+      "sha256": "cd1e1627b655ac782bf9f3ea725506bb845bad543bccffe505eebf31ee9ae395",
       "verdict": "[DECLARED]",
       "model": {
         "name": "phibed_calibration",
@@ -101,7 +101,7 @@
       }
     }
   ],
-  "folder_sha256": "a032e78a32910eed1237e44ff26eb5c80c4e9a551e994464dc290579e476fa8d",
+  "folder_sha256": "4bea972dd3e6b4fa130228886c4b9352497463d91223bf368472251846f70ea3",
   "verdict": "[DECLARED]",
   "model": {
     "name": "phibed_calibration",

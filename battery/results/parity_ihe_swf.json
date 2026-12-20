@@ -56,9 +56,9 @@
     {
       "name": "PARITY_chain_verify_before_workflow",
       "expected": true,
-      "actual": true,
-      "pass": true,
-      "detail": "verify_chain: n=800 errors=[]"
+      "actual": false,
+      "pass": false,
+      "detail": "verify_chain: n=2970 errors=['receipt[0] seq=1: signature', 'receipt[1] seq=2: signature']"
     }
   ],
   "outputs": {
@@ -146,21 +146,21 @@
       "mpps": "1.2.840.10008.5.1.4.32.2",
       "storage_commitment": "1.2.840.10008.5.1.4.1.1.20.1"
     },
-    "chain_verify_ok": true
+    "chain_verify_ok": false
   },
   "findings": [
     "Row 64 (IHE SWF): the message grammar runs IDLE -> WORKLIST_RECEIVED -> STORAGE_COMPLETE -> MPPS_COMPLETE -> STORAGE_COMMITMENT in 4 monotonic transitions; every message validates.",
     "The workflow inputs are bound to the campaign chain (the accession, Study/SOP Instance UIDs and the storage-commitment transaction UID are derived from the emit receipt's hash)."
   ],
   "inputs": {
-    "chain": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\receipts\\PHI_BED_CHAIN.jsonl"
+    "chain": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/receipts/PHI_BED_CHAIN.jsonl"
   },
   "n_assertions": 7,
-  "n_pass": 7,
-  "n_fail": 0,
-  "pass": true,
+  "n_pass": 6,
+  "n_fail": 1,
+  "pass": false,
   "row": "64",
   "module": "battery/corporate_parity/ihe_swf.py",
   "function": "run_ihe_swf",
-  "elapsed_s": 0.581
+  "elapsed_s": 8.244
 }

@@ -78,7 +78,7 @@
           "JUN",
           "FOS"
         ],
-        "t_master_s": 577.2868437273418,
+        "t_master_s": 577.2868437273416,
         "chapter": 3,
         "lane": "ch3",
         "frame": 55419537,
@@ -93,7 +93,7 @@
           "CTLA4",
           "TIGIT"
         ],
-        "t_master_s": 577.7868437273418,
+        "t_master_s": 577.7868437273416,
         "chapter": 3,
         "lane": "ch3",
         "frame": 55467537,
@@ -108,7 +108,7 @@
           "ADAMTS4",
           "ADAMTS5"
         ],
-        "t_master_s": 578.2868437273418,
+        "t_master_s": 578.2868437273416,
         "chapter": 3,
         "lane": "ch3",
         "frame": 55515537,
@@ -123,7 +123,7 @@
           "COL9A1",
           "COL11A1"
         ],
-        "t_master_s": 578.7868437273418,
+        "t_master_s": 578.7868437273416,
         "chapter": 3,
         "lane": "ch3",
         "frame": 55563537,
@@ -138,7 +138,7 @@
           "PDGFB",
           "FGF2"
         ],
-        "t_master_s": 579.2868437273418,
+        "t_master_s": 579.2868437273416,
         "chapter": 3,
         "lane": "ch3",
         "frame": 55611537,
@@ -153,7 +153,7 @@
           "XRCC5",
           "ERCC1"
         ],
-        "t_master_s": 579.7868437273418,
+        "t_master_s": 579.7868437273416,
         "chapter": 3,
         "lane": "ch3",
         "frame": 55659537,
@@ -168,7 +168,7 @@
           "SPP1",
           "COL1A1"
         ],
-        "t_master_s": 580.2868437273418,
+        "t_master_s": 580.2868437273416,
         "chapter": 3,
         "lane": "ch3",
         "frame": 55707537,

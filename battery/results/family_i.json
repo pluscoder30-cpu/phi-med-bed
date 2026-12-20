@@ -42,7 +42,7 @@
         ],
         "zero_free": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "897da29731fa0d0e6e05e3f25f35bb9c54ea703172ae1a3aef2327efa438585d"
+        "receipt_hash": "38bb4c4c8297d3d2bea6de733f93fd6570c9aa85062c6f8c769756c7c3571324"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -119,7 +119,7 @@
           "the dielectron"
         ],
         "ground": 0.6180339887498949,
-        "receipt_hash": "cf1cba7ca1bccd109f69763c0d264313ce74af9d1adac9de45bdedaf95d5a367"
+        "receipt_hash": "e98be7dc0d1f06b51050500e3a556506cc7bd03d87e419757cd64d3265f58c48"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -186,7 +186,7 @@
         "min_digit_frequency_hz": 528.0,
         "max_digit_frequency_hz": 24804.76086725884,
         "ground": 0.6180339887498949,
-        "receipt_hash": "fba3276205dc4c75562e3f412171e494c64a6715e67e06823d5ef52868b6e857"
+        "receipt_hash": "16a3a33d139174048cd16cbfca619e8a6011c86508f262cb0ade5928257cbfe3"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -223,7 +223,7 @@
         "max_carrier": 1.0,
         "n_digits": 9,
         "ground": 0.6180339887498949,
-        "receipt_hash": "7d433e20bed529057ce55ae657ea9ade81e2d52714a8121ca0fb69257b72fc4f"
+        "receipt_hash": "882ee85bed374bc3c84ce5e04c6bc1e67704374b541d49ca39610b53b1ab91b8"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -270,7 +270,7 @@
           9
         ],
         "ground": 0.6180339887498949,
-        "receipt_hash": "9a7fa976689cada72f8d4676aeb5817901c4495c2eaf8f8eae9c77e0db43b2b0"
+        "receipt_hash": "eca5bf1a993c00c9197d00375039b9e8b5dffed477d678865bdb5aec32dbca9a"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -307,7 +307,7 @@
         "min_rung_hz": 528.0,
         "max_rung_hz": 101851281110304.17,
         "ground": 0.6180339887498949,
-        "receipt_hash": "45d4ecf809416c3169e652611fd21b81deef30ea859635c107fb94e3e92c66b0"
+        "receipt_hash": "cda9f48fd4a48d7d0790a86eaffd5baac08fbd36a4cf9deb00e909a947af5171"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -345,7 +345,7 @@
         "min_depth": 3.9405440686182704e-10,
         "max_depth": 76.01315561749645,
         "ground": 0.6180339887498949,
-        "receipt_hash": "91e34f4696a9b195ae661e52e4576fdfd7299177987a8685f280daf3f06d2dd1"
+        "receipt_hash": "a75bd6f97b20fbbed799db58eb40e40a9587f029b7436fc843817501ab8e5594"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -385,7 +385,7 @@
         "invariant_conserved": true,
         "gamma": 0.0118,
         "ground": 0.6180339887498949,
-        "receipt_hash": "b3ada28dfed9f98b388d4c639216d9969958aee507375ae74a03680ccac61e03"
+        "receipt_hash": "6b9e0dc33bfcc51aaf15af5a20e7cbe26e4b24fdec085df3136be99a1fde032a"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -423,7 +423,7 @@
         "min_carrier": 0.1111111111111111,
         "n_digits": 9,
         "ground": 0.6180339887498949,
-        "receipt_hash": "ca94af7fe993b34d5468141c2a92c18a0dc924fb571075de7259e208db1637a7"
+        "receipt_hash": "e93ea93b3beed274cffdc4763102181fafe1551d9daabc143721833f6aa857f5"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -469,7 +469,7 @@
         ],
         "n_scales": 6,
         "ground": 0.6180339887498949,
-        "receipt_hash": "f87b1a2f03c95a1ad310c39d09da00f4d019f80a9927c80f82f6cca3d6714679"
+        "receipt_hash": "82e2b5f5bc24fd94a2c40ab369d3bf288fd6eceeb29e60daf9d3ac548f5295da"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -510,25 +510,25 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the atomic digits = the DBW seed's atomic digits (phibed.register.seed.build_seed_readout): [2, 3, 5, 8, 3, 2, 6, 9, 8, 8], zero-free",
+      "phi_conversion": "the atomic digits = the DBW seed's atomic digits (phibed.register.seed.build_seed_readout): [3, 8, 9, 7, 9, 3, 5, 5, 2, 6], zero-free",
       "artifact": "phibed.register.seed.build_seed_readout (the deterministic seed's atomic digits)",
       "reading": {
         "atomic_digits": [
-          2,
+          3,
+          8,
+          9,
+          7,
+          9,
           3,
           5,
-          8,
-          3,
+          5,
           2,
-          6,
-          9,
-          8,
-          8
+          6
         ],
         "n_atomic": 10,
         "atomic_zero_free": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "7be6c29aa1273fe16909937ea1203987bd235227f5678dfc6ca34b936bbaa1a0"
+        "receipt_hash": "9d39d1e9362953329f306d7ef67ea5e86f85a51c4497cb7660c81dc7f0ce3a09"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -540,22 +540,22 @@
         "expected": "the atomic digits carry the 1-9 alphabet (no zero)",
         "actual": {
           "atomic_digits": [
-            2,
+            3,
+            8,
+            9,
+            7,
+            9,
             3,
             5,
-            8,
-            3,
+            5,
             2,
-            6,
-            9,
-            8,
-            8
+            6
           ],
           "n_atomic": 10,
           "atomic_zero_free": true
         },
         "pass": true,
-        "detail": "the seed's atomic digits are [2, 3, 5, 8, 3, 2, 6, 9, 8, 8] over 10 rungs — the 1-9 alphabet, no zero"
+        "detail": "the seed's atomic digits are [3, 8, 9, 7, 9, 3, 5, 5, 2, 6] over 10 rungs — the 1-9 alphabet, no zero"
       },
       "verdict": "PASS"
     },
@@ -579,7 +579,7 @@
         "ladder_hz_9": 40134.94616603813,
         "gamma": 0.0118,
         "ground": 0.6180339887498949,
-        "receipt_hash": "b477b3673ada0c54af56c118dc0d14c6493dbd42034d34daf50db1671feb8b03"
+        "receipt_hash": "e2e1a8ebd048396878ed1e9f95651a2bb4b2e50cb2db37aff67c08c8b62d6d8e"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -618,7 +618,7 @@
         "fired": true,
         "digit": 0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "5d0d650a9ffbd726836e86f5ac7d0976e59a32d924fdf4d8b323569cc1360c33"
+        "receipt_hash": "fda48a0f5a23510d15846621addc45d6ece2dce89d731dcc0e1ec8ba66a68410"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
@@ -655,7 +655,7 @@
         "fired": true,
         "rung": 999,
         "ground": 0.6180339887498949,
-        "receipt_hash": "df4f5071fba9d9d792571e04c30b76b3b85f0c6b1ed655d2a3e2be2cd7307603"
+        "receipt_hash": "bf644ffeaf6600719ec022b699e33e15e00f278d2e3d2da9bd1cafb38fb36487"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_NANOBOT_RUNG_RANGE_REFUSED",
@@ -708,7 +708,7 @@
         ],
         "n_octaves": 6,
         "ground": 0.6180339887498949,
-        "receipt_hash": "b6f8e16a05715ee66b9bdd9f7dbd522e39e2de130586c1879e3c853fe69ba512"
+        "receipt_hash": "6ec9106149dd49e9e68f462d3771a9ffb0da653a3befe02b46f3c6a4cdf8cd4b"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -762,7 +762,7 @@
         "in": 1,
         "n_rows": 5,
         "ground": 0.6180339887498949,
-        "receipt_hash": "f0de2719f40b0294e816dbbffcedf7ad662fcb84f52cfd23f659651be840de60"
+        "receipt_hash": "8610799aadb26f8ff7f5427cbd3ffd0455de3c6a29aa97b08847a68b74f21def"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -803,7 +803,7 @@
         ],
         "n_states": 4,
         "ground": 0.6180339887498949,
-        "receipt_hash": "6c0bf651499accd7c0d1df482efd3f9d6f0b4c3f56a20234412744c0336d0e8d"
+        "receipt_hash": "ebe312084ce627fa8cf14ac6fd939897b24d5d91c6fa646b8815d343bd3839a3"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -851,7 +851,7 @@
         },
         "n_states": 4,
         "ground": 0.6180339887498949,
-        "receipt_hash": "39e65d763b7a908f9778cd6e2d48af54db427751af00246d8b344a827884b709"
+        "receipt_hash": "5fb037bee0423e5d6d4fbb6d9ea915c5924b1c01c1906b002e9ef02622040b39"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -894,7 +894,7 @@
         "in": 1,
         "out": 5,
         "ground": 0.6180339887498949,
-        "receipt_hash": "ee1bdb2ac41350262b40b43027477b104ac310dd5765be7cff05d953a39845e1"
+        "receipt_hash": "2de767520ba0aa8b5e9be75024386bc7b652d3441d76b6e762107a7dce1f1c2d"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -929,7 +929,7 @@
         "code": "R2_NANOID_TRANSITION_REFUSED",
         "fired": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "79322f436bf08c5d526d14fa4502517d04cd33148223a27708ffdef1cb73f891"
+        "receipt_hash": "b9ad0105983dc310fba52051ad551f0262130bb3d2ff76f1b6d98be6002fd13e"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_NANOID_TRANSITION_REFUSED",
@@ -965,7 +965,7 @@
         "fired": true,
         "digit": 0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "5b6125ce9da27cfaf9b8b4870384c30a911a3d3d549a3cbf575417ac6b026679"
+        "receipt_hash": "a650d713c16fc44b173129734123d21a0ee2e8b6cca3b31ce87c4ab6859defac"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_NANOID_ZERO_REFUSED",
@@ -1001,7 +1001,7 @@
         "fired": true,
         "rung": 0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "146ad5cf3f08184621aaa3aefa9dbf776404c5b5fb79804e87f5918ea9ffebe6"
+        "receipt_hash": "f3f1e8082171850f3f43210b860d2849234c6130b88a7d2d4d43539bfab4b4ca"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_NANOID_ZERO_REFUSED",
@@ -1033,15 +1033,15 @@
       "phi_conversion": "the dispatch record = the air lane's packet_sha256 + the roster rider (phibed.nanoid.air.send_instruction): the witness is of the DEED",
       "artifact": "phibed.nanoid.air.send_instruction (the hashed-packet dispatch)",
       "reading": {
-        "packet_sha256": "4f84257881cd0604abac30fe8dd9d070f6a3ca4d45ea36bbcc91b29885bbd8a5",
-        "bytes_sent": 606,
+        "packet_sha256": "4b62bdbefe089d91c87a161020983dda7457d03ca6504d1a1856a88ce1e0cb2e",
+        "bytes_sent": 371,
         "roster_recorded": true,
         "rider": {
           "directive": "BEGIN",
-          "packet_sha256": "4f84257881cd0604abac30fe8dd9d070f6a3ca4d45ea36bbcc91b29885bbd8a5"
+          "packet_sha256": "4b62bdbefe089d91c87a161020983dda7457d03ca6504d1a1856a88ce1e0cb2e"
         },
         "ground": 0.6180339887498949,
-        "receipt_hash": "f23ec5f9cee628170cfcc3bd9b4618dfa9c9f92143b8af5e09180b949297da98"
+        "receipt_hash": "706cdad6dab1b35cdd20155bbf63de7d209377d831a0cb8c7355fec50b73693f"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1053,12 +1053,12 @@
         "expected": "the packet witness is 64 hex and the roster rider is recorded",
         "actual": {
           "hash_len": 64,
-          "bytes_sent": 606,
+          "bytes_sent": 371,
           "roster_recorded": true,
           "rider_directive": "BEGIN"
         },
         "pass": true,
-        "detail": "the dispatch crossed as a hashed packet: the witness 4f84257881cd0604… (606 bytes) and the roster rider {'directive': 'BEGIN', 'packet_sha256': '4f84257881cd0604abac30fe8dd9d070f6a3ca4d45ea36bbcc91b29885bbd8a5'} — hashed packets or nothing"
+        "detail": "the dispatch crossed as a hashed packet: the witness 4b62bdbefe089d91… (371 bytes) and the roster rider {'directive': 'BEGIN', 'packet_sha256': '4b62bdbefe089d91c87a161020983dda7457d03ca6504d1a1856a88ce1e0cb2e'} — hashed packets or nothing"
       },
       "verdict": "PASS"
     },
@@ -1079,7 +1079,7 @@
         "code": "R2_AIR_TRANSPORT_DROPPED_REFUSED",
         "fired": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "d41561247c892eb7d04019b12cdb92aefb762bd723df2bff3b5f45c5b424772b"
+        "receipt_hash": "adf97ae946f796b934eddfbb203085455d11e9d98786c09fd5fdec510d526c1a"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_AIR_TRANSPORT_DROPPED_REFUSED",
@@ -1116,7 +1116,7 @@
         "map_state": "unbound",
         "n_stale": 0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "35b35f8c5ce926215b61cc0dbbfd3afa5c10804304768c3deaeb3f4ccf58dfca"
+        "receipt_hash": "dbcfed9b122f8b7172920367410fd6278b9f2b4774137ae47837b1a79f77a2ee"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1156,7 +1156,7 @@
         "state_fired": true,
         "nondict_fired": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "f61657a77f49318eeb4fc6cff45debb4539ec6021a02225269499f3b03fd393c"
+        "receipt_hash": "a0af7cad96528568716f50e6d00afab105a603a283012ffc4fa5251b7b0d1bc6"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_NANOID_RIDER_REFUSED",
@@ -1192,7 +1192,7 @@
         "n_rows": 5,
         "n_issued": 5,
         "ground": 0.6180339887498949,
-        "receipt_hash": "a790ed67c7c66a8fa0d321278e9851640e19df756476e55014e00e79b0e43eb6"
+        "receipt_hash": "bcf51dc817c850b3938db628437653fb12c235e63c1cf7827463ddb2a01c5279"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1222,13 +1222,13 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the packet witness = phibed.nanoid.air's packet_sha256: 4f84257881cd0604… (64 hex)",
+      "phi_conversion": "the packet witness = phibed.nanoid.air's packet_sha256: 4b62bdbefe089d91… (64 hex)",
       "artifact": "phibed.nanoid.air.send_instruction (the packet witness)",
       "reading": {
-        "packet_sha256": "4f84257881cd0604abac30fe8dd9d070f6a3ca4d45ea36bbcc91b29885bbd8a5",
+        "packet_sha256": "4b62bdbefe089d91c87a161020983dda7457d03ca6504d1a1856a88ce1e0cb2e",
         "hash_len": 64,
         "ground": 0.6180339887498949,
-        "receipt_hash": "e197e0d075e414a35cf340e1e050be1d9706083950b48d48391caffc4564a7c2"
+        "receipt_hash": "06d58f2f9a00e8d53336dd01794175461126aa2baf90cb6130ecb5aad6857442"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1242,7 +1242,7 @@
           "hash_len": 64
         },
         "pass": true,
-        "detail": "the tracked packet's witness is 4f84257881cd0604… — the sha256 of the ACTUAL transmitted bytes (the deed, not the intention)"
+        "detail": "the tracked packet's witness is 4b62bdbefe089d91… — the sha256 of the ACTUAL transmitted bytes (the deed, not the intention)"
       },
       "verdict": "PASS"
     },
@@ -1263,7 +1263,7 @@
         "rung": 5,
         "digit": 3,
         "ground": 0.6180339887498949,
-        "receipt_hash": "1494c43fe778e231148eb03cc683c7f502a2e7e8a04663c27e4f27722ccadc30"
+        "receipt_hash": "baeca446431eb0f37cbd3bfe60e591bae8ce61426c594a12d6e3e54dd063db51"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1300,7 +1300,7 @@
         "coherence": 0.7496544307606905,
         "rung_hz": 5855.609730299723,
         "ground": 0.6180339887498949,
-        "receipt_hash": "8b5f1bba4834547c7100e5e4392db47d45f135bd7b267d67c4c800d3a46d5180"
+        "receipt_hash": "0d8115868cd47bc66a7e82aa1c08d47d9b5c6ce448fc972e7849b3ffc2883ced"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1337,7 +1337,7 @@
         "address_rung": 5,
         "row_rung": 5,
         "ground": 0.6180339887498949,
-        "receipt_hash": "2c7211a434af88e576668c8e71e12063da65621be202cc273891153d2d9eaa83"
+        "receipt_hash": "c60c40c28842309e109eefebe18a9e31b669cf6225e2aa571915edc06c190585"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1378,7 +1378,7 @@
         "within_gamma": true,
         "gamma": 0.0118,
         "ground": 0.6180339887498949,
-        "receipt_hash": "da276eeab21f0f9eb4c30d2debd3b9e93105f83f827e7d3a0f9a83743e4760ad"
+        "receipt_hash": "aedfad5e3f9fe082efc1df42e303bff3268e528c3f40fd577bb4bfd2c497cf5c"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1415,7 +1415,7 @@
         "lambda_m": 0.125,
         "decay": 0.007124099762028344,
         "ground": 0.6180339887498949,
-        "receipt_hash": "b9d4921643d5b200f24744a8690b3b90d0febf2d2773bb329d25dab1d32d1b33"
+        "receipt_hash": "3e11225f20ddad792d13a85f5c9f60ac1fad3b44b4d2583480f0b21d6232221e"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1451,7 +1451,7 @@
         "per_lambda_dev": 0.0,
         "gamma": 0.0118,
         "ground": 0.6180339887498949,
-        "receipt_hash": "98fb9eca1e8ad3758b9ff43da54135b6f831ea47009c8b9dd072904aa80f59b7"
+        "receipt_hash": "cf49a1af7871e43c3e614f9f3af12a79d79ca9f807aaddad030d0a65a1b574ea"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1518,7 +1518,7 @@
           }
         ],
         "ground": 0.6180339887498949,
-        "receipt_hash": "4dfff428f67adaa37ca999cae1750f66e326a0a713c1d0861081857cad14deee"
+        "receipt_hash": "5d7255a1fa25c8831b8dd45694f97b47f642b39de251b3835d10748b828b302d"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1554,7 +1554,7 @@
         "map_state": "unbound",
         "n_stale": 0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "c0498e7b713e4fbdffbfdf7769e3754364bb64fca31f2532b0a971e7a248e3ba"
+        "receipt_hash": "12777f6111739418ab0a3d936169867500a81d59862f6d8753bcf64cef5ae4c0"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1590,7 +1590,7 @@
         "map_state": "unbound",
         "spoken": "map-unbound — no liveness map is bound to this roster; row freshness is unjudged (absent is spoken, Law 171): flags ride None, nothing halts",
         "ground": 0.6180339887498949,
-        "receipt_hash": "31d392acfce9fd064583033e2577853421e90e3e82342dfab6a1bbca81a1a718"
+        "receipt_hash": "f0ac8a0ba90b37c769cc4785d8c9ec94d67ce6720b534f60bf41c2ee78a347e3"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1620,13 +1620,13 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the packet's byte count = phibed.nanoid.air's bytes_sent: 606 bytes",
+      "phi_conversion": "the packet's byte count = phibed.nanoid.air's bytes_sent: 371 bytes",
       "artifact": "phibed.nanoid.air.send_instruction (the byte count)",
       "reading": {
-        "bytes_sent": 606,
+        "bytes_sent": 371,
         "hash_len": 64,
         "ground": 0.6180339887498949,
-        "receipt_hash": "54fd167a56cf112f673efe5378bc8eae61758e2cad713b06f1b6d2d44f46f44d"
+        "receipt_hash": "cdef4f566d83f4f38fea142bb40247374c22f567c0f776eb6e5ff1a8775c15f2"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1637,10 +1637,10 @@
         "name": "INV_11_packet_bytes",
         "expected": "the packet's byte count is positive (the deed crossed)",
         "actual": {
-          "bytes_sent": 606
+          "bytes_sent": 371
         },
         "pass": true,
-        "detail": "the tracked packet crossed the wire: 606 bytes (the witness 4f84257881cd0604…) — the deed, not the intention"
+        "detail": "the tracked packet crossed the wire: 371 bytes (the witness 4b62bdbefe089d91…) — the deed, not the intention"
       },
       "verdict": "PASS"
     },
@@ -1661,7 +1661,7 @@
         "code": "R2_AIR_ADDRESS_SHAPE_REFUSED",
         "fired": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "2124b3d06ce6b874af174fe90caeb7c933a20c65a5f7696edf79d7aaa048782d"
+        "receipt_hash": "f0c369be607b1d809aa833a6729d1e6b41c08b992fe79f8398834354d8923837"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_AIR_ADDRESS_SHAPE_REFUSED",
@@ -1690,14 +1690,14 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the multi-packet tracking = two packets' witnesses (phibed.nanoid.air): 4f84257881cd0604… vs 528256a71deaaa76…",
+      "phi_conversion": "the multi-packet tracking = two packets' witnesses (phibed.nanoid.air): 4b62bdbefe089d91… vs d6d86429ec4c85c7…",
       "artifact": "phibed.nanoid.air.send_instruction (the multi-packet witnesses)",
       "reading": {
-        "witness_a": "4f84257881cd0604abac30fe8dd9d070f6a3ca4d45ea36bbcc91b29885bbd8a5",
-        "witness_b": "528256a71deaaa76466cb77c4e01b9961df8440763babe13ef1a4ce0b131c61d",
+        "witness_a": "4b62bdbefe089d91c87a161020983dda7457d03ca6504d1a1856a88ce1e0cb2e",
+        "witness_b": "d6d86429ec4c85c7e0495107dcd8e4e7ada6d53505d48b2879fb2186afe941d0",
         "distinct": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "83eef164d8ee28088870378f9379b9cd1cfc61c28b4d4dcd45b21027070f0752"
+        "receipt_hash": "ddc2ad82ef8b57978368925b2a8efd413a72bf62518777c1f615da7c5d52ad40"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1713,7 +1713,7 @@
           "hash_len_b": 64
         },
         "pass": true,
-        "detail": "the multi-packet tracking distinguishes the deeds: 4f84257881cd0604… vs 528256a71deaaa76… (distinct witnesses, 64 hex each)"
+        "detail": "the multi-packet tracking distinguishes the deeds: 4b62bdbefe089d91… vs d6d86429ec4c85c7… (distinct witnesses, 64 hex each)"
       },
       "verdict": "PASS"
     },
@@ -1734,7 +1734,7 @@
         "min_coherence": 0.7496544307606905,
         "max_coherence": 0.9487433314485054,
         "ground": 0.6180339887498949,
-        "receipt_hash": "9e0425b355503f1558bc72bf92a9dc53c537113258c147c4ca8686cde368712f"
+        "receipt_hash": "3754d38699b652708481f9097804cf664fcf941c0d2a01ab38362b47be352a12"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1766,7 +1766,7 @@
       "phi_conversion": "the tracking receipt = the row's sealed reading (phibed.receipts.chain): the WAV-bound witness",
       "artifact": "phibed.receipts.chain + phibed.session._seal (the sealed test report)",
       "reading": {
-        "receipt_hash": "182e460c2394d24ea4d616654ca9d2ddab1801cfd341e3d31e3c74c5ba73e262",
+        "receipt_hash": "36edc5ed3d5118c5ec4047d589e4aa28f3fdd798d8881ee1c9b0dc0ad47d9bb4",
         "hash_len": 64,
         "ground": 0.6180339887498949
       },
@@ -1805,7 +1805,7 @@
         "lambda_m": 0.125,
         "gamma": 0.0118,
         "ground": 0.6180339887498949,
-        "receipt_hash": "4f40d75b22ccc27c1da2ac6dd9c9a7093223d7bb6ed608c3f020a3504f287999"
+        "receipt_hash": "6156437c75b15b58cc5f67f64fab8e67860d248b3cd08c7aeb231d1c7936f8ef"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1843,7 +1843,7 @@
         "distance_m": 1.0,
         "lambda_m": 0.125,
         "ground": 0.6180339887498949,
-        "receipt_hash": "b175917be4c46c0851f776957bd1eaae475e0cfea0d457991ca463ed4a246184"
+        "receipt_hash": "255f2bd7fb1e3909a5914ca0844d9650bda8b600109238a04d8a4adcd28fca0b"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1879,7 +1879,7 @@
         "ratio": 1.618033988749895,
         "ratio_floored": 1.618033988749895,
         "ground": 0.6180339887498949,
-        "receipt_hash": "7eadedd585a7f1e1ad6de35c8bcfc8bffd944eadacb0d50721f6c21832956238"
+        "receipt_hash": "0561d2984fa8afd896ccc681fea8b1264d7c8650e0525f9bda11e8690417aec7"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1915,7 +1915,7 @@
         "ratio": 1.618033988749895,
         "ratio_floored": 1.618033988749895,
         "ground": 0.6180339887498949,
-        "receipt_hash": "80751c50a70dec8f9f6e2c2177b69947cbc06d0ad132ab9ddde65518309812d2"
+        "receipt_hash": "e27bdc79787db13e70653a33e6f40844c70b8104d5e0076633449e0bdddabeb6"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1949,7 +1949,7 @@
       "reading": {
         "per_lambda_retained": 0.5390030827240446,
         "ground": 0.6180339887498949,
-        "receipt_hash": "6b349cb2bec0dca54abace8ee34fcc16c836b39acb7087cb3d938898a60cc950"
+        "receipt_hash": "0acf21ed80b18385cde46feeba880547136c4b4ad436cf54769516b7bd40de28"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1986,7 +1986,7 @@
         "decay_length_m": 0.20225424859373686,
         "gamma": 0.0118,
         "ground": 0.6180339887498949,
-        "receipt_hash": "071f437caca9cf95f70a731ed5cad4c6efc912ebbefd32d1a4a97c2ebb2c6f59"
+        "receipt_hash": "54d5a4b9e4ef55db0e5977c794096d291a9aa3b669c9614f824f49ae82a11f6b"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -2022,7 +2022,7 @@
         "decay_long": 1e-300,
         "fidelity_floor": 1e-300,
         "ground": 0.6180339887498949,
-        "receipt_hash": "d320c9594a0f1108942536ca9e70e71270f5228d3c2e35718bc893fe1154a8e6"
+        "receipt_hash": "3d00277775e1d59eaefbcf65c6088cc5366df71e024c39c8740347a5556614f3"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2067,7 +2067,7 @@
         ],
         "n_endmembers": 8,
         "ground": 0.6180339887498949,
-        "receipt_hash": "1086d696cf805a6a9b4b59fbe61b10f2edc30e7c66525a20346ac56bfb5febea"
+        "receipt_hash": "196bd4e49f391fd45efe05ef3cac9f61682eca10925688b21a8d21388601e12a"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2114,7 +2114,7 @@
         "phi": 1.618033988749895,
         "gamma": 0.0118,
         "ground": 0.6180339887498949,
-        "receipt_hash": "6752589a17eacf31001059982d7db1d13150f94d134938f756add0a4cc8318d3"
+        "receipt_hash": "090890f029214ac1efda8d31e72773fb6fbccf95d08b919f6fa1e605d00bf883"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -2151,7 +2151,7 @@
         "decay_classical": 0.007124099762028344,
         "factor": 1.618033988749895,
         "ground": 0.6180339887498949,
-        "receipt_hash": "201da88a0c43edc717448d6fcc1b9602226360afb33d4b435b220e0475181c18"
+        "receipt_hash": "b400e1d3876d4a5dec074edafa155c5e32065d594d75a42422fde7d299ff16a5"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2189,7 +2189,7 @@
         "distance_m": 1.0,
         "lambda_m": 0.3,
         "ground": 0.6180339887498949,
-        "receipt_hash": "2ce975208e9674a101e059b2714f9b66612b70ad9a582814f9a8c73bc4e9789a"
+        "receipt_hash": "096ccdd65e6a2c2a7a388683a1943a70bc1efef0bcd6a3b223e52a3cf9398cec"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2224,7 +2224,7 @@
         "ratio": 1.618033988749895,
         "ratio_floored": 1.618033988749895,
         "ground": 0.6180339887498949,
-        "receipt_hash": "417a3837458f1ea7c25e547b5c1e9b7464e79019679d143de0a97b5e1aa11252"
+        "receipt_hash": "3e5e8e5eac516128f3a281f087a58ab58388ec7788c4e8e7bfa028874245c739"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2261,7 +2261,7 @@
         "productive": true,
         "on_blueprint": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "912dd369b4d82bc13b5fe8174f9510578e95cc678a041c0514f04dbf48be6a73"
+        "receipt_hash": "c8d4ee4606e88466d61d2a6379445473a40cb1b9a1c4a2ec6bf1ebb53588e356"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2302,7 +2302,7 @@
         ],
         "dormant_streak": 2,
         "ground": 0.6180339887498949,
-        "receipt_hash": "a3d6fa44fa7413439e3eb52249697b2f76e254cc72f621ebc457d260ad3950b5"
+        "receipt_hash": "c4aebd7af9481b2b3455e86436d7a186b274094d1a856217996e927aff1202a3"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2344,7 +2344,7 @@
         ],
         "visibility": 0.05,
         "ground": 0.6180339887498949,
-        "receipt_hash": "41a1746ce359c0ca79330ae73b28c0fe84c6e2c23f81589c84db45b892902893"
+        "receipt_hash": "a2f850602a4f478f42ed1c7dd1d58182d8802fe9518604394419caf48689b3de"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2384,7 +2384,7 @@
         "code": "R2_WATCH_ABSENT_REFUSED",
         "fired": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "8ef64fd06b6b1750040ce5859383b5f3588602298cc65a1dd4af419dba97918a"
+        "receipt_hash": "ebc7e9834f0a056f2e95952bc7816717724c51cffe4a018ebb5874339257ea22"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_WATCH_ABSENT_REFUSED",
@@ -2427,7 +2427,7 @@
           "the meldoid mesh"
         ],
         "ground": 0.6180339887498949,
-        "receipt_hash": "59ca98ad67d951aba0989e18584443b95083a302c9c36597c3ced185d808a545"
+        "receipt_hash": "0ee5e76a4a1634e658164a8d3e95203fbd57f5b9fbebc5c24a19aac91b335935"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2471,7 +2471,7 @@
           "the trained junctions"
         ],
         "ground": 0.6180339887498949,
-        "receipt_hash": "4f71d6b2c3f84e4f8f217c8b170414edae3afa135a481a66633f47ba0356fbb5"
+        "receipt_hash": "4e560a3ff5c29128faacfd91bbac731e33fe762e28dc730b4688686197ac76ef"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2514,7 +2514,7 @@
           "gram ledger"
         ],
         "ground": 0.6180339887498949,
-        "receipt_hash": "a889ff9ed5892eadcd55e1545ddfba12eb75d5787d07865b98c58b6360c63a34"
+        "receipt_hash": "c3a59b6f5586ad39d92675eaa2dafb3a9278f00a63a3267367b2c08f88415b89"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2561,7 +2561,7 @@
           "guard"
         ],
         "ground": 0.6180339887498949,
-        "receipt_hash": "d0716ac54855854fc03a4ab318ef7d51ef13f5b438e42c0fba4b17590f83c3e4"
+        "receipt_hash": "9b11fb20a86072677eae03910084752c2e99d677d08461b64eca844679db1a2b"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2625,7 +2625,7 @@
           "logic": "the carried compute (never the driver)"
         },
         "ground": 0.6180339887498949,
-        "receipt_hash": "4e89cc53e0a9e743ff652b069f58325b0debf39da990c5053106964da4b3ec46"
+        "receipt_hash": "a6e521ed99eb44aebb70cee735927a542afcc8ff94cdfc2a00ad0ad84574ca9f"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2696,7 +2696,7 @@
         },
         "n_rungs": 9,
         "ground": 0.6180339887498949,
-        "receipt_hash": "d33cfdc71a1ce5ee503aa17bb096e56328a29cef53d900495fa02db107cf2411"
+        "receipt_hash": "f5645ad183626417c8a0f2f4f7991d5c5bbcd7106a6b73d1a2e6a19bb1d2a969"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2768,7 +2768,7 @@
         "n_beats": 8,
         "alarms": {},
         "ground": 0.6180339887498949,
-        "receipt_hash": "df22288598b990b80344b4a58686b85af6edce7610e2523d74e86bba4ddef961"
+        "receipt_hash": "c67d9eba654c778d95e3690cc88db796d19923079b2868ffa4e32ff385e14767"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2808,7 +2808,7 @@
           "DORMANT": 3
         },
         "ground": 0.6180339887498949,
-        "receipt_hash": "924e53e7af73c593ff45e5ee78c14fcc7c610a18b859d3eca74b4d4e6088568b"
+        "receipt_hash": "d8923626619540715cd92031b9ae3541c11a6bdd23785b674a609a328a774c14"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2849,7 +2849,7 @@
         "fired": true,
         "digit": 0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "0fb32fce79371ff5b5101691187938d96d21c4115267430de9974b59fcaf17a6"
+        "receipt_hash": "24b6b56d8e910e83bc03374edb732b891654685c7dbc352ad68d81a9f14b82d0"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
@@ -2886,7 +2886,7 @@
         "fired": true,
         "rung": 999,
         "ground": 0.6180339887498949,
-        "receipt_hash": "393fb2c73402df85adcec96fe374182f1b99e144fb5e1615f939a1c2a727085c"
+        "receipt_hash": "6804a6e0d6e08ad905a982693ea050c85a38996c357909bc0da6a9747b981b62"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_NANOBOT_RUNG_RANGE_REFUSED",
@@ -2922,7 +2922,7 @@
         "code": "R2_SAFETY_ZERO_FLOOR_REFUSED",
         "refused": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "66ea62c8d2245503dd55236a48884b9a8965ba8107f135be4f530328c3d1aec1"
+        "receipt_hash": "080b09cda2854cea5ffe805685656dd67f84f4c180a2205f7acc6098931fe711"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_ZERO_FLOOR_REFUSED",
@@ -2960,7 +2960,7 @@
         "observed": 0.5,
         "floor": 0.563263,
         "ground": 0.6180339887498949,
-        "receipt_hash": "641d5758cbbfb07c5bb7a5278ce69f088c6560bfb50af3ac67b5cd64bf4b201e"
+        "receipt_hash": "e290af58600f4ee8a27bb71f3fc0f4e620467e0d6c356637f8c395b08fb72340"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -2997,7 +2997,7 @@
         "in": 5,
         "balanced": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "875f5436b3eeeaa2a892055c3d61f19c87eeae08064648a898b1442927407def"
+        "receipt_hash": "a4326cb2ee41fe984575583fceeb36bb9d6664ecd9fa447d9c42547303488054"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3036,7 +3036,7 @@
         "out": 2,
         "in": 1,
         "ground": 0.6180339887498949,
-        "receipt_hash": "65cf5f5bf9717cb00991e0a91039ca910e28012e134978864cd89c505c7db173"
+        "receipt_hash": "6d0d7dabcdc1eaa0f789eff49303e5d865bd9406b79c4065fa60f5f990b527a9"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
@@ -3076,7 +3076,7 @@
         "balanced": true,
         "identity_delta": 0.0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "e342e87936dd468a5c0ef705dedb75d21bd205458af862f6ff5a31a440e59b76"
+        "receipt_hash": "4c0f3d92f7505022851a79f96fd00d0eb5d557fdb58df5122d356f7cf59129e5"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3116,7 +3116,7 @@
         "below_floor_code": "R2_MINERAL_PLACE_BEYOND_GRANT_REFUSED",
         "floor_g": 0.23606797749978975,
         "ground": 0.6180339887498949,
-        "receipt_hash": "2f8dd1568641d10db0a9f0ada20be37a6af4c62a5942ee079a79bd776db017d8"
+        "receipt_hash": "d1e5f941b9cda8ad3f22468ab6f4e06158065537f60aa6f2b74938eb55251769"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_MINERAL_GRANT_EXCEEDS_STOCK_REFUSED",
@@ -3160,7 +3160,7 @@
           "B4-alphabet-purity"
         ],
         "ground": 0.6180339887498949,
-        "receipt_hash": "b46e9ad1d9c0e26c7d3fec7eb8f201ddb5be987e41824f94967fd134605745e2"
+        "receipt_hash": "fb1069c9fe9746d0f042a7ad336ee3159f325b64b521a8383ad778305a456cd2"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3204,7 +3204,7 @@
         "C_crit": 0.563263,
         "complement": 0.563263,
         "ground": 0.6180339887498949,
-        "receipt_hash": "6d066b10334d9f16d7db2fc821b22544c92b36382320ceded8e0ec16559df35a"
+        "receipt_hash": "f34989ee927ba82a495ebb03b42009df761c783b72e70f57cb49dc3427fb87f5"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3243,7 +3243,7 @@
         "out": 3,
         "in": 3,
         "ground": 0.6180339887498949,
-        "receipt_hash": "f29897ea21a8e04fc77409051c51e21eff7d41c50505f0687947101ea45d82f9"
+        "receipt_hash": "57df06fc974ad84142137a124361307fc1647d8503ffaec5da9a36e428c45270"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3280,10 +3280,10 @@
       "reading": {
         "snapshot_restored": true,
         "digest_match": true,
-        "restored_digest": "2af392419d3fd3d8ac8d7e714c0dc80e9dcf16532328cdd6881dc3849ded9192",
-        "as_found_digest": "2af392419d3fd3d8ac8d7e714c0dc80e9dcf16532328cdd6881dc3849ded9192",
+        "restored_digest": "c5f97581b3b3bb928e5f4bcef12c219d2e6ca4a17c34b166e453b058e84a2f38",
+        "as_found_digest": "c5f97581b3b3bb928e5f4bcef12c219d2e6ca4a17c34b166e453b058e84a2f38",
         "ground": 0.6180339887498949,
-        "receipt_hash": "1bf3d7ba06ce346bfa77e8e8d292cf36133fa11db606b0ab842f0a74ef7cf04c"
+        "receipt_hash": "056f842faef9c39d11eb82a89bc5253f02008574438a09be63a077cd5bec94c0"
       },
       "conversion_kind": "floor",
       "phi_anchor": "leave_as_found",
@@ -3327,7 +3327,7 @@
           "in": 5
         },
         "ground": 0.6180339887498949,
-        "receipt_hash": "7e0839f9406403e89cd35855e11126dc4bdcff44840b1ae4d7b9a789c4af5ba4"
+        "receipt_hash": "6480aca2ccb396e58863b43a6f832aeedeb5e97a929b81f9824eba597325b9b3"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3378,7 +3378,7 @@
           "in": 5
         },
         "ground": 0.6180339887498949,
-        "receipt_hash": "d981c726b9340e2bc567dc040ca51987ca8d973de08282d416584a124f91c346"
+        "receipt_hash": "1a2ae01b2210eba25a05ef4aa28ae0d6b2b6f3c47a594204ccf435454966f745"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3423,7 +3423,7 @@
         "out": 5,
         "in": 5,
         "ground": 0.6180339887498949,
-        "receipt_hash": "467678566f511d00b731264c6429814652bbc8d77362d30673a7e5881152237e"
+        "receipt_hash": "7a6e16096582f3565d22babf829d5ac2bfe3c7e9eecd9995aca32e735e3e5194"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3461,7 +3461,7 @@
         "already_closed": true,
         "census_receipt": null,
         "ground": 0.6180339887498949,
-        "receipt_hash": "2dd818aee7c37b13472c7740c9f35edc33a367ca38a2bc35ba7159dfee3fb15b"
+        "receipt_hash": "ab32786f61014aabba25d4784bc33676d46ce7c8dc86f87d6ff2d8492433e9d8"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3497,7 +3497,7 @@
         "code": "R2_RECALL_STORE_UNREADABLE_REFUSED",
         "refused": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "3372eb4756ab8f6ce5185ab60419c8a94df1a40d03459cbd6785f3bffe5e6fc4"
+        "receipt_hash": "3fab04b9f3b2c960fefec1d2c74e78a3145e43c095735bb7c6cef20b17198a0c"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_RECALL_STORE_UNREADABLE_REFUSED",
@@ -3535,7 +3535,7 @@
         "out": 3,
         "in": 3,
         "ground": 0.6180339887498949,
-        "receipt_hash": "e5af2977fc15d02cc1113ffa8c59f8983c15a0763b2ddcbcf3066f561a5474f6"
+        "receipt_hash": "6e6a799f71e4c7c12cfb9ab168140e8844acda8584715e62ed47b75383c974ab"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3572,7 +3572,7 @@
       "reading": {
         "recall_kind": "recall",
         "ground": 0.6180339887498949,
-        "receipt_hash": "428b31ba9bb647791dfffc8e0bea7a24a789096e5446386e94663b14348c1ee5"
+        "receipt_hash": "e99ddfdad132b315f14f70466f49e6fae8dc19a0578fd8494305a74830057460"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3608,7 +3608,7 @@
         "adjacent": true,
         "chained": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "7736027f8f910d45ee2cb9addc4907966af6b051fb20c97c32041812edf23e15"
+        "receipt_hash": "057694891cb66292e5767f3bca49190f034c86d7da53a4573865174ed62aeafa"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3645,7 +3645,7 @@
         "n_spoken": 5,
         "speaks_unbound": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "06f37ead73a5b98e252711045343e80a63bc80c5997c43a984e5d44d4562f669"
+        "receipt_hash": "2949563161741bf3290df2c498eb19aa6a2f27d5877c08b77aa4972205bee17a"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3684,7 +3684,7 @@
         "live_status": "LIVE",
         "dropped_status": "DROPPED",
         "ground": 0.6180339887498949,
-        "receipt_hash": "9314a746a99e36716f15eabcb62c9f88041c27550e48497f575453ee5829be36"
+        "receipt_hash": "637b493d88d4bfe752160ebf79bcd73571a434406ba7aa4daa6688f3aec2ba16"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3739,7 +3739,7 @@
         ],
         "double_stop_code": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
         "ground": 0.6180339887498949,
-        "receipt_hash": "ff3257a5da3234395e2e6c199a1fa80dcdb3bfb9c87e2120763ebf89c5b54803"
+        "receipt_hash": "cc7b59ff961232f7bbca3e91b263df1b072bad47facccf022e8d0cd01854c72d"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
@@ -3775,10 +3775,10 @@
       "reading": {
         "snapshot_restored": true,
         "digest_match": true,
-        "restored_digest": "2af392419d3fd3d8ac8d7e714c0dc80e9dcf16532328cdd6881dc3849ded9192",
-        "as_found_digest": "2af392419d3fd3d8ac8d7e714c0dc80e9dcf16532328cdd6881dc3849ded9192",
+        "restored_digest": "c5f97581b3b3bb928e5f4bcef12c219d2e6ca4a17c34b166e453b058e84a2f38",
+        "as_found_digest": "c5f97581b3b3bb928e5f4bcef12c219d2e6ca4a17c34b166e453b058e84a2f38",
         "ground": 0.6180339887498949,
-        "receipt_hash": "0f8e5d488971bb800ad6e92efda51d4014fc7d1301474472a0184c845b8f8a48"
+        "receipt_hash": "9e43a9bd85cc7491fc8761d7aa7af71b26db06e6cd2315113413a36a08b39dfe"
       },
       "conversion_kind": "floor",
       "phi_anchor": "leave_as_found",
@@ -3874,7 +3874,7 @@
       "expected": "PASS",
       "actual": "PASS",
       "pass": true,
-      "detail": "CH_11 [characterization] the atomic digits of the DBW seed (1-9, no zero) — the atomic digits = the DBW seed's atomic digits (phibed.register.seed.build_seed_readout): [2, 3, 5, 8, 3, 2, 6, 9, 8, 8], zero-free"
+      "detail": "CH_11 [characterization] the atomic digits of the DBW seed (1-9, no zero) — the atomic digits = the DBW seed's atomic digits (phibed.register.seed.build_seed_readout): [3, 8, 9, 7, 9, 3, 5, 5, 2, 6], zero-free"
     },
     {
       "name": "CH_12_row_verdict",
@@ -3993,7 +3993,7 @@
       "expected": "PASS",
       "actual": "PASS",
       "pass": true,
-      "detail": "INV_01 [in_vivo_tracking_localization] the tracked packet's witness = the sha256 of the ACTUAL wire bytes (the deed, not the intention) — the packet witness = phibed.nanoid.air's packet_sha256: 4f84257881cd0604… (64 hex)"
+      "detail": "INV_01 [in_vivo_tracking_localization] the tracked packet's witness = the sha256 of the ACTUAL wire bytes (the deed, not the intention) — the packet witness = phibed.nanoid.air's packet_sha256: 4b62bdbefe089d91… (64 hex)"
     },
     {
       "name": "INV_02_row_verdict",
@@ -4063,7 +4063,7 @@
       "expected": "PASS",
       "actual": "PASS",
       "pass": true,
-      "detail": "INV_11 [in_vivo_tracking_localization] the packet's byte count (the tracked deed's size) — the packet's byte count = phibed.nanoid.air's bytes_sent: 606 bytes"
+      "detail": "INV_11 [in_vivo_tracking_localization] the packet's byte count (the tracked deed's size) — the packet's byte count = phibed.nanoid.air's bytes_sent: 371 bytes"
     },
     {
       "name": "INV_12_row_verdict",
@@ -4077,7 +4077,7 @@
       "expected": "PASS",
       "actual": "PASS",
       "pass": true,
-      "detail": "INV_13 [in_vivo_tracking_localization] multi-packet tracking: distinct packets carry distinct witnesses — the multi-packet tracking = two packets' witnesses (phibed.nanoid.air): 4f84257881cd0604… vs 528256a71deaaa76…"
+      "detail": "INV_13 [in_vivo_tracking_localization] multi-packet tracking: distinct packets carry distinct witnesses — the multi-packet tracking = two packets' witnesses (phibed.nanoid.air): 4b62bdbefe089d91… vs d6d86429ec4c85c7…"
     },
     {
       "name": "INV_14_row_verdict",
@@ -4823,7 +4823,7 @@
       "R2_SAFETY_ZERO_FLOOR_REFUSED",
       "R2_WATCH_ABSENT_REFUSED"
     ],
-    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+    "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
     "carrier_lattice": {
       "n_carriers": 495,
       "n_rungs": 55,
@@ -4846,11 +4846,11 @@
       "within_gamma": false,
       "recovered": 0.9443083968872632,
       "recovered_within_gamma": true,
-      "air1_sha": "4f84257881cd0604abac30fe8dd9d070f6a3ca4d45ea36bbcc91b29885bbd8a5",
-      "air2_sha": "528256a71deaaa76466cb77c4e01b9961df8440763babe13ef1a4ce0b131c61d",
+      "air1_sha": "4b62bdbefe089d91c87a161020983dda7457d03ca6504d1a1856a88ce1e0cb2e",
+      "air2_sha": "d6d86429ec4c85c7e0495107dcd8e4e7ada6d53505d48b2879fb2186afe941d0",
       "distinct_witnesses": true,
       "hash_len": 64,
-      "bytes_sent": 606
+      "bytes_sent": 371
     },
     "transport": {
       "distance_m": 1.0,
@@ -5053,8 +5053,8 @@
       "stop_ok": true,
       "snapshot_restored": true,
       "complete": true,
-      "restored_digest": "2af392419d3fd3d8ac8d7e714c0dc80e9dcf16532328cdd6881dc3849ded9192",
-      "as_found_digest": "2af392419d3fd3d8ac8d7e714c0dc80e9dcf16532328cdd6881dc3849ded9192",
+      "restored_digest": "c5f97581b3b3bb928e5f4bcef12c219d2e6ca4a17c34b166e453b058e84a2f38",
+      "as_found_digest": "c5f97581b3b3bb928e5f4bcef12c219d2e6ca4a17c34b166e453b058e84a2f38",
       "digest_match": true,
       "sequence": [
         "paused (session.stop: de-cohere to rung-0, never an OFF state, Law 171)",

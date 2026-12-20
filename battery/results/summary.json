@@ -13,9 +13,9 @@
       "n_assertions": 6
     },
     "f3": {
-      "pass": true,
-      "n_pass": 10,
-      "n_assertions": 10
+      "pass": false,
+      "n_pass": 0,
+      "n_assertions": 1
     },
     "f4": {
       "pass": true,
@@ -44,8 +44,8 @@
     }
   },
   "corporate_battery": {
-    "pass": true,
-    "n_pass_rows": 24,
+    "pass": false,
+    "n_pass_rows": 23,
     "n_rows": 24,
     "n_converted_rows": 8,
     "converted_rows": [
@@ -80,7 +80,7 @@
       "A19": "PASS",
       "A20": "PASS",
       "A21": "PASS",
-      "A22": "PASS",
+      "A22": "FAIL",
       "A23": "PASS",
       "A24": "PASS"
     }
@@ -92,9 +92,9 @@
       "n_assertions": 6
     },
     "b_input_hash_binding": {
-      "pass": true,
-      "n_pass": 15,
-      "n_assertions": 15
+      "pass": false,
+      "n_pass": 0,
+      "n_assertions": 1
     },
     "c_manifest_sha": {
       "pass": true,
@@ -108,8 +108,8 @@
     }
   },
   "software_replaces_hardware": {
-    "pass": true,
-    "n_pass": 18,
+    "pass": false,
+    "n_pass": 17,
     "n_rows": 18,
     "row_verdicts": {
       "1": "PASS",
@@ -120,7 +120,7 @@
       "6": "PASS",
       "7": "PASS",
       "8": "PASS",
-      "9": "PASS",
+      "9": "FAIL",
       "10": "PASS",
       "11": "PASS",
       "12": "PASS",
@@ -133,12 +133,12 @@
     }
   },
   "dod": {
-    "pass": true,
-    "n_pass": 7,
+    "pass": false,
+    "n_pass": 0,
     "n_stage_tests": 7,
-    "drill_pass": true,
-    "wall_time_s": 29.48442680000153,
-    "exit_code": 0
+    "drill_pass": false,
+    "wall_time_s": 54.37708841499989,
+    "exit_code": 1
   },
   "family_a": {
     "pass": true,
@@ -251,8 +251,8 @@
     ]
   },
   "family_c": {
-    "pass": true,
-    "n_pass": 55,
+    "pass": false,
+    "n_pass": 50,
     "n_tests": 55,
     "group_counts": {
       "safety_classes": 12,
@@ -295,8 +295,8 @@
     "receipt_kind": "session-proof"
   },
   "family_d": {
-    "pass": true,
-    "n_pass": 45,
+    "pass": false,
+    "n_pass": 44,
     "n_tests": 45,
     "group_counts": {
       "hazard_identification": 10,
@@ -349,7 +349,7 @@
       "RRE_08": "PASS",
       "RRE_09": "PASS",
       "QMS_01": "PASS",
-      "QMS_02": "PASS",
+      "QMS_02": "FAIL",
       "QMS_03": "PASS",
       "QMS_04": "PASS",
       "QMS_05": "PASS",
@@ -461,7 +461,7 @@
         "risk_score": 2.0
       }
     },
-    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+    "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
   },
   "family_e": {
     "pass": true,
@@ -528,11 +528,11 @@
       "R2_SAFETY_HOLD_FAIL"
     ],
     "window_count": 8,
-    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+    "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
   },
   "family_f": {
-    "pass": true,
-    "n_pass": 75,
+    "pass": false,
+    "n_pass": 74,
     "n_tests": 75,
     "group_counts": {
       "bp_noninvasive": 8,
@@ -623,7 +623,7 @@
       "HOM_02": "PASS",
       "HOM_03": "PASS",
       "HOM_04": "PASS",
-      "HOM_05": "PASS",
+      "HOM_05": "FAIL",
       "HOM_06": "PASS",
       "HOM_07": "PASS"
     },
@@ -644,11 +644,11 @@
       "R2_SAFETY_ZERO_FLOOR_REFUSED",
       "R2_WATCH_ABSENT_REFUSED"
     ],
-    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+    "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
   },
   "family_g": {
-    "pass": true,
-    "n_pass": 45,
+    "pass": false,
+    "n_pass": 43,
     "n_tests": 45,
     "group_counts": {
       "hologram_exposure": 12,
@@ -683,7 +683,7 @@
       "HIQ_07": "PASS",
       "HIQ_08": "PASS",
       "HIQ_09": "PASS",
-      "HIQ_10": "PASS",
+      "HIQ_10": "FAIL",
       "HIQ_11": "PASS",
       "HIQ_12": "PASS",
       "MDQ_01": "PASS",
@@ -701,7 +701,7 @@
       "HRD_01": "PASS",
       "HRD_02": "PASS",
       "HRD_03": "PASS",
-      "HRD_04": "PASS",
+      "HRD_04": "FAIL",
       "HRD_05": "PASS",
       "HRD_06": "PASS",
       "HRD_07": "PASS",
@@ -718,11 +718,11 @@
       "R2_BODY_DISPLAY_STRUCTURE_REFUSED",
       "R2_NANOBOT_DIGIT_RANGE_REFUSED"
     ],
-    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+    "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
   },
   "family_h": {
-    "pass": true,
-    "n_pass": 45,
+    "pass": false,
+    "n_pass": 44,
     "n_tests": 45,
     "group_counts": {
       "scaffold_characterization": 10,
@@ -779,7 +779,7 @@
       "VIR_05": "PASS",
       "VIR_06": "PASS",
       "TEMP_01": "PASS",
-      "TEMP_02": "PASS",
+      "TEMP_02": "FAIL",
       "TEMP_03": "PASS",
       "TEMP_04": "PASS",
       "TEMP_05": "PASS",
@@ -803,7 +803,7 @@
       "R2_SAFETY_HOLD_FAIL",
       "R2_SAFETY_ZERO_FLOOR_REFUSED"
     ],
-    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+    "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
   },
   "family_i": {
     "pass": true,
@@ -937,7 +937,7 @@
       "R2_SAFETY_ZERO_FLOOR_REFUSED",
       "R2_WATCH_ABSENT_REFUSED"
     ],
-    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+    "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
   },
   "family_j": {
     "pass": true,
@@ -1010,43 +1010,57 @@
       "R2_SEED_EMPTY_FRAGMENT_REFUSED",
       "R2_SEED_OCTAVES_RANGE_REFUSED"
     ],
-    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+    "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
+  },
+  "static_motion_medical": {
+    "pass": true,
+    "n_rows": 101,
+    "n_failures": 0,
+    "leg_row_counts": {
+      "carriers": 31,
+      "floors": 47,
+      "ceff": 9,
+      "coupling": 6,
+      "corporate": 8
+    },
+    "pair_verdict": "PASS",
+    "exit_code": 0
   },
   "assertions": [
     {
       "name": "F1-F8 all pass",
       "expected": 8,
-      "actual": 8,
-      "pass": true,
-      "detail": "61/61 assertions"
+      "actual": 7,
+      "pass": false,
+      "detail": "51/52 assertions"
     },
     {
       "name": "corporate battery all rows pass",
       "expected": true,
-      "actual": true,
-      "pass": true,
-      "detail": "24/24 rows"
+      "actual": false,
+      "pass": false,
+      "detail": "23/24 rows"
     },
     {
       "name": "gate-4 closures all pass",
       "expected": true,
-      "actual": true,
-      "pass": true,
+      "actual": false,
+      "pass": false,
       "detail": "four holes closed"
     },
     {
       "name": "software-replaces-hardware all rows pass",
       "expected": true,
-      "actual": true,
-      "pass": true,
-      "detail": "18/18 rows"
+      "actual": false,
+      "pass": false,
+      "detail": "17/18 rows"
     },
     {
       "name": "DoD stage-gate battery (the Definition-of-Done referee)",
       "expected": true,
-      "actual": true,
-      "pass": true,
-      "detail": "dod: 7/7 stages in 29.5s"
+      "actual": false,
+      "pass": false,
+      "detail": "dod: 0/7 stages in 54.4s; the UNVERIFIED negative FAILED"
     },
     {
       "name": "family A electrical safety + EMC (the 60 converted tests)",
@@ -1065,16 +1079,16 @@
     {
       "name": "family C software + usability + cybersecurity (the 55 converted tests)",
       "expected": true,
-      "actual": true,
-      "pass": true,
-      "detail": "family C: 55/55 converted tests"
+      "actual": false,
+      "pass": false,
+      "detail": "family C: 50/55 converted tests FAILED"
     },
     {
       "name": "family D risk management + QMS (the 45 converted tests)",
       "expected": true,
-      "actual": true,
-      "pass": true,
-      "detail": "family D: 45/45 converted tests"
+      "actual": false,
+      "pass": false,
+      "detail": "family D: 44/45 converted tests FAILED"
     },
     {
       "name": "family E biocompatibility (the 40 converted tests)",
@@ -1086,23 +1100,23 @@
     {
       "name": "family F particular standards (the 75 converted tests)",
       "expected": true,
-      "actual": true,
-      "pass": true,
-      "detail": "family F: 75/75 converted tests"
+      "actual": false,
+      "pass": false,
+      "detail": "family F: 74/75 converted tests FAILED"
     },
     {
       "name": "family G holography & medical display (the 45 converted tests)",
       "expected": true,
-      "actual": true,
-      "pass": true,
-      "detail": "family G: 45/45 converted tests"
+      "actual": false,
+      "pass": false,
+      "detail": "family G: 43/45 converted tests FAILED"
     },
     {
       "name": "family H regenerative / TEMP (the 45 converted tests)",
       "expected": true,
-      "actual": true,
-      "pass": true,
-      "detail": "family H: 45/45 converted tests"
+      "actual": false,
+      "pass": false,
+      "detail": "family H: 44/45 converted tests FAILED"
     },
     {
       "name": "family I nanobot & meldoid (the 90 converted tests)",
@@ -1117,10 +1131,17 @@
       "actual": true,
       "pass": true,
       "detail": "family J: 40/40 converted tests"
+    },
+    {
+      "name": "the static | motion pair (the medical batteries, 101 rows)",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "detail": "static | motion pair: 101 rows, 0 failures — PASS"
     }
   ],
-  "n_assertions": 15,
-  "n_pass": 15,
-  "n_fail": 0,
-  "pass": true
+  "n_assertions": 16,
+  "n_pass": 6,
+  "n_fail": 10,
+  "pass": false
 }

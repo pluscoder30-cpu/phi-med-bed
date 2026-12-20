@@ -66,6 +66,28 @@
       "detail": "the refusal is the build's own prescription_compiler D_cap gate, not a console message"
     },
     {
+      "name": "PARITY_dose_pair_static_motion",
+      "expected": {
+        "static": "D at kappa=0, measured (S4 grid run)",
+        "motion": "D at kappa=1, measured (fresh box-receipt grid run)",
+        "deviation": "motion - static",
+        "both_vs_D_cap": 0.43673700000000004
+      },
+      "actual": {
+        "static_kappa0": 0.30000000000000004,
+        "motion_kappa1": 0.29793931901712334,
+        "deviation_motion_minus_static": -0.002060680982876706,
+        "D_cap": 0.43673700000000004,
+        "static_within_cap": true,
+        "motion_within_cap": true,
+        "motion_matches_s4_kappa1": true,
+        "static_source": "SIMS/results/s4.json outputs.runs.kappa0.D_mean (measured phi_fdtd-2D-TMz grid run at kappa=0)",
+        "motion_source": "phibed/box/receipt.py::issue_box_receipt (fresh phi_fdtd-2D-TMz grid run at kappa=1, this run)"
+      },
+      "pass": true,
+      "detail": "static (kappa=0, S4 measured) D = 0.30000000000000004 <= 0.43673700000000004; motion (kappa=1, fresh grid run) D = 0.29793931901712334 <= 0.43673700000000004; deviation motion - static = -0.002060680982876706; the fresh motion leg reproduces the S4 measured kappa=1 D digit for digit: True"
+    },
+    {
       "name": "PARITY_omega_C_coherence_dose",
       "expected": 9.041371121,
       "actual": 9.041371121,
@@ -76,6 +98,17 @@
   "outputs": {
     "D_kappa1": 0.29793931901712334,
     "D_kappa0": 0.30000000000000004,
+    "D_pair": {
+      "static_kappa0": 0.30000000000000004,
+      "motion_kappa1": 0.29793931901712334,
+      "deviation_motion_minus_static": -0.002060680982876706,
+      "D_cap": 0.43673700000000004,
+      "static_within_cap": true,
+      "motion_within_cap": true,
+      "motion_matches_s4_kappa1": true,
+      "static_source": "SIMS/results/s4.json outputs.runs.kappa0.D_mean (measured phi_fdtd-2D-TMz grid run at kappa=0)",
+      "motion_source": "phibed/box/receipt.py::issue_box_receipt (fresh phi_fdtd-2D-TMz grid run at kappa=1, this run)"
+    },
     "D_decoherent": 0.4959326359928713,
     "D_cap": 0.43673700000000004,
     "alert_ceiling": 26.204220000000003,
@@ -639,21 +672,23 @@
     "Row 23 (NEMA XR-25): the D-cap 0.436737 is the per-minute notification ceiling; 60 × D_cap = 26.204220 is the cumulative alert ceiling.",
     "The A8 measured D 0.297939/min accumulates 17.87636 over 60 min (admitted); the decoherent-room D 0.495933/min is refused at minute 1.",
     "The refusal is exercised through the build's real prescription_compiler D_cap gate (failing_gate='D_cap').",
+    "PAIR: static (kappa=0, S4 measured) D = 0.30000000000000004 and motion (kappa=1, fresh grid run) D = 0.29793931901712334 compared in one row; deviation motion - static = -0.002060680982876706; both legs hold against D_cap = 0.43673700000000004; the fresh motion leg reproduces the S4 measured kappa=1 D digit for digit.",
     "The build's coherence dose Ω_C = ∫(C − C_crit)⁺ dt accrues 9.041371 over 60 cycles (closed form 9.041371).",
     "Law 7's INTEGER ledger balances over the 60 cycles (served=60 owed=0 granted=60); the float Ω_C is the coherence dose, cross-checked against its closed form (ok=True)."
   ],
   "inputs": {
     "D_kappa1": 0.29793931901712334,
+    "D_kappa0": 0.30000000000000004,
     "D_decoherent": 0.4959326359928713,
     "D_cap": 0.43673700000000004,
     "n_minutes": 60
   },
-  "n_assertions": 7,
-  "n_pass": 7,
+  "n_assertions": 8,
+  "n_pass": 8,
   "n_fail": 0,
   "pass": true,
   "row": "23",
   "module": "battery/corporate_parity/dose_check.py",
   "function": "run_dose_check",
-  "elapsed_s": 28.471
+  "elapsed_s": 21.885
 }

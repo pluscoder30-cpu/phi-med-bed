@@ -92,7 +92,7 @@
     "refusal_details": [
       {
         "seq": 1,
-        "hash": "532b6b0f4725507c91d767afcda17074501a17339bb154e61377ba2906501bf1",
+        "hash": "176218533f559050fc672917512264c651ee8fd1c2790bc61d70b0c76cda67ad",
         "code": "R2_COSMIC_TIER_REFUSED",
         "verify_ok": true,
         "errors": []
@@ -113,7 +113,7 @@
     "1/1 refusals produce a sealed, WAV-bound receipt that re-derives — a refusal is never a console message."
   ],
   "inputs": {
-    "wav": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\SIMS\\results\\s1_sample.wav",
+    "wav": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/SIMS/results/s1_sample.wav",
     "sequence": "refuse -> stop -> resume"
   },
   "n_assertions": 6,
@@ -123,5 +123,5 @@
   "row": "42",
   "module": "battery/corporate_parity/monitor_alarm.py",
   "function": "run_monitor_alarm",
-  "elapsed_s": 0.628
+  "elapsed_s": 0.025
 }

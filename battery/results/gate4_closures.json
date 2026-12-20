@@ -8,9 +8,9 @@
       "n_assertions": 6
     },
     "b_input_hash_binding": {
-      "pass": true,
-      "n_pass": 15,
-      "n_assertions": 15
+      "pass": false,
+      "n_pass": 0,
+      "n_assertions": 1
     },
     "c_manifest_sha": {
       "pass": true,
@@ -32,10 +32,10 @@
       "detail": ""
     },
     {
-      "name": "(b)_input_hash_PASS",
+      "name": "(b)_input_hash_FAIL",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
+      "actual": "FAIL",
+      "pass": false,
       "detail": ""
     },
     {
@@ -54,7 +54,7 @@
     }
   ],
   "n_assertions": 4,
-  "n_pass": 4,
-  "n_fail": 0,
-  "pass": true
+  "n_pass": 3,
+  "n_fail": 1,
+  "pass": false
 }

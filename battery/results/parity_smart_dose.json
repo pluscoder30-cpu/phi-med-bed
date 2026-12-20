@@ -72,7 +72,7 @@
     "receipts": [
       {
         "seq": 1,
-        "hash": "36c737f94a0e1813463a397ffc043dcdf2aae5aa001350ad6ba0c1a7554c7405",
+        "hash": "cd3dafe1baec7b9063c19b15274c1ebe40a8563a6896bd5a47abf3b233d9db47",
         "fields_present": {
           "D": true,
           "D_cap": true,
@@ -86,7 +86,7 @@
       },
       {
         "seq": 2,
-        "hash": "272da12d4cc0d724624b06ad83919151daed55c14c62534ab74f91f712624888",
+        "hash": "546ef5a62509724e875b1293891ebcd9a4b7b8b3ed05ebc32ab8bbde9fd18e5e",
         "fields_present": {
           "D": true,
           "D_cap": true,
@@ -99,7 +99,7 @@
         "pass": false
       }
     ],
-    "temp_chain": "C:\\Users\\delta\\AppData\\Local\\Temp\\phibed_smart_dose_ovm2blny\\PHI_BED_CHAIN.jsonl"
+    "temp_chain": "/tmp/phibed_smart_dose_j19j8mhb/PHI_BED_CHAIN.jsonl"
   },
   "findings": [
     "Row 24 (NEMA XR-29): 2/2 D-cap receipts carry the machine-readable dose record (D, D_cap, C_crit, kappa, solver) — coverage 1.000.",
@@ -113,7 +113,7 @@
       "kappa",
       "solver"
     ],
-    "temp_chain": "C:\\Users\\delta\\AppData\\Local\\Temp\\phibed_smart_dose_ovm2blny\\PHI_BED_CHAIN.jsonl"
+    "temp_chain": "/tmp/phibed_smart_dose_j19j8mhb/PHI_BED_CHAIN.jsonl"
   },
   "n_assertions": 5,
   "n_pass": 5,
@@ -122,5 +122,5 @@
   "row": "24",
   "module": "battery/corporate_parity/dose_check.py",
   "function": "run_smart_dose",
-  "elapsed_s": 28.388
+  "elapsed_s": 20.764
 }

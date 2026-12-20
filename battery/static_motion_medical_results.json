@@ -224,27 +224,27 @@
    "census": [
     {
      "quantity": "F assertions (F1-F8)",
-     "pass": 61,
-     "total": 61
+     "pass": 51,
+     "total": 52
     },
     {
      "quantity": "corporate parity rows (A1-A24)",
-     "pass": 24,
+     "pass": 23,
      "total": 24
     },
     {
      "quantity": "gate-4 closure assertions",
-     "pass": 33,
-     "total": 33
+     "pass": 18,
+     "total": 19
     },
     {
      "quantity": "software-replaces-hardware rows",
-     "pass": 18,
+     "pass": 17,
      "total": 18
     },
     {
      "quantity": "DoD stage tests",
-     "pass": 7,
+     "pass": 0,
      "total": 7
     }
    ]
@@ -1091,11 +1091,11 @@
   {
    "leg": "corporate",
    "quantity": "census \u2014 F assertions (F1-F8)",
-   "static": 61,
-   "motion": 61,
+   "static": 52,
+   "motion": 52,
    "deviation_from_law": 0.0,
    "source": "battery/results/summary.json (the standing census)",
-   "note": "61/61 as the standing summary states it; a count carries no coherence reading \u2014 identical in both forms"
+   "note": "51/52 as the standing summary states it; a count carries no coherence reading \u2014 identical in both forms"
   },
   {
    "leg": "corporate",
@@ -1104,16 +1104,16 @@
    "motion": 24,
    "deviation_from_law": 0.0,
    "source": "battery/results/summary.json (the standing census)",
-   "note": "24/24 as the standing summary states it; a count carries no coherence reading \u2014 identical in both forms"
+   "note": "23/24 as the standing summary states it; a count carries no coherence reading \u2014 identical in both forms"
   },
   {
    "leg": "corporate",
    "quantity": "census \u2014 gate-4 closure assertions",
-   "static": 33,
-   "motion": 33,
+   "static": 19,
+   "motion": 19,
    "deviation_from_law": 0.0,
    "source": "battery/results/summary.json (the standing census)",
-   "note": "33/33 as the standing summary states it; a count carries no coherence reading \u2014 identical in both forms"
+   "note": "18/19 as the standing summary states it; a count carries no coherence reading \u2014 identical in both forms"
   },
   {
    "leg": "corporate",
@@ -1122,7 +1122,7 @@
    "motion": 18,
    "deviation_from_law": 0.0,
    "source": "battery/results/summary.json (the standing census)",
-   "note": "18/18 as the standing summary states it; a count carries no coherence reading \u2014 identical in both forms"
+   "note": "17/18 as the standing summary states it; a count carries no coherence reading \u2014 identical in both forms"
   },
   {
    "leg": "corporate",
@@ -1131,7 +1131,7 @@
    "motion": 7,
    "deviation_from_law": 0.0,
    "source": "battery/results/summary.json (the standing census)",
-   "note": "7/7 as the standing summary states it; a count carries no coherence reading \u2014 identical in both forms"
+   "note": "0/7 as the standing summary states it; a count carries no coherence reading \u2014 identical in both forms"
   },
   {
    "leg": "corporate",

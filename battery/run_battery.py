@@ -12,7 +12,8 @@ converted tests) -> family C (software lifecycle, usability &
 cybersecurity, the 55 converted tests) -> family D (risk management & QMS,
 the 45 converted tests) -> family E (biocompatibility, the 40 converted
 tests) -> family F (particular standards, the 75 converted tests) -> the
-summary.
+static | motion pair (``static_motion_medical.py``, legs A-D the pair
+proper + leg E the corporate census) -> the summary.
 (F8 is the κ=1 rung-selection / drive-table composition assertion — the
 TRANCHE-3 GATE FIX 1 carried deferral.)
 
@@ -330,6 +331,68 @@ def run_family_j_battery() -> dict:
     return result
 
 
+def run_static_motion_pair() -> dict:
+    """Run the STATIC | MOTION PAIR (``battery/static_motion_medical.py`` —
+    Stage 2, Review 2's conversion list item 1) WHOLE through its own
+    ``main()`` and write ``battery/results/static_motion_medical.json``.
+    The pair's own results JSON (``battery/static_motion_medical_results
+    .json``, written by the pair itself beside itself) is read back here;
+    the summary counts the pair's rows compared (the standing bar stated
+    in advance: 101 rows — legs A-D the pair proper: carriers 31, floors
+    47, C_eff 9, coupling 6; plus leg E, the corporate census, 8 rows, a
+    census pair in form only as the file itself states) and its named
+    failures (any difference that is not the law's own)."""
+    import json
+
+    import static_motion_medical
+
+    exit_code = static_motion_medical.main()
+    payload_path = (CAMPAIGN_DIR / "battery"
+                    / "static_motion_medical_results.json")
+    with open(payload_path, encoding="utf-8") as fh:
+        payload = json.load(fh)
+    pair_rows = payload["rows"]
+    pair_failures = payload["failures"]
+    leg_row_counts: dict = {}
+    for r in pair_rows:
+        leg_row_counts[r["leg"]] = leg_row_counts.get(r["leg"], 0) + 1
+    result = {
+        "id": "static_motion_medical",
+        "title": ("the static | motion pair for the medical batteries "
+                  "(legs A-D the pair proper — carriers, floors, C_eff, "
+                  "coupling — plus leg E, the corporate census, a census "
+                  "pair in form only as the file states)"),
+        "n_rows": len(pair_rows),
+        "n_failures": len(pair_failures),
+        "exit_code": int(exit_code),
+        "leg_row_counts": leg_row_counts,
+        "pair_verdict": payload["verdict"],
+        "failures": pair_failures,
+        "assertions": [
+            {"name": "the pair runs whole — every row compared",
+             "expected": 101, "actual": len(pair_rows),
+             "pass": len(pair_rows) == 101,
+             "detail": (f"{len(pair_rows)} rows: "
+                        + ", ".join(f"{leg} {n}" for leg, n
+                                    in leg_row_counts.items()))},
+            {"name": "no named difference that is not the law's own",
+             "expected": 0, "actual": len(pair_failures),
+             "pass": not pair_failures,
+             "detail": payload["verdict"]},
+            {"name": "the pair's own runner exited clean",
+             "expected": 0, "actual": int(exit_code),
+             "pass": int(exit_code) == 0,
+             "detail": f"exit code {int(exit_code)}"},
+        ],
+    }
+    finalize(result)
+    write_result(result["id"], result)
+    verdict = "PASS" if result["pass"] else "FAIL"
+    print(f"[{result['id']}] {verdict}  ({len(pair_rows)} rows, "
+          f"{len(pair_failures)} failures)  {result['title']}")
+    return result
+
+
 def main() -> dict:
     print("=" * 78)
     print("PHI-BED BUILD CAMPAIGN — BATTERY (phase P4)")
@@ -341,7 +404,7 @@ def main() -> dict:
           "(biocompatibility) + family F (particular standards) + family G "
           "(holography & medical display) + family H (regenerative / TEMP) "
           "+ family I (nanobot & meldoid) + family J (calibration-to-body "
-          "& UI)")
+          "& UI) + the static | motion pair (static_motion_medical)")
     print("=" * 78)
     print(f"inputs: wav={INPUTS.wav}")
     print(f"         manifest={INPUTS.manifest}")
@@ -375,6 +438,8 @@ def main() -> dict:
     fam_i = run_family_i_battery()
     print()
     fam_j = run_family_j_battery()
+    print()
+    pair = run_static_motion_pair()
     print()
 
     n_f_pass = sum(1 for r in f_results.values() if r["pass"])
@@ -523,6 +588,14 @@ def main() -> dict:
             "spoken_refusals": fam_j["outputs"]["spoken_refusals"],
             "bound_input_sha256": fam_j["outputs"]["bound_input_sha256"],
         },
+        "static_motion_medical": {
+            "pass": pair["pass"],
+            "n_rows": pair["n_rows"],
+            "n_failures": pair["n_failures"],
+            "leg_row_counts": pair["leg_row_counts"],
+            "pair_verdict": pair["pair_verdict"],
+            "exit_code": pair["exit_code"],
+        },
         "assertions": [],
     }
     summary["assertions"] = [
@@ -596,6 +669,13 @@ def main() -> dict:
          "detail": (f"family J: {fam_j['outputs']['n_pass']}/"
                     f"{fam_j['outputs']['n_tests']} converted tests"
                     + ("" if fam_j["pass"] else " FAILED"))},
+        {"name": "the static | motion pair (the medical batteries, "
+         "101 rows)", "expected": True, "actual": pair["pass"],
+         "pass": pair["pass"],
+         "detail": (f"static | motion pair: {pair['n_rows']} rows, "
+                    f"{pair['n_failures']} failures — "
+                    f"{pair['pair_verdict']}"
+                    + ("" if pair["pass"] else " FAILED"))},
     ]
     finalize(summary)
     write_result("summary", summary)
@@ -642,6 +722,8 @@ def main() -> dict:
     print(f"family J:              {'PASS' if fam_j['pass'] else 'FAIL'}  "
           f"({fam_j['outputs']['n_pass']}/{fam_j['outputs']['n_tests']} "
           f"converted tests)")
+    print(f"Static | motion pair:  {'PASS' if pair['pass'] else 'FAIL'}  "
+          f"({pair['n_rows']} rows, {pair['n_failures']} failures)")
     print(f"OVERALL:               {'PASS' if summary['pass'] else 'FAIL'}")
     print("=" * 78)
     return summary

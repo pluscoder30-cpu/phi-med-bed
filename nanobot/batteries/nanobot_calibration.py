@@ -60,6 +60,24 @@ register_paths()
 
 import nanobot_plugin as NB
 import nanobot_sensors as NS
+
+# HOOKUP (Hookup Piece 13, sub-piece A, map row H23 — CAN HOOK, IN PART,
+# the part named here): this battery's carried calibration count is the
+# finished created NanoCalibration (manifest campaign Board P-028 —
+# CREATED-RUN at its label, Board P-028 CLOSED), bound by the PYTHONPATH
+# road in the piece record: the created tree's parent first on
+# PYTHONPATH, so the import below binds the created tree. The one
+# carried-row quantity its created surface carries in this file — the
+# coil ladder's rung count, a baseline count — runs through it
+# (baseline_count, a ResidentArray read-back) and is read back at its
+# site in calibrate_ladder. The battery's remaining carried quantities
+# are float law-forms and recomputations (the kappa table, the ladder
+# frequencies, the detector/inversion/dwell/golden/sensor rows) which
+# the library's integer surface does not carry; they stand in this
+# file's own forms at their labels, named in the piece record — not
+# carried as hooked. Manifest row 8 (growth/transport) does not hook:
+# it stands at the map's §4 C1 / addendum A3 measure, untouched.
+import nanocalibration
 from engine import coil
 from engine import constants as C
 from engine import detector as DET
@@ -193,7 +211,7 @@ def calibrate_ladder() -> dict:
         "invariant_6dp": round(inv, 6),
         "invariant_match": abs(round(inv, 6) - 40134.946166) < 1e-9,
         "rungs_match": all(abs(a - b) < 1e-3 for a, b in zip(rungs, DOC_RUNGS)),
-        "n_rungs": len(rungs),
+        "n_rungs": nanocalibration.baseline_count(rungs),
         "band_lo_khz": band_lo, "band_hi_khz": band_hi,
         "band_match": (abs(band_lo - DOC_BAND_KHZ[0]) < 0.05
                        and abs(band_hi - DOC_BAND_KHZ[1]) < 0.05),
@@ -973,7 +991,44 @@ def main(argv=None) -> int:
     write = "--write" in argv
     do_seal = "--seal" in argv
 
-    m = build_manifest()
+    try:
+        m = build_manifest()
+    except ModuleNotFoundError as exc:
+        if exc.name not in ("recipe_book", "phyllo_lsystem"):
+            raise
+        # MISSING PIECE -- spoken absence (Stage 1, 2026-12-16): the module
+        # is not carried in this package; its home, as the code states it
+        # (core/nanobot_paths.py), is the assembler's phyllo grow-sim root
+        # (assembler/phyllo/phyllo_portable/sim). The absence is spoken in
+        # this script's own printed form, naming the module and the
+        # unexecuted work, instead of a traceback death; no module is
+        # substituted or invented to satisfy it.
+        print("=" * 100)
+        print("THE CALIBRATION MANIFEST - the bench run's calibrations, audited")
+        print("=" * 100)
+        print("MISSING PIECE -- spoken absence: the module `%s` [ABSENT] -- %s"
+              % (exc.name, exc))
+        print("  its home, as the code states it: the assembler's phyllo "
+              "grow-sim root")
+        print("  (assembler/phyllo/phyllo_portable/sim -- core/nanobot_paths.py, "
+              "PHYLLO_DIR);")
+        print("  it is not carried in this package.")
+        print("  unexecuted work, named as unexecuted: calibrate_growth() (the "
+              "growth/transport")
+        print("  calibration, manifest row 8) did not execute; "
+              "coil_measurement_design(), the")
+        print("  manifest's rows, print_table(), and any --seal / --write work "
+              "did not execute.")
+        print("  The calibrations ahead of it in build_manifest() (kappa, "
+              "ladder, detector,")
+        print("  inversion, dwell, golden angle, sensors) ran inside "
+              "build_manifest(), but the")
+        print("  manifest was never assembled or printed, so no standing is "
+              "claimed for them")
+        print("  from this run.")
+        print("the verdict: MISSING PIECE (a spoken absence) -- not a pass, "
+              "and not a failure")
+        return 1
     print_table(m)
 
     if do_seal:

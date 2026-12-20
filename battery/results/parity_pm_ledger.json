@@ -30,14 +30,14 @@
       "expected": true,
       "actual": true,
       "pass": true,
-      "detail": "seq=1 alg=ES256 input.sha256 bound to the WAV; errors=[]"
+      "detail": "seq=1 alg=SHA256-CHAIN input.sha256 bound to the WAV; errors=[]"
     },
     {
       "name": "PARITY_a18_receipt_hash_matches_run_a18",
       "expected": true,
       "actual": true,
       "pass": true,
-      "detail": "the re-derived receipt's body hash 0e346710a360d78d... equals run_a18()'s recorded 0e346710a360d78d..."
+      "detail": "the re-derived receipt's body hash 136c992ad3cb5664... equals run_a18()'s recorded 136c992ad3cb5664..."
     },
     {
       "name": "PARITY_a18_pe_continuity_within_0p2_ohm",
@@ -70,9 +70,9 @@
   ],
   "outputs": {
     "a18_receipt_verifies": true,
-    "a18_receipt_hash": "0e346710a360d78d96760e8120752ae4b589d3f5bdbb6ca29d23187630723a86",
+    "a18_receipt_hash": "136c992ad3cb5664dca0c85d66a19a092d697e9ba287ecb7842bb145c2a2db69",
     "a18_receipt_seq": 1,
-    "a18_receipt_alg": "ES256",
+    "a18_receipt_alg": "SHA256-CHAIN",
     "hash_matches_run_a18": true,
     "pe_ohm": 0.033600000000000005,
     "pe_continuity_limit_ohm": 0.2,
@@ -101,7 +101,7 @@
         "expected": true,
         "actual": true,
         "pass": true,
-        "detail": "seq=1 alg=ES256 input.sha256 bound"
+        "detail": "seq=1 alg=SHA256-CHAIN input.sha256 bound"
       }
     ],
     "a18_outputs": {
@@ -121,15 +121,15 @@
       "pe_continuity_ohm": 0.033600000000000005,
       "pe_continuity_limit_ohm": 0.2,
       "pe_test_current_a": 1.0,
-      "selftest_receipt_hash": "0e346710a360d78d96760e8120752ae4b589d3f5bdbb6ca29d23187630723a86"
+      "selftest_receipt_hash": "136c992ad3cb5664dca0c85d66a19a092d697e9ba287ecb7842bb145c2a2db69"
     }
   },
   "findings": [
-    "Row 67 (JCI PM): the A18 recurring self-test receipt is the software PM record; it verifies (seq=1, alg=ES256).",
+    "Row 67 (JCI PM): the A18 recurring self-test receipt is the software PM record; it verifies (seq=1, alg=SHA256-CHAIN).",
     "PE continuity = 0.0336 Ω <= 0.2 Ω; patient leakage = 0.1252 µA <= 1 µA; PM completion rate = 100 %."
   ],
   "inputs": {
-    "wav": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\SIMS\\results\\s1_sample.wav",
+    "wav": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/SIMS/results/s1_sample.wav",
     "a18": "battery/corporate/leakage_netlist.py::run_a18"
   },
   "n_assertions": 8,
@@ -139,5 +139,5 @@
   "row": "67",
   "module": "battery/corporate_parity/pm_ledger.py",
   "function": "run_pm_ledger",
-  "elapsed_s": 0.449
+  "elapsed_s": 0.255
 }

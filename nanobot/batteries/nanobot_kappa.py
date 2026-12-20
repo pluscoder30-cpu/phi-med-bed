@@ -18,10 +18,17 @@ calibration. No static limitation: the bed is the hardware; the instrument is th
 
 from __future__ import annotations
 
-import math
 import os
 import sys
 
+# HOOKUP (Hookup Piece 2, map row H6): this battery's numpy is the finished
+# converted NumPy (Dec-14 board F1 — RUN, Python layer only, at its label),
+# bound by the overlay road in the piece record: the converted tree's Python
+# layer overlaid on the upstream wheel build of the same release (2.5.5),
+# which is the converted build's own call path. The kappa deciding
+# magnitudes below run through it (np.hypot) and are read back at those
+# sites. The XRF engine leg is the instrument's own and stands outside
+# this hookup (map §4, C4).
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -46,13 +53,21 @@ def readout_kappa(v_classical_ppm: float, v_phi_ppm: float) -> float:
     """Invert the Law-2396 reading to the coupling kappa.
 
     A still channel (below the coil's floor) reads the GROUND phi^-2, never a
-    bare zero (Law 171/2397); its coupling is 0 (not trainable).
+    bare zero (Law 171/2397). Its kappa READOUT is absent — there is no live
+    channel to invert — so the readout is carried at the phi-ground phi^-1
+    and the absence is spoken (the ``normalize_reading`` form; the plugin's
+    own ``coupling()`` form, which reads a still channel at
+    ``max(coupling_model, phi^-1)`` = phi^-1). The readout standing at the
+    ground is not a trainable coupling: trainability is decided by the
+    kappa MODEL (a still channel's model is 0 — not trainable), never by
+    this readout. Resolved 2026-12-16 (Stage 2, item 8, finding Z-2): the
+    readout no longer returns a bare 0.0 into the sealed report.
     """
     if v_classical_ppm < COIL.MIN_DETECT_PPM:
-        return 0.0
+        return PHI_INV
     denom = PHI_INV * (v_classical_ppm + PHI_INV)
     if denom <= 0.0:
-        return 0.0
+        return PHI_INV
     return (v_phi_ppm - v_classical_ppm) / denom
 
 
@@ -70,14 +85,15 @@ def main() -> int:
 
         # the coil's classical response at the design standoff (the instrument's chain)
         ip, quad = COIL.coin_response_ppm(marker, BASE_HZ, COIL.DESIGN_STANDOFF_M)
-        v_class = math.hypot(ip, quad)
+        v_class = float(np.hypot(ip, quad))
 
         # the field-carried reading: the coil's Law-2396 response (the instrument's reading)
         ip_p, quad_p = COIL.coin_response_ppm_phi(marker, BASE_HZ, COIL.DESIGN_STANDOFF_M,
                                                   kappa_model)
-        v_phi = math.hypot(ip_p, quad_p)
+        v_phi = float(np.hypot(ip_p, quad_p))
         # the reading layer's floor: a still channel reads the ground, never zero
-        if v_class < COIL.MIN_DETECT_PPM:
+        still = v_class < COIL.MIN_DETECT_PPM
+        if still:
             v_phi = PHI_SQ_INV
 
         # the inversion: the kappa the coil reads
@@ -87,27 +103,41 @@ def main() -> int:
         sweep = COIL.sweep_coin(marker, kappa=kappa_model)
         peak = max(sweep, key=lambda r: r["total_ppm"])
 
+        # a still channel's readout is ABSENT, spoken: it is carried at the
+        # phi-ground in the row (Z-2) and carries no closure delta — the
+        # closure below is over the live channels only, stated so.
         rows.append({
             "endmember": name, "marker": marker,
             "kappa_model": kappa_model, "kappa_readout": kappa_readout,
+            "still": bool(still),
+            "absent_spoken": bool(still),
             "v_classical_base_ppm": v_class, "v_phi_base_ppm": v_phi,
-            "delta": abs(kappa_readout - kappa_model),
+            "delta": None if still else abs(kappa_readout - kappa_model),
             "peak_rung": peak["rung"], "peak_ppm": peak["total_ppm"],
             "detection_range_m": COIL.detection_range_m(marker),
         })
-        print(f"  {name:8s} V_cl {v_class:11.2f} ppm  V_phi {v_phi:11.2f} ppm  "
-              f"kappa: the model {kappa_model:.4f}  the coil reads {kappa_readout:.4f}  "
-              f"(delta {abs(kappa_readout - kappa_model):.2e})")
+        if still:
+            print(f"  {name:8s} V_cl {v_class:11.2f} ppm  V_phi {v_phi:11.2f} ppm  "
+                  f"kappa: the model {kappa_model:.4f}  the channel is STILL — "
+                  f"its readout is absent, carried at the phi-ground "
+                  f"{kappa_readout:.4f} and spoken (not trainable)")
+        else:
+            print(f"  {name:8s} V_cl {v_class:11.2f} ppm  V_phi {v_phi:11.2f} ppm  "
+                  f"kappa: the model {kappa_model:.4f}  the coil reads {kappa_readout:.4f}  "
+                  f"(delta {abs(kappa_readout - kappa_model):.2e})")
 
-    worst = max(r["delta"] for r in rows)
-    print(f"\n  the closure: the worst |the readout - the model| = {worst:.3e}")
+    worst = max(r["delta"] for r in rows if r["delta"] is not None)
+    print(f"\n  the closure (the live channels only; a still channel's readout "
+          f"is absent and spoken, never a closure delta): the worst "
+          f"|the readout - the model| = {worst:.3e}")
     ok = worst < 1e-6
     print(f"  THE COIL KAPPA READOUT: {'CALIBRATED — the channel reads the coupling' if ok else 'CHECK'}")
 
     # the zero-discipline: the still channel reads the ground, never zero
     print(f"  the still channel: a sub-floor classical response reads the GROUND "
           f"phi^-2 {PHI_SQ_INV:.10f} ppm, never a bare zero (Law 171/2397); "
-          f"its coupling reads 0 (not trainable)")
+          f"its kappa readout is absent — carried at the phi-ground phi^-1 "
+          f"{PHI_INV:.10f} and spoken; its coupling MODEL is 0 (not trainable)")
 
     report = {
         "run": "THE COIL KAPPA READOUT (the per-material coupling measured on the computer)",
@@ -120,6 +150,8 @@ def main() -> int:
         "worst_delta": worst,
         "calibrated": bool(ok),
         "still_channel_reads": PHI_SQ_INV,
+        "still_channel_kappa_readout": PHI_INV,
+        "still_channel_absent_spoken": True,
     }
     rc = NB._seal_report(report, "NANOBOT_CHAIN.jsonl")
     print(f"\nsealed: seq {rc['seq']}  hash {rc['hash'][:16]}...  -> NANOBOT_CHAIN.jsonl")

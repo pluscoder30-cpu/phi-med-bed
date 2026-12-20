@@ -46,7 +46,7 @@
         "min_coherence": 0.8484593252095213,
         "floor": 1e-300,
         "ground": 0.6180339887498949,
-        "receipt_hash": "09e189a27a1df12edf261647f0dca3d496e6ce5366328ecd158c132e88eb0d1c"
+        "receipt_hash": "ea93257fe3df76f5457dcfa1681f9f610aa48501a3c4c19260b5dd0b1e04ae2c"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -92,7 +92,7 @@
         "max_rel_dev": 0.006338161013886179,
         "bounded": true,
         "f3_violations": [],
-        "receipt_hash": "4301c5d609bcad855fb1a39edb63af469a219abe458c44dfd0001acdea9a7dc8"
+        "receipt_hash": "b0bf0662ef04c1d8b27d6e92a615e920fc12e4d66dd10e882603a78bdc151920"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -137,7 +137,7 @@
           "R2_SAFETY_ZERO_FLOOR_REFUSED: a floor of 0.0 is not a floor — the never-zero discipline refuses the beat as data (never a silent clamp)"
         ],
         "ground": 0.6180339887498949,
-        "receipt_hash": "0ce0b837ffe75c172bfc54d9e0908bcd6feda6d97cb2473c7f65dc4c25bcb61a"
+        "receipt_hash": "02e137bbbcc60338ec9a43921b57d07ab5706bb6108786b017adaf3c30d4d8e4"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_ZERO_FLOOR_REFUSED",
@@ -216,7 +216,7 @@
         "supervised": 250.0,
         "ripple": 100.0,
         "gamma": 0.0118,
-        "receipt_hash": "a20d3181664479f05260935f766c326d74b689673c47220cdd4a183837455cdf"
+        "receipt_hash": "ebc4bad8c15f934e5b2991a208870fc5b1cfa0e4475728d3339d2a4ae5ce6e6c"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -262,7 +262,7 @@
           "absent_spoken": false
         },
         "ground": 0.6180339887498949,
-        "receipt_hash": "6eea4b8a095e10931665105a2990ef859fa4bdd812d6498f7675f2cecd83240d"
+        "receipt_hash": "af5a71cf34a7716c50909cb3aac7616ffa89b4aa677ba1a7d48372c7c2629f25"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -307,7 +307,7 @@
           "digit": 0
         },
         "ground": 0.6180339887498949,
-        "receipt_hash": "3b2f89df4e1e2563628f429cabe9b073484ada4e8181d2fde7f53a5af6b2e8a2"
+        "receipt_hash": "e46d5f69a460b56ac845ff4df0b31777a7d5759a1158d1073f10c7d22895922a"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
@@ -357,7 +357,7 @@
         "min_coherence": 0.9051603633028047,
         "floor": 1e-300,
         "ground": 0.6180339887498949,
-        "receipt_hash": "5c484b3747a1fa6ec1bbfa7e2708063c014aa727a55705960dbffe1d8a25d5d5"
+        "receipt_hash": "e558a73e20c966f06f0c3b42c1dedc31026ca735baee1cc2b95de9579a6dcf85"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -397,7 +397,7 @@
         "ear": "telemetry",
         "reading_null": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "6dfe345b5188b84787e170dfc09c963ebb71d545604c14ef4f622b4fba99c661"
+        "receipt_hash": "5e7ae36bf6cf7a7dc41baf1002bd3fee7b39936f391848c3485e608141b65947"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -655,7 +655,7 @@
         "n_rhythmic": 4,
         "lane_coherence": 0.7496544307606905,
         "ground": 0.6180339887498949,
-        "receipt_hash": "9c2420e4410676922c35f2b2a3c3bd998baeb049ed8ab4d97f06100439cad4b7"
+        "receipt_hash": "c4367a1b8e43bf5cd1fefacf9253c64b358a613e36fc9e1e62373377d41a2bfb"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -698,7 +698,7 @@
         "max_rel_dev": 0.006338161013886179,
         "bounded": true,
         "f3_violations": [],
-        "receipt_hash": "ac23d0e66c8b57f9db8540416bfe2c51e08dfe8b468b0c29d219796593b6fbb0"
+        "receipt_hash": "b76e2948d2d6c46f9b3f1544f6e4fc03bfb0a3b47c0edbaa12605430a73f92c0"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -739,7 +739,7 @@
         "gamma": 0.0118,
         "cycles": 300,
         "within_gamma": true,
-        "receipt_hash": "f17b743d50390f56dceff24fa3f1392510310ffd37f9e50927c08bff281729cb"
+        "receipt_hash": "964b679af04dabd1b06a5c6c3a4d824f7e86691b9f280b12ea88d1a8159de0e4"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -780,7 +780,7 @@
         "floor": 0.563263,
         "c_crit": 0.563263,
         "ground": 0.6180339887498949,
-        "receipt_hash": "0e456bda14daadd7d09dee6f402ebb7f01b1c9302a698373ee1d3e16c6d91ea2"
+        "receipt_hash": "da9becdf22a3f73a03986be54e88864c8be654eb272fbddfa4643cd9d9d9606c"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -824,7 +824,7 @@
         ],
         "refusal_reason": "the capture REFUSED to seal the packet — a contract-violating CSI is never sealed as certified (Law 171: absent is spoken, never invented)",
         "ground": 0.6180339887498949,
-        "receipt_hash": "18a72cb72b1b34072f63d05433f6447de98e340850812f77f2b50d321ec22c76"
+        "receipt_hash": "5db7319af1529a37b7ac8f355f5c9e29eb0f61e525134f9e124603bde111132d"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_CAPTURE_CONTRACT_REFUSED",
@@ -861,7 +861,7 @@
         "value": 0.6180339887498949,
         "absent_spoken": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "e200957c03d1e0ec9383996338002e32cd040a6e51cda3cc1d4dabeb65a97705"
+        "receipt_hash": "aa43ceed746b0374614de20cf1a2972b538c2edf87b7d2fc120ec0ae1cc53287"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -913,7 +913,7 @@
         "min_coherence": 0.7496544307606905,
         "floor": 1e-300,
         "ground": 0.6180339887498949,
-        "receipt_hash": "0e074c65198eaf17ee6abd2fd60f1641429eafc38d18896bf4553ec1109a8733"
+        "receipt_hash": "6b813d874bedf4bb314953ba1113e820293b00a9a427f7d6ea0d1856550b30f0"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -954,7 +954,7 @@
         "max_frequency_hz": 40134.94616603813,
         "expected_invariant": 40134.94616603813,
         "ground": 0.6180339887498949,
-        "receipt_hash": "d1e0e5c34a716401ea71a516ec30dda59088a2bd0e74e531deeabc9f521e46f2"
+        "receipt_hash": "9feb884f3f05d986af954ef04cc021154e701ab374fb2b6a73c37bdf495f0de7"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -993,7 +993,7 @@
         "target": 0.95,
         "gamma": 0.0118,
         "within_gamma": true,
-        "receipt_hash": "82aee3ae8da33293f8987a976d5fb08aba63316d16b2e4777a5f29cad1b976bd"
+        "receipt_hash": "03a3ee1ac2920134676ed772526a6c8c712fe257d687c72ef7c89270bff1c967"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1033,7 +1033,7 @@
         "n_declared": 43,
         "n_rhythmic": 4,
         "ground": 0.6180339887498949,
-        "receipt_hash": "ba1ebfdb39ed34c2b08ccc9c7d4a617d9d48f1c8ec3d1ce498ee705c93cac77f"
+        "receipt_hash": "5751a77badc2d827ef2c6c05a39d69a12172dca31322213698dd6e08e5ecc814"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1114,7 +1114,7 @@
         "d_cap": 0.43673700000000004,
         "c_crit": 0.563263,
         "ground": 0.6180339887498949,
-        "receipt_hash": "b4749f297b1ef58ed6f52c20530606b919fa69882d646c1177b5ee8c00e8e5f5"
+        "receipt_hash": "61064dc958b776f6427b969b308d02efa391533104cc84e971700f101d4caa71"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1178,7 +1178,7 @@
         "balanced": true,
         "law": "served + owed == granted",
         "ground": 0.6180339887498949,
-        "receipt_hash": "c0ed73cc7dd1bd92f55e0726bfa405a3ba67b156a270bbbd5f0fc2d0eb7791f6"
+        "receipt_hash": "7e812a177753c0257184c5e8791c3f31b204d70a40847ed060e91fc79bd1f73f"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1220,7 +1220,7 @@
         "floor": 0.563263,
         "c_crit": 0.563263,
         "ground": 0.6180339887498949,
-        "receipt_hash": "f2355fd7327f91203287d4890a6986a2f94c8f04dead3a40d7a60ccb3a9ca625"
+        "receipt_hash": "5f41ed49827259aa92843b9ef8b0b351297ead5e5e94d056100b04a5040a1680"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -1260,7 +1260,7 @@
         "gamma": 0.0118,
         "within_gamma": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "2078bd8236679cab72701ae19db5898c4b84c7a3d26ec92afc825fb846f152d1"
+        "receipt_hash": "e11dd20a2e9a21a4488700ab4903fd2e6c1ccb6b3ea6088f17977981fce127f9"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1299,7 +1299,7 @@
         "max_frequency_hz": 40134.94616603813,
         "expected_invariant": 40134.94616603813,
         "ground": 0.6180339887498949,
-        "receipt_hash": "85cc59ab4cb1584874d95e70ef181adfcfec1fe96630e7dabe80ee6d12d8fbe1"
+        "receipt_hash": "9ac1f4efbf38860abcec86871296976a629408c2678eb571fdf83528135af474"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1344,7 +1344,7 @@
         "q_failing_gate": "q_guard",
         "serve_verdict": "SERVE",
         "ground": 0.6180339887498949,
-        "receipt_hash": "671a58be5924c3264fb0037e8e1b8655521a42707258f0db0d494d306ca00002"
+        "receipt_hash": "126026ab25446bc3a0ebe6a4751fb826d45973351a66df8826451a7480167394"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1383,7 +1383,7 @@
         "c_final": 0.8487072001866294,
         "bounded": true,
         "f3_violations": [],
-        "receipt_hash": "074f3def3f161a6d8e342942cd6428b66b1255a760eeeff2eef6e3dc4f165c4d"
+        "receipt_hash": "b8190d19ab017e2b9bbda00d28c868b61c669fc8439bf5583daa3867f0484832"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1429,7 +1429,7 @@
         "complete": true,
         "census_balanced": null,
         "ground": 0.6180339887498949,
-        "receipt_hash": "fe47de7ff26b88747e4e8648162e96eccabad1f121366ec11c247da0388a64fa"
+        "receipt_hash": "25ac0770362aba6304264da3ae647146eba8fface794519c4b99b384d1c0e73f"
       },
       "conversion_kind": "floor",
       "phi_anchor": "leave_as_found",
@@ -1498,7 +1498,7 @@
         "balanced": true,
         "law": "served + owed == granted",
         "ground": 0.6180339887498949,
-        "receipt_hash": "9e50ac6672271f651432ef1fe84d2fdef188c41a902e32ce16ac50708fd4bdd5"
+        "receipt_hash": "33e433be323b4d3570d4318f36eef153977ce652d4769eab84b78be568ddb2f3"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1539,7 +1539,7 @@
         "gamma": 0.0118,
         "within_gamma": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "097050eea8dc87e1983164d7f449f503cfe5d4757a9b63fce4fea83ec84c5cfc"
+        "receipt_hash": "ccb4043ecfaffd1da98bb06a1c22ee3c81a31943bc535a4e34bc4ba4bb5f0e48"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1579,7 +1579,7 @@
         "floor": 0.563263,
         "c_crit": 0.563263,
         "ground": 0.6180339887498949,
-        "receipt_hash": "d820d2e8b792441bef0e343d748aa39914a846481ea03afb763fe798fa53ae5d"
+        "receipt_hash": "3e5aba69996afe2b1480f99f8aa1ffb92d3ad995eecb92938d02e5f35eef92f2"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -1630,7 +1630,7 @@
         "ledger_g": 1.0,
         "first_wrap_g": 2.0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "7ecc8c1154977e3568b117af38ba0dc8438b02a5e9977cf3600a07a8d7ddef1a"
+        "receipt_hash": "b869085cbc8666e09e2a707c08acf992fa6a76c934e84994b0b6a9da03816451"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_EMERGENCY_BUDGET_REFUSED",
@@ -1694,7 +1694,7 @@
         },
         "balanced": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "0eff13c393b1c639abcd4b6017f08ab5ba66c516ff0b42b7e27e95f5d08f56ab"
+        "receipt_hash": "b80cead341f98e53934a53e3253f62b8a3face0410f1481088a05cc5e9757ada"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1735,7 +1735,7 @@
         "c_final": 0.8487072001866294,
         "bounded": true,
         "f3_violations": [],
-        "receipt_hash": "d318750b63fcdefaf9878fe41ddca877de973f46e2dfc5e65e7220ccefc3305e"
+        "receipt_hash": "b95eda749ae6910eda93654106e2c057a9e6803fd7211dd6d7268b444c73b95f"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1776,7 +1776,7 @@
         "spoken": "VERIFIED: 1/1 structures measured at-or-toward target (1 VERIFIED, 0 COASTED) — a claim of healing is verified by measurement, never asserted; the display face carries C_TARGET = 0.95.",
         "within_gamma": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "ed43b7ae78334ec8c64bfe2b00be686f09730ffe85e9a2649bfb4210305bce39"
+        "receipt_hash": "d663f6d9ac3d3fd434af9bc0b0c3ae64350d956e4f8e04a6975f0c843042e55d"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1822,7 +1822,7 @@
         "min_coherence": 0.7496544307606905,
         "floor": 1e-300,
         "ground": 0.6180339887498949,
-        "receipt_hash": "9bc2cece1052fed54cb48aefc5f44347c84ed89b7b75c6b9d109d78486ed9f5a"
+        "receipt_hash": "99dd3e2d332328194f5c17ef62ef693e073befca77cc9a8b5d477008303c0a59"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1868,7 +1868,7 @@
         ],
         "code": "R2_WATCH_ABSENT_REFUSED",
         "ground": 0.6180339887498949,
-        "receipt_hash": "78282d25e1f5c6ef8ca87b867c9b4a3413aba7add3e8134af88447028b5476a8"
+        "receipt_hash": "9790506526546d687669b8f03d420e74c680eb93dfeaefc4020cee059c6ec6ed"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_WATCH_ABSENT_REFUSED",
@@ -1909,7 +1909,7 @@
         "tolerance": 6.892839964634662e-12,
         "relationship": "omega_C = sum_n max(C_n - C_crit, 0) (the coherence dose: the corpus's integral of the coherence above the emergence threshold)",
         "ground": 0.6180339887498949,
-        "receipt_hash": "8c1203872a0a23690bcc4f68998bf08dd85d9670c21a6e04d33b7e148ef0baf7"
+        "receipt_hash": "8249213ec6eb1e4459a4d6519f4c26f7f68862747c23a88ab72db68ce89d0236"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1990,7 +1990,7 @@
         "d_cap": 0.43673700000000004,
         "c_crit": 0.563263,
         "ground": 0.6180339887498949,
-        "receipt_hash": "d7b9860c1b90f1e7143f169b4af04641351792e33270898a4b098c07b926b31f"
+        "receipt_hash": "1b65a114c57e002aa5feddc09cd569c0e3da62168a88789e15c4964ca063a88b"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2039,7 +2039,7 @@
         "sterility_ceiling": 0.05,
         "observed": 0.2,
         "ground": 0.6180339887498949,
-        "receipt_hash": "d0b63bb1a9d1dedc3c68968287104897f77ba131b4a099c24534c527a7dfe94f"
+        "receipt_hash": "74bd09ccbabf4ddd3af85974dd5f8f06bd79bd8e5ee4b058d0e2a0d0d52d2cc0"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_EMERGENCY_STERILITY_REFUSED",
@@ -2079,7 +2079,7 @@
         "gamma": 0.0118,
         "within_gamma": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "e576194c83a8394fc48708dec29dfa8ab087d3ed457d716b926f49a096d7a97e"
+        "receipt_hash": "c81bbfac41ba3f787598746b4128be0e66f108e6ead755166fb1d20b063f31f6"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -2117,7 +2117,7 @@
         "bedside": 0.5,
         "supervised": 1.0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "02022b768b8141037bb07db816ac1d791e65355989e6e61ded3fd8abe236503b"
+        "receipt_hash": "be47d8ea96f810da90ed0eb21ac7e4e76f5d9a88956d4b246ea94e743f7cab8d"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2186,7 +2186,7 @@
         "cap_within": true,
         "cap_over": false,
         "ground": 0.6180339887498949,
-        "receipt_hash": "282e16eaba3f97c7b719b54785f60cf7de77982566a82225b2edc14e607c51ae"
+        "receipt_hash": "ab682e85775d9e5eb68b8f380e8ebebddc8f4470744e21ee382cea2f31487f33"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2254,7 +2254,7 @@
         "q_failing_gate": "q_guard",
         "serve_verdict": "SERVE",
         "ground": 0.6180339887498949,
-        "receipt_hash": "2763d0e87bf7df8cc18d83bb2f8e6c9bbfb041d7afce9b06300c6f72c5419280"
+        "receipt_hash": "17f1f701c08131cd1b398470544ac365e52cc7d85615065aa9676114f066ecf1"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2293,7 +2293,7 @@
         "reading": null,
         "ear": "telemetry",
         "ground": 0.6180339887498949,
-        "receipt_hash": "eddb6c6af2d1c5b7eb1693e20b13457078adc3c4e36d4da59336402a53c16d43"
+        "receipt_hash": "75422d9c334366d9949fcb861d9b98e38fbe568831dba9205ef4f784f13004bc"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2357,7 +2357,7 @@
         "balanced": true,
         "law": "served + owed == granted",
         "ground": 0.6180339887498949,
-        "receipt_hash": "26f392a6f56abdf343d364d58ee1716606ed1c8ff800d71ab34964a357c371f5"
+        "receipt_hash": "c1fe27d753c99e1a3347e52a5e7c1b02c38d6ba62d8e0b02436c60f43e1b5e41"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2423,7 +2423,7 @@
         "balanced": true,
         "law": "served + owed == granted",
         "ground": 0.6180339887498949,
-        "receipt_hash": "077531cafe06b3655cf8b444ed8ceffc8145b837a5760c4a7b10a5f242099407"
+        "receipt_hash": "b36ceee678798b1a1d36559b9e89dab2876cb477081307d23d8ddf7f01187749"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2503,7 +2503,7 @@
         "supervised": 250.0,
         "ripple": 100.0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "41214e030e0fb01b37a2654117e43e49e448208ac2119b928265e9079779354b"
+        "receipt_hash": "7911305c6c4b54ddb9e65eb18447e5f6f723a352db4443ffc578d293316d963d"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2553,7 +2553,7 @@
         "c_channel": 0.9,
         "channel_prepared": 0.945,
         "ground": 0.6180339887498949,
-        "receipt_hash": "0255276637e40ba269d45f526a54aa175acd936e5913d6a048d4e8a7b5f41a22"
+        "receipt_hash": "c5f6de1d2281e548149c849c3d91e862812b5ea73f741dfee411df752651a1a7"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_EMERGENCY_FIELD_NOT_READY_REFUSED",
@@ -2594,7 +2594,7 @@
         "cap_default": 190.0,
         "within_gamma": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "53bec849555b5c8fb5f352591808e760f364e5709b2f02d4df1b14e1a496407d"
+        "receipt_hash": "97f5f4a03f4cc6f1f6451503cf9f78e5db4b1081441d9a532f1088cd926da437"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -2672,7 +2672,7 @@
         "supervised": 250.0,
         "ripple": 100.0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "f78184efad95d767eb8feed0d5f2dbcef9f29c555820fda41bd92a5d1f585a9d"
+        "receipt_hash": "c7907bc5385dcf3ab960e5a07e1f840ec658d1d3025946da11fc213286010a00"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2710,7 +2710,7 @@
         "ear": "xrf",
         "reading_null": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "6ad526a8bfd2fd18f37011c2da2074482c4785f32d26705c2512d39aeba20c8a"
+        "receipt_hash": "7b8c337a5604b5c2fee615cdba7cda7f703029749b5ccf8fce135b6b3563cd4a"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2749,7 +2749,7 @@
         "max_frequency_hz": 40134.94616603813,
         "expected_invariant": 40134.94616603813,
         "ground": 0.6180339887498949,
-        "receipt_hash": "0205a22f0ec704285fd01b4fb4795699a4f92e783b842b0520f9b5db1833c5e6"
+        "receipt_hash": "9a0d67f928b3344f13b0d5a71080e08f0f6fcf0a472639c8fa6a8da79926d144"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2795,7 +2795,7 @@
         "d_cap": 0.43673700000000004,
         "c_crit": 0.563263,
         "ground": 0.6180339887498949,
-        "receipt_hash": "c7a2a10abb5d4a73e5305ec838b349c9ec887ea31dee93b2145bdaeebbff07a5"
+        "receipt_hash": "187e69a1a20e6fb271c8cc733df5b244ae44efb4ad0a7b95188ef446a334b382"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2834,7 +2834,7 @@
         "reason": null,
         "ledger_balance_g": 0.01,
         "ground": 0.6180339887498949,
-        "receipt_hash": "22bd31e1383be50c86b57489236d1b5e32a2a7da4575acc1753aff25b774778b"
+        "receipt_hash": "13cd829fd3ec4e0edcd96051de17088fb995adc8d90ad425f6775b35bf062f34"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
@@ -2873,7 +2873,7 @@
         "floor": 0.563263,
         "c_crit": 0.563263,
         "ground": 0.6180339887498949,
-        "receipt_hash": "6534c0bf5c1d5c7f00e649cd4500b2217da63e4a88a53874ce6dcf3ae8902705"
+        "receipt_hash": "9e051d528e7136ed40fbdb9eeac8508ce52cc1e3a69d5a332a71f69c1c06f1c2"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -2916,7 +2916,7 @@
         "recovered_within_gamma": true,
         "ground": 0.6180339887498949,
         "gamma": 0.0118,
-        "receipt_hash": "10049dc03766851778cfc965d8d84c5736c6e07b9f8eb3ef89ba7f04935570bd"
+        "receipt_hash": "d1e53399932cae4ca462f4e944501a3579d9c21efbf57af36093abc431a9fa26"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -2956,7 +2956,7 @@
         "max_frequency_hz": 40134.94616603813,
         "expected_invariant": 40134.94616603813,
         "ground": 0.6180339887498949,
-        "receipt_hash": "1632c21f223f5e602e8db5afe578e55b51442306ca8a44b1299e9161085c19ed"
+        "receipt_hash": "4bc14684d3a643b8e538449b4453cab2bacf612c4e0968a6b49c35688e0e45f3"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -2991,7 +2991,7 @@
       "reading": {
         "C_mean_voxel": 0.7020606809828767,
         "C_min_voxel": 0.7000005454453014,
-        "C_max_voxel": 0.7142574818245028,
+        "C_max_voxel": 0.7142574818245011,
         "n_voxel_cells": 12545,
         "spatial": {
           "voxel_size_m": 0.005,
@@ -3005,7 +3005,7 @@
         },
         "declaration": "the 2D TMz grid has no z-axis: the slice geometry is the field's spatial resolution (the voxel size + the FDTD propagation extent), computed — no slice thickness/position is claimed",
         "ground": 0.6180339887498949,
-        "receipt_hash": "5ccec12d08a25a09110074a98a7a30d392c2665cc1149fda105abd3f3dbc6c80"
+        "receipt_hash": "49932ca355a193d0a52466a2142ff7a8f5e8124940a452b7ccddd393739c6e00"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3047,7 +3047,7 @@
         "frame": 213592547,
         "t_master_s": 2224.9223594996215,
         "ground": 0.6180339887498949,
-        "receipt_hash": "ce79d708617dc5db7d256ad3ac363bf01e055cd5466754e7bc7127a950b9e2e3"
+        "receipt_hash": "793cdfabe9935310030bf2a44992c1c4c88c07bbe6c76de2c72a2d95d857957c"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3095,7 +3095,7 @@
         "d_cap": 0.43673700000000004,
         "c_crit": 0.563263,
         "ground": 0.6180339887498949,
-        "receipt_hash": "c4605f116aa63e66dfd258a9f26805d290dafecad38b1fded7078d6a97967a9c"
+        "receipt_hash": "3e5242958b2fa7c9b3f75a1b7924b1bdb7e2c160136c558d79efac90cf2b6289"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3134,7 +3134,7 @@
         "floor": 0.563263,
         "c_crit": 0.563263,
         "ground": 0.6180339887498949,
-        "receipt_hash": "b6ec754e76744bba892d9428fa0b3d0a1efec54da3eca2109591d1c240884d02"
+        "receipt_hash": "6e48136c267efbd7c02a3f697e53559601c0b56e64a2a73804d882c6565c508c"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -3178,7 +3178,7 @@
         "fdtd_propagation_extent_m": 3.5355339059327373,
         "declaration": "the 2D TMz grid has no z-axis: the slice geometry is the field's spatial resolution (the voxel size + the FDTD propagation extent), computed — no slice thickness/position is claimed",
         "ground": 0.6180339887498949,
-        "receipt_hash": "ba1aa0bb575dbbd7203db26d6035409677be307c069b6a3ed9d521aa2c7b3d5e"
+        "receipt_hash": "3c51bb8ee2f67fb3567c5ac4d0665f165634041a0929d98876e70b5cb79351e6"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3235,7 +3235,7 @@
         "missing_found": false,
         "missing_code": "R2_PLAN_MISSING_REFUSED",
         "ground": 0.6180339887498949,
-        "receipt_hash": "01d2b59ab1974f2d7fa8de84347675dfa31ed89b437c6b783c7bd947c139ec61"
+        "receipt_hash": "16e23007a7503b07a30b642de2301634caa4b0584ab5c6de24945f867cb3a017"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_PLAN_MISSING_REFUSED",
@@ -3277,7 +3277,7 @@
         "regressed_verdict": "REGRESSED",
         "unmeasured_verdict": "UNMEASURED",
         "ground": 0.6180339887498949,
-        "receipt_hash": "b8bdc6884b3e6f545291da53decaf5588be0f5e2457acc06cba9c74c51b34d83"
+        "receipt_hash": "7d01db265bb690ed762633bd7a94faa6d30c78e568553a3576dbe967930c66b3"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -3317,7 +3317,7 @@
         "after": 0.95,
         "target": 0.95,
         "ground": 0.6180339887498949,
-        "receipt_hash": "05be7f5d777bd9e907a1af820533912e3b35d66e1fef6837ac7b399deed32e92"
+        "receipt_hash": "5cc4f845a54240cdd12324eaf41c0fa03feef33eafc3fee51c21bcb6d2bbe754"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3358,7 +3358,7 @@
         "d_cap": 0.43673700000000004,
         "c_crit": 0.563263,
         "ground": 0.6180339887498949,
-        "receipt_hash": "1928567cfae949ca56f9afcf0a1593d3a69ecf7cf28048040d85b2d159d398e2"
+        "receipt_hash": "f9cb6afb4f88515d23ca2a95528311947d3b784e897304e6f1043651dd7f2f5b"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_DISPATCH_EMPTY_CAST_REFUSED",
@@ -3397,7 +3397,7 @@
         "staleness_s": 31.0,
         "budget_s": 30.0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "ea0fb0c8529648114810566fd9ec18fea4c05211caa589534623fb5f3203b016"
+        "receipt_hash": "6f55242ec4af6a9b447985adbab09d7b2702e18e38ce55b1a45c01cc842449b7"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_MAP_STALE_REFUSED",
@@ -3439,7 +3439,7 @@
         },
         "reason": "R2_NANOID_CENSUS_UNBALANCED_REFUSED: the swarm does not balance — out=1 in=0 (served + owed == granted, Law 7; owed=1 soul(s) still outside) — the working set cannot close while the dose has not crossed both ways",
         "ground": 0.6180339887498949,
-        "receipt_hash": "debde5efd8cff3a1dcdfedb814c4bc075c3a5d2f102591798d939f53b7b76238"
+        "receipt_hash": "520812717b9fb4d5ce75b0b234cd9eb2d93625797c728e85038bd4d3e67a5a63"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
@@ -3481,7 +3481,7 @@
         "code": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
         "reason": "a safety stop already ran (the snapshot is restored; the receipt stands in the chain) — the second stop is REFUSED: 'family F: a second stop' cannot re-stop a stopped governor",
         "ground": 0.6180339887498949,
-        "receipt_hash": "f8990850b2a1fdce68c90989eaff78fe7d3f65b4c99eb67f5822c7011c4e5038"
+        "receipt_hash": "c793582feb9026405dfccce377dfdcb4eaed473f98955b15bcffb5c6690c3f06"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_ALREADY_STOPPED_REFUSED",
@@ -3518,7 +3518,7 @@
         "bedside": 0.5,
         "supervised": 1.0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "32b542341a60c83796ed5091a60c8be191048829cfb0313faf4fe994bf168c1a"
+        "receipt_hash": "8729905cb2171c5ed12c81f340b97945aeb41e7a8066bdae5ff6b3c677cc574f"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3587,7 +3587,7 @@
         "serve_verdict": "SERVE",
         "d_cap": 0.43673700000000004,
         "ground": 0.6180339887498949,
-        "receipt_hash": "dce05283ea79b23f9201287493722db1b48be4250f670a487b11253496c24f21"
+        "receipt_hash": "1b8f2c8ef4aeb9aee0376e2c02210de447c833af1ce3131bf86ed4f5a54af4a3"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3631,7 +3631,7 @@
         "absent_code": "R2_WATCH_ABSENT_REFUSED",
         "drift_verdict": "UNDERWATCH",
         "ground": 0.6180339887498949,
-        "receipt_hash": "38a0cc6b8fd792baed58def5150fe8354de4bd2404ad1e9dbf0537984431728b"
+        "receipt_hash": "aedf5c30cb7ddde627e5677686ce423350610232dd74372696690b566aee266b"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3672,7 +3672,7 @@
         "floor": 0.563263,
         "c_crit": 0.563263,
         "ground": 0.6180339887498949,
-        "receipt_hash": "7ecdc5d15496cea906a0f70e4d4196ba28122bf37b0938fd4aebf82c279aa039"
+        "receipt_hash": "78fac0c7926ba62df44d7678f5fc8aac5078a042bc80a9e9903e1fc320a36aa9"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_SAFETY_HOLD_FAIL",
@@ -3705,15 +3705,15 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the sustainability record = the campaign's receipt chain (phibed.receipts.chain.verify_chain): ok = True, n = 2525, genesis_ok = True",
+      "phi_conversion": "the sustainability record = the campaign's receipt chain (phibed.receipts.chain.verify_chain): ok = False, n = 2932, genesis_ok = True",
       "artifact": "phibed.receipts.chain.verify_chain (the append-only WAV-bound chain)",
       "reading": {
         "exists": true,
-        "ok": true,
-        "n": 2525,
+        "ok": false,
+        "n": 2932,
         "genesis_ok": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "9b432e11b8665a32b80e42567921308a06b46d129fbe758ba8dad5a571381ea5"
+        "receipt_hash": "7fcb0f23321b59522a83dbd428a06b21f91479b0ab3a31b0e4e524e60e0d1cfa"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3724,14 +3724,14 @@
         "name": "HOM_05_sustainability_chain",
         "expected": "the receipt chain verifies (ok + genesis_ok, a positive receipt count)",
         "actual": {
-          "ok": true,
-          "n": 2525,
+          "ok": false,
+          "n": 2932,
           "genesis_ok": true
         },
-        "pass": true,
-        "detail": "the sustainability record is the receipt chain: ok = True, n = 2525, genesis_ok = True — the record is append-only, never rewritten"
+        "pass": false,
+        "detail": "the sustainability record is the receipt chain: ok = False, n = 2932, genesis_ok = True — the record is append-only, never rewritten"
       },
-      "verdict": "PASS"
+      "verdict": "FAIL"
     },
     {
       "id": "HOM_06",
@@ -3751,7 +3751,7 @@
         "drone_carrier_hz": 7.83,
         "drone_amplitude": 0.6180339887498949,
         "ground": 0.6180339887498949,
-        "receipt_hash": "656daac6197da63b8ae94d4261960b23517b0399fd51917c5fce6029748e62e5"
+        "receipt_hash": "454b7c35a77acabc2daa28c9d96c5393adc19a6afd8a0a35b9ff4d173e7d4f9b"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3790,7 +3790,7 @@
         "parity_ok": true,
         "summary_consistent": true,
         "record": "the management review",
-        "receipt_hash": "360e4b164def60988ac533943e4d10fff86e2568a57ead0a36b8578f90b42163"
+        "receipt_hash": "1e651e654d91e9e148da3ae6813c7bd8acbe15706129bf20eb0797e0272b89e7"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -3799,10 +3799,10 @@
       "probe_verdict": "[VERIFIED]",
       "assertion": {
         "name": "HOM_07_management_review",
-        "expected": "the management review's family_f entry agrees with the family's own result file (n_pass 75) and the summary's OVERALL is consistent with its per-family entries",
+        "expected": "the management review's family_f entry agrees with the family's own result file (n_pass 73) and the summary's OVERALL is consistent with its per-family entries",
         "actual": {
           "exists": true,
-          "pass": true,
+          "pass": false,
           "families": [
             "family_a",
             "family_b",
@@ -3811,26 +3811,26 @@
             "family_e",
             "family_f"
           ],
-          "n_assertions": 15,
+          "n_assertions": 16,
           "result_exists": true,
           "parity_ok": true,
           "summary_consistent": true,
-          "summary_family_f_n_pass": 75,
+          "summary_family_f_n_pass": 73,
           "family_passes": {
             "family_a": true,
             "family_b": true,
-            "family_c": true,
-            "family_d": true,
+            "family_c": false,
+            "family_d": false,
             "family_e": true,
-            "family_f": true,
-            "family_g": true,
-            "family_h": true,
+            "family_f": false,
+            "family_g": false,
+            "family_h": false,
             "family_i": true,
             "family_j": true
           }
         },
         "pass": true,
-        "detail": "the management review: the management review is self-consistent; the summary's family_f entry reads n_pass 75 and the OVERALL is True over the families ['family_a', 'family_b', 'family_c', 'family_d', 'family_e', 'family_f'] — the standing under review is the sealed record, consistent with its own parts"
+        "detail": "the management review: the management review is self-consistent; the summary's family_f entry reads n_pass 73 and the OVERALL is False over the families ['family_a', 'family_b', 'family_c', 'family_d', 'family_e', 'family_f'] — the standing under review is the sealed record, consistent with its own parts"
       },
       "verdict": "PASS"
     }
@@ -4343,9 +4343,9 @@
     {
       "name": "HOM_05_row_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
-      "detail": "HOM_05 [home_alarm_sustainability] the sustainability record = the append-only WAV-bound receipt chain (verify ok + genesis_ok; the earlier bytes never change) — the sustainability record = the campaign's receipt chain (phibed.receipts.chain.verify_chain): ok = True, n = 2525, genesis_ok = True"
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "HOM_05 [home_alarm_sustainability] the sustainability record = the append-only WAV-bound receipt chain (verify ok + genesis_ok; the earlier bytes never change) — the sustainability record = the campaign's receipt chain (phibed.receipts.chain.verify_chain): ok = False, n = 2932, genesis_ok = True"
     },
     {
       "name": "HOM_06_row_verdict",
@@ -4364,9 +4364,9 @@
     {
       "name": "family_F_all_rows_pass",
       "expected": 75,
-      "actual": 75,
-      "pass": true,
-      "detail": "family F: 75/75 converted tests PASS (bp_noninvasive=8, ecg_cardiac=10, defibrillator=8, infusion_pump=10, electrosurgical=8, xray_radiation=10, mri_compatibility=7, surgical_closed_loop=7, home_alarm_sustainability=7)"
+      "actual": 74,
+      "pass": false,
+      "detail": "family F: 74/75 converted tests PASS (bp_noninvasive=8, ecg_cardiac=10, defibrillator=8, infusion_pump=10, electrosurgical=8, xray_radiation=10, mri_compatibility=7, surgical_closed_loop=7, home_alarm_sustainability=7)"
     },
     {
       "name": "family_F_verdict_discipline",
@@ -4446,20 +4446,20 @@
         "census_code": "R2_NANOID_CENSUS_UNBALANCED_REFUSED",
         "empty_cast_code": "R2_DISPATCH_EMPTY_CAST_REFUSED",
         "shortfall_code": "R2_DISPATCH_LEDGER_SHORTFALL_REFUSED",
-        "chain_ok": true,
-        "chain_n": 2525,
-        "battery_overall": true,
+        "chain_ok": false,
+        "chain_n": 2932,
+        "battery_overall": false,
         "management_review_parity_ok": true,
         "management_review_consistent": true
       },
-      "pass": true,
-      "detail": "the real faces hold: the atlas loads 43 declared structures (4 rhythmic); the D7 meter balances (served + owed == granted) and its coherence-dose cross-check holds; the governor's hold-fail / zero-floor / double-stop refuse; the brake's four predicates fire (a clear brake goes); the overseer detects WORKING / ABSENT / DRIFT; the comparators read VERIFIED / REGRESSED / UNMEASURED; the plan≡done ruler reads 2/2 steps DONE; the session map's φ-ground + stale wall fire; the registry's digit range refuses; the capture contract refuses; the census refuses; the dispatch's empty-cast / shortfall refuse; the exposure-cap table is 190/250 µT + the 100 µT ripple; the gates serve / refuse; the receipt chain verifies (2525 receipts); the management review's record is self-consistent — the summary's family_f entry agrees with the family's own result file and the OVERALL (True) equals the AND of its per-family entries"
+      "pass": false,
+      "detail": "the real faces hold: the atlas loads 43 declared structures (4 rhythmic); the D7 meter balances (served + owed == granted) and its coherence-dose cross-check holds; the governor's hold-fail / zero-floor / double-stop refuse; the brake's four predicates fire (a clear brake goes); the overseer detects WORKING / ABSENT / DRIFT; the comparators read VERIFIED / REGRESSED / UNMEASURED; the plan≡done ruler reads 2/2 steps DONE; the session map's φ-ground + stale wall fire; the registry's digit range refuses; the capture contract refuses; the census refuses; the dispatch's empty-cast / shortfall refuse; the exposure-cap table is 190/250 µT + the 100 µT ripple; the gates serve / refuse; the receipt chain verifies (2932 receipts); the management review's record is self-consistent — the summary's family_f entry agrees with the family's own result file and the OVERALL (False) equals the AND of its per-family entries"
     }
   ],
   "outputs": {
     "family": "F",
     "n_tests": 75,
-    "n_pass": 75,
+    "n_pass": 74,
     "group_counts": {
       "bp_noninvasive": 8,
       "ecg_cardiac": 10,
@@ -4554,7 +4554,7 @@
       "HOM_02": "PASS",
       "HOM_03": "PASS",
       "HOM_04": "PASS",
-      "HOM_05": "PASS",
+      "HOM_05": "FAIL",
       "HOM_06": "PASS",
       "HOM_07": "PASS"
     },
@@ -4729,7 +4729,7 @@
       "R2_SAFETY_ZERO_FLOOR_REFUSED",
       "R2_WATCH_ABSENT_REFUSED"
     ],
-    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+    "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
     "atlas": {
       "ok": true,
       "n_structures": 43,
@@ -4892,7 +4892,7 @@
     },
     "management_review": {
       "exists": true,
-      "pass": true,
+      "pass": false,
       "families": [
         "family_a",
         "family_b",
@@ -4901,10 +4901,10 @@
         "family_e",
         "family_f"
       ],
-      "n_assertions": 15,
+      "n_assertions": 16,
       "family_f": {
-        "pass": true,
-        "n_pass": 75,
+        "pass": false,
+        "n_pass": 73,
         "n_tests": 75,
         "group_counts": {
           "bp_noninvasive": 8,
@@ -4995,9 +4995,9 @@
           "HOM_02": "PASS",
           "HOM_03": "PASS",
           "HOM_04": "PASS",
-          "HOM_05": "PASS",
+          "HOM_05": "FAIL",
           "HOM_06": "PASS",
-          "HOM_07": "PASS"
+          "HOM_07": "FAIL"
         },
         "spoken_refusals": [
           "R2_CAPTURE_CONTRACT_REFUSED",
@@ -5016,7 +5016,7 @@
           "R2_SAFETY_ZERO_FLOOR_REFUSED",
           "R2_WATCH_ABSENT_REFUSED"
         ],
-        "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+        "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
       },
       "result_exists": true,
       "parity_ok": true,
@@ -5024,20 +5024,20 @@
       "family_passes": {
         "family_a": true,
         "family_b": true,
-        "family_c": true,
-        "family_d": true,
+        "family_c": false,
+        "family_d": false,
         "family_e": true,
-        "family_f": true,
-        "family_g": true,
-        "family_h": true,
+        "family_f": false,
+        "family_g": false,
+        "family_h": false,
         "family_i": true,
         "family_j": true
       }
     },
     "chain": {
       "exists": true,
-      "ok": true,
-      "n": 2525,
+      "ok": false,
+      "n": 2932,
       "genesis_ok": true
     },
     "two_register": {
@@ -5046,7 +5046,7 @@
     }
   },
   "findings": [
-    "family F: 75/75 converted tests PASS (bp_noninvasive=8, ecg_cardiac=10, defibrillator=8, infusion_pump=10, electrosurgical=8, xray_radiation=10, mri_compatibility=7, surgical_closed_loop=7, home_alarm_sustainability=7).",
+    "family F: 74/75 converted tests PASS (bp_noninvasive=8, ecg_cardiac=10, defibrillator=8, infusion_pump=10, electrosurgical=8, xray_radiation=10, mri_compatibility=7, surgical_closed_loop=7, home_alarm_sustainability=7).",
     "Every external clause's standing is [DECLARED] (the sealed record); the φ conversion is the replacing artifact; the proving test computes the verdict from the actual result.",
     "No row is a live device claim: the readings are the build's OWN field/instrument readings (the rung lane, the C(t) model, the comb, the D-cap, the exposure-cap table, the prescription compiler's gates, the D7 dose meter, the governor, the emergency brake, the overseer, the comparators, the plan ledger, the session map, the atlas, the registry, the ears, the receipt chain) — never a physical sensor claim, never a [MEASURED] parity sold as a live one; the conversion is [PREDICTED], the artifacts are [VERIFIED].",
     "The replacing artifacts are the bed's OWN faces — the 21 device batteries' real surfaces extended with the particular-standard clause sets, never a re-spelled stand-in.",
@@ -5056,7 +5056,7 @@
   ],
   "voice": "the family speaks its refusals on the bed's own faces — a below-floor channel is named (HOLD-FAIL), a floor at zero is refused, the over-pressure cap refuses at the cap gate, the occlusion / empty-reservoir / sterile / stale / shortfall / empty-cast conditions refuse as data, the overseer's ABSENT alarm is spoken, and the failed discharge leaves the subject as found — no field reading is zero, a failure is a record",
   "n_assertions": 80,
-  "n_pass": 80,
-  "n_fail": 0,
-  "pass": true
+  "n_pass": 77,
+  "n_fail": 3,
+  "pass": false
 }

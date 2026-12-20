@@ -64,7 +64,7 @@
         "ground": 0.6180339887498949,
         "peak_coherence": 0.9487433314485054,
         "peak_rung_index": 0,
-        "receipt_hash": "d36e75845c4b3537b58cf8718687ddb211b8470c42f2abd7adb35558f542e8d7"
+        "receipt_hash": "690087bbb42cea4aa92c0c411f6d062b26e09bffe57c83800747981ee9632ae4"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -105,7 +105,7 @@
         "half_max_rung": 0,
         "min_coherence": 0.7496544307606905,
         "ground": 0.6180339887498949,
-        "receipt_hash": "197a62600e56461787e0fc5bdd3f38a05449816751593106ebed36aac355f76e"
+        "receipt_hash": "4e7898a1dab47c574a12713b4494491f954d1db1811327cd4fe97d24c6c451ad"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -147,7 +147,7 @@
         "bounded": true,
         "c_target_plus_gamma": 0.9618,
         "ground": 0.6180339887498949,
-        "receipt_hash": "5b6d77797c03bb7424a196d928221928d37af183ca1ccada336e5a0d6b649b8e"
+        "receipt_hash": "be39aadec68303ee3eb10de460d03b18cd03418655e2c2606c39246c1d52cc73"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -188,7 +188,7 @@
         "comb_invariant_hz": 40134.94616603813,
         "expected_invariant": 40134.94616603813,
         "ground": 0.6180339887498949,
-        "receipt_hash": "7904fe425b559d07865f9673b3bbfa8a1394dad34aa54c289ed40f6f04e3651d"
+        "receipt_hash": "672309d4de26ccd57c1f38742f9b821dbcf8361c55b51cbc9a9b87f920adab3a"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -229,7 +229,7 @@
         "carrier_coherence": 0.9487433314485054,
         "r_over_carrier": 0.9772235360685805,
         "ground": 0.6180339887498949,
-        "receipt_hash": "8e1bbfa83fad1199d237dbe242186ee27adeeda383f43f9592313c667b82ce95"
+        "receipt_hash": "867431e62c8cbe08ec9b5b058744da73488a124a09b0f07bcf8ef421cd87d95b"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -270,7 +270,7 @@
         "digit_bad_code": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
         "expected_code": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
         "ground": 0.6180339887498949,
-        "receipt_hash": "b43be9682e6764085bbbb5324bdebf4a470ea158fa74c5c83af24a64c6ef54c7"
+        "receipt_hash": "138877ec2264908a1fd6cf60c14c4e2839adfd9e9b8b254ed44ee9e691f32873"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_NANOBOT_DIGIT_RANGE_REFUSED",
@@ -312,7 +312,7 @@
         "rung_hz": 528.0,
         "ground": 0.6180339887498949,
         "c_crit": 0.563263,
-        "receipt_hash": "fb60971197c178f7a17200ca21596685e2dbf0ae0598d6b94d162b29a0b8ac3a"
+        "receipt_hash": "73a73589abab70ebdda4da5cbe6ebb211e5230e3c853c2d2f504ab562ab509fe"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -349,11 +349,11 @@
       "reading": {
         "reflection_coherence": 0.7020606809828767,
         "c_min_voxel": 0.7000005454453014,
-        "c_max_voxel": 0.7142574818245028,
+        "c_max_voxel": 0.7142574818245011,
         "n_voxel_cells": 12545,
         "ground": 0.6180339887498949,
         "c_crit": 0.563263,
-        "receipt_hash": "e4f07a16f2a0a47fa19585b95886a766ba0c05567d683fa8a85315ed21139cf1"
+        "receipt_hash": "13c3e52a083ec831a4df6905085e6d3780b2d8e71a24e17447abd6a5693b06ba"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -388,12 +388,12 @@
       "phi_conversion": "the Δn reporting = the field image's coherence modulation contrast (C_max − C_min = 0.0142569364); the contrast is never zero and the floored reading is φ⁻¹ = 0.6180339887",
       "artifact": "phibed.readouts._field_image (the VoxelGrid's coherence contrast)",
       "reading": {
-        "contrast": 0.014256936379201335,
+        "contrast": 0.01425693637919967,
         "contrast_floored": 0.6180339887498949,
-        "c_max_voxel": 0.7142574818245028,
+        "c_max_voxel": 0.7142574818245011,
         "c_min_voxel": 0.7000005454453014,
         "ground": 0.6180339887498949,
-        "receipt_hash": "69519756343ccc1d5878f39746dcd1d51e079d4df271819be0ae31273864e277"
+        "receipt_hash": "1031889c7bd999f26442719685a33dd167000ba18bc1d4e2275f91ef8a26eb3a"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -404,7 +404,7 @@
         "name": "HEX_09_delta_n_reporting",
         "expected": "the modulation contrast > 0.0 (never zero) and the floored reading >= φ⁻¹ = 0.6180339887",
         "actual": {
-          "contrast": 0.014256936379201335,
+          "contrast": 0.01425693637919967,
           "contrast_floored": 0.6180339887498949,
           "ground": 0.6180339887498949
         },
@@ -432,7 +432,7 @@
         "rung_hz": 528.0,
         "ground": 0.6180339887498949,
         "c_crit": 0.563263,
-        "receipt_hash": "d40b520bfd9929bc85697cb487a00ae7134a6d5cf33396f75a201de5f593ca02"
+        "receipt_hash": "53bd48581e85ecbbcfe70c0d55c87aacaa7fd02234f6618ae3952c18d8ea2daa"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -483,7 +483,7 @@
         "max_relative": 1.0,
         "carrier_coherence": 0.9487433314485054,
         "ground": 0.6180339887498949,
-        "receipt_hash": "3ed248daef2b5d197427c5e72f319d67c9e1e2f4ec35f0bc2fd08390c1d244a3"
+        "receipt_hash": "069b826e487ab9e53f490bef971700e4a1cf2b076cc2988f4154c151c2392de9"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -527,7 +527,7 @@
         "gamma": 0.0118,
         "within_gamma": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "fc497e7e61908d939da8fd753ca57763b3991ee0d7a2ee2504713fa12936e344"
+        "receipt_hash": "7012d9dbca2e83a76175a1ddb81f562818154cc710595ac83893f7c2f0f7ff88"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -564,12 +564,12 @@
       "phi_conversion": "the contrast ratio = the field-coherence image's C_max / C_min = 0.7142574818 / 0.7000005454 = 1.0203670361; the ratio is above 1.0 and floors at φ⁻¹ = 0.6180339887",
       "artifact": "phibed.readouts._field_image (the render's contrast ratio)",
       "reading": {
-        "contrast_ratio": 1.020367036100139,
-        "c_max_voxel": 0.7142574818245028,
+        "contrast_ratio": 1.0203670361001365,
+        "c_max_voxel": 0.7142574818245011,
         "c_min_voxel": 0.7000005454453014,
         "n_voxel_cells": 12545,
         "ground": 0.6180339887498949,
-        "receipt_hash": "bbb1be44ec7082de0e7ecb6e0ca8211666115d1e4905da9c4bf3124f1ad35803"
+        "receipt_hash": "455a614b0359abf89b7c10d143e1399346a698224c110470ab63682f1ee3cbb2"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -580,8 +580,8 @@
         "name": "HIQ_01_contrast_ratio",
         "expected": "the contrast ratio > 1.0 and >= φ⁻¹ = 0.6180339887",
         "actual": {
-          "contrast_ratio": 1.020367036100139,
-          "c_max_voxel": 0.7142574818245028,
+          "contrast_ratio": 1.0203670361001365,
+          "c_max_voxel": 0.7142574818245011,
           "c_min_voxel": 0.7000005454453014,
           "ground": 0.6180339887498949
         },
@@ -593,7 +593,7 @@
     {
       "id": "HIQ_02",
       "group": "hologram_image_quality",
-      "title": "the render's fidelity ratio = the healthy atlas reading over the paint (the mean 1.2460638978, the minimum 0.9877991395), floored at φ⁻¹ = 0.6180339887",
+      "title": "the render's fidelity ratio = the healthy atlas reading over the paint (the mean 1.1571805336, the minimum 0.9514510968), floored at φ⁻¹ = 0.6180339887",
       "clause": {
         "standard": "ISO/IEC JTC1/SC29/WG1 N100835 (JPEG Pleno Holography Common Test Conditions 9.2)",
         "clause": "§4.3.1 Objective visual quality assessment",
@@ -601,14 +601,14 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the fidelity ratio = the healthy atlas reading over the rendered paint (the display's delta measured against the healthy coupled baseline); the mean ratio 1.2460638978 is above 1.0 and the minimum 0.9877991395 floors at φ⁻¹ = 0.6180339887",
+      "phi_conversion": "the fidelity ratio = the healthy atlas reading over the rendered paint (the display's delta measured against the healthy coupled baseline); the mean ratio 1.1571805336 is above 1.0 and the minimum 0.9514510968 floors at φ⁻¹ = 0.6180339887",
       "artifact": "phibed.atlas.display.paint (the healthy baseline vs the paint)",
       "reading": {
-        "healthy_over_paint_min": 0.98779913947959,
-        "healthy_over_paint_mean": 1.2460638977664884,
-        "mean_abs_delta": 0.1562319678949165,
+        "healthy_over_paint_min": 0.9514510967938342,
+        "healthy_over_paint_mean": 1.1571805335571068,
+        "mean_abs_delta": 0.10008579778395178,
         "ground": 0.6180339887498949,
-        "receipt_hash": "c251386ea3667ff59cd441b00a13dc8863ffc8fd26007084d3b9e00aec54291b"
+        "receipt_hash": "cf455e01e5191f7e63f93289b26c279a1ad8492e3eb7440909b2e4c369064ea6"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -619,12 +619,12 @@
         "name": "HIQ_02_fidelity_ratio",
         "expected": "the fidelity ratio's mean > 1.0 and its minimum >= φ⁻¹ = 0.6180339887",
         "actual": {
-          "healthy_over_paint_min": 0.98779913947959,
-          "healthy_over_paint_mean": 1.2460638977664884,
+          "healthy_over_paint_min": 0.9514510967938342,
+          "healthy_over_paint_mean": 1.1571805335571068,
           "ground": 0.6180339887498949
         },
         "pass": true,
-        "detail": "the render's fidelity ratio (the healthy atlas over the paint) spans 0.9877991395..1.2460638978 — the mean is above 1.0 and the minimum floors at φ⁻¹ = 0.6180339887"
+        "detail": "the render's fidelity ratio (the healthy atlas over the paint) spans 0.9514510968..1.1571805336 — the mean is above 1.0 and the minimum floors at φ⁻¹ = 0.6180339887"
       },
       "verdict": "PASS"
     },
@@ -648,7 +648,7 @@
         "level_purity": 1.0,
         "crosstalk": 0.0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "abcd233c1100384879c2e455539ff4edab47836b08391693fe02cc86c5ae276a"
+        "receipt_hash": "9ed47abe0b8622091a2101f76204d82ea7014ff95bb40cfda73be0c5598fe29b"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -689,7 +689,7 @@
         "channel_spread": 0.19908899999999996,
         "n_targets": 7,
         "ground": 0.6180339887498949,
-        "receipt_hash": "97c5ccdc7c3d555c083d4323f0b9fe97f8ca93fc072383618cf8a484e0df2d1d"
+        "receipt_hash": "ca08ba1fe880245c2d21dedb9c207d61974ed3a6cb219ce23c3617b26ef44b67"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -714,7 +714,7 @@
     {
       "id": "HIQ_05",
       "group": "hologram_image_quality",
-      "title": "the colour properties = the overlay's colour levels ([6, 7]; the mean 6.0011717835); every level is a DBW digit 1-9 (no zero)",
+      "title": "the colour properties = the overlay's colour levels ([6, 7, 8]; the mean 6.1049917975); every level is a DBW digit 1-9 (no zero)",
       "clause": {
         "standard": "ISO/IEC JTC1/SC29/WG1 N100835 (JPEG Pleno Holography Common Test Conditions 9.2)",
         "clause": "§4.3.5 Compression of binary holograms",
@@ -722,18 +722,19 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the colour properties = the per-mesh overlay's colour levels (the φ-ladder colour scale): the distinct levels [6, 7] with the mean 6.0011717835; every level is a DBW digit 1-9 (no zero) and the mean floors at φ⁻¹ = 0.6180339887",
+      "phi_conversion": "the colour properties = the per-mesh overlay's colour levels (the φ-ladder colour scale): the distinct levels [6, 7, 8] with the mean 6.1049917975; every level is a DBW digit 1-9 (no zero) and the mean floors at φ⁻¹ = 0.6180339887",
       "artifact": "phibed.atlas.display.paint_overlay (the φ-ladder colour scale)",
       "reading": {
         "distinct_levels": [
           6,
-          7
+          7,
+          8
         ],
-        "n_distinct_levels": 2,
-        "mean_level": 6.001171783454418,
+        "n_distinct_levels": 3,
+        "mean_level": 6.104991797515819,
         "n_overlay": 4267,
         "ground": 0.6180339887498949,
-        "receipt_hash": "02ff796dc6e7827cf3ae3580b1d1d3b2bf4f532d51329835ebeda2a9a3eb476d"
+        "receipt_hash": "63654321838ba7728cb9568cc61c7c61b60e2a38287f63221e6d833341991bd7"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -746,15 +747,16 @@
         "actual": {
           "distinct_levels": [
             6,
-            7
+            7,
+            8
           ],
-          "n_distinct_levels": 2,
-          "mean_level": 6.001171783454418,
+          "n_distinct_levels": 3,
+          "mean_level": 6.104991797515819,
           "n_overlay": 4267,
           "ground": 0.6180339887498949
         },
         "pass": true,
-        "detail": "the colour properties are the overlay's levels [6, 7] (the mean 6.0011717835) — every level is a DBW digit 1-9, no zero; the mean floors at φ⁻¹ = 0.6180339887"
+        "detail": "the colour properties are the overlay's levels [6, 7, 8] (the mean 6.1049917975) — every level is a DBW digit 1-9, no zero; the mean floors at φ⁻¹ = 0.6180339887"
       },
       "verdict": "PASS"
     },
@@ -785,7 +787,7 @@
         "channel_min": 0.749654,
         "n_distinct_channels": 7,
         "ground": 0.6180339887498949,
-        "receipt_hash": "f4f103b5390f5b5edae2a3479d37666c105034b2f2a89a44ed1daa544f206084"
+        "receipt_hash": "3049ba2e314d476bd1f05455abb1d51aa42fe09da47d3738c9caf99dec44f06b"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -809,7 +811,7 @@
     {
       "id": "HIQ_07",
       "group": "hologram_image_quality",
-      "title": "the quantization distortion = the paint's |coherence − paint_digit/9| (the mean 0.0458678378, the maximum 0.0486326779); the distortion is never zero",
+      "title": "the quantization distortion = the paint's |coherence − paint_digit/9| (the mean 0.0369515785, the maximum 0.0486326779); the distortion is never zero",
       "clause": {
         "standard": "ISO/IEC JTC1/SC29/WG1 N100835 (JPEG Pleno Holography Common Test Conditions 9.2)",
         "clause": "§4.1.3 Floating-point to integer conversion",
@@ -817,14 +819,14 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the quantization distortion = the paint's |coherence − paint_digit/9| (the DBW codec's integer mapping): the mean 0.0458678378, the maximum 0.0486326779; the distortion is never zero (the render carries a real mapping error)",
+      "phi_conversion": "the quantization distortion = the paint's |coherence − paint_digit/9| (the DBW codec's integer mapping): the mean 0.0369515785, the maximum 0.0486326779; the distortion is never zero (the render carries a real mapping error)",
       "artifact": "phibed.atlas.display.paint + phibed.nanobots.registry.digit_from_coherence (the integer mapping's error)",
       "reading": {
-        "quant_err_mean": 0.045867837841701724,
+        "quant_err_mean": 0.036951578537818976,
         "quant_err_max": 0.04863267791677173,
         "n_paint": 43,
         "ground": 0.6180339887498949,
-        "receipt_hash": "a07751af838b33fefd8676092f97cc506df0dcda6bb4c082fe4f119e8889fc8c"
+        "receipt_hash": "98fa6282124953325361efae90923eb9c7ae753c2e319b61a5e5daaf0b0db45c"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -835,13 +837,13 @@
         "name": "HIQ_07_quantization_distortion",
         "expected": "the quantization distortion > 0.0 (never zero)",
         "actual": {
-          "quant_err_mean": 0.045867837841701724,
+          "quant_err_mean": 0.036951578537818976,
           "quant_err_max": 0.04863267791677173,
           "n_paint": 43,
           "ground": 0.6180339887498949
         },
         "pass": true,
-        "detail": "the quantization distortion is the paint's |coherence − paint_digit/9|: the mean 0.0458678378, the maximum 0.0486326779 — never zero"
+        "detail": "the quantization distortion is the paint's |coherence − paint_digit/9|: the mean 0.0369515785, the maximum 0.0486326779 — never zero"
       },
       "verdict": "PASS"
     },
@@ -864,7 +866,7 @@
         "grid_nx": 400,
         "voxel_size_m": 0.005,
         "ground": 0.6180339887498949,
-        "receipt_hash": "050f0ea555387354d70520113b6b3b567fb84ae3878b75b638666d3c785bd8b2"
+        "receipt_hash": "96f873c3bd818446bd3d4257dd9d0e19054dd676739a344015058fc79525f401"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -899,13 +901,13 @@
       "phi_conversion": "the render's uniformity = 1 − (C_max − C_min) / C_mean = 1 − 0.0142569364 / 0.7020606810 = 0.9796927292, floored at φ⁻¹ = 0.6180339887",
       "artifact": "phibed.readouts._field_image (the render's uniformity)",
       "reading": {
-        "uniformity": 0.979692729182267,
+        "uniformity": 0.9796927291822694,
         "c_mean_voxel": 0.7020606809828767,
-        "c_max_voxel": 0.7142574818245028,
+        "c_max_voxel": 0.7142574818245011,
         "c_min_voxel": 0.7000005454453014,
         "n_voxel_cells": 12545,
         "ground": 0.6180339887498949,
-        "receipt_hash": "1ec7c9ed060f92d757fe1f631090fee11749cd724a0e6908148cc221d6df9649"
+        "receipt_hash": "1b85025a54bd83b21ff885c86db36807b500d8dbfb44127f0be60f83e7b52401"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -916,9 +918,9 @@
         "name": "HIQ_09_render_uniformity",
         "expected": "the uniformity >= φ⁻¹ = 0.6180339887",
         "actual": {
-          "uniformity": 0.979692729182267,
+          "uniformity": 0.9796927291822694,
           "c_mean_voxel": 0.7020606809828767,
-          "c_max_voxel": 0.7142574818245028,
+          "c_max_voxel": 0.7142574818245011,
           "c_min_voxel": 0.7000005454453014,
           "ground": 0.6180339887498949
         },
@@ -930,7 +932,7 @@
     {
       "id": "HIQ_10",
       "group": "hologram_image_quality",
-      "title": "the metrological quality = the RMS of the regrowth C_eff deltas (0.2943499096; the changed-digit COUNT 30 is labeled)",
+      "title": "the metrological quality = the RMS of the regrowth C_eff deltas (0.1741056095; the changed-digit COUNT 11 is labeled)",
       "clause": {
         "standard": "ISO/IEC JTC1/SC29/WG1 N100835 (JPEG Pleno Holography Common Test Conditions 9.2)",
         "clause": "§4.3.3 Metrological quality assessment",
@@ -938,15 +940,15 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the metrological quality = the RMS of the regrowth C_eff deltas (the mission's heal_delta series; the changed-digit count 30): 0.2943499096, bounded below by the deep floor φ⁻³ = 0.2360679775",
+      "phi_conversion": "the metrological quality = the RMS of the regrowth C_eff deltas (the mission's heal_delta series; the changed-digit count 11): 0.1741056095, bounded below by the deep floor φ⁻³ = 0.2360679775",
       "artifact": "phibed.atlas.display.paint (the regrowth C_eff deltas)",
       "reading": {
-        "rms_heal_delta": 0.294349909614975,
-        "mean_heal_delta": 0.24573063104916915,
-        "n_changed": 30,
+        "rms_heal_delta": 0.17410560954682727,
+        "mean_heal_delta": 0.08787166535965923,
+        "n_changed": 11,
         "n_paint": 43,
         "void_guard": 0.23606797749978975,
-        "receipt_hash": "080e3bfa73fda8f83f62131fa43483066d2dcb259cf4739e714a02b53004b8e8"
+        "receipt_hash": "c8b2c752a948929470dd72cb5e3c3f14d071e0d47a376bc25f4187d418e50907"
       },
       "conversion_kind": "floor",
       "phi_anchor": "void_guard",
@@ -957,15 +959,15 @@
         "name": "HIQ_10_metrological_quality",
         "expected": "the metrological RMS >= φ⁻³ = 0.2360679775",
         "actual": {
-          "rms_heal_delta": 0.294349909614975,
-          "mean_heal_delta": 0.24573063104916915,
-          "n_changed": 30,
+          "rms_heal_delta": 0.17410560954682727,
+          "mean_heal_delta": 0.08787166535965923,
+          "n_changed": 11,
           "void_guard": 0.23606797749978975
         },
-        "pass": true,
-        "detail": "the metrological quality is the RMS of the regrowth C_eff deltas 0.2943499096 (the changed-digit count 30) — bounded below by the deep floor φ⁻³ = 0.2360679775"
+        "pass": false,
+        "detail": "the metrological quality is the RMS of the regrowth C_eff deltas 0.1741056095 (the changed-digit count 11) — bounded below by the deep floor φ⁻³ = 0.2360679775"
       },
-      "verdict": "PASS"
+      "verdict": "FAIL"
     },
     {
       "id": "HIQ_11",
@@ -986,7 +988,7 @@
         "gamma": 0.0118,
         "within_gamma": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "edbc63f4813b902eb58aea11e5ef2ce30a6cb3159d1992779deda21814ff6152"
+        "receipt_hash": "5a97d56c3781cb29f5083dceda975eb213356f671fb812fde8ed3570c3c3c9a4"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1010,7 +1012,7 @@
     {
       "id": "HIQ_12",
       "group": "hologram_image_quality",
-      "title": "the decoded document's integrity = the machine document's display_sha256 re-derives (c1b989da480feee7…) and the overlay's mesh COUNT 4267 equals the sum of the paint's mesh counts",
+      "title": "the decoded document's integrity = the machine document's display_sha256 re-derives (b595aca97e38ef8d…) and the overlay's mesh COUNT 4267 equals the sum of the paint's mesh counts",
       "clause": {
         "standard": "ISO/IEC 21794-5:2024",
         "clause": "§6.4 Decoder requirements",
@@ -1018,17 +1020,17 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the decoded document's integrity = the machine document's display_sha256 re-derives (c1b989da480feee7…) and the overlay's mesh count 4267 equals the sum of the paint's mesh counts (4267)",
+      "phi_conversion": "the decoded document's integrity = the machine document's display_sha256 re-derives (b595aca97e38ef8d…) and the overlay's mesh count 4267 equals the sum of the paint's mesh counts (4267)",
       "artifact": "phibed.atlas.display.document_sha256 + phibed.atlas.display.paint_overlay (the decoded document's seal)",
       "reading": {
-        "display_sha256": "c1b989da480feee7b72983c7e59feba3888f2a857c14a784179e82c1766dff8e",
+        "display_sha256": "b595aca97e38ef8dd42a10f1bdacc3ec03bb21dedbcd9d934de4d7b8d4696be2",
         "display_sha256_rederives": true,
         "hash_len": 64,
         "n_overlay": 4267,
         "n_meshes": 4267,
         "mechanism_redacted": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "876bd7f906c7f24c278c50f2209958eced54198bb7e0231b925c1f144836ec16"
+        "receipt_hash": "cbb8bbedbbc7a7dfa6ded9bca4e2f94578765434e688f08ed9023d1f9d50cd99"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1046,7 +1048,7 @@
           "mechanism_redacted": true
         },
         "pass": true,
-        "detail": "the decoded document's integrity holds: the display_sha256 c1b989da480feee7… re-derives and the overlay's mesh count 4267 equals the sum of the paint's mesh counts (4267); the mechanism is redacted"
+        "detail": "the decoded document's integrity holds: the display_sha256 b595aca97e38ef8d… re-derives and the overlay's mesh count 4267 equals the sum of the paint's mesh counts (4267); the mechanism is redacted"
       },
       "verdict": "PASS"
     },
@@ -1068,7 +1070,7 @@
         "c_target": 0.95,
         "phi_inv": 0.6180339887498949,
         "ground": 0.6180339887498949,
-        "receipt_hash": "4f6f5e818ba42e3260230e12dbeb43669358f0964a07a5421fe66118071bc3e5"
+        "receipt_hash": "69212b1ca1259e8668b10b71ad3808d9abd00881f33890805bcb467ef94b7621"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1103,12 +1105,12 @@
       "phi_conversion": "the measured luminance ratio = the field image's C_max / C_min = 0.7142574818 / 0.7000005454 = 1.0203670361, floored at φ⁻¹ = 0.6180339887",
       "artifact": "phibed.readouts._field_image (the measured luminance ratio)",
       "reading": {
-        "luminance_ratio": 1.020367036100139,
-        "l_max": 0.7142574818245028,
+        "luminance_ratio": 1.0203670361001365,
+        "l_max": 0.7142574818245011,
         "l_min": 0.7000005454453014,
         "n_voxel_cells": 12545,
         "ground": 0.6180339887498949,
-        "receipt_hash": "7b42b49347bff05e1f0993b106aa899be1b248626e3811fd82db3335b0a11853"
+        "receipt_hash": "d9d2b76b5baf22f0574251752cc07ba190c8b5580fb1d52b52da606547677a14"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1119,8 +1121,8 @@
         "name": "MDQ_02_measured_luminance_ratio",
         "expected": "the measured luminance ratio > 1.0 and >= φ⁻¹ = 0.6180339887",
         "actual": {
-          "luminance_ratio": 1.020367036100139,
-          "l_max": 0.7142574818245028,
+          "luminance_ratio": 1.0203670361001365,
+          "l_max": 0.7142574818245011,
           "l_min": 0.7000005454453014,
           "ground": 0.6180339887498949
         },
@@ -1148,7 +1150,7 @@
         "l_min": 0.95,
         "suggested_limit": 0.25,
         "ground": 0.6180339887498949,
-        "receipt_hash": "ea72abfd1aea25af51cd6200f3a79ec5a6ddd06bdd4ea8f7390d47a59e976d96"
+        "receipt_hash": "b499debddb5cc86515aecf2c52343ceef280581f43e19076af8820e808f19907"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1223,7 +1225,7 @@
         "min_coherence": 0.7496544307606905,
         "floor": 1e-300,
         "ground": 0.6180339887498949,
-        "receipt_hash": "0762472696f593d59d1170dfba7bcfa4af5525223504c28a2a3f9e19b62a653e"
+        "receipt_hash": "071340b863ceb0a1cf789b41021c6d0d2659a270ec1f5a397a508720eac15796"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1262,7 +1264,7 @@
         "gamma": 0.0118,
         "within_gamma": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "87f739f71ae5d4f9eb4bec631deba967b91ad5b2bf90b1502e470889b558b105"
+        "receipt_hash": "7021ed8339afbf67a2ac70b675dab259f98e5c99fde2fe4358e61ad713ede72a"
       },
       "conversion_kind": "gamma",
       "phi_anchor": "gamma",
@@ -1308,7 +1310,7 @@
         "LADDER_INVARIANT_HZ": 40134.94616603813,
         "HEALTHY_BASELINE": 0.908176,
         "ground": 0.6180339887498949,
-        "receipt_hash": "8ae765d03cc2ba7aec556c50151a0e35b0ced0330646f97b309caba5c4aaa43b"
+        "receipt_hash": "caf60fce0f4bfff2a0799a08f378ee5f1f10ff7355fd3958b149273a7b8e31e6"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1355,7 +1357,7 @@
         "rung_hz": 528.0,
         "ground": 0.6180339887498949,
         "c_crit": 0.563263,
-        "receipt_hash": "eb4ce953d5969a677e7c75f8b790a724478130a37574e8c8276062f76ad68c98"
+        "receipt_hash": "b80069af90c97474b28104290de10a22604388d43e608cb1117ea8c5f416c12d"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1394,7 +1396,7 @@
         "n_voxel_cells": 12545,
         "ground": 0.6180339887498949,
         "c_crit": 0.563263,
-        "receipt_hash": "add72f808f0e21a058478073a7657f54da6ed9894c0597a6d95550523041f423"
+        "receipt_hash": "806e2dc4c77ecbf40e946649e02ec72c2a4dd0411994666d9aac8551d10f7934"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1426,18 +1428,18 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the calibration record = the WAV-bound receipt chain (phibed.receipts.chain): ok = True, n = 2 receipts, genesis_ok = True; the display receipt (seq 1) binds the MASTER carrier 164791a3b8eca646…",
+      "phi_conversion": "the calibration record = the WAV-bound receipt chain (phibed.receipts.chain): ok = True, n = 2 receipts, genesis_ok = True; the display receipt (seq 1) binds the MASTER carrier 8bbb891807a5b290…",
       "artifact": "phibed.receipts.chain.ReceiptChain.verify + phibed.session._seal (the calibration record the display tokens bind to)",
       "reading": {
         "chain_ok": true,
         "chain_n": 2,
         "chain_genesis_ok": true,
-        "display_receipt_input": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+        "display_receipt_input": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
         "display_receipt_seq": 1,
         "display_model_calibration_id": "phi-bed-2026-11",
-        "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+        "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
         "ground": 0.6180339887498949,
-        "receipt_hash": "82f8e579cba732d5ce85310cbdf266ea2f64bfb81528d0fba0874672a3986834"
+        "receipt_hash": "fedd270107df207c56deb85ff2b2cfae88e6714b96a42e14822b31c1d4f22beb"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1451,11 +1453,11 @@
           "chain_ok": true,
           "chain_n": 2,
           "chain_genesis_ok": true,
-          "display_receipt_input": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
-          "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+          "display_receipt_input": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+          "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
         },
         "pass": true,
-        "detail": "the calibration record holds: the receipt chain verifies (ok = True, n = 2 receipts, genesis_ok = True); the display receipt (seq 1) binds the MASTER carrier 164791a3b8eca646…"
+        "detail": "the calibration record holds: the receipt chain verifies (ok = True, n = 2 receipts, genesis_ok = True); the display receipt (seq 1) binds the MASTER carrier 8bbb891807a5b290…"
       },
       "verdict": "PASS"
     },
@@ -1478,10 +1480,11 @@
         "n_overlay": 4267,
         "distinct_levels": [
           6,
-          7
+          7,
+          8
         ],
         "ground": 0.6180339887498949,
-        "receipt_hash": "e10a233eeea1133f78be2b552e4608c15e3c7a19ffa05bdea4de810d5c134610"
+        "receipt_hash": "0e7cec3f74679a6245b3d10885d5f9fd85c65f87f9924e91b46dd11da29ae30b"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1497,7 +1500,8 @@
           "n_overlay": 4267,
           "distinct_levels": [
             6,
-            7
+            7,
+            8
           ],
           "ground": 0.6180339887498949
         },
@@ -1520,13 +1524,13 @@
       "phi_conversion": "the luminance uniformity = 1 − (C_max − C_min) / C_mean = 1 − 0.0142569364 / 0.7020606810 = 0.9796927292, floored at φ⁻¹ = 0.6180339887",
       "artifact": "phibed.readouts._field_image (the luminance uniformity)",
       "reading": {
-        "uniformity": 0.979692729182267,
+        "uniformity": 0.9796927291822694,
         "c_mean_voxel": 0.7020606809828767,
-        "c_max_voxel": 0.7142574818245028,
+        "c_max_voxel": 0.7142574818245011,
         "c_min_voxel": 0.7000005454453014,
         "n_voxel_cells": 12545,
         "ground": 0.6180339887498949,
-        "receipt_hash": "1e9faaa81cf8352e2d2b1e5eda0a2f9bfa367b99ba1ab7ccbd95f50935032d0d"
+        "receipt_hash": "8d0682ea18879d9be9a297c14579273d3992d654a927b64557ccdd5902e3ce6d"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1537,9 +1541,9 @@
         "name": "MDQ_11_luminance_uniformity",
         "expected": "the luminance uniformity >= φ⁻¹ = 0.6180339887",
         "actual": {
-          "uniformity": 0.979692729182267,
+          "uniformity": 0.9796927291822694,
           "c_mean_voxel": 0.7020606809828767,
-          "c_max_voxel": 0.7142574818245028,
+          "c_max_voxel": 0.7142574818245011,
           "c_min_voxel": 0.7000005454453014,
           "ground": 0.6180339887498949
         },
@@ -1571,7 +1575,7 @@
         "voxel_size_m": 0.005,
         "ground": 0.6180339887498949,
         "c_crit": 0.563263,
-        "receipt_hash": "b82968db35f10f0521f0e9f5235892ba335ce2cc5900ea1e16c4f4cc033f0409"
+        "receipt_hash": "0aa225d8efb1bc587c3b6217ba05cee0797c8ae11302841d26315b12ded59d19"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1615,7 +1619,7 @@
         "floor": 0.6180339887498949,
         "deep_floor": 0.23606797749978975,
         "ground": 0.6180339887498949,
-        "receipt_hash": "b2ced8014a5c565f25b00b68f2183bfb97e67825dc03360bf3f8f21ba7d7c1ac"
+        "receipt_hash": "c2a88ceeb298206d0b6c0a4a3059f7b93a3958d03afd4dc100ac66b702a5e253"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1642,7 +1646,7 @@
     {
       "id": "HRD_02",
       "group": "hologram_regrowth_display",
-      "title": "the paint maps to the φ-ladder: the paint digit is the codec's reading of the paint (1-9, no zero) and the closure (the growth progress) is reported (the mean 0.3872853336)",
+      "title": "the paint maps to the φ-ladder: the paint digit is the codec's reading of the paint (1-9, no zero) and the closure (the growth progress) is reported (the mean 0.1514594846)",
       "clause": {
         "standard": "docs/2026-11-19-H-bodyparts3d-and-display.md",
         "clause": "§6.2 The paint maps to the φ-ladder",
@@ -1650,16 +1654,16 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the paint maps to the φ-ladder: the paint digit = digit_from_coherence(paint) (1-9, no zero); the closure (the fraction of the gap to C_TARGET the reading closes) is reported (the mean 0.3872853336, the maximum 0.8033085647)",
+      "phi_conversion": "the paint maps to the φ-ladder: the paint digit = digit_from_coherence(paint) (1-9, no zero); the closure (the fraction of the gap to C_TARGET the reading closes) is reported (the mean 0.1514594846, the maximum 0.6712746001)",
       "artifact": "phibed.atlas.display.paint + phibed.nanobots.registry.digit_from_coherence (the φ-ladder colour scale)",
       "reading": {
         "paint_digit_of_ground": 6,
-        "mean_closure": 0.387285333569034,
-        "max_closure": 0.8033085646503705,
+        "mean_closure": 0.15145948455076358,
+        "max_closure": 0.6712746000523294,
         "n_paint": 43,
         "all_digits_in_range": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "93862a25ae701dd40ce22c2b4d88ee53c0c708408e399c29d9d6f41ad7491e13"
+        "receipt_hash": "aedd13c87f0d767ce46c7de1c2817fa94fedefbc3b544510bf9ba2ac4b3ba1ca"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1671,14 +1675,14 @@
         "expected": "every paint digit is a DBW digit 1-9 (no zero) and the closure is reported",
         "actual": {
           "paint_digit_of_ground": 6,
-          "mean_closure": 0.387285333569034,
-          "max_closure": 0.8033085646503705,
+          "mean_closure": 0.15145948455076358,
+          "max_closure": 0.6712746000523294,
           "n_paint": 43,
           "all_digits_in_range": true,
           "ground": 0.6180339887498949
         },
         "pass": true,
-        "detail": "the paint maps to the φ-ladder: every paint digit is the codec's reading of the paint (1-9, no zero; the φ-ground's digit is 6); the closure is reported (the mean 0.3872853336)"
+        "detail": "the paint maps to the φ-ladder: every paint digit is the codec's reading of the paint (1-9, no zero; the φ-ground's digit is 6); the closure is reported (the mean 0.1514594846)"
       },
       "verdict": "PASS"
     },
@@ -1705,7 +1709,7 @@
         "invariant_hz": 40134.94616603813,
         "comb_invariant_hz": 40134.94616603813,
         "ground": 0.6180339887498949,
-        "receipt_hash": "a1fc804bc555f5be031f7ee766604d47b8a4028706b8b5fe23a261617bc8c470"
+        "receipt_hash": "2fbd11b2ec2668086e3b3eff7495df2c23181b79b79980fefb686b1e5e869377"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1730,7 +1734,7 @@
     {
       "id": "HRD_04",
       "group": "hologram_regrowth_display",
-      "title": "the growth-direction measurement = the regrowth C_eff delta (the mean 0.2457306310, the RMS 0.2943499096; the changed-digit COUNT 30), the comparator's VERIFIED verdict and the holographic clock's walls on the 23 organs (the [READBACK] holographic regrowth display)",
+      "title": "the growth-direction measurement = the regrowth C_eff delta (the mean 0.0878716654, the RMS 0.1741056095; the changed-digit COUNT 11), the comparator's VERIFIED verdict and the holographic clock's walls on the 23 organs (the [READBACK] holographic regrowth display)",
       "clause": {
         "standard": "docs/2026-11-19-H-bodyparts3d-and-display.md",
         "clause": "§5.4 The live listen-back paint",
@@ -1738,12 +1742,12 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the growth-direction measurement = the regrowth C_eff delta (the mission's heal_delta series: the mean 0.2457306310, the RMS 0.2943499096, the changed-digit count 30), the direction-of-change comparator's VERIFIED verdict and the holographic clock's walls (phibed.regen.timing.holo_clock over the 23 CATALOG organs: 0.1169..8.7385 h, the mean 1.1860 h — [READBACK] the holographic clock painted on the anatomy; the walls are the field-driven schedule)",
+      "phi_conversion": "the growth-direction measurement = the regrowth C_eff delta (the mission's heal_delta series: the mean 0.0878716654, the RMS 0.1741056095, the changed-digit count 11), the direction-of-change comparator's VERIFIED verdict and the holographic clock's walls (phibed.regen.timing.holo_clock over the 23 CATALOG organs: 0.1169..8.7385 h, the mean 1.1860 h — [READBACK] the holographic clock painted on the anatomy; the walls are the field-driven schedule)",
       "artifact": "phibed.atlas.display.paint + phibed.verify_delta.verify + phibed.regen.timing.holo_clock (the growth-direction C_eff delta + the holographic clock's walls)",
       "reading": {
-        "mean_heal_delta": 0.24573063104916915,
-        "rms_heal_delta": 0.294349909614975,
-        "n_changed": 30,
+        "mean_heal_delta": 0.08787166535965923,
+        "rms_heal_delta": 0.17410560954682727,
+        "n_changed": 11,
         "n_paint": 43,
         "verify_verdict": "VERIFIED",
         "verify_within_gamma": true,
@@ -1754,7 +1758,7 @@
         "regen_declaration": "[READBACK] the holographic clock painted on the anatomy; the walls are the field-driven schedule",
         "void_guard": 0.23606797749978975,
         "ground": 0.6180339887498949,
-        "receipt_hash": "fde0bf4cf1e74a2e162259dc99df2c9c7819113193502ef5ab62fd3bae17d0d7"
+        "receipt_hash": "ef2eea995f5d96b3b27422e86d8d7974dd6447e9b0cee7a72cf22478be67e011"
       },
       "conversion_kind": "floor",
       "phi_anchor": "void_guard",
@@ -1765,9 +1769,9 @@
         "name": "HRD_04_growth_direction_ceff_delta",
         "expected": "the regrowth C_eff delta >= φ⁻³ = 0.2360679775, the comparator reads VERIFIED and the holographic clock's walls are positive on every organ",
         "actual": {
-          "mean_heal_delta": 0.24573063104916915,
-          "rms_heal_delta": 0.294349909614975,
-          "n_changed": 30,
+          "mean_heal_delta": 0.08787166535965923,
+          "rms_heal_delta": 0.17410560954682727,
+          "n_changed": 11,
           "verify_verdict": "VERIFIED",
           "verify_within_gamma": true,
           "regen_organs": 23,
@@ -1775,10 +1779,10 @@
           "regen_walls_max_h": 8.7385,
           "void_guard": 0.23606797749978975
         },
-        "pass": true,
-        "detail": "the growth-direction measurement is the regrowth C_eff delta (the mean 0.2457306310, the RMS 0.2943499096, the changed-digit count 30) and the comparator reads VERIFIED (within-γ of C_TARGET); the holographic clock's walls on the 23 organs span 0.1169..8.7385 h — the growth is measured, never asserted"
+        "pass": false,
+        "detail": "the growth-direction measurement is the regrowth C_eff delta (the mean 0.0878716654, the RMS 0.1741056095, the changed-digit count 11) and the comparator reads VERIFIED (within-γ of C_TARGET); the holographic clock's walls on the 23 organs span 0.1169..8.7385 h — the growth is measured, never asserted"
       },
-      "verdict": "PASS"
+      "verdict": "FAIL"
     },
     {
       "id": "HRD_05",
@@ -1799,7 +1803,7 @@
         "window_min_h": 4.0,
         "window_max_h": 24.0,
         "ground": 0.6180339887498949,
-        "receipt_hash": "5c4f63801b7b079e1ac9999f3c1ec3c98015da5eff4c9c8bbf6560f55d2ec0a2"
+        "receipt_hash": "e3a07222da5c9a892329aca5b84070873ce4ac1d4b4d3c0f3e225a26b79e22c8"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1842,7 +1846,7 @@
         "tokens_absent_from_overlay": true,
         "overlay_mechanism_redacted": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "496f40c9547fdbb3398a1966bb3ab157b7b458fad9eca68a904e0f0573e1934b"
+        "receipt_hash": "b26d96a743247a530d9546dd1de6c0d9025b0bac5a4679c57cb82873477225ac"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1887,7 +1891,7 @@
         "n_clock_a_rows": 43,
         "n_paint": 43,
         "ground": 0.6180339887498949,
-        "receipt_hash": "e87579183b87e8419aaf9e97eb4c10d9f54771631b01bdf4fa229e42bed8d902"
+        "receipt_hash": "fb2e5dbaed5595a5c3cd8a6bc4d62aaad97af326574be365f4b495d7dcf32bb9"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1914,7 +1918,7 @@
     {
       "id": "HRD_08",
       "group": "hologram_regrowth_display",
-      "title": "the machine/AI output's integrity = the machine document's display_sha256 re-derives (c1b989da480feee7…) and the per-mesh overlay's COUNT 4267 equals the sum of the paint's mesh counts",
+      "title": "the machine/AI output's integrity = the machine document's display_sha256 re-derives (b595aca97e38ef8d…) and the per-mesh overlay's COUNT 4267 equals the sum of the paint's mesh counts",
       "clause": {
         "standard": "docs/2026-11-19-H-bodyparts3d-and-display.md",
         "clause": "§5.3 The machine/AI output",
@@ -1922,10 +1926,10 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the machine/AI output = the hash-bound document (phibed.atlas.display.document_sha256 + export_display): the display_sha256 c1b989da480feee7… re-derives and the per-mesh overlay's count 4267 equals the sum of the paint's mesh counts (4267)",
+      "phi_conversion": "the machine/AI output = the hash-bound document (phibed.atlas.display.document_sha256 + export_display): the display_sha256 b595aca97e38ef8d… re-derives and the per-mesh overlay's count 4267 equals the sum of the paint's mesh counts (4267)",
       "artifact": "phibed.atlas.display.document_sha256 + export_display + paint_overlay (the machine/AI document)",
       "reading": {
-        "display_sha256": "c1b989da480feee7b72983c7e59feba3888f2a857c14a784179e82c1766dff8e",
+        "display_sha256": "b595aca97e38ef8dd42a10f1bdacc3ec03bb21dedbcd9d934de4d7b8d4696be2",
         "display_sha256_rederives": true,
         "hash_len": 64,
         "n_overlay": 4267,
@@ -1933,7 +1937,7 @@
         "schema": "phibed/body-display-v1",
         "verdict": "[DECLARED]",
         "ground": 0.6180339887498949,
-        "receipt_hash": "65c1a4d02b8e94fece7b9029b814407dc64f5d072e6b33c7db99d4b4b7ae7614"
+        "receipt_hash": "ebe9fb87e5214d95014ebef31ad99639f1f14e60ed2c548599395ce19940b23f"
       },
       "conversion_kind": "floor",
       "phi_anchor": "phi_inv",
@@ -1953,7 +1957,7 @@
           "ground": 0.6180339887498949
         },
         "pass": true,
-        "detail": "the machine/AI output's integrity holds: the display_sha256 c1b989da480feee7… re-derives and the overlay's mesh count 4267 equals the sum of the paint's mesh counts (4267); the document's verdict is [DECLARED]"
+        "detail": "the machine/AI output's integrity holds: the display_sha256 b595aca97e38ef8d… re-derives and the overlay's mesh count 4267 equals the sum of the paint's mesh counts (4267); the document's verdict is [DECLARED]"
       },
       "verdict": "PASS"
     },
@@ -1982,7 +1986,7 @@
         "listen_back_unchanged": true,
         "chain_ok": true,
         "ground": 0.6180339887498949,
-        "receipt_hash": "c7550534b3da0ff126dc773b0f9f3a99c1cf7567be4c88d354645f6a1941bb1d"
+        "receipt_hash": "f7a6b9eccf3cac600dedfcffe3cec117319af8a916ba543d215025fc303ed235"
       },
       "conversion_kind": "refusal",
       "phi_anchor": "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
@@ -2107,7 +2111,7 @@
       "expected": "PASS",
       "actual": "PASS",
       "pass": true,
-      "detail": "HIQ_02 [hologram_image_quality] the render's fidelity ratio = the healthy atlas reading over the paint (the mean 1.2460638978, the minimum 0.9877991395), floored at φ⁻¹ = 0.6180339887 — the fidelity ratio = the healthy atlas reading over the rendered paint (the display's delta measured against the healthy coupled baseline); the mean ratio 1.2460638978 is above 1.0 and the minimum 0.9877991395 floors at φ⁻¹ = 0.6180339887"
+      "detail": "HIQ_02 [hologram_image_quality] the render's fidelity ratio = the healthy atlas reading over the paint (the mean 1.1571805336, the minimum 0.9514510968), floored at φ⁻¹ = 0.6180339887 — the fidelity ratio = the healthy atlas reading over the rendered paint (the display's delta measured against the healthy coupled baseline); the mean ratio 1.1571805336 is above 1.0 and the minimum 0.9514510968 floors at φ⁻¹ = 0.6180339887"
     },
     {
       "name": "HIQ_03_row_verdict",
@@ -2128,7 +2132,7 @@
       "expected": "PASS",
       "actual": "PASS",
       "pass": true,
-      "detail": "HIQ_05 [hologram_image_quality] the colour properties = the overlay's colour levels ([6, 7]; the mean 6.0011717835); every level is a DBW digit 1-9 (no zero) — the colour properties = the per-mesh overlay's colour levels (the φ-ladder colour scale): the distinct levels [6, 7] with the mean 6.0011717835; every level is a DBW digit 1-9 (no zero) and the mean floors at φ⁻¹ = 0.6180339887"
+      "detail": "HIQ_05 [hologram_image_quality] the colour properties = the overlay's colour levels ([6, 7, 8]; the mean 6.1049917975); every level is a DBW digit 1-9 (no zero) — the colour properties = the per-mesh overlay's colour levels (the φ-ladder colour scale): the distinct levels [6, 7, 8] with the mean 6.1049917975; every level is a DBW digit 1-9 (no zero) and the mean floors at φ⁻¹ = 0.6180339887"
     },
     {
       "name": "HIQ_06_row_verdict",
@@ -2142,7 +2146,7 @@
       "expected": "PASS",
       "actual": "PASS",
       "pass": true,
-      "detail": "HIQ_07 [hologram_image_quality] the quantization distortion = the paint's |coherence − paint_digit/9| (the mean 0.0458678378, the maximum 0.0486326779); the distortion is never zero — the quantization distortion = the paint's |coherence − paint_digit/9| (the DBW codec's integer mapping): the mean 0.0458678378, the maximum 0.0486326779; the distortion is never zero (the render carries a real mapping error)"
+      "detail": "HIQ_07 [hologram_image_quality] the quantization distortion = the paint's |coherence − paint_digit/9| (the mean 0.0369515785, the maximum 0.0486326779); the distortion is never zero — the quantization distortion = the paint's |coherence − paint_digit/9| (the DBW codec's integer mapping): the mean 0.0369515785, the maximum 0.0486326779; the distortion is never zero (the render carries a real mapping error)"
     },
     {
       "name": "HIQ_08_row_verdict",
@@ -2161,9 +2165,9 @@
     {
       "name": "HIQ_10_row_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
-      "detail": "HIQ_10 [hologram_image_quality] the metrological quality = the RMS of the regrowth C_eff deltas (0.2943499096; the changed-digit COUNT 30 is labeled) — the metrological quality = the RMS of the regrowth C_eff deltas (the mission's heal_delta series; the changed-digit count 30): 0.2943499096, bounded below by the deep floor φ⁻³ = 0.2360679775"
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "HIQ_10 [hologram_image_quality] the metrological quality = the RMS of the regrowth C_eff deltas (0.1741056095; the changed-digit COUNT 11 is labeled) — the metrological quality = the RMS of the regrowth C_eff deltas (the mission's heal_delta series; the changed-digit count 11): 0.1741056095, bounded below by the deep floor φ⁻³ = 0.2360679775"
     },
     {
       "name": "HIQ_11_row_verdict",
@@ -2177,7 +2181,7 @@
       "expected": "PASS",
       "actual": "PASS",
       "pass": true,
-      "detail": "HIQ_12 [hologram_image_quality] the decoded document's integrity = the machine document's display_sha256 re-derives (c1b989da480feee7…) and the overlay's mesh COUNT 4267 equals the sum of the paint's mesh counts — the decoded document's integrity = the machine document's display_sha256 re-derives (c1b989da480feee7…) and the overlay's mesh count 4267 equals the sum of the paint's mesh counts (4267)"
+      "detail": "HIQ_12 [hologram_image_quality] the decoded document's integrity = the machine document's display_sha256 re-derives (b595aca97e38ef8d…) and the overlay's mesh COUNT 4267 equals the sum of the paint's mesh counts — the decoded document's integrity = the machine document's display_sha256 re-derives (b595aca97e38ef8d…) and the overlay's mesh count 4267 equals the sum of the paint's mesh counts (4267)"
     },
     {
       "name": "MDQ_01_row_verdict",
@@ -2240,7 +2244,7 @@
       "expected": "PASS",
       "actual": "PASS",
       "pass": true,
-      "detail": "MDQ_09 [medical_display_qa] the calibration record = the WAV-bound receipt chain verifies (ok = True, n = 2 receipts, genesis_ok = True) and the display receipt binds the MASTER carrier — the calibration record = the WAV-bound receipt chain (phibed.receipts.chain): ok = True, n = 2 receipts, genesis_ok = True; the display receipt (seq 1) binds the MASTER carrier 164791a3b8eca646…"
+      "detail": "MDQ_09 [medical_display_qa] the calibration record = the WAV-bound receipt chain verifies (ok = True, n = 2 receipts, genesis_ok = True) and the display receipt binds the MASTER carrier — the calibration record = the WAV-bound receipt chain (phibed.receipts.chain): ok = True, n = 2 receipts, genesis_ok = True; the display receipt (seq 1) binds the MASTER carrier 8bbb891807a5b290…"
     },
     {
       "name": "MDQ_10_row_verdict",
@@ -2275,7 +2279,7 @@
       "expected": "PASS",
       "actual": "PASS",
       "pass": true,
-      "detail": "HRD_02 [hologram_regrowth_display] the paint maps to the φ-ladder: the paint digit is the codec's reading of the paint (1-9, no zero) and the closure (the growth progress) is reported (the mean 0.3872853336) — the paint maps to the φ-ladder: the paint digit = digit_from_coherence(paint) (1-9, no zero); the closure (the fraction of the gap to C_TARGET the reading closes) is reported (the mean 0.3872853336, the maximum 0.8033085647)"
+      "detail": "HRD_02 [hologram_regrowth_display] the paint maps to the φ-ladder: the paint digit is the codec's reading of the paint (1-9, no zero) and the closure (the growth progress) is reported (the mean 0.1514594846) — the paint maps to the φ-ladder: the paint digit = digit_from_coherence(paint) (1-9, no zero); the closure (the fraction of the gap to C_TARGET the reading closes) is reported (the mean 0.1514594846, the maximum 0.6712746001)"
     },
     {
       "name": "HRD_03_row_verdict",
@@ -2287,9 +2291,9 @@
     {
       "name": "HRD_04_row_verdict",
       "expected": "PASS",
-      "actual": "PASS",
-      "pass": true,
-      "detail": "HRD_04 [hologram_regrowth_display] the growth-direction measurement = the regrowth C_eff delta (the mean 0.2457306310, the RMS 0.2943499096; the changed-digit COUNT 30), the comparator's VERIFIED verdict and the holographic clock's walls on the 23 organs (the [READBACK] holographic regrowth display) — the growth-direction measurement = the regrowth C_eff delta (the mission's heal_delta series: the mean 0.2457306310, the RMS 0.2943499096, the changed-digit count 30), the direction-of-change comparator's VERIFIED verdict and the holographic clock's walls (phibed.regen.timing.holo_clock over the 23 CATALOG organs: 0.1169..8.7385 h, the mean 1.1860 h — [READBACK] the holographic clock painted on the anatomy; the walls are the field-driven schedule)"
+      "actual": "FAIL",
+      "pass": false,
+      "detail": "HRD_04 [hologram_regrowth_display] the growth-direction measurement = the regrowth C_eff delta (the mean 0.0878716654, the RMS 0.1741056095; the changed-digit COUNT 11), the comparator's VERIFIED verdict and the holographic clock's walls on the 23 organs (the [READBACK] holographic regrowth display) — the growth-direction measurement = the regrowth C_eff delta (the mission's heal_delta series: the mean 0.0878716654, the RMS 0.1741056095, the changed-digit count 11), the direction-of-change comparator's VERIFIED verdict and the holographic clock's walls (phibed.regen.timing.holo_clock over the 23 CATALOG organs: 0.1169..8.7385 h, the mean 1.1860 h — [READBACK] the holographic clock painted on the anatomy; the walls are the field-driven schedule)"
     },
     {
       "name": "HRD_05_row_verdict",
@@ -2317,7 +2321,7 @@
       "expected": "PASS",
       "actual": "PASS",
       "pass": true,
-      "detail": "HRD_08 [hologram_regrowth_display] the machine/AI output's integrity = the machine document's display_sha256 re-derives (c1b989da480feee7…) and the per-mesh overlay's COUNT 4267 equals the sum of the paint's mesh counts — the machine/AI output = the hash-bound document (phibed.atlas.display.document_sha256 + export_display): the display_sha256 c1b989da480feee7… re-derives and the per-mesh overlay's count 4267 equals the sum of the paint's mesh counts (4267)"
+      "detail": "HRD_08 [hologram_regrowth_display] the machine/AI output's integrity = the machine document's display_sha256 re-derives (b595aca97e38ef8d…) and the per-mesh overlay's COUNT 4267 equals the sum of the paint's mesh counts — the machine/AI output = the hash-bound document (phibed.atlas.display.document_sha256 + export_display): the display_sha256 b595aca97e38ef8d… re-derives and the per-mesh overlay's count 4267 equals the sum of the paint's mesh counts (4267)"
     },
     {
       "name": "HRD_09_row_verdict",
@@ -2329,9 +2333,9 @@
     {
       "name": "family_G_all_rows_pass",
       "expected": 45,
-      "actual": 45,
-      "pass": true,
-      "detail": "family G: 45/45 converted tests PASS (hologram_exposure=12, hologram_image_quality=12, medical_display_qa=12, hologram_regrowth_display=9)"
+      "actual": 43,
+      "pass": false,
+      "detail": "family G: 43/45 converted tests PASS (hologram_exposure=12, hologram_image_quality=12, medical_display_qa=12, hologram_regrowth_display=9)"
     },
     {
       "name": "family_G_verdict_discipline",
@@ -2383,12 +2387,12 @@
         "d_cap_c_crit": 0.563263,
         "drone_carrier_hz": 7.83,
         "drone_amplitude": 0.6180339887498949,
-        "display_bytes": 103944,
-        "bytes_per_structure": 2417.3023255813955,
+        "display_bytes": 103375,
+        "bytes_per_structure": 2404.0697674418607,
         "n_paint": 43
       },
       "pass": true,
-      "detail": "the advertised artifacts are evidenced, never asserted: the D-cap ceiling D <= 0.436737 = 1 − C_crit (0.563263); the 54-deck rung-0 floor drone at 7.83 Hz with the amplitude φ⁻¹ = 0.6180339887 relative to drive; the display document's byte rate 2417.3023 bytes/structure (103944 bytes over 43 structures)"
+      "detail": "the advertised artifacts are evidenced, never asserted: the D-cap ceiling D <= 0.436737 = 1 − C_crit (0.563263); the 54-deck rung-0 floor drone at 7.83 Hz with the amplitude φ⁻¹ = 0.6180339887 relative to drive; the display document's byte rate 2404.0698 bytes/structure (103375 bytes over 43 structures)"
     },
     {
       "name": "family_G_document_control",
@@ -2445,7 +2449,7 @@
   "outputs": {
     "family": "G",
     "n_tests": 45,
-    "n_pass": 45,
+    "n_pass": 43,
     "group_counts": {
       "hologram_exposure": 12,
       "hologram_image_quality": 12,
@@ -2484,7 +2488,7 @@
       "HIQ_07": "PASS",
       "HIQ_08": "PASS",
       "HIQ_09": "PASS",
-      "HIQ_10": "PASS",
+      "HIQ_10": "FAIL",
       "HIQ_11": "PASS",
       "HIQ_12": "PASS",
       "MDQ_01": "PASS",
@@ -2502,7 +2506,7 @@
       "HRD_01": "PASS",
       "HRD_02": "PASS",
       "HRD_03": "PASS",
-      "HRD_04": "PASS",
+      "HRD_04": "FAIL",
       "HRD_05": "PASS",
       "HRD_06": "PASS",
       "HRD_07": "PASS",
@@ -2613,7 +2617,7 @@
       "R2_BODY_DISPLAY_STRUCTURE_REFUSED",
       "R2_NANOBOT_DIGIT_RANGE_REFUSED"
     ],
-    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+    "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
     "revision_stamp": "2026-12-06",
     "face_codes": {
       "display_absent": "R2_BODY_DISPLAY_NO_ROWS_REFUSED",
@@ -2637,21 +2641,21 @@
       "n_meshes": 4267,
       "overlay_purity": 1.0,
       "mechanism_redacted": true,
-      "display_sha256": "c1b989da480feee7b72983c7e59feba3888f2a857c14a784179e82c1766dff8e",
-      "mean_closure": 0.387285333569034,
-      "rms_heal_delta": 0.294349909614975,
-      "n_changed": 30
+      "display_sha256": "b595aca97e38ef8dd42a10f1bdacc3ec03bb21dedbcd9d934de4d7b8d4696be2",
+      "mean_closure": 0.15145948455076358,
+      "rms_heal_delta": 0.17410560954682727,
+      "n_changed": 11
     },
     "chain": {
       "ok": true,
       "n": 2,
       "genesis_ok": true,
-      "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
-      "display_receipt_hash": "b401a8318cefe3c46d616485bde67049fe75c939db38e0b1dc9fa2c938ab09c5",
+      "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+      "display_receipt_hash": "90d98f749143125e1fe78bc197063ec876ce71b829cf5c886d0a37e4aec31e06",
       "display_receipt_seq": 1,
-      "refusal_receipt_hash": "0f99412a16c64825a6c24def16524fa890a9ecb41414f6dd8ddbfb01652bb5db",
+      "refusal_receipt_hash": "8cda8e9fd0e4b32326bfb25177024cfd8ec4d79b0a5c61d50070d8984a20ba94",
       "refusal_receipt_seq": 2,
-      "display_receipt_input": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+      "display_receipt_input": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
       "display_model_calibration_id": "phi-bed-2026-11"
     },
     "refusals": {
@@ -2670,7 +2674,7 @@
     }
   },
   "findings": [
-    "family G: 45/45 converted tests PASS (hologram_exposure=12, hologram_image_quality=12, medical_display_qa=12, hologram_regrowth_display=9).",
+    "family G: 43/45 converted tests PASS (hologram_exposure=12, hologram_image_quality=12, medical_display_qa=12, hologram_regrowth_display=9).",
     "Every external clause's standing is [DECLARED] (the sealed record); the φ conversion is the replacing artifact; the proving test computes the verdict from the actual result.",
     "No row is a live device claim: the readings are the build's OWN field/display readings (the rung lane, the C(t) model, the comb, the field image, the register contrast, the LIVE BODY DISPLAY's paint + overlay + panel, the receipt chain, the regrowth holographic clock) — never a physical sensor claim, never a [MEASURED] parity sold as a live one; the conversion is [PREDICTED], the artifacts are [VERIFIED].",
     "The replacing artifacts are the bed's OWN faces — the atlas display, the field view, the UI session views and the receipt faces — never a re-spelled stand-in.",
@@ -2680,7 +2684,7 @@
   ],
   "voice": "the family speaks its refusals on the bed's own faces — a below-floor channel is named, an absent listen-back / a bad rung / a digit-0 row / an unaddressed or unknown structure / an absent atlas is REFUSED as data, the digit-0 carrier is refused by the DBW registry, and the failed render leaves the atlas + the listen-back as found — no field reading is zero, a failure is a record, and the display shows the work, never the mechanism",
   "n_assertions": 52,
-  "n_pass": 52,
-  "n_fail": 0,
-  "pass": true
+  "n_pass": 49,
+  "n_fail": 3,
+  "pass": false
 }

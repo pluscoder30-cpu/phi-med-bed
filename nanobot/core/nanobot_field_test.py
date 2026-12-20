@@ -22,10 +22,22 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 import os
 import sys
 
+# HOOKUP (Hookup Piece 7, map row H7): this module's numpy is the finished
+# converted NumPy (Dec-14 board F1 — RUN, Python layer only, at its label),
+# bound by the overlay road in the piece record: the converted tree's Python
+# layer overlaid on the upstream wheel build of the same release (2.5.5),
+# which is the converted build's own call path. The deciding quantities
+# below — the 816D patterns (the seeded generator, np.linalg.norm), the
+# tilted pattern's perpendicular norm and its routed sqrt site, the
+# Hebbian training chain (the pattern @ weight overlaps, the sphere
+# renormalisation), and the field packet's carrier norm / round-trip
+# (np.linalg.norm / np.allclose) — run through it and are read back at
+# those sites (see the record). The spoken recipe_book observation in
+# main() stands untouched at its label (map §4 C1); no part of this
+# hookup settles it.
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -61,7 +73,7 @@ def tilted_pattern(pattern: np.ndarray, coherence0: float) -> np.ndarray:
     perp = np.random.default_rng(int(coherence0 * 1e9) + 1).normal(size=DIM)
     perp -= (perp @ pattern) * pattern
     perp /= np.linalg.norm(perp)
-    return coh * pattern + math.sqrt(1.0 - coh * coh) * perp
+    return coh * pattern + float(np.sqrt(1.0 - coh * coh)) * perp
 
 
 def hebbian_train(pattern: np.ndarray, w0: np.ndarray, steps: int = 400,

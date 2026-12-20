@@ -28,8 +28,11 @@ is imported that the code does not state):
                           (V_cl < coil.MIN_DETECT_PPM) reads the GROUND
                           phi^-2 ppm in the motion form, never a bare zero
                           (nanobot_kappa.readout_kappa / the battery's floor
-                          substitution); in the static form no ground stands
-                          and the readout is 0 (not trainable).
+                          substitution); in the motion form its kappa
+                          readout is absent — carried at the phi-ground
+                          phi^-1 and spoken (Z-2, resolved 2026-12-16,
+                          Stage 2 item 8); in the static form no ground
+                          stands and the readout is 0 (not trainable).
 
 THE BAR (stated in advance, at the head of the run, in the XFR form):
   1. every compared reading differs by exactly the law's motion and
@@ -148,12 +151,17 @@ def main() -> int:
         if still:
             v_phi = PHI_SQ_INV
         denom = PHI_INV * (v_class + PHI_INV)
-        readout = 0.0 if still or denom <= 0.0 else (v_phi - v_class) / denom
-        dev = abs(readout - km)
+        # Z-2 (resolved 2026-12-16, Stage 2 item 8): a still channel's
+        # kappa readout is absent — carried at the phi-ground phi^-1 and
+        # spoken, exactly as nanobot_kappa.readout_kappa now stands; its
+        # closure expectation is the ground it is carried at, not the
+        # kappa model (a still channel's model is 0 — not trainable).
+        readout = PHI_INV if still or denom <= 0.0 else (v_phi - v_class) / denom
+        dev = abs(readout - (PHI_INV if still else km))
         ok = dev <= KAPPA_TOL
         rows.append({"leg": "kappa-readout", "quantity": f"{name} [{marker}] kappa readout",
                      "static": 0.0 if still else v_class, "motion": v_phi,
-                     "expect": km, "deviation": dev, "ok": ok,
+                     "expect": PHI_INV if still else km, "deviation": dev, "ok": ok,
                      "readout": readout, "still": still})
         if not ok:
             failures.append({"leg": "kappa-readout", "location": name,

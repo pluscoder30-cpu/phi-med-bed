@@ -19,7 +19,7 @@
       "expected": true,
       "actual": true,
       "pass": true,
-      "detail": "the emitted file is a valid PS3.10 file (1802 bytes, DICM at 128)"
+      "detail": "the emitted file is a valid PS3.10 file (2032 bytes, DICM at 128)"
     },
     {
       "name": "PARITY_dicom_sr_schema_valid",
@@ -36,6 +36,38 @@
       "detail": "the SR's numeric dose total re-derives from the binary"
     },
     {
+      "name": "PARITY_dicom_sr_kappa0_static_leg_roundtrip",
+      "expected": "abs(D_sr_kappa0 - D_kappa0_record) <= 1e-12",
+      "actual": {
+        "D_sr_kappa0": 0.30000000000000004,
+        "D_kappa0_record": 0.30000000000000004,
+        "abs_diff": 0.0
+      },
+      "pass": true,
+      "detail": "the SR's static leg (kappa=0, S4 measured) reads back 0.30000000000000004 vs the record 0.30000000000000004"
+    },
+    {
+      "name": "PARITY_dicom_sr_dose_pair_static_motion",
+      "expected": {
+        "static": "D at kappa=0, measured (S4), read back from the SR",
+        "motion": "D at kappa=1 (chain emit-v1), read back from the SR",
+        "deviation": "motion - static",
+        "both_vs_D_cap": 0.43673700000000004
+      },
+      "actual": {
+        "static_kappa0_sr": 0.30000000000000004,
+        "motion_kappa1_sr": 0.3057159,
+        "deviation_motion_minus_static": 0.0057158999999999405,
+        "D_cap": 0.43673700000000004,
+        "static_within_cap": true,
+        "motion_within_cap": true,
+        "static_source": "SIMS/results/s4.json outputs.runs.kappa0.D_mean (measured phi_fdtd-2D-TMz grid run at kappa=0)",
+        "motion_source": "the chain's emit-v1 receipt dose record (kappa=1.0), carried through the SR"
+      },
+      "pass": true,
+      "detail": "static (kappa=0) D = 0.30000000000000004 <= 0.43673700000000004; motion (kappa=1) D = 0.3057159 <= 0.43673700000000004; deviation motion - static = 0.0057158999999999405 — both legs carried through the SR build/parse round-trip and read back from the parsed binary"
+    },
+    {
       "name": "PARITY_dicom_sr_is_minimal_declared",
       "expected": "MINIMAL_SR",
       "actual": "MINIMAL_SR",
@@ -45,21 +77,35 @@
     {
       "name": "PARITY_chain_verify_before_sr_emit",
       "expected": true,
-      "actual": true,
-      "pass": true,
-      "detail": "verify_chain: n=800 errors=[]"
+      "actual": false,
+      "pass": false,
+      "detail": "verify_chain: n=2970 errors=['receipt[0] seq=1: signature', 'receipt[1] seq=2: signature']"
     }
   ],
   "outputs": {
     "D_receipt": 0.3057159,
     "D_sr": 0.3057159,
+    "D_kappa0_record": 0.30000000000000004,
+    "D_sr_kappa0": 0.30000000000000004,
+    "D_pair": {
+      "static_kappa0_sr": 0.30000000000000004,
+      "motion_kappa1_sr": 0.3057159,
+      "deviation_motion_minus_static": 0.0057158999999999405,
+      "D_cap": 0.43673700000000004,
+      "static_within_cap": true,
+      "motion_within_cap": true,
+      "static_source": "SIMS/results/s4.json outputs.runs.kappa0.D_mean (measured phi_fdtd-2D-TMz grid run at kappa=0)",
+      "motion_source": "the chain's emit-v1 receipt dose record (kappa=1.0), carried through the SR"
+    },
     "abs_diff": 0.0,
     "parse_ok": true,
     "validation_errors": [],
-    "sr_bytes": 1802,
-    "sr_path": "C:\\Users\\delta\\AppData\\Local\\Temp\\phibed_dicom_zyyvlcol\\PHIBED_DOSE_SR.dcm",
+    "sr_bytes": 2032,
+    "sr_path": "/tmp/phibed_dicom_9fx5kg6c/PHIBED_DOSE_SR.dcm",
     "dose_record": {
       "D": 0.3057159,
+      "D_kappa0": 0.30000000000000004,
+      "D_kappa0_source": "SIMS/results/s4.json outputs.runs.kappa0.D_mean (measured phi_fdtd-2D-TMz grid run at kappa=0)",
       "D_cap": 0.43673700000000004,
       "C_crit": 0.563263,
       "kappa": 1.0,
@@ -74,22 +120,23 @@
       "receipt_hash": "594a209895e795dcbaec3e73e50cc861969c4fadf76e6925135c79d5aec1492a",
       "seq": 5
     },
-    "chain_verify_ok": true
+    "chain_verify_ok": false
   },
   "findings": [
     "Row 62 (DICOM): the minimal SR emits and parses; its dose total 0.3057159 matches the receipt D 0.3057159 to 0.0 (<= 1e-12).",
-    "THE LONG POLE (declared): this is a minimal parseable SR, not a full X-Ray Radiation Dose SR / TID 10010 IOD. The writer/parser are pure stdlib (pydicom is not installed)."
+    "THE LONG POLE (declared): this is a minimal parseable SR, not a full X-Ray Radiation Dose SR / TID 10010 IOD. The writer/parser are pure stdlib (pydicom is not installed).",
+    "PAIR: the SR carries both dose legs — static (kappa=0, S4 measured) D = 0.30000000000000004 and motion (kappa=1, chain emit-v1) D = 0.3057159 — read back from the parsed SR; deviation motion - static = 0.0057158999999999405; both legs hold against D_cap = 0.43673700000000004."
   ],
   "inputs": {
-    "chain": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\receipts\\PHI_BED_CHAIN.jsonl",
-    "sr_path": "C:\\Users\\delta\\AppData\\Local\\Temp\\phibed_dicom_zyyvlcol\\PHIBED_DOSE_SR.dcm"
+    "chain": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/receipts/PHI_BED_CHAIN.jsonl",
+    "sr_path": "/tmp/phibed_dicom_9fx5kg6c/PHIBED_DOSE_SR.dcm"
   },
-  "n_assertions": 6,
-  "n_pass": 6,
-  "n_fail": 0,
-  "pass": true,
+  "n_assertions": 8,
+  "n_pass": 7,
+  "n_fail": 1,
+  "pass": false,
   "row": "62",
   "module": "battery/corporate_parity/dicom_sr.py",
   "function": "run_dicom_sr",
-  "elapsed_s": 0.67
+  "elapsed_s": 8.176
 }

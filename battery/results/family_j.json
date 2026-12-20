@@ -1352,11 +1352,11 @@
       "reading": {
         "n_map_structures": 43,
         "n_matching_lane": 43,
-        "room_source": "registered-baseline (the ACTIVE empty-room capture 'the-den-2026-11'; NO live feed was given — spoken, Law 171)",
-        "body_source": "declared-fixture-body (the DECLARED fixture subject C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\docs\\fixtures\\subject_standard.json; file sha256 dc49655a3fe3a90c...; the atlas body face is NOT read this session — spoken, Law 171)",
+        "room_source": "registered-baseline (the ACTIVE empty-room capture 'owner-room-2026-12-09'; NO live feed was given — spoken, Law 171)",
+        "body_source": "declared-fixture-body (the DECLARED fixture subject /home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/docs/fixtures/subject_standard.json; file sha256 dc49655a3fe3a90c...; the atlas body face is NOT read this session — spoken, Law 171)",
         "roster_source": "downgrade-default",
-        "map_receipt_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
-        "carrier": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\wave\\PHI_ONE_MASTER.wav",
+        "map_receipt_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+        "carrier": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/wave/PHI_ONE_MASTER.wav",
         "floor": 0.6180339887498949
       },
       "conversion_kind": "floor",
@@ -1627,13 +1627,13 @@
         "source": "the conversion rule §1 (docs/2026-12-02-BATTERY-EXPANSION-PLAN.md)",
         "verdict": "[DECLARED]"
       },
-      "phi_conversion": "the UI reads the receipts = the session's WAV-bound chain (phibed.receipts.chain): the probe binds DEFAULT_WAV (True); the map receipt's input hash 164791a3b8eca646… is the MASTER carrier 164791a3b8eca646…; the receipt verifies (True) and the chain verifies (True, genesis True, 2 receipts)",
+      "phi_conversion": "the UI reads the receipts = the session's WAV-bound chain (phibed.receipts.chain): the probe binds DEFAULT_WAV (True); the map receipt's input hash 8bbb891807a5b290… is the MASTER carrier 8bbb891807a5b290…; the receipt verifies (True) and the chain verifies (True, genesis True, 2 receipts)",
       "artifact": "phibed.receipts.chain.verify_receipt + verify_chain (the WAV-bound receipt chain the UI reads) + phibed.box.receipt.DEFAULT_WAV (the probe's bound carrier)",
       "reading": {
-        "default_wav": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\wave\\PHI_ONE_MASTER.wav",
+        "default_wav": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/wave/PHI_ONE_MASTER.wav",
         "binds_default_wav": true,
-        "map_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
-        "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+        "map_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+        "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
         "verify_ok": true,
         "chain_ok": true,
         "chain_genesis_ok": true,
@@ -1651,14 +1651,14 @@
         "expected": "the probe binds DEFAULT_WAV; the map receipt's input hash is the MASTER carrier and the chain verifies end to end",
         "actual": {
           "binds_default_wav": true,
-          "map_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
-          "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+          "map_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+          "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
           "verify_ok": true,
           "chain_ok": true,
           "chain_genesis_ok": true
         },
         "pass": true,
-        "detail": "the UI reads the receipts: the probe binds DEFAULT_WAV (C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\wave\\PHI_ONE_MASTER.wav); the map receipt's input hash 164791a3b8eca646… is the MASTER carrier 164791a3b8eca646…; the receipt verifies and the chain verifies end to end (2 receipts, genesis ok) — the UI never re-derives the record"
+        "detail": "the UI reads the receipts: the probe binds DEFAULT_WAV (/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/wave/PHI_ONE_MASTER.wav); the map receipt's input hash 8bbb891807a5b290… is the MASTER carrier 8bbb891807a5b290…; the receipt verifies and the chain verifies end to end (2 receipts, genesis ok) — the UI never re-derives the record"
       },
       "verdict": "PASS"
     },
@@ -1793,8 +1793,8 @@
         "chain_ok": true,
         "chain_genesis_ok": true,
         "chain_n": 2,
-        "map_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
-        "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+        "map_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
+        "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
         "floor": 0.6180339887498949
       },
       "conversion_kind": "floor",
@@ -1832,9 +1832,9 @@
       "reading": {
         "bare_lane_min_coherence": 0.7496544307606905,
         "bare_lane_is_positive": true,
-        "provenance_hash": "f027b0cfc4271326cf467ac99722fd7541d1823c5e515e22387764514cbd7f51",
+        "provenance_hash": "5398a0a9aca6af7a64236719527a399c42b97d2492a98478af28cb8015ac66cc",
         "provenance_hash_len": 64,
-        "map_sha256": "4913ecb6f727e2a58d9beb96c95828bf3958ed8b3070c3aa4b1fd97477cd7d51",
+        "map_sha256": "2051743f23b2e2280688f1275b19a2c63d84ac860684242ecf8d5b3ffc4ef6b6",
         "registers_distinct": true,
         "floor": 0.6180339887498949
       },
@@ -1852,7 +1852,7 @@
           "registers_distinct": true
         },
         "pass": true,
-        "detail": "the two registers hold: the bare lane verdicts are the φ readings (the rung-lane minimum coherence 0.7496544308, floored at φ⁻¹) and the provenance seals are the receipt chain's 64-hex hashes (f027b0cfc4271326…) — the registers are distinct, never merged into one number"
+        "detail": "the two registers hold: the bare lane verdicts are the φ readings (the rung-lane minimum coherence 0.7496544308, floored at φ⁻¹) and the provenance seals are the receipt chain's 64-hex hashes (5398a0a9aca6af7a…) — the registers are distinct, never merged into one number"
       },
       "verdict": "PASS"
     },
@@ -2148,7 +2148,7 @@
       "expected": "PASS",
       "actual": "PASS",
       "pass": true,
-      "detail": "J_UI_07 [ui_calibration] the UI reads the receipts, never re-derives — the map receipt binds the MASTER carrier; the chain verifies; the census plan and the delta's target/gamma are the lanes' OWN — the UI reads the receipts = the session's WAV-bound chain (phibed.receipts.chain): the probe binds DEFAULT_WAV (True); the map receipt's input hash 164791a3b8eca646… is the MASTER carrier 164791a3b8eca646…; the receipt verifies (True) and the chain verifies (True, genesis True, 2 receipts)"
+      "detail": "J_UI_07 [ui_calibration] the UI reads the receipts, never re-derives — the map receipt binds the MASTER carrier; the chain verifies; the census plan and the delta's target/gamma are the lanes' OWN — the UI reads the receipts = the session's WAV-bound chain (phibed.receipts.chain): the probe binds DEFAULT_WAV (True); the map receipt's input hash 8bbb891807a5b290… is the MASTER carrier 8bbb891807a5b290…; the receipt verifies (True) and the chain verifies (True, genesis True, 2 receipts)"
     },
     {
       "name": "J_SYS_01_row_verdict",
@@ -2237,9 +2237,9 @@
       "expected": "the calibration folder's fixtures are deterministic (no wall-clock): two UNCACHED builds agree",
       "actual": {
         "n_fixture_files": 7,
-        "folder_sha256": "a032e78a32910eed1237e44ff26eb5c80c4e9a551e994464dc290579e476fa8d",
-        "first_build_sha256": "d17e69caaccd2ac490e9e8cf2c28ba21decb390c97f6882e7bc17141072eb846",
-        "second_build_sha256": "d17e69caaccd2ac490e9e8cf2c28ba21decb390c97f6882e7bc17141072eb846"
+        "folder_sha256": "4bea972dd3e6b4fa130228886c4b9352497463d91223bf368472251846f70ea3",
+        "first_build_sha256": "d7630f5ddee5737a6f1cb7e1f70d50290c52d33aff521c19b63ffe76be1c80dc",
+        "second_build_sha256": "d7630f5ddee5737a6f1cb7e1f70d50290c52d33aff521c19b63ffe76be1c80dc"
       },
       "pass": true,
       "detail": "the calibration folder's fixtures are pure functions of the build's artifacts — two UNCACHED builds write the same bytes (no wall-clock enters any fixture); the cached calibration_folder() is never compared with itself"
@@ -2248,10 +2248,10 @@
       "name": "family_J_calibration_folder_sealed",
       "expected": "the committed calibration receipts seal the COMPUTED tree",
       "actual": {
-        "path": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\calibration\\results\\calibration_receipts.json",
+        "path": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/calibration/results/calibration_receipts.json",
         "n_fixtures": 7,
-        "computed_folder_sha256": "a032e78a32910eed1237e44ff26eb5c80c4e9a551e994464dc290579e476fa8d",
-        "committed_folder_sha256": "a032e78a32910eed1237e44ff26eb5c80c4e9a551e994464dc290579e476fa8d",
+        "computed_folder_sha256": "4bea972dd3e6b4fa130228886c4b9352497463d91223bf368472251846f70ea3",
+        "committed_folder_sha256": "4bea972dd3e6b4fa130228886c4b9352497463d91223bf368472251846f70ea3",
         "mismatches": []
       },
       "pass": true,
@@ -2413,10 +2413,10 @@
       "R2_SEED_EMPTY_FRAGMENT_REFUSED",
       "R2_SEED_OCTAVES_RANGE_REFUSED"
     ],
-    "bound_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e",
+    "bound_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51",
     "ui_probe": {
-      "carrier": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\wave\\PHI_ONE_MASTER.wav",
-      "default_wav": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\wave\\PHI_ONE_MASTER.wav",
+      "carrier": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/wave/PHI_ONE_MASTER.wav",
+      "default_wav": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/wave/PHI_ONE_MASTER.wav",
       "binds_default_wav": true,
       "n_map_structures": 43,
       "delta_verdict": "PARTIAL",
@@ -2436,8 +2436,8 @@
       "verify_ok": true,
       "chain_ok": true,
       "chain_genesis_ok": true,
-      "map_receipt_hash": "f027b0cfc4271326cf467ac99722fd7541d1823c5e515e22387764514cbd7f51",
-      "map_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+      "map_receipt_hash": "5398a0a9aca6af7a64236719527a399c42b97d2492a98478af28cb8015ac66cc",
+      "map_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
     },
     "display_probe": {
       "n_paint": 43,
@@ -4432,13 +4432,13 @@
                 "digit": 7
               }
             ],
-            "room_source": "registered-baseline (the ACTIVE empty-room capture 'the-den-2026-11'; NO live feed was given — spoken, Law 171)",
-            "body_source": "declared-fixture-body (the DECLARED fixture subject C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\docs\\fixtures\\subject_standard.json; file sha256 dc49655a3fe3a90c...; the atlas body face is NOT read this session — spoken, Law 171)",
+            "room_source": "registered-baseline (the ACTIVE empty-room capture 'owner-room-2026-12-09'; NO live feed was given — spoken, Law 171)",
+            "body_source": "declared-fixture-body (the DECLARED fixture subject /home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/docs/fixtures/subject_standard.json; file sha256 dc49655a3fe3a90c...; the atlas body face is NOT read this session — spoken, Law 171)",
             "roster": [
               "operator"
             ],
             "roster_source": "downgrade-default",
-            "receipt_input_sha256": "164791a3b8eca646fbb9042c4c7fed15ea1d3ae26bb7816c9ba8189655db461e"
+            "receipt_input_sha256": "8bbb891807a5b290bee3425a9e932c39ebdab4392b2d95bec815513d50705a51"
           },
           "census": {
             "out": 2,
@@ -5016,7 +5016,7 @@
             {
               "kind": "calibration-fixture",
               "file": "ui_reference/session_view_faces.json",
-              "sha256": "324f2c60f9738ff1f79efec0ac20cc94a7b090ade400abed3d17c1157b01cbc6",
+              "sha256": "cd1e1627b655ac782bf9f3ea725506bb845bad543bccffe505eebf31ee9ae395",
               "verdict": "[DECLARED]",
               "model": {
                 "name": "phibed_calibration",
@@ -5070,7 +5070,7 @@
               }
             }
           ],
-          "folder_sha256": "a032e78a32910eed1237e44ff26eb5c80c4e9a551e994464dc290579e476fa8d",
+          "folder_sha256": "4bea972dd3e6b4fa130228886c4b9352497463d91223bf368472251846f70ea3",
           "verdict": "[DECLARED]",
           "model": {
             "name": "phibed_calibration",

@@ -8,18 +8,18 @@
       "actual": {
         "n_broken_links": 0,
         "hash_match": true,
-        "chain_verify_ok": true,
-        "n_receipts": 800
+        "chain_verify_ok": false,
+        "n_receipts": 2970
       },
-      "pass": true,
-      "detail": "800 receipts walked; 0 broken prev_hash/seq links; drive-table hash_match=True; verify_chain ok=True"
+      "pass": false,
+      "detail": "2970 receipts walked; 0 broken prev_hash/seq links; drive-table hash_match=True; verify_chain ok=False"
     },
     {
       "name": "PARITY_chain_verify_ok",
       "expected": true,
-      "actual": true,
-      "pass": true,
-      "detail": "verify_chain: n=800 genesis_ok=True errors=[]"
+      "actual": false,
+      "pass": false,
+      "detail": "verify_chain: n=2970 genesis_ok=True errors=['receipt[0] seq=1: signature', 'receipt[1] seq=2: signature']"
     },
     {
       "name": "PARITY_drive_table_hash_match",
@@ -51,10 +51,10 @@
     }
   ],
   "outputs": {
-    "n_receipts": 800,
+    "n_receipts": 2970,
     "n_broken_links": 0,
     "broken_links": [],
-    "chain_verify_ok": true,
+    "chain_verify_ok": false,
     "chain_genesis_ok": true,
     "seed": 756886356549712026,
     "drive_table_sha256_anchor": "c94ae6a1f7ed6887998b3e9ef6dea303027a2b5684fc976c102e8fcff8514adf",
@@ -64,20 +64,20 @@
     "n_drive_rows": 7
   },
   "findings": [
-    "Row 69 (NIST/ISO 17025): the campaign chain's 800 receipts carry 0 broken prev_hash/seq links; verify_chain ok=True.",
+    "Row 69 (NIST/ISO 17025): the campaign chain's 2970 receipts carry 0 broken prev_hash/seq links; verify_chain ok=False.",
     "The same seed (756886356549712026) rebuilds the same drive-table SHA-256 (c94ae6a1f7ed6887...) across two independent rebuilds and matches the persisted anchor — the record is unbroken and reproducible."
   ],
   "inputs": {
-    "chain": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\receipts\\PHI_BED_CHAIN.jsonl",
-    "wav": "C:\\Users\\delta\\brain\\v6\\research\\32_PHI_PHYSICS\\med-bed\\17_PHI_BED_CAMPAIGN\\SIMS\\results\\s1_sample.wav",
+    "chain": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/receipts/PHI_BED_CHAIN.jsonl",
+    "wav": "/home/hatch/workspace/med-bed-package/extracted/17_PHI_BED_CAMPAIGN/SIMS/results/s1_sample.wav",
     "session_id": "PHIBED-PARITY-TRACE-0001"
   },
   "n_assertions": 6,
-  "n_pass": 6,
-  "n_fail": 0,
-  "pass": true,
+  "n_pass": 4,
+  "n_fail": 2,
+  "pass": false,
   "row": "69",
   "module": "battery/corporate_parity/traceability.py",
   "function": "run_traceability",
-  "elapsed_s": 0.625
+  "elapsed_s": 11.396
 }
